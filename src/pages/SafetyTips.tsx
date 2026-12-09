@@ -1,270 +1,482 @@
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
 import UserHeader from "@/components/layout/UserHeader";
 import UserFooter from "@/components/layout/UserFooter";
-import { 
-  Bell, 
-  Sparkles, 
-  BookOpen, 
-  MapPin, 
-  Droplet, 
-  MoveRight, 
-  Eye, 
-  RefreshCw, 
-  AlertTriangle, 
-  ZapOff, 
-  Trash2, 
-  ShieldAlert, 
-  Award, 
-  AlertCircle,
+import {
   ShieldCheck,
-  ShieldAlert as AlertShield,
-  Briefcase
+  AlertTriangle,
+  CheckCircle2,
+  XCircle,
+  Droplet,
+  Flame,
+  Eye,
+  HeartPulse,
+  Shirt,
+  Sparkles,
+  BookOpen,
+  MapPin,
+  MoveRight,
+  RefreshCw,
+  ZapOff,
+  Trash2,
+  ShieldAlert,
+  Award,
+  AlertCircle,
+  PhoneCall,
 } from "lucide-react";
 
-const SafetyTips = () => {
-  const [activeTab, setActiveTab] = useState<'dos' | 'donts' | 'essentials'>('dos');
+const dosList = [
+  {
+    num: "01",
+    title: "Read All Instructions",
+    desc: "Carefully read and follow the printed instructions and age labels on every firework before lighting.",
+    icon: BookOpen,
+  },
+  {
+    num: "02",
+    title: "Open Outdoor Spaces",
+    desc: "Ignite fireworks only in wide, open outdoor grounds—away from buildings, dry leaves, and vehicles.",
+    icon: MapPin,
+  },
+  {
+    num: "03",
+    title: "Keep Water & Sand Ready",
+    desc: "Always keep two buckets of water, dry sand, or a working garden hose within arm's reach.",
+    icon: Droplet,
+  },
+  {
+    num: "04",
+    title: "Light One & Step Back",
+    desc: "Use a long sparkler or agarbatti to light one item at a time, then immediately retreat to a safe distance.",
+    icon: MoveRight,
+  },
+  {
+    num: "05",
+    title: "Aim Safely Away",
+    desc: "Place rockets and sky shots upright on flat ground, pointing strictly away from homes, wires, and crowds.",
+    icon: Eye,
+  },
+  {
+    num: "06",
+    title: "Soak & Dispose Safely",
+    desc: "Douse all spent shells and embers in a bucket of water before disposing so nothing rekindles.",
+    icon: RefreshCw,
+  },
+];
+
+const dontsList = [
+  {
+    num: "01",
+    title: "No Unsupervised Children",
+    desc: "Never allow children to light or handle fireworks without close, active adult supervision.",
+    icon: AlertTriangle,
+  },
+  {
+    num: "02",
+    title: "Never Relight Duds",
+    desc: "Do not approach or try to relight a cracker that failed to ignite. Wait 20 minutes, then soak in water.",
+    icon: ZapOff,
+  },
+  {
+    num: "03",
+    title: "Never Throw or Aim",
+    desc: "Never throw lit crackers or aim aerial fireworks toward people, pets, balconies, or parked vehicles.",
+    icon: Trash2,
+  },
+  {
+    num: "04",
+    title: "No Loose Synthetic Clothes",
+    desc: "Avoid nylon, rayon, or flowing dupattas near sparks—synthetic fabrics catch fire and melt quickly.",
+    icon: ShieldAlert,
+  },
+  {
+    num: "05",
+    title: "No DIY / Modifications",
+    desc: "Never dismantle, combine, or light crackers inside glass bottles, tin cans, or closed containers.",
+    icon: Award,
+  },
+  {
+    num: "06",
+    title: "No Pocket Storage",
+    desc: "Never carry loose fireworks or sparklers in your pockets; friction or stray sparks can ignite them.",
+    icon: AlertCircle,
+  },
+];
+
+const essentialsKit = [
+  {
+    title: "Water Bucket",
+    subtitle: "Cool spent shells & extinguish stray sparks immediately.",
+    icon: Droplet,
+    badge: "Essential #1",
+  },
+  {
+    title: "Dry Sand Bucket",
+    subtitle: "Smother ground flames quickly without splashing.",
+    icon: Flame,
+    badge: "Essential #2",
+  },
+  {
+    title: "First Aid Kit",
+    subtitle: "Keep sterile gauze, antiseptic & cooling burn gel handy.",
+    icon: HeartPulse,
+    badge: "Essential #3",
+  },
+  {
+    title: "Cotton Attire & Shoes",
+    subtitle: "Thick fitted cotton clothing and closed footwear protect skin.",
+    icon: Shirt,
+    badge: "Essential #4",
+  },
+];
+
+const protocolSteps = [
+  {
+    phase: "Phase 01",
+    title: "Before Lighting",
+    points: [
+      "Store unopened boxes in a cool, dry place out of reach of children.",
+      "Clear dry grass, paper, and flammable items from the ignition zone.",
+      "Wear protective footwear and tie back long hair.",
+    ],
+  },
+  {
+    phase: "Phase 02",
+    title: "While Celebrating",
+    points: [
+      "Hold sparklers at arm's length and never wave them near faces.",
+      "Maintain at least 5–10 meters distance from fountains and sky shots.",
+      "Keep a safe, designated lighting spot rather than lighting everywhere.",
+    ],
+  },
+  {
+    phase: "Phase 03",
+    title: "After & Disposal",
+    points: [
+      "Wait 15–20 minutes before collecting used shells or duds.",
+      "Submerge every used item in water before putting it in waste bins.",
+      "Wash hands thoroughly with soap and water after handling fireworks.",
+    ],
+  },
+];
+
+const SafetyTips: React.FC = () => {
+  const [filter, setFilter] = useState<"all" | "dos" | "donts" | "protocol">("all");
 
   return (
-    <div className="min-h-screen flex flex-col bg-white font-sans text-gray-800">
+    <div className="min-h-screen flex flex-col bg-slate-50 font-sans text-gray-800">
       <UserHeader />
 
-      <main className="container mx-auto px-4 py-12 max-w-6xl flex-1">
-        
-        {/* Beautiful Header Banner */}
-        <div className="bg-gradient-to-br from-[#041B4D] via-[#0A3D91] to-[#38BDF8] text-center py-16 px-6 rounded-3xl mb-12 relative overflow-hidden border border-[#F4C542]/20 shadow-xl">
-          <div className="absolute top-0 left-10 w-24 h-24 bg-[#F4C542]/10 rounded-full blur-xl"></div>
-          <div className="absolute bottom-0 right-10 w-32 h-32 bg-white/5 rounded-full blur-2xl"></div>
-          <span className="text-[#F4C542] text-xs font-black tracking-widest uppercase mb-2 inline-block">✨ Celebrate Responsibly ✨</span>
-          <h1 className="text-3xl md:text-5xl font-black text-white uppercase tracking-wider mb-4 font-display">Safety Guidelines</h1>
-          <p className="text-gray-200 text-xs md:text-sm max-w-lg mx-auto leading-relaxed">
-            Ensure a safe, joyful, and memorable festival of lights for your family by strictly following these essential guidelines.
+      {/* Gradient Blue Hero Banner */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#041B4D] via-[#0A3D91] to-[#38BDF8] text-white py-14 sm:py-20 px-4 border-b border-[#F4C542]/25">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-sky-300/20 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-[#F4C542]/10 blur-3xl"
+        />
+
+        <div className="container mx-auto max-w-6xl relative z-10 text-center space-y-5">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-[#F4C542]/40 text-[#F4C542] text-[11px] font-black tracking-widest uppercase shadow-sm">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>Thulasi Crackers Safety First Initiative</span>
+          </div>
+
+          <h1 className="font-display text-3xl sm:text-5xl font-black uppercase tracking-wide leading-tight">
+            Celebrate Brightly, <span className="text-[#F4C542]">Celebrate Safely</span>
+          </h1>
+
+          <p className="text-blue-100/90 text-xs sm:text-base max-w-2xl mx-auto leading-relaxed font-medium">
+            Every joyful Diwali starts with smart preparation. Follow these verified safety rules,
+            safety essentials kit, and emergency tips to keep your family and neighborhood protected.
           </p>
-        </div>
 
-        {/* Tab Switcher */}
-        <div className="flex flex-wrap items-center justify-center gap-3 md:gap-4 mb-12 bg-white border border-gray-200 p-2.5 rounded-3xl max-w-2xl mx-auto shadow-sm">
-          <button
-            onClick={() => setActiveTab('dos')}
-            className={`flex-1 flex items-center justify-center gap-2 px-5 py-3 rounded-2xl text-xs font-black uppercase tracking-wider transition-all duration-300 ${
-              activeTab === 'dos'
-                ? "bg-green-600 text-white shadow-md scale-105"
-                : "text-gray-600 hover:text-green-600 hover:bg-green-50/50"
-            }`}
-          >
-            <ShieldCheck className="h-4 w-4" /> Things to Do
-          </button>
-          
-          <button
-            onClick={() => setActiveTab('donts')}
-            className={`flex-1 flex items-center justify-center gap-2 px-5 py-3 rounded-2xl text-xs font-black uppercase tracking-wider transition-all duration-300 ${
-              activeTab === 'donts'
-                ? "bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] text-white shadow-md scale-105"
-                : "text-gray-600 hover:text-[#0A3D91] hover:bg-blue-50/50"
-            }`}
-          >
-            <AlertShield className="h-4 w-4" /> Things to Avoid
-          </button>
-          
-          <button
-            onClick={() => setActiveTab('essentials')}
-            className={`flex-1 flex items-center justify-center gap-2 px-5 py-3 rounded-2xl text-xs font-black uppercase tracking-wider transition-all duration-300 ${
-              activeTab === 'essentials'
-                ? "bg-[#F4C542] text-gray-900 shadow-md scale-105"
-                : "text-gray-600 hover:text-[#A37B0C] hover:bg-amber-50/50"
-            }`}
-          >
-            <Briefcase className="h-4 w-4" /> Safety Kit
-          </button>
-        </div>
-
-        {/* TAB 1: DO'S */}
-        {activeTab === 'dos' && (
-          <div className="animate-fade-in">
-            <div className="flex items-center gap-3 mb-8 justify-center">
-              <span className="h-1.5 w-12 bg-green-500 rounded-full"></span>
-              <h2 className="text-xl md:text-2xl font-black uppercase text-green-700 tracking-wider">The Golden Do's</h2>
-              <span className="h-1.5 w-12 bg-green-500 rounded-full"></span>
-            </div>
-            
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              <div className="bg-gradient-to-br from-green-50 to-emerald-50/50 border border-green-200/50 p-6 rounded-2xl shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-left">
-                <div className="bg-green-100 text-green-700 w-11 h-11 rounded-xl flex items-center justify-center mb-4 border border-green-200/30">
-                  <BookOpen className="h-5 w-5" />
+          {/* Quick Summary Stats */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl mx-auto pt-3">
+            {[
+              { value: "6", label: "Golden Do's" },
+              { value: "6", label: "Critical Don'ts" },
+              { value: "4", label: "Safety Essentials" },
+              { value: "100%", label: "Adult Supervision" },
+            ].map((stat, idx) => (
+              <div
+                key={idx}
+                className="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl py-3 px-4 text-center"
+              >
+                <div className="font-display text-xl sm:text-2xl font-black text-[#F4C542]">
+                  {stat.value}
                 </div>
-                <h3 className="font-extrabold text-sm text-green-950 uppercase tracking-wide mb-1">01. Read Instructions</h3>
-                <p className="text-xs text-green-800 leading-relaxed font-semibold font-medium">Carefully read and follow instructions printed on every firework before igniting.</p>
-              </div>
-              
-              <div className="bg-gradient-to-br from-green-50 to-emerald-50/50 border border-green-200/50 p-6 rounded-2xl shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-left">
-                <div className="bg-[#FFF6E5] text-[#0A3D91] w-11 h-11 rounded-xl flex items-center justify-center mb-4 border border-[#F4C542]/20">
-                  <MapPin className="h-5 w-5" />
+                <div className="text-[11px] font-bold uppercase tracking-wider text-blue-100 mt-0.5">
+                  {stat.label}
                 </div>
-                <h3 className="font-extrabold text-sm text-green-955 uppercase tracking-wide mb-1">02. Open Outdoor Spaces</h3>
-                <p className="text-xs text-green-800 leading-relaxed font-semibold font-medium">Use fireworks only in open outdoor spaces, away from dry grass, buildings, or vehicles.</p>
               </div>
-
-              <div className="bg-gradient-to-br from-green-50 to-emerald-50/50 border border-green-200/50 p-6 rounded-2xl shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-left">
-                <div className="bg-green-100 text-green-700 w-11 h-11 rounded-xl flex items-center justify-center mb-4 border border-green-200/30">
-                  <Droplet className="h-5 w-5" />
-                </div>
-                <h3 className="font-extrabold text-sm text-green-955 uppercase tracking-wide mb-1">03. Keep Water Nearby</h3>
-                <p className="text-xs text-green-800 leading-relaxed font-semibold font-medium">Always keep a bucket of water, wet sand, or a garden hose ready for immediate emergencies.</p>
-              </div>
-
-              <div className="bg-gradient-to-br from-green-50 to-emerald-50/50 border border-green-200/50 p-6 rounded-2xl shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-left">
-                <div className="bg-green-150 text-green-700 w-11 h-11 rounded-xl flex items-center justify-center mb-4 border border-green-200/30">
-                  <MoveRight className="h-5 w-5" />
-                </div>
-                <h3 className="font-extrabold text-sm text-green-955 uppercase tracking-wide mb-1">04. Maintain Distance</h3>
-                <p className="text-xs text-green-800 leading-relaxed font-semibold font-medium">Ignite only one firework at a time, and retreat to a safe distance immediately after lighting.</p>
-              </div>
-
-              <div className="bg-gradient-to-br from-green-50 to-emerald-50/50 border border-green-200/50 p-6 rounded-2xl shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-left">
-                <div className="bg-green-150 text-green-700 w-11 h-11 rounded-xl flex items-center justify-center mb-4 border border-green-200/30">
-                  <Eye className="h-5 w-5" />
-                </div>
-                <h3 className="font-extrabold text-sm text-green-955 uppercase tracking-wide mb-1">05. Point Safely Away</h3>
-                <p className="text-xs text-green-800 leading-relaxed font-semibold font-medium">Ensure fireworks are aimed away from buildings, houses, dry bushes, and bystanders.</p>
-              </div>
-
-              <div className="bg-gradient-to-br from-green-50 to-emerald-50/50 border border-green-200/50 p-6 rounded-2xl shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-left">
-                <div className="bg-green-150 text-green-700 w-11 h-11 rounded-xl flex items-center justify-center mb-4 border border-green-200/30">
-                  <RefreshCw className="h-5 w-5" />
-                </div>
-                <h3 className="font-extrabold text-sm text-green-955 uppercase tracking-wide mb-1">06. Safe Disposal</h3>
-                <p className="text-xs text-green-800 leading-relaxed font-semibold font-medium">Soak all spent firecracker remnants completely in water before discarding to avoid rekindling.</p>
-              </div>
-            </div>
+            ))}
           </div>
-        )}
+        </div>
+      </section>
 
-        {/* TAB 2: DON'TS */}
-        {activeTab === 'donts' && (
-          <div className="animate-fade-in">
-            <div className="flex items-center gap-3 mb-8 justify-center">
-              <span className="h-1.5 w-12 bg-red-500 rounded-full"></span>
-              <h2 className="text-xl md:text-2xl font-black uppercase text-red-700 tracking-wider">Critical Don'ts</h2>
-              <span className="h-1.5 w-12 bg-red-500 rounded-full"></span>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              <div className="bg-gradient-to-br from-red-50 to-rose-50/50 border border-red-200/50 p-6 rounded-2xl shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-left">
-                <div className="bg-red-100 text-red-700 w-11 h-11 rounded-xl flex items-center justify-center mb-4 border border-red-200/30">
-                  <AlertTriangle className="h-5 w-5" />
-                </div>
-                <h3 className="font-extrabold text-sm text-red-955 uppercase tracking-wide mb-1">01. No Child Solos</h3>
-                <p className="text-xs text-red-800 leading-relaxed font-semibold font-medium">Never let children light or handle fireworks without close, active adult supervision.</p>
-              </div>
-
-              <div className="bg-gradient-to-br from-red-50 to-rose-50/50 border border-red-200/50 p-6 rounded-2xl shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-left">
-                <div className="bg-red-150 text-red-700 w-11 h-11 rounded-xl flex items-center justify-center mb-4 border border-red-200/30">
-                  <ZapOff className="h-5 w-5" />
-                </div>
-                <h3 className="font-extrabold text-sm text-red-955 uppercase tracking-wide mb-1">02. Never Relight Duds</h3>
-                <p className="text-xs text-red-800 leading-relaxed font-semibold font-medium">Do not attempt to relight fireworks that failed to ignite. Wait 20 mins and soak in water.</p>
-              </div>
-
-              <div className="bg-gradient-to-br from-red-50 to-rose-50/50 border border-red-200/50 p-6 rounded-2xl shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-left">
-                <div className="bg-red-150 text-red-700 w-11 h-11 rounded-xl flex items-center justify-center mb-4 border border-red-200/30">
-                  <Trash2 className="h-5 w-5" />
-                </div>
-                <h3 className="font-extrabold text-sm text-red-955 uppercase tracking-wide mb-1">03. No Throwing</h3>
-                <p className="text-xs text-red-800 leading-relaxed font-semibold font-medium">Never target, throw, or aim fireworks towards other people, pets, or parked vehicles.</p>
-              </div>
-
-              <div className="bg-gradient-to-br from-red-50 to-rose-50/50 border border-red-200/50 p-6 rounded-2xl shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-left">
-                <div className="bg-[#FFF6E5] text-[#0A3D91] w-11 h-11 rounded-xl flex items-center justify-center mb-4 border border-[#F4C542]/20">
-                  <ShieldAlert className="h-5 w-5" />
-                </div>
-                <h3 className="font-extrabold text-sm text-red-955 uppercase tracking-wide mb-1">04. No Intoxication</h3>
-                <p className="text-xs text-red-800 leading-relaxed font-semibold font-medium">Never handle fireworks under the influence of alcohol or substances that affect safety judgment.</p>
-              </div>
-
-              <div className="bg-gradient-to-br from-red-50 to-rose-50/50 border border-red-200/50 p-6 rounded-2xl shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-left">
-                <div className="bg-red-150 text-red-700 w-11 h-11 rounded-xl flex items-center justify-center mb-4 border border-red-200/30">
-                  <Award className="h-5 w-5" />
-                </div>
-                <h3 className="font-extrabold text-sm text-red-955 uppercase tracking-wide mb-1">05. No Modifications</h3>
-                <p className="text-xs text-red-800 leading-relaxed font-semibold font-medium">Do not dismantle, alter, or attempt to make homemade fireworks. Stick to brand items.</p>
-              </div>
-
-              <div className="bg-gradient-to-br from-red-50 to-rose-50/50 border border-red-200/50 p-6 rounded-2xl shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-left">
-                <div className="bg-red-150 text-red-700 w-11 h-11 rounded-xl flex items-center justify-center mb-4 border border-red-200/30">
-                  <AlertCircle className="h-5 w-5" />
-                </div>
-                <h3 className="font-extrabold text-sm text-red-955 uppercase tracking-wide mb-1">06. No Pocket Storage</h3>
-                <p className="text-xs text-red-800 leading-relaxed font-semibold font-medium">Never keep fireworks in pockets, and avoid igniting them inside metal or glass containers.</p>
-              </div>
-            </div>
+      <main className="container mx-auto px-4 py-10 sm:py-14 max-w-6xl flex-1 space-y-12">
+        {/* Safety Essentials Kit */}
+        <section className="space-y-5">
+          <div className="text-center">
+            <span className="text-[10px] font-black uppercase tracking-widest text-[#0A3D91] bg-gradient-to-r from-blue-50 to-sky-50 border border-blue-100 px-3 py-1 rounded-full">
+              Must-Have Before You Celebrate
+            </span>
+            <h2 className="font-display text-2xl sm:text-3xl font-black bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] bg-clip-text text-transparent uppercase tracking-wide mt-2">
+              Safety Essentials Kit
+            </h2>
+            <p className="text-xs sm:text-sm text-gray-500 font-semibold mt-1">
+              Keep these 4 items beside your celebration area before lighting the very first cracker.
+            </p>
           </div>
-        )}
 
-        {/* TAB 3: ESSENTIALS KIT & REMINDER */}
-        {activeTab === 'essentials' && (
-          <div className="animate-fade-in space-y-12">
-            
-            {/* Essentials Kit */}
-            <div className="text-center">
-              <h2 className="text-xl md:text-2xl font-black uppercase text-[#0A3D91] mb-2 tracking-widest font-display">Safety Essentials Kit</h2>
-              <p className="text-xs text-gray-500 font-bold uppercase mb-8 tracking-wider">Keep these items ready before igniting any fireworks</p>
-              
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-                <div className="bg-white border border-gray-150 p-6 rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center group hover:-translate-y-1">
-                  <div className="w-12 h-12 bg-blue-50 text-blue-600 rounded-full flex items-center justify-center mb-3 border border-blue-100 group-hover:scale-110 transition-transform">
-                    <svg className="w-6 h-6 stroke-current fill-none" viewBox="0 0 24 24" strokeWidth="2"><path d="M12 22a7 7 0 0 0 7-7c0-4.3-7-11-7-11S5 10.7 5 15a7 7 0 0 0 7 7z" /></svg>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {essentialsKit.map((kit) => {
+              const Icon = kit.icon;
+              return (
+                <div
+                  key={kit.title}
+                  className="bg-white border border-gray-200 rounded-2xl p-6 text-center shadow-2xs hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col items-center"
+                >
+                  <span className="text-[10px] font-black uppercase tracking-wider text-[#0A3D91] bg-gradient-to-r from-blue-50 to-sky-50 px-2.5 py-0.5 rounded-full mb-3 border border-blue-100">
+                    {kit.badge}
+                  </span>
+                  <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#041B4D] via-[#0A3D91] to-[#38BDF8] text-[#F4C542] flex items-center justify-center shadow-md mb-4">
+                    <Icon className="w-7 h-7" />
                   </div>
-                  <h3 className="font-extrabold text-sm text-gray-800 uppercase tracking-wide">Water Bucket</h3>
-                  <p className="text-[10px] text-gray-400 font-semibold mt-1 leading-normal">To extinguish sparks & cool spent fireworks</p>
-                </div>
-
-                <div className="bg-white border border-gray-150 p-6 rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center group hover:-translate-y-1">
-                  <div className="w-12 h-12 bg-yellow-50 text-yellow-600 rounded-full flex items-center justify-center mb-3 border border-yellow-100 group-hover:scale-110 transition-transform">
-                    <svg className="w-6 h-6 stroke-current fill-none" viewBox="0 0 24 24" strokeWidth="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" /></svg>
-                  </div>
-                  <h3 className="font-extrabold text-sm text-gray-800 uppercase tracking-wide">Sand Bucket</h3>
-                  <p className="text-[10px] text-gray-400 font-semibold mt-1 leading-normal">For smothering dry firecracker sparks quickly</p>
-                </div>
-
-                <div className="bg-white border border-gray-150 p-6 rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center group hover:-translate-y-1">
-                  <div className="w-12 h-12 bg-red-50 text-red-600 rounded-full flex items-center justify-center mb-3 border border-red-100 group-hover:scale-110 transition-transform">
-                    <svg className="w-6 h-6 stroke-current fill-none" viewBox="0 0 24 24" strokeWidth="2"><rect x="3" y="9" width="18" height="12" rx="2" /><path d="M12 5V9M10 7h4M12 13v4M10 15h4" /></svg>
-                  </div>
-                  <h3 className="font-extrabold text-sm text-gray-800 uppercase tracking-wide">First Aid Kit</h3>
-                  <p className="text-[10px] text-gray-400 font-semibold mt-1 leading-normal">Equipped with burn creams & bandages</p>
-                </div>
-
-                <div className="bg-white border border-gray-150 p-6 rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center group hover:-translate-y-1">
-                  <div className="w-12 h-12 bg-green-50 text-green-600 rounded-full flex items-center justify-center mb-3 border border-green-100 group-hover:scale-110 transition-transform">
-                    <svg className="w-6 h-6 stroke-current fill-none" viewBox="0 0 24 24" strokeWidth="2"><path d="M20.38 3.46L16 2.03l-4.38 1.43L7.24 2 2 3.46V12c0 5.52 4.48 10 10 10s10-4.48 10-10V3.46z" /></svg>
-                  </div>
-                  <h3 className="font-extrabold text-sm text-gray-800 uppercase tracking-wide">Cotton Clothes</h3>
-                  <p className="text-[10px] text-gray-400 font-semibold mt-1 leading-normal">Always wear thick cotton, avoid synthetics</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Important Reminder (Gold Warning Alert Box) */}
-            <div className="bg-gradient-to-br from-amber-50 to-[#FFF6E5] border border-[#F4C542]/30 p-8 rounded-3xl shadow-md relative overflow-hidden transition-all duration-300 hover:shadow-lg text-left">
-              <div className="absolute top-0 right-0 w-24 h-24 bg-[#F4C542]/10 rounded-full blur-xl"></div>
-              <div className="flex items-start gap-4">
-                <div className="bg-[#F4C542]/20 text-[#A37B0C] p-2.5 rounded-2xl shadow-sm border border-[#F4C542]/30 shrink-0">
-                  <Bell className="h-6 w-6 fill-current" strokeWidth={2.5} />
-                </div>
-                <div>
-                  <h2 className="text-lg font-black uppercase text-amber-950 tracking-wider mb-2 flex items-center gap-1.5">
-                    <Sparkles className="h-4 w-4 fill-current animate-pulse text-[#F4C542]" />
-                    Important Reminder
-                  </h2>
-                  <p className="text-amber-900/90 text-sm md:text-base font-semibold leading-relaxed tracking-wide">
-                    Fireworks bring absolute joy when handled responsibly. Always prioritize child safety, adhere to instructions, and respect your local neighborhood guidelines. A little caution makes for a safer, brighter, and happier celebration for everyone!
+                  <h3 className="font-extrabold text-sm text-gray-900 uppercase tracking-wide mb-1.5">
+                    {kit.title}
+                  </h3>
+                  <p className="text-xs text-gray-500 font-medium leading-relaxed">
+                    {kit.subtitle}
                   </p>
                 </div>
-              </div>
-            </div>
+              );
+            })}
+          </div>
+        </section>
 
+        {/* Filter Pills */}
+        <div className="flex flex-wrap items-center justify-center gap-2.5 bg-white border border-gray-200 p-2 rounded-2xl max-w-2xl mx-auto shadow-2xs">
+          {[
+            { key: "all", label: "All Guidelines" },
+            { key: "dos", label: "Golden Do's (6)" },
+            { key: "donts", label: "Critical Don'ts (6)" },
+            { key: "protocol", label: "Protocol & First Aid" },
+          ].map((tab) => (
+            <button
+              key={tab.key}
+              type="button"
+              onClick={() => setFilter(tab.key as typeof filter)}
+              className={`flex-1 min-w-[125px] px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${
+                filter === tab.key
+                  ? "bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] text-white shadow-md"
+                  : "text-gray-600 hover:text-[#0A3D91] hover:bg-blue-50"
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        {/* Do's & Don'ts Sections */}
+        {(filter === "all" || filter === "dos" || filter === "donts") && (
+          <div
+            className={`grid grid-cols-1 ${
+              filter === "all" ? "lg:grid-cols-2" : ""
+            } gap-8 items-start`}
+          >
+            {/* Golden Do's */}
+            {(filter === "all" || filter === "dos") && (
+              <section className="space-y-4">
+                <div className="flex items-center justify-between bg-emerald-600 text-white px-5 py-3.5 rounded-2xl shadow-sm">
+                  <div className="flex items-center gap-2.5">
+                    <ShieldCheck className="w-5 h-5" />
+                    <h2 className="font-display text-base sm:text-lg font-black uppercase tracking-wider">
+                      The Golden Do&apos;s
+                    </h2>
+                  </div>
+                  <span className="text-[10px] font-black uppercase bg-white/20 px-2.5 py-0.5 rounded-full">
+                    Safe Practices
+                  </span>
+                </div>
+
+                <div className="space-y-3">
+                  {dosList.map((item) => {
+                    const Icon = item.icon;
+                    return (
+                      <div
+                        key={item.num}
+                        className="bg-white border border-emerald-100 hover:border-emerald-300 rounded-2xl p-4 sm:p-5 shadow-2xs hover:shadow-md transition-all flex items-start gap-4"
+                      >
+                        <div className="w-11 h-11 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center shrink-0">
+                          <Icon className="w-5 h-5" />
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center gap-2 mb-1">
+                            <span className="text-[10px] font-black text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
+                              #{item.num}
+                            </span>
+                            <h3 className="font-extrabold text-sm text-gray-900 uppercase tracking-wide">
+                              {item.title}
+                            </h3>
+                          </div>
+                          <p className="text-xs sm:text-sm text-gray-600 leading-relaxed font-medium">
+                            {item.desc}
+                          </p>
+                        </div>
+                        <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" />
+                      </div>
+                    );
+                  })}
+                </div>
+              </section>
+            )}
+
+            {/* Critical Don'ts */}
+            {(filter === "all" || filter === "donts") && (
+              <section className="space-y-4">
+                <div className="flex items-center justify-between bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] text-white px-5 py-3.5 rounded-2xl shadow-sm">
+                  <div className="flex items-center gap-2.5">
+                    <AlertTriangle className="w-5 h-5 text-[#F4C542]" />
+                    <h2 className="font-display text-base sm:text-lg font-black uppercase tracking-wider">
+                      Critical Don&apos;ts
+                    </h2>
+                  </div>
+                  <span className="text-[10px] font-black uppercase bg-[#F4C542] text-[#041B4D] px-2.5 py-0.5 rounded-full">
+                    Strictly Avoid
+                  </span>
+                </div>
+
+                <div className="space-y-3">
+                  {dontsList.map((item) => {
+                    const Icon = item.icon;
+                    return (
+                      <div
+                        key={item.num}
+                        className="bg-white border border-amber-200/80 hover:border-amber-400 rounded-2xl p-4 sm:p-5 shadow-2xs hover:shadow-md transition-all flex items-start gap-4"
+                      >
+                        <div className="w-11 h-11 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 flex items-center justify-center shrink-0">
+                          <Icon className="w-5 h-5" />
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center gap-2 mb-1">
+                            <span className="text-[10px] font-black text-amber-900 bg-amber-100 px-2 py-0.5 rounded-md border border-amber-200">
+                              #{item.num}
+                            </span>
+                            <h3 className="font-extrabold text-sm text-gray-900 uppercase tracking-wide">
+                              {item.title}
+                            </h3>
+                          </div>
+                          <p className="text-xs sm:text-sm text-gray-600 leading-relaxed font-medium">
+                            {item.desc}
+                          </p>
+                        </div>
+                        <XCircle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+                      </div>
+                    );
+                  })}
+                </div>
+              </section>
+            )}
           </div>
         )}
 
+        {/* 3-Phase Lighting Protocol & Burn First-Aid */}
+        {(filter === "all" || filter === "protocol") && (
+          <div className="space-y-10">
+            {/* 3-Phase Protocol */}
+            <section className="space-y-5">
+              <div className="text-center">
+                <span className="text-[10px] font-black uppercase tracking-widest text-[#0A3D91] bg-gradient-to-r from-blue-50 to-sky-50 border border-blue-100 px-3 py-1 rounded-full">
+                  Step-by-Step Guide
+                </span>
+                <h2 className="font-display text-2xl sm:text-3xl font-black bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] bg-clip-text text-transparent mt-2 uppercase tracking-wide">
+                  3-Phase Celebration Protocol
+                </h2>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {protocolSteps.map((step) => (
+                  <div
+                    key={step.phase}
+                    className="bg-white border border-gray-200 rounded-3xl p-6 shadow-2xs hover:shadow-lg hover:border-blue-200 transition-all flex flex-col"
+                  >
+                    <span className="inline-block w-fit text-[10px] font-black uppercase tracking-widest bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] text-[#F4C542] px-3 py-1 rounded-full mb-3">
+                      {step.phase}
+                    </span>
+                    <h3 className="font-display text-lg font-black text-gray-900 mb-3">
+                      {step.title}
+                    </h3>
+                    <ul className="space-y-2.5 text-xs sm:text-sm text-gray-600 font-medium flex-1">
+                      {step.points.map((pt, i) => (
+                        <li key={i} className="flex items-start gap-2">
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#0A3D91] mt-1.5 shrink-0" />
+                          <span>{pt}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* Burn First-Aid & Emergency Strip */}
+            <section className="bg-gradient-to-br from-[#041B4D] via-[#0A3D91] to-[#38BDF8] text-white rounded-3xl p-6 sm:p-8 shadow-xl border border-[#F4C542]/25">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div className="lg:col-span-7 space-y-2.5">
+                  <div className="inline-flex items-center gap-2 text-[#F4C542] text-xs font-black uppercase tracking-widest">
+                    <HeartPulse className="w-4 h-4" />
+                    <span>Quick Burn First-Aid Tip</span>
+                  </div>
+                  <h3 className="font-display text-xl sm:text-2xl font-black">
+                    In Case of Minor Sparks or Burns
+                  </h3>
+                  <p className="text-xs sm:text-sm text-blue-100/90 leading-relaxed font-medium">
+                    Immediately pour cool (not ice-cold) running water over the affected area for
+                    10–15 minutes. Do not apply oil, toothpaste, or ice. Cover gently with a clean
+                    cloth and consult a doctor promptly if needed.
+                  </p>
+                </div>
+
+                <div className="lg:col-span-5 bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-5 space-y-3">
+                  <div className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-[#F4C542]">
+                    <PhoneCall className="w-4 h-4" />
+                    <span>Emergency Helplines (India)</span>
+                  </div>
+                  <div className="grid grid-cols-3 gap-2 text-center">
+                    {[
+                      { code: "101", label: "Fire" },
+                      { code: "108", label: "Ambulance" },
+                      { code: "112", label: "Emergency" },
+                    ].map((em) => (
+                      <a
+                        key={em.code}
+                        href={`tel:${em.code}`}
+                        className="bg-white/10 hover:bg-white/20 rounded-xl py-2.5 px-2 transition-colors block"
+                      >
+                        <div className="font-display text-lg font-black text-white">{em.code}</div>
+                        <div className="text-[10px] font-bold uppercase text-blue-100">
+                          {em.label}
+                        </div>
+                      </a>
+                    ))}
+                  </div>
+                  <div className="pt-1 text-center">
+                    <Link
+                      to="/catalog"
+                      className="inline-block text-xs font-extrabold text-[#F4C542] hover:underline"
+                    >
+                      Browse Certified Green Crackers →
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        )}
       </main>
 
       <UserFooter />
