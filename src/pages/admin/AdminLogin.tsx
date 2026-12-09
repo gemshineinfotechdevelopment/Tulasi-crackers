@@ -45,7 +45,7 @@ const AdminLogin = () => {
   };
 
   return (
-    <div className="admin-scope min-h-screen flex items-center justify-center bg-gradient-to-br from-orange-50 to-red-50 p-4">
+    <div className="admin-scope min-h-screen flex items-center justify-center bg-gradient-to-br from-sky-50 to-blue-100 p-4">
       <Card className="w-full max-w-md shadow-lg">
         <div className="p-8">
           <div className="text-center mb-8">
@@ -89,7 +89,7 @@ const AdminLogin = () => {
             </Button>
           </form>
 
-          <div className="mt-6 p-4 bg-red-50 border border-red-200 rounded-lg">
+          <div className="mt-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
             <p className="text-xs text-gray-600">
               <span className="font-semibold">Demo Credentials:</span><br />
               Email: cracker@saiyogi.com<br />

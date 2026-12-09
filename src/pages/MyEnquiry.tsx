@@ -133,7 +133,7 @@ const MyEnquiry: React.FC = () => {
       companyName: settings.billing?.companyName || settings.siteName,
       siteAddress: settings.contact?.address || "Sattur, Virudhunagar District, Tamil Nadu",
       sitePhone: settings.contact?.phone || "+91 95859 75756",
-      siteEmail: settings.contact?.email || "contact@saiyogicrackers.com",
+      siteEmail: settings.contact?.email || "contact@thulasicrackers.com",
       gstNumber: settings.billing?.gstNumber || "",
     };
 
@@ -163,7 +163,7 @@ const MyEnquiry: React.FC = () => {
             </div>
             <button
               onClick={openLoginModal}
-              className="bg-[#A80000] hover:bg-red-800 text-white text-xs font-bold px-4 py-2 rounded-xl transition-all shadow-md shrink-0 cursor-pointer uppercase tracking-wider"
+              className="bg-[#0A3D91] hover:bg-[#062868] text-white text-xs font-bold px-4 py-2 rounded-xl transition-all shadow-md shrink-0 cursor-pointer uppercase tracking-wider"
             >
               Login with Mobile
             </button>
@@ -206,7 +206,7 @@ const MyEnquiry: React.FC = () => {
                     <td className="py-4 px-6">
                       <span className={
                         item.status === 'Shipped'
-                          ? 'bg-red-50 text-[#A80000] border border-red-200 text-xs font-black px-2.5 py-1 rounded-full inline-flex items-center gap-1 shadow-2xs'
+                          ? 'bg-blue-50 text-[#0A3D91] border border-blue-200 text-xs font-black px-2.5 py-1 rounded-full inline-flex items-center gap-1 shadow-2xs'
                           : item.status === 'Approved'
                           ? 'bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-black px-2.5 py-1 rounded-full inline-flex items-center gap-1 shadow-2xs'
                           : 'bg-amber-50 text-amber-700 border border-amber-200 text-xs font-bold px-2.5 py-1 rounded-full inline-flex items-center gap-1 shadow-2xs'
@@ -247,7 +247,7 @@ const MyEnquiry: React.FC = () => {
                 <span>Enquiry #{selectedEnquiry.enquiryNumber}</span>
                 <span className={
                   selectedEnquiry.status === 'Shipped'
-                    ? 'text-xs bg-red-50 text-[#A80000] font-black px-2.5 py-1 rounded-full border border-red-200 inline-flex items-center gap-1'
+                    ? 'text-xs bg-blue-50 text-[#0A3D91] font-black px-2.5 py-1 rounded-full border border-blue-200 inline-flex items-center gap-1'
                     : selectedEnquiry.status === 'Approved'
                     ? 'text-xs bg-emerald-50 text-emerald-700 font-black px-2.5 py-1 rounded-full border border-emerald-200 inline-flex items-center gap-1'
                     : 'text-xs bg-amber-50 text-amber-700 font-bold px-2.5 py-1 rounded-full border border-amber-200 inline-flex items-center gap-1'
@@ -301,7 +301,7 @@ const MyEnquiry: React.FC = () => {
               </button>
               <button
                 onClick={() => handleDownloadEstimate(selectedEnquiry)}
-                className="px-4 py-2 bg-[#A80000] hover:bg-red-800 text-white rounded-xl text-xs font-bold transition-colors flex items-center gap-1.5 shadow-sm cursor-pointer"
+                className="px-4 py-2 bg-[#0A3D91] hover:bg-[#062868] text-white rounded-xl text-xs font-bold transition-colors flex items-center gap-1.5 shadow-sm cursor-pointer"
               >
                 <FileText className="w-4 h-4" />
                 <span>Download Estimate</span>

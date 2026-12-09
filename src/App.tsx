@@ -39,7 +39,7 @@ import { SettingsProvider } from "@/context/SettingsContext";
 import ScrollToTop from "@/components/ScrollToTop";
 import GlobalLoginModal from "@/components/auth/GlobalLoginModal";
 import FloatingCartTotal from "@/components/FloatingCartTotal";
-import FloatingQuickEnquiry from "@/components/FloatingQuickEnquiry";
+import SupremeCourtNotice from "@/components/SupremeCourtNotice";
 
 const queryClient = new QueryClient();
 
@@ -56,7 +56,7 @@ const App = () => (
                 <ScrollToTop />
                 <GlobalLoginModal />
                 <FloatingCartTotal />
-                <FloatingQuickEnquiry />
+                <SupremeCourtNotice />
                 <Routes>
                   <Route path="/" element={<Index />} />
                   <Route path="/combo-packs" element={<ComboPacks />} />

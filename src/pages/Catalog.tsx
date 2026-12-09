@@ -259,30 +259,30 @@ const Catalog = () => {
           <div className="flex justify-end mb-3">
             <button
               onClick={() => setIsQuickSearchOpen(false)}
-              className="bg-red-600 text-white p-2 rounded-full shadow-xl hover:bg-red-700 active:scale-90 transition-all flex items-center gap-2 px-5"
+              className="bg-[#0A3D91] text-white p-2 rounded-full shadow-xl hover:bg-[#062868] active:scale-90 transition-all flex items-center gap-2 px-5"
             >
               <X className="h-5 w-5" />
               <span className="font-bold text-sm">Close Search</span>
             </button>
           </div>
 
-          <div className="bg-white rounded-2xl shadow-2xl border-2 border-red-200 overflow-hidden">
+          <div className="bg-white rounded-2xl shadow-2xl border-2 border-blue-200 overflow-hidden">
             <div className="p-4 flex items-center gap-3">
-              <Search className="h-6 w-6 text-red-600" />
+              <Search className="h-6 w-6 text-[#0A3D91]" />
               <input
                 ref={searchInputRef}
                 type="text"
                 placeholder="Search products..."
                 value={searchQuery}
                 onChange={(e) => handleSearchChange(e.target.value)}
-                className="flex-1 bg-transparent border-none outline-none text-xl text-red-900 placeholder:text-red-300 font-display font-medium"
+                className="flex-1 bg-transparent border-none outline-none text-xl text-[#041B4D] placeholder:text-blue-300 font-display font-medium"
               />
-              <Button variant="ghost" size="icon" onClick={() => setIsQuickSearchOpen(false)} className="rounded-full hover:bg-red-100 text-red-600">
+              <Button variant="ghost" size="icon" onClick={() => setIsQuickSearchOpen(false)} className="rounded-full hover:bg-blue-100 text-[#0A3D91]">
                 <X className="h-6 w-6" />
               </Button>
             </div>
-            <div className="px-4 pb-4 border-t border-red-100">
-              <div className="pt-2 text-xs font-semibold text-red-400 uppercase tracking-wider">Quick Results ({filtered.length})</div>
+            <div className="px-4 pb-4 border-t border-blue-100">
+              <div className="pt-2 text-xs font-semibold text-blue-500 uppercase tracking-wider">Quick Results ({filtered.length})</div>
               <div className="mt-2 max-h-[40vh] overflow-y-auto custom-scrollbar">
                 {filtered.slice(0, 5).map(p => {
                   const cat = p.category as any;
@@ -292,16 +292,16 @@ const Catalog = () => {
                   const stockVal = p.storeStockPieces !== undefined ? p.storeStockPieces : (p.stock !== undefined ? p.stock : 0);
                   const displayImg = stockVal <= 0 ? '/saiyogi-logo-1.png' : (p.image || '/saiyogi-logo-1.png');
                   return (
-                    <div key={p._id || p.id} className="flex items-center gap-3 p-2 hover:bg-red-50 rounded-lg cursor-pointer transition-colors" onClick={() => setIsQuickSearchOpen(false)}>
+                    <div key={p._id || p.id} className="flex items-center gap-3 p-2 hover:bg-blue-50 rounded-lg cursor-pointer transition-colors" onClick={() => setIsQuickSearchOpen(false)}>
                       <img src={displayImg} alt={p.name} className="h-10 w-10 object-cover rounded" />
                       <div>
-                        <div className="font-semibold text-red-900">{p.name}</div>
-                        <div className="text-xs text-red-600">{categoryName}</div>
+                        <div className="font-semibold text-[#041B4D]">{p.name}</div>
+                        <div className="text-xs text-[#0A3D91]">{categoryName}</div>
                       </div>
                     </div>
                   );
                 })}
-                {filtered.length === 0 && <div className="p-4 text-center text-red-400">No products match your search</div>}
+                {filtered.length === 0 && <div className="p-4 text-center text-blue-400">No products match your search</div>}
               </div>
             </div>
           </div>
@@ -330,13 +330,13 @@ const Catalog = () => {
             })}
           </div>
         ) : (
-          <div className="text-center py-32 bg-white/40 backdrop-blur-md rounded-3xl border-2 border-dashed border-red-200">
-            <div className="inline-flex items-center justify-center h-20 w-20 rounded-full bg-red-100 text-red-600 mb-6">
+          <div className="text-center py-32 bg-white/40 backdrop-blur-md rounded-3xl border-2 border-dashed border-blue-200">
+            <div className="inline-flex items-center justify-center h-20 w-20 rounded-full bg-blue-100 text-[#0A3D91] mb-6">
               <Search className="h-10 w-10 opacity-40" />
             </div>
-            <p className="text-2xl font-display font-bold text-red-900">No products found</p>
-            <p className="text-red-600 mt-2 mb-8">Try adjusting your search or filters</p>
-            <Button className="bg-red-600 hover:bg-red-700 text-white px-8 h-12 rounded-xl shadow-lg transition-all hover:-translate-y-1" onClick={() => { handleCategorySelect("All Categories"); handleBrandSelect("All Brands"); handleSearchChange(""); }}>Clear All Filters</Button>
+            <p className="text-2xl font-display font-bold text-[#041B4D]">No products found</p>
+            <p className="text-[#0A3D91] mt-2 mb-8">Try adjusting your search or filters</p>
+            <Button className="bg-[#0A3D91] hover:bg-[#062868] text-white px-8 h-12 rounded-xl shadow-lg transition-all hover:-translate-y-1" onClick={() => { handleCategorySelect("All Categories"); handleBrandSelect("All Brands"); handleSearchChange(""); }}>Clear All Filters</Button>
           </div>
         )}
       </main>

@@ -78,7 +78,7 @@ const ComboPacks = () => {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-left">
             {/* Feature 1 */}
             <div className="flex items-center gap-3 p-2">
-              <div className="w-9 h-9 rounded-full border border-gray-200 flex items-center justify-center text-[#6B0B0C] bg-red-50/40 shrink-0">
+              <div className="w-9 h-9 rounded-full border border-gray-200 flex items-center justify-center text-[#0A3D91] bg-blue-50/40 shrink-0">
                 <ShieldCheck className="w-4.5 h-4.5" />
               </div>
               <div className="flex flex-col">
@@ -89,7 +89,7 @@ const ComboPacks = () => {
 
             {/* Feature 2 */}
             <div className="flex items-center gap-3 p-2">
-              <div className="w-9 h-9 rounded-full border border-gray-200 flex items-center justify-center text-[#6B0B0C] bg-red-50/40 shrink-0">
+              <div className="w-9 h-9 rounded-full border border-gray-200 flex items-center justify-center text-[#0A3D91] bg-blue-50/40 shrink-0">
                 <Package className="w-4.5 h-4.5" />
               </div>
               <div className="flex flex-col">
@@ -100,7 +100,7 @@ const ComboPacks = () => {
 
             {/* Feature 3 */}
             <div className="flex items-center gap-3 p-2">
-              <div className="w-9 h-9 rounded-full border border-gray-200 flex items-center justify-center text-[#6B0B0C] bg-red-50/40 shrink-0">
+              <div className="w-9 h-9 rounded-full border border-gray-200 flex items-center justify-center text-[#0A3D91] bg-blue-50/40 shrink-0">
                 <Truck className="w-4.5 h-4.5" />
               </div>
               <div className="flex flex-col">
@@ -111,7 +111,7 @@ const ComboPacks = () => {
 
             {/* Feature 4 */}
             <div className="flex items-center gap-3 p-2">
-              <div className="w-9 h-9 rounded-full border border-gray-200 flex items-center justify-center text-[#6B0B0C] bg-red-50/40 shrink-0">
+              <div className="w-9 h-9 rounded-full border border-gray-200 flex items-center justify-center text-[#0A3D91] bg-blue-50/40 shrink-0">
                 <Headphones className="w-4.5 h-4.5" />
               </div>
               <div className="flex flex-col">
@@ -127,7 +127,7 @@ const ComboPacks = () => {
       <main className="flex-1 container mx-auto px-4 py-8 max-w-7xl">
         {/* Floating Current Estimate Floating Bar */}
         <div className="flex justify-end mb-6">
-          <div className="inline-flex items-center gap-3 bg-[#4A0000] text-white px-4 py-2 rounded-full shadow-lg border border-red-900">
+          <div className="inline-flex items-center gap-3 bg-[#041B4D] text-white px-4 py-2 rounded-full shadow-lg border border-blue-900">
             <div className="relative flex items-center justify-center">
               <ShoppingBag className="w-5 h-5 text-amber-400" />
               <span className="absolute -top-1 -right-1.5 bg-green-600 text-white text-[9px] w-3.5 h-3.5 rounded-full flex items-center justify-center font-extrabold">
@@ -135,7 +135,7 @@ const ComboPacks = () => {
               </span>
             </div>
             <div className="flex flex-col text-left text-xs">
-              <span className="text-[9px] text-red-200 tracking-wider font-semibold uppercase">CURRENT ESTIMATE</span>
+              <span className="text-[9px] text-blue-200 tracking-wider font-semibold uppercase">CURRENT ESTIMATE</span>
               <span className="font-extrabold text-sm text-white leading-tight">₹{totalPrice.toLocaleString()}</span>
             </div>
             <button className="bg-[#EAB308] hover:bg-yellow-400 text-black text-xs font-extrabold px-3.5 py-1.5 rounded-full transition-colors ml-2 shadow-xs cursor-pointer" onClick={() => setIsCartOpen(true)}>
@@ -172,14 +172,14 @@ const ComboPacks = () => {
 
         {/* Load More Combos Button */}
         <div className="flex justify-center mb-10">
-          <button className="border border-[#6B0B0C] text-[#6B0B0C] hover:bg-red-50 font-bold text-xs px-8 py-2.5 rounded shadow-2xs transition-colors">
+          <button className="border border-[#0A3D91] text-[#0A3D91] hover:bg-blue-50 font-bold text-xs px-8 py-2.5 rounded shadow-2xs transition-colors">
             Load More Combos
           </button>
         </div>
       </main>
 
       {/* Large Events & Early Bird Offers Banner */}
-      <section className="bg-[#4A0000] text-white py-12 px-4 border-t border-red-950">
+      <section className="bg-[#041B4D] text-white py-12 px-4 border-t border-blue-950">
         <div className="container mx-auto max-w-7xl">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
             {/* Left: Plan for Large Events */}
@@ -198,7 +198,7 @@ const ComboPacks = () => {
             </div>
 
             {/* Right: Get Early Bird Offers */}
-            <div className="bg-[#380202] border border-red-900/60 rounded-xl p-6 md:p-8 shadow-inner">
+            <div className="bg-[#062868] border border-blue-900/60 rounded-xl p-6 md:p-8 shadow-inner">
               <h3 className="text-lg md:text-xl font-extrabold text-white mb-2">
                 Get Early Bird Offers
               </h3>

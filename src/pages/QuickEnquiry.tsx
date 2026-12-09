@@ -238,7 +238,7 @@ const QuickEnquiry = () => {
                         ? 'top-[118px] sm:top-[122px] md:top-[52px]'
                         : 'top-[184px] sm:top-[198px] md:top-[160px]'
                     }`}>
-                      <div className="bg-[#A80000] text-white px-3.5 py-2 md:px-5 md:py-2.5 text-xs md:text-sm font-black uppercase tracking-wider font-sans flex items-center rounded-xl md:rounded-2xl shadow-md mx-1 md:mx-0 border border-[#8a0000]">
+                      <div className="bg-[#0A3D91] text-white px-3.5 py-2 md:px-5 md:py-2.5 text-xs md:text-sm font-black uppercase tracking-wider font-sans flex items-center rounded-xl md:rounded-2xl shadow-md mx-1 md:mx-0 border border-[#041B4D]">
                         <span className="mr-2 opacity-90 text-lg leading-none mt-[-2px]">•</span>
                         {group.categoryName}
                       </div>
@@ -270,7 +270,7 @@ const QuickEnquiry = () => {
                                 <span className="text-gray-500 text-[9px] font-bold font-mono tracking-tight shrink-0">
                                   {item.code ? (item.code.startsWith('#') ? item.code : `#${item.code}`) : (item.sku ? (item.sku.startsWith('#') ? item.sku : `#${item.sku}`) : (pId ? `#${pId.substring(0, 8).toUpperCase()}` : '#N/A'))}
                                 </span>
-                                <span className="bg-red-50 text-[#A80000] border border-red-200/80 text-[9px] font-black px-2 py-0.5 rounded-md whitespace-nowrap leading-none shrink-0 shadow-2xs">
+                                <span className="bg-blue-50 text-[#0A3D91] border border-blue-200/80 text-[9px] font-black px-2 py-0.5 rounded-md whitespace-nowrap leading-none shrink-0 shadow-2xs">
                                   {item.quantity || "1 Item"}
                                 </span>
                               </div>
@@ -287,7 +287,7 @@ const QuickEnquiry = () => {
                             {/* 4. Stepper Control */}
                             <div className="shrink-0">
                               {isOutOfStock && qty === 0 ? (
-                                <span className="text-[8px] font-black text-red-600 bg-red-50 border border-red-200 px-1.5 py-0.5 rounded shadow-2xs">
+                                <span className="text-[8px] font-black text-[#0A3D91] bg-blue-50 border border-blue-200 px-1.5 py-0.5 rounded shadow-2xs">
                                   Sold Out
                                 </span>
                               ) : (
@@ -295,7 +295,7 @@ const QuickEnquiry = () => {
                                   <button
                                     onClick={() => handleQtyChange(item, -1)}
                                     disabled={qty <= 0}
-                                    className="w-5 h-full flex items-center justify-center text-[#A80000] hover:bg-[#A80000] hover:text-white transition-colors rounded-l font-bold text-xs leading-none pb-0.5 disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-[#A80000]"
+                                    className="w-5 h-full flex items-center justify-center text-[#0A3D91] hover:bg-[#0A3D91] hover:text-white transition-colors rounded-l font-bold text-xs leading-none pb-0.5 disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-[#0A3D91]"
                                   >
                                     -
                                   </button>
@@ -303,7 +303,7 @@ const QuickEnquiry = () => {
                                   <button
                                     onClick={() => handleQtyChange(item, 1)}
                                     disabled={isOutOfStock || qty >= stockVal}
-                                    className="w-5 h-full flex items-center justify-center text-[#A80000] hover:bg-[#A80000] hover:text-white transition-colors rounded-r font-bold text-xs leading-none pb-0.5 disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-[#A80000]"
+                                    className="w-5 h-full flex items-center justify-center text-[#0A3D91] hover:bg-[#0A3D91] hover:text-white transition-colors rounded-r font-bold text-xs leading-none pb-0.5 disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-[#0A3D91]"
                                   >
                                     +
                                   </button>
@@ -312,7 +312,7 @@ const QuickEnquiry = () => {
                             </div>
 
                             {/* 5. Line Total */}
-                            <div className="w-9 text-right shrink-0 font-black text-[#A80000] text-[10px]">
+                            <div className="w-9 text-right shrink-0 font-black text-[#0A3D91] text-[10px]">
                               ₹{lineTotal.toLocaleString('en-IN')}
                             </div>
                           </div>
@@ -332,7 +332,7 @@ const QuickEnquiry = () => {
                             </div>
 
                             <div className="col-span-2 flex justify-center">
-                              <span className="bg-red-50 text-[#A80000] border border-red-200/80 text-xs font-black px-3.5 py-1 rounded-lg whitespace-nowrap font-sans shadow-2xs">
+                              <span className="bg-blue-50 text-[#0A3D91] border border-blue-200/80 text-xs font-black px-3.5 py-1 rounded-lg whitespace-nowrap font-sans shadow-2xs">
                                 {item.quantity || "1 Item"}
                               </span>
                             </div>
@@ -346,7 +346,7 @@ const QuickEnquiry = () => {
 
                             <div className="col-span-2 flex justify-center font-sans">
                               {isOutOfStock && qty === 0 ? (
-                                <span className="text-xs font-black text-red-600 bg-red-50 border border-red-200 px-3 py-1.5 rounded-md shadow-2xs">
+                                <span className="text-xs font-black text-[#0A3D91] bg-blue-50 border border-blue-200 px-3 py-1.5 rounded-md shadow-2xs">
                                   Sold Out
                                 </span>
                               ) : (
@@ -354,7 +354,7 @@ const QuickEnquiry = () => {
                                   <button
                                     onClick={() => handleQtyChange(item, -1)}
                                     disabled={qty <= 0}
-                                    className="flex-1 h-full flex items-center justify-center text-[#A80000] hover:bg-[#A80000] hover:text-white transition-colors rounded-l-lg font-bold text-base leading-none pb-0.5 disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-[#A80000]"
+                                    className="flex-1 h-full flex items-center justify-center text-[#0A3D91] hover:bg-[#0A3D91] hover:text-white transition-colors rounded-l-lg font-bold text-base leading-none pb-0.5 disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-[#0A3D91]"
                                   >
                                     -
                                   </button>
@@ -362,7 +362,7 @@ const QuickEnquiry = () => {
                                   <button
                                     onClick={() => handleQtyChange(item, 1)}
                                     disabled={isOutOfStock || qty >= stockVal}
-                                    className="flex-1 h-full flex items-center justify-center text-[#A80000] hover:bg-[#A80000] hover:text-white transition-colors rounded-r-lg font-bold text-base leading-none pb-0.5 disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-[#A80000]"
+                                    className="flex-1 h-full flex items-center justify-center text-[#0A3D91] hover:bg-[#0A3D91] hover:text-white transition-colors rounded-r-lg font-bold text-base leading-none pb-0.5 disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-[#0A3D91]"
                                   >
                                     +
                                   </button>
@@ -370,7 +370,7 @@ const QuickEnquiry = () => {
                               )}
                             </div>
 
-                            <div className="col-span-1 text-right font-extrabold text-[#A80000] text-sm pr-2 font-sans">
+                            <div className="col-span-1 text-right font-extrabold text-[#0A3D91] text-sm pr-2 font-sans">
                               {lineTotal > 0 ? `₹ ${lineTotal.toLocaleString('en-IN')}` : '₹ 0'}
                             </div>
                           </div>
@@ -404,11 +404,11 @@ const QuickEnquiry = () => {
             <div className="space-y-4 mb-6">
               <div className="flex justify-between items-center">
                 <span className="text-slate-600 font-bold text-base">Subtotal</span>
-                <span className="text-[#A80000] font-extrabold text-base">₹ {totalPrice.toLocaleString('en-IN')}</span>
+                <span className="text-[#0A3D91] font-extrabold text-base">₹ {totalPrice.toLocaleString('en-IN')}</span>
               </div>
               <div className="flex justify-between items-center pt-1 border-t border-gray-50">
                 <span className="text-slate-900 font-extrabold text-base">Total</span>
-                <span className="text-[#A80000] font-black text-lg">₹ {totalPrice.toLocaleString('en-IN')}</span>
+                <span className="text-[#0A3D91] font-black text-lg">₹ {totalPrice.toLocaleString('en-IN')}</span>
               </div>
             </div>
 
@@ -416,7 +416,7 @@ const QuickEnquiry = () => {
             <div className="w-full mb-5">
               <button
                 onClick={() => setIsCartOpen(true)}
-                className="w-full bg-[#A80000] hover:bg-[#F4C542] hover:text-[#1A1A1A] text-white font-extrabold py-4 px-6 rounded-2xl shadow-lg shadow-red-900/20 transition-all flex items-center justify-center gap-2 text-base uppercase tracking-wider cursor-pointer active:scale-[0.99]"
+                className="w-full bg-[#0A3D91] hover:bg-[#F4C542] hover:text-[#1A1A1A] text-white font-extrabold py-4 px-6 rounded-2xl shadow-lg shadow-blue-900/20 transition-all flex items-center justify-center gap-2 text-base uppercase tracking-wider cursor-pointer active:scale-[0.99]"
               >
                 <ShoppingCart className="w-5 h-5 fill-current" />
                 <span>Proceed to Checkout</span>

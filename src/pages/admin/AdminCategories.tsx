@@ -267,7 +267,7 @@ const AdminCategories = () => {
               </div>
               <Link to="/" className="text-sm text-primary hover:underline lg:hidden mt-1">← Store</Link>
             </div>
-            <Button onClick={openCreate} className="gap-2 bg-red-600 hover:bg-red-700 text-white font-bold w-full md:w-auto">
+            <Button onClick={openCreate} className="gap-2 bg-[#0A3D91] hover:bg-[#062868] text-white font-bold w-full md:w-auto">
               <Plus className="h-4 w-4" /> New Category
             </Button>
           </div>
@@ -301,10 +301,10 @@ const AdminCategories = () => {
                   <TableRow 
                     key={cat.id} 
                     onClick={() => setViewingCategory(cat)}
-                    className="hover:bg-red-50/40 cursor-pointer transition-colors"
+                    className="hover:bg-blue-50/40 cursor-pointer transition-colors"
                   >
                     <TableCell className="py-2.5">
-                      <Badge variant="outline" className="font-mono font-bold text-red-700 bg-red-50 border-red-200">
+                      <Badge variant="outline" className="font-mono font-bold text-[#0A3D91] bg-blue-50 border-blue-200">
                         {cat.categoryCode}
                       </Badge>
                     </TableCell>
@@ -327,7 +327,7 @@ const AdminCategories = () => {
                           variant="outline" 
                           size="sm" 
                           onClick={() => setViewingCategory(cat)}
-                          className="h-8 w-8 p-0 text-gray-700 border-gray-200 hover:bg-gray-100 hover:text-red-700"
+                          className="h-8 w-8 p-0 text-gray-700 border-gray-200 hover:bg-gray-100 hover:text-[#0A3D91]"
                           title="View Products"
                         >
                           <Eye className="h-4 w-4" />
@@ -371,7 +371,7 @@ const AdminCategories = () => {
                   <Input
                     value={editing ? (editing.categoryCode || 'N/A') : `${form.categoryCode} (Auto Created)`}
                     disabled
-                    className="font-mono font-bold bg-gray-100 text-red-700 border-red-200"
+                    className="font-mono font-bold bg-gray-100 text-[#0A3D91] border-blue-200"
                   />
                 </div>
                 <div className="space-y-2">
@@ -410,7 +410,7 @@ const AdminCategories = () => {
               </div>
               <DialogFooter>
                 <Button variant="outline" onClick={() => setDialogOpen(false)} disabled={isSubmitting}>Cancel</Button>
-                <Button onClick={handleSave} disabled={!form.name.trim() || isSubmitting} className="bg-red-600 hover:bg-red-700 text-white font-bold">
+                <Button onClick={handleSave} disabled={!form.name.trim() || isSubmitting} className="bg-[#0A3D91] hover:bg-[#062868] text-white font-bold">
                   {isSubmitting ? (editing ? "Saving..." : "Creating...") : (editing ? "Save Changes" : "Create")}
                 </Button>
               </DialogFooter>
@@ -430,7 +430,7 @@ const AdminCategories = () => {
                   <div>
                     <div className="flex items-center gap-2">
                       <span>{viewingCategory?.name}</span>
-                      <Badge variant="outline" className="font-mono text-xs font-bold text-red-700 bg-red-50 border-red-200">
+                      <Badge variant="outline" className="font-mono text-xs font-bold text-[#0A3D91] bg-blue-50 border-blue-200">
                         Code: {viewingCategory?.categoryCode}
                       </Badge>
                     </div>
@@ -478,7 +478,7 @@ const AdminCategories = () => {
                           <TableBody className="divide-y divide-gray-100">
                             {categoryProducts.map((p) => (
                               <TableRow key={p.id || p._id} className="hover:bg-gray-50">
-                                <TableCell className="py-2.5 font-mono text-xs text-red-700 font-bold">
+                                <TableCell className="py-2.5 font-mono text-xs text-[#0A3D91] font-bold">
                                   {p.sku || p.code || 'N/A'}
                                 </TableCell>
                                 <TableCell className="py-2.5">
@@ -492,7 +492,7 @@ const AdminCategories = () => {
                                     </div>
                                   </div>
                                 </TableCell>
-                                <TableCell className="py-2.5 font-bold text-red-700">₹{p.price}</TableCell>
+                                <TableCell className="py-2.5 font-bold text-[#0A3D91]">₹{p.price}</TableCell>
                                 <TableCell className="py-2.5 font-medium text-gray-700">{p.netRate ? `₹${p.netRate}` : '-'}</TableCell>
                                 <TableCell className="py-2.5">
                                   <Badge variant={p.stock > 0 ? "outline" : "destructive"} className="text-xs font-bold">

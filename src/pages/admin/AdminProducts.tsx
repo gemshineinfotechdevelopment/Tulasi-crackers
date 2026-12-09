@@ -218,7 +218,7 @@ const AdminProducts = () => {
             <div className="flex gap-2 w-full md:w-auto">
               <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
                 <DialogTrigger asChild>
-                  <Button onClick={openCreate} className="w-full md:w-auto bg-red-600 hover:bg-red-700 text-white font-bold gap-2"><Plus className="h-4 w-4" /> Add Product</Button>
+                  <Button onClick={openCreate} className="w-full md:w-auto bg-[#0A3D91] hover:bg-[#062868] text-white font-bold gap-2"><Plus className="h-4 w-4" /> Add Product</Button>
                 </DialogTrigger>
                 <DialogContent className="max-w-3xl">
                   <DialogHeader>
@@ -240,7 +240,7 @@ const AdminProducts = () => {
                         <Input 
                           value={editing ? (editing.sku || editing.code || 'N/A') : (form.sku || 'Select category to generate SKU')} 
                           disabled 
-                          className="mt-1 font-mono font-bold bg-gray-100 text-red-700 border-red-200" 
+                          className="mt-1 font-mono font-bold bg-gray-100 text-[#0A3D91] border-blue-200" 
                         />
                       </div>
                     </div>
@@ -295,7 +295,7 @@ const AdminProducts = () => {
                         <select
                           value={form.brand}
                           onChange={(e) => setForm({ ...form, brand: e.target.value })}
-                          className="w-full mt-1 rounded-md border border-gray-300 bg-white p-2.5 text-sm text-gray-900 focus:border-red-600 focus:ring-1 focus:ring-red-600 outline-none font-medium shadow-xs"
+                          className="w-full mt-1 rounded-md border border-gray-300 bg-white p-2.5 text-sm text-gray-900 focus:border-[#0A3D91] focus:ring-1 focus:ring-[#0A3D91] outline-none font-medium shadow-xs"
                         >
                           <option value="">Select brand</option>
                           {brands.filter((b) => b.isActive !== false).map((b) => (
@@ -313,7 +313,7 @@ const AdminProducts = () => {
                         <select
                           value={form.crackerType}
                           onChange={(e) => setForm({ ...form, crackerType: e.target.value })}
-                          className="w-full mt-1 rounded-md border border-gray-300 bg-white p-2.5 text-sm text-gray-900 focus:border-red-600 focus:ring-1 focus:ring-red-600 outline-none font-medium shadow-xs"
+                          className="w-full mt-1 rounded-md border border-gray-300 bg-white p-2.5 text-sm text-gray-900 focus:border-[#0A3D91] focus:ring-1 focus:ring-[#0A3D91] outline-none font-medium shadow-xs"
                         >
                           <option value="Day Crackers">☀️ Day Crackers</option>
                           <option value="Night Crackers">🌙 Night Crackers</option>
@@ -351,7 +351,7 @@ const AdminProducts = () => {
                       </div>
                     </div>
 
-                    {/* Dedicated Full-Width Verified by Sai Yogi Option */}
+                    {/* Dedicated Full-Width Verified by Thulasi Option */}
                     <div className="p-3 bg-emerald-50 border-2 border-emerald-200 rounded-xl flex items-center justify-between shadow-xs my-1">
                       <div className="flex items-center gap-2.5">
                         <Checkbox 
@@ -362,7 +362,7 @@ const AdminProducts = () => {
                         />
                         <Label htmlFor="isSaiYogiVerified" className="cursor-pointer font-extrabold text-emerald-900 text-sm flex items-center gap-1.5 select-none">
                           <CheckCircle className="w-5 h-5 text-emerald-600 fill-emerald-100 shrink-0" />
-                          <span>Verified by Sai Yogi</span>
+                          <span>Verified by Thulasi</span>
                         </Label>
                       </div>
                       <span className="text-[11px] font-bold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-full border border-emerald-300">
@@ -416,7 +416,7 @@ const AdminProducts = () => {
                             sku: calculatedSku
                           });
                         }} 
-                        className="w-full mt-1 rounded-md border border-gray-300 bg-white p-2.5 text-sm text-gray-900 focus:border-red-600 focus:ring-1 focus:ring-red-600 outline-none font-medium shadow-xs"
+                        className="w-full mt-1 rounded-md border border-gray-300 bg-white p-2.5 text-sm text-gray-900 focus:border-[#0A3D91] focus:ring-1 focus:ring-[#0A3D91] outline-none font-medium shadow-xs"
                       >
                         <option value="">Select category</option>
                         {categories.map((c) => (
@@ -453,18 +453,18 @@ const AdminProducts = () => {
                           URL.revokeObjectURL(url);
                         };
                         img.src = url;
-                      }} className="mt-1 block w-full text-xs text-gray-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-red-50 file:text-red-700 hover:file:bg-red-100 cursor-pointer" />
+                      }} className="mt-1 block w-full text-xs text-gray-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-[#0A3D91] hover:file:bg-blue-100 cursor-pointer" />
                     </div>
                     <div>
                       <Label className="text-xs font-bold uppercase text-gray-700">Description</Label>
                       <textarea 
                         value={form.description} 
                         onChange={(e) => setForm({ ...form, description: e.target.value })} 
-                        className="w-full mt-1 rounded-md border border-gray-300 bg-white p-2.5 text-sm text-gray-900 focus:border-red-600 focus:ring-1 focus:ring-red-600 outline-none font-medium shadow-xs min-h-[90px]" 
+                        className="w-full mt-1 rounded-md border border-gray-300 bg-white p-2.5 text-sm text-gray-900 focus:border-[#0A3D91] focus:ring-1 focus:ring-[#0A3D91] outline-none font-medium shadow-xs min-h-[90px]" 
                         placeholder="Product description..." 
                       />
                     </div>
-                    <Button className="w-full bg-red-600 hover:bg-red-700 text-white font-bold" disabled={isSubmitting} onClick={async () => {
+                    <Button className="w-full bg-[#0A3D91] hover:bg-[#062868] text-white font-bold" disabled={isSubmitting} onClick={async () => {
                       if (isSubmitting) return;
                       // basic client-side validation
                       if (!form.name.trim()) return toast.error('Name required');
@@ -593,7 +593,7 @@ const AdminProducts = () => {
                     </tr>
                   ) : (
                     paginatedData.map((p) => (
-                      <tr key={p.id || p._id} className="hover:bg-red-50/40 transition-colors">
+                      <tr key={p.id || p._id} className="hover:bg-blue-50/40 transition-colors">
                         <td className="p-4 font-mono text-xs text-gray-500 whitespace-nowrap">{p.sku || p.code || 'N/A'}</td>
                         <td className="p-4 whitespace-nowrap">
                           <div className="flex items-center gap-4 pr-6">
@@ -605,7 +605,7 @@ const AdminProducts = () => {
                                   {typeof p.brand === 'object' && p.brand !== null ? (p.brand as any).name : (p.brand || 'N/A')}
                                 </p>
                                 {p.quantity && (
-                                  <span className="bg-red-50 text-[#A80000] border border-red-200/80 text-[10px] font-black px-2 py-0.5 rounded-md">
+                                  <span className="bg-blue-50 text-[#0A3D91] border border-blue-200/80 text-[10px] font-black px-2 py-0.5 rounded-md">
                                     {p.quantity}
                                   </span>
                                 )}
@@ -626,7 +626,7 @@ const AdminProducts = () => {
                       <td className="p-3 text-right">
                         <span className="font-bold text-primary">₹{p.price}</span>
                       </td>
-                      <td className="p-3 text-right font-bold text-red-600">
+                      <td className="p-3 text-right font-bold text-[#0A3D91]">
                         ₹{p.netRate || 0}
                       </td>
                       <td className="p-3 text-center hidden md:table-cell">
@@ -697,7 +697,7 @@ const AdminProducts = () => {
                                 });
 
                                 if (!res.ok) throw new Error('Update failed');
-                                toast.success(`Verified by Sai Yogi ${newStatus ? 'enabled' : 'disabled'}`);
+                                toast.success(`Verified by Thulasi ${newStatus ? 'enabled' : 'disabled'}`);
                               } catch (err) {
                                 console.error('Update error:', err);
                                 toast.error('Failed to update verified status');

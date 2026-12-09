@@ -53,7 +53,7 @@ interface SiteSettingsContextType {
 }
 
 const defaultSettings: SiteSettings = {
-  siteName: "Sai Yogi Crackers",
+  siteName: "Thulasi Crackers",
   siteDescription: "Premium crackers and fireworks store",
   discountPercent: 10,
   minimumPurchaseAmount: 500,
@@ -62,7 +62,7 @@ const defaultSettings: SiteSettings = {
   deliveryCharge: 99,
   currency: "₹",
   contact: {
-    email: "contact@saiyogicrackers.com",
+    email: "contact@thulasicrackers.com",
     phone: "+91 95859 75756",
     address: "Sattur, Virudhunagar District, Tamil Nadu",
   },
@@ -78,7 +78,7 @@ const defaultSettings: SiteSettings = {
     enableGuestCheckout: true,
     enableNotifications: true,
   },
-  news: "Welcome to Sai Yogi Crackers! Get the best deals on festival crackers here.",
+  news: "Welcome to Thulasi Crackers! Get the best deals on festival crackers here.",
   billing: {
     companyName: "",
     phone: "",

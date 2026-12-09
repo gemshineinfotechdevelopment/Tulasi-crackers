@@ -513,11 +513,11 @@ const AdminCustomers = () => {
 
                   {/* Summary Stats Row */}
                   <div className="grid grid-cols-3 gap-4 text-sm">
-                    <div className="bg-rose-50/80 p-4 rounded-2xl border border-rose-100">
+                    <div className="bg-blue-50/80 p-4 rounded-2xl border border-blue-100">
                       <p className="text-xs font-medium text-muted-foreground">Total Orders</p>
                       <p className="font-bold text-xl text-foreground mt-1">{selectedCustomer.purchases.length}</p>
                     </div>
-                    <div className="bg-rose-50/80 p-4 rounded-2xl border border-rose-100">
+                    <div className="bg-blue-50/80 p-4 rounded-2xl border border-blue-100">
                       <p className="text-xs font-medium text-muted-foreground">Total Spent</p>
                       <p className="font-semibold mt-1 text-lg">
                         ₹{(
@@ -526,7 +526,7 @@ const AdminCustomers = () => {
                         ).toLocaleString()}
                       </p>
                     </div>
-                    <div className="bg-rose-50/80 p-4 rounded-2xl border border-rose-100">
+                    <div className="bg-blue-50/80 p-4 rounded-2xl border border-blue-100">
                       <p className="text-xs font-medium text-muted-foreground">Location</p>
                       <p className="font-bold text-base text-foreground mt-1 truncate" title={selectedCustomer.district && selectedCustomer.state ? `${selectedCustomer.district}, ${selectedCustomer.state}` : (selectedCustomer.state || selectedCustomer.district || "—")}>
                         {selectedCustomer.district && selectedCustomer.state ? `${selectedCustomer.district}, ${selectedCustomer.state}` : (selectedCustomer.state || selectedCustomer.district || "—")}

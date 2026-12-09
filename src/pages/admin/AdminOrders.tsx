@@ -198,7 +198,7 @@ const AdminOrders = () => {
             {([
               { key: 'all',      label: 'All Orders',  icon: '📋', activeClass: 'bg-primary text-primary-foreground border-primary' },
               { key: 'approved', label: 'Approved',     icon: '✅', activeClass: 'bg-green-600 text-white border-green-600' },
-              { key: 'packing',  label: 'Shipped',      icon: '🚚', activeClass: 'bg-red-600 text-white border-red-600' },
+              { key: 'packing',  label: 'Shipped',      icon: '🚚', activeClass: 'bg-[#0A3D91] text-white border-[#0A3D91]' },
             ] as { key: StatusFilter; label: string; icon: string; activeClass: string }[]).map(({ key, label, icon, activeClass }) => (
               <button
                 key={key}
@@ -260,7 +260,7 @@ const AdminOrders = () => {
                   {paginatedData.map((o) => (
                     <tr
                       key={o._id}
-                      className="hover:bg-red-50/40 transition-colors"
+                      className="hover:bg-blue-50/40 transition-colors"
                     >
                       <td className="p-4 font-semibold text-gray-900">{o.orderNumber || o._id?.slice(-8)}</td>
                       <td className="p-4">
@@ -275,7 +275,7 @@ const AdminOrders = () => {
                       </td>
                       <td className="p-4 text-right font-bold text-primary">₹{Math.round(Number(o.subtotal) + (Number(o.packingCharge) || 0))}</td>
                       <td className="p-4 text-center">
-                        <Badge variant={o.packingStatus === 'packed' ? 'default' : 'secondary'} className={o.packingStatus === 'packed' ? 'bg-red-600' : ''}>
+                        <Badge variant={o.packingStatus === 'packed' ? 'default' : 'secondary'} className={o.packingStatus === 'packed' ? 'bg-[#0A3D91]' : ''}>
                           {o.packingStatus ? (o.packingStatus === 'packed' ? '🚚 Shipped' : '🔹 Unshipped') : 'N/A'}
                         </Badge>
                       </td>
@@ -419,7 +419,7 @@ const AdminOrders = () => {
                       <Button
                         onClick={handleTogglePackingStatus}
                         disabled={isUpdatingPacking}
-                        className={`flex-1 ${selectedOrder.packingStatus === 'packed' ? 'bg-red-600 hover:bg-red-700' : 'bg-orange-600 hover:bg-orange-700'} text-white`}
+                        className={`flex-1 ${selectedOrder.packingStatus === 'packed' ? 'bg-[#0A3D91] hover:bg-[#062868]' : 'bg-orange-600 hover:bg-orange-700'} text-white`}
                       >
                         {isUpdatingPacking ? "Updating..." : selectedOrder.packingStatus === 'packed' ? '🚚 Mark Unshipped' : '🚚 Mark Shipped'}
                       </Button>
