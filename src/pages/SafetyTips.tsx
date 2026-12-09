@@ -31,7 +31,7 @@ const SafetyTips = () => {
       <main className="container mx-auto px-4 py-12 max-w-6xl flex-1">
         
         {/* Beautiful Header Banner */}
-        <div className="bg-gradient-to-br from-[#0A3D91] via-[#062868] to-[#041B4D] text-center py-16 px-6 rounded-3xl mb-12 relative overflow-hidden border border-[#F4C542]/20 shadow-xl">
+        <div className="bg-gradient-to-br from-[#041B4D] via-[#0A3D91] to-[#38BDF8] text-center py-16 px-6 rounded-3xl mb-12 relative overflow-hidden border border-[#F4C542]/20 shadow-xl">
           <div className="absolute top-0 left-10 w-24 h-24 bg-[#F4C542]/10 rounded-full blur-xl"></div>
           <div className="absolute bottom-0 right-10 w-32 h-32 bg-white/5 rounded-full blur-2xl"></div>
           <span className="text-[#F4C542] text-xs font-black tracking-widest uppercase mb-2 inline-block">✨ Celebrate Responsibly ✨</span>
@@ -58,7 +58,7 @@ const SafetyTips = () => {
             onClick={() => setActiveTab('donts')}
             className={`flex-1 flex items-center justify-center gap-2 px-5 py-3 rounded-2xl text-xs font-black uppercase tracking-wider transition-all duration-300 ${
               activeTab === 'donts'
-                ? "bg-[#0A3D91] text-white shadow-md scale-105"
+                ? "bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] text-white shadow-md scale-105"
                 : "text-gray-600 hover:text-[#0A3D91] hover:bg-blue-50/50"
             }`}
           >

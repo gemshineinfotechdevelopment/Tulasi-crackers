@@ -43,7 +43,7 @@ export const FloatingCartTotal: React.FC = () => {
   return (
     <div
       onClick={() => setIsCartOpen(true)}
-      className="fixed bottom-20 left-3 sm:bottom-20 sm:left-6 z-50 bg-[#0A3D91] hover:bg-[#062868] text-white px-2.5 py-1 sm:px-5 sm:py-2.5 rounded-lg sm:rounded-xl shadow-2xl border border-amber-400/30 cursor-pointer transition-all duration-300 transform hover:scale-105 active:scale-95 flex items-center justify-center gap-1.5 group"
+      className="fixed bottom-20 left-3 sm:bottom-20 sm:left-6 z-50 bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] hover:brightness-110 text-white px-2.5 py-1 sm:px-5 sm:py-2.5 rounded-lg sm:rounded-xl shadow-2xl border border-amber-400/30 cursor-pointer transition-all duration-300 transform hover:scale-105 active:scale-95 flex items-center justify-center gap-1.5 group"
       title="Click to view cart"
     >
       <span className="font-bold text-[9px] sm:text-sm tracking-wide">

@@ -316,7 +316,7 @@ const Index = () => {
                   setCurrentSlide((prev) => (prev === 0 ? heroImages.length - 1 : prev - 1));
                   setSlideKey((k) => k + 1);
                 }}
-                className="absolute left-3 md:left-6 top-1/2 -translate-y-1/2 z-30 p-2.5 md:p-3 rounded-full bg-black/50 hover:bg-[#0A3D91] text-white backdrop-blur-md border border-white/20 transition-all shadow-xl hover:scale-110 opacity-80 group-hover:opacity-100 cursor-pointer"
+                className="absolute left-3 md:left-6 top-1/2 -translate-y-1/2 z-30 p-2.5 md:p-3 rounded-full bg-black/50 hover:bg-gradient-to-r hover:from-[#041B4D] hover:via-[#0A3D91] hover:to-[#0EA5E9] text-white backdrop-blur-md border border-white/20 transition-all shadow-xl hover:scale-110 opacity-80 group-hover:opacity-100 cursor-pointer"
                 aria-label="Previous Slide"
               >
                 <ChevronLeft className="w-5 h-5 md:w-6 md:h-6" />
@@ -328,7 +328,7 @@ const Index = () => {
                   setCurrentSlide((prev) => (prev + 1) % heroImages.length);
                   setSlideKey((k) => k + 1);
                 }}
-                className="absolute right-3 md:right-6 top-1/2 -translate-y-1/2 z-30 p-2.5 md:p-3 rounded-full bg-black/50 hover:bg-[#0A3D91] text-white backdrop-blur-md border border-white/20 transition-all shadow-xl hover:scale-110 opacity-80 group-hover:opacity-100 cursor-pointer"
+                className="absolute right-3 md:right-6 top-1/2 -translate-y-1/2 z-30 p-2.5 md:p-3 rounded-full bg-black/50 hover:bg-gradient-to-r hover:from-[#041B4D] hover:via-[#0A3D91] hover:to-[#0EA5E9] text-white backdrop-blur-md border border-white/20 transition-all shadow-xl hover:scale-110 opacity-80 group-hover:opacity-100 cursor-pointer"
                 aria-label="Next Slide"
               >
                 <ChevronRight className="w-5 h-5 md:w-6 md:h-6" />
@@ -420,10 +420,10 @@ const Index = () => {
       <section className="py-16 bg-white border-b border-gray-100">
         <div className="container mx-auto px-4 max-w-6xl">
           <div className="text-center mb-8">
-            <span className="bg-[#0A3D91]/10 text-[#0A3D91] text-[10px] font-black px-3.5 py-1.5 uppercase tracking-widest mb-3 inline-block rounded-full">
+            <span className="bg-gradient-to-r from-[#041B4D]/10 via-[#0A3D91]/10 to-sky-400/20 text-[#0A3D91] text-[10px] font-black px-3.5 py-1.5 uppercase tracking-widest mb-3 inline-block rounded-full border border-sky-200/60">
               ✨ EXPLORE BY TYPE ✨
             </span>
-            <h2 className="font-black text-[#0A3D91] text-3xl md:text-4xl uppercase tracking-widest mb-3 font-display">
+            <h2 className="font-black bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] bg-clip-text text-transparent text-3xl md:text-4xl uppercase tracking-widest mb-3 font-display">
               {selectedCrackerType === 'Day Crackers' ? '☀️ Day Crackers' : '🌙 Night Crackers'}
             </h2>
             <p className="text-gray-600 text-xs font-bold uppercase tracking-wider mb-6">
@@ -436,7 +436,7 @@ const Index = () => {
             <div className="flex items-center justify-center gap-3">
               <button
                 onClick={() => scrollCrackers('left')}
-                className="w-10 h-10 rounded-full bg-gray-100 hover:bg-[#0A3D91] hover:text-white text-gray-700 flex items-center justify-center transition-all duration-300 shadow-sm cursor-pointer"
+                className="w-10 h-10 rounded-full bg-gray-100 hover:bg-gradient-to-r hover:from-[#041B4D] hover:via-[#0A3D91] hover:to-[#0EA5E9] hover:text-white text-gray-700 flex items-center justify-center transition-all duration-300 shadow-sm cursor-pointer"
                 title="Scroll Left"
               >
                 <ChevronLeft className="w-5 h-5" />
@@ -467,7 +467,7 @@ const Index = () => {
 
               <button
                 onClick={() => scrollCrackers('right')}
-                className="w-10 h-10 rounded-full bg-gray-100 hover:bg-[#0A3D91] hover:text-white text-gray-700 flex items-center justify-center transition-all duration-300 shadow-sm cursor-pointer"
+                className="w-10 h-10 rounded-full bg-gray-100 hover:bg-gradient-to-r hover:from-[#041B4D] hover:via-[#0A3D91] hover:to-[#0EA5E9] hover:text-white text-gray-700 flex items-center justify-center transition-all duration-300 shadow-sm cursor-pointer"
                 title="Scroll Right"
               >
                 <ChevronRight className="w-5 h-5" />
@@ -571,10 +571,10 @@ const Index = () => {
           </div>
 
           <div className="text-center mb-10">
-            <span className="bg-[#0A3D91]/10 text-[#0A3D91] text-[10px] font-black px-3.5 py-1.5 uppercase tracking-widest mb-3 inline-block rounded-full">
+            <span className="bg-gradient-to-r from-[#041B4D]/10 via-[#0A3D91]/10 to-sky-400/20 text-[#0A3D91] text-[10px] font-black px-3.5 py-1.5 uppercase tracking-widest mb-3 inline-block rounded-full border border-sky-200/60">
               ✨ Watch the Magic ✨
             </span>
-            <h2 className="font-black text-[#0A3D91] text-2xl md:text-3xl uppercase tracking-widest mb-2 font-display">
+            <h2 className="font-black bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] bg-clip-text text-transparent text-2xl md:text-3xl uppercase tracking-widest mb-2 font-display">
               Fireworks Showcase
             </h2>
             <p className="text-gray-500 text-xs mt-2 max-w-md mx-auto">
@@ -675,7 +675,7 @@ const Index = () => {
                               {video.title}
                             </span>
                             <div className="absolute inset-0 flex items-center justify-center">
-                              <div className="w-9 h-9 sm:w-12 sm:h-12 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center border border-white/40 shadow-xl transition-all duration-300 group-hover:scale-110 group-hover:bg-[#0A3D91] group-hover:border-blue-500">
+                              <div className="w-9 h-9 sm:w-12 sm:h-12 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center border border-white/40 shadow-xl transition-all duration-300 group-hover:scale-110 group-hover:bg-gradient-to-r group-hover:from-[#041B4D] group-hover:via-[#0A3D91] group-hover:to-[#0EA5E9] group-hover:border-sky-400">
                                 <Play className="text-white fill-white w-4 h-4 sm:w-5 sm:h-5 ml-0.5" />
                               </div>
                             </div>
@@ -703,7 +703,7 @@ const Index = () => {
       {/* Shop By Category */}
       <section className="py-16 bg-white border-b border-gray-100">
         <div className="text-center mb-10 container mx-auto px-4">
-          <h2 className="font-black text-[#0A3D91] text-3xl sm:text-4xl uppercase tracking-tight mb-2 font-display">
+          <h2 className="font-black bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] bg-clip-text text-transparent text-3xl sm:text-4xl uppercase tracking-tight mb-2 font-display">
             Shop By Category
           </h2>
           <p className="text-gray-600 text-xs font-bold uppercase tracking-wider">
@@ -728,14 +728,14 @@ const Index = () => {
                     alt={cat.name}
                     className="max-w-full max-h-full object-contain transition-transform duration-300 group-hover:scale-110"
                   />
-                  <span className="absolute top-1.5 left-1.5 sm:top-2 sm:left-2 bg-[#0A3D91] text-[#F4C542] font-black text-[8px] sm:text-[9px] px-1.5 sm:px-2.5 py-0.5 rounded-full shadow uppercase">
+                  <span className="absolute top-1.5 left-1.5 sm:top-2 sm:left-2 bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] text-[#F4C542] font-black text-[8px] sm:text-[9px] px-1.5 sm:px-2.5 py-0.5 rounded-full shadow uppercase">
                     SHOP
                   </span>
                 </div>
                 <h3 className="font-bold text-[10px] sm:text-xs text-gray-800 uppercase text-center min-h-[26px] sm:min-h-[32px] line-clamp-2 transition-colors group-hover:text-[#0A3D91] mb-2 sm:mb-3">{cat.name}</h3>
 
                 <div className="w-full mt-auto">
-                  <button className="w-full bg-[#0A3D91] text-white py-1 sm:py-1.5 rounded-md sm:rounded-lg text-[9px] sm:text-xs font-bold hover:bg-[#F4C542] hover:text-[#1A1A1A] transition-colors uppercase">
+                  <button className="w-full bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] text-white py-1 sm:py-1.5 rounded-md sm:rounded-lg text-[9px] sm:text-xs font-bold hover:bg-none hover:bg-[#F4C542] hover:text-[#1A1A1A] transition-all uppercase shadow-xs">
                     View Products
                   </button>
                 </div>
@@ -749,8 +749,8 @@ const Index = () => {
       {/* Shop By Brand */}
       <section className="py-16 bg-white border-b border-gray-100">
         <div className="text-center mb-10 container mx-auto px-4">
-          <h2 className="font-black text-[#0A3D91] text-2xl uppercase tracking-widest mb-2 font-display">Trusted Manufacturers</h2>
-          <h2 className="font-black text-[#041B4D] text-3xl sm:text-4xl md:text-5xl uppercase tracking-tight mb-2 drop-shadow-2xs font-display">
+          <h2 className="font-black text-[#0EA5E9] text-2xl uppercase tracking-widest mb-2 font-display">Trusted Manufacturers</h2>
+          <h2 className="font-black bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] bg-clip-text text-transparent text-3xl sm:text-4xl md:text-5xl uppercase tracking-tight mb-2 drop-shadow-2xs font-display">
             Shop By Brand
           </h2>
           <p className="text-gray-600 text-xs font-bold uppercase tracking-wider max-w-xl mx-auto">
@@ -798,10 +798,10 @@ const Index = () => {
       {/* Combo Packs */}
       <section className="py-16 bg-white border-b border-gray-100">
         <div className="text-center mb-10 container mx-auto px-4">
-          <span className="bg-[#0A3D91]/10 text-[#0A3D91] text-[10px] font-black px-3.5 py-1.5 uppercase tracking-widest mb-3 inline-block rounded-full">
+          <span className="bg-gradient-to-r from-[#041B4D]/10 via-[#0A3D91]/10 to-sky-400/20 text-[#0A3D91] text-[10px] font-black px-3.5 py-1.5 uppercase tracking-widest mb-3 inline-block rounded-full border border-sky-200/60">
             🎁 GREAT VALUE COMBOS 🎁
           </span>
-          <h2 className="font-black text-[#0A3D91] text-3xl md:text-4xl uppercase tracking-widest mb-2 font-display">Combo Packs</h2>
+          <h2 className="font-black bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] bg-clip-text text-transparent text-3xl md:text-4xl uppercase tracking-widest mb-2 font-display">Combo Packs</h2>
           <p className="text-gray-700 text-xs font-bold uppercase">Our Special combo packages for you and your whole family</p>
         </div>
 
@@ -832,7 +832,7 @@ const Index = () => {
         <div className="container mx-auto px-4 max-w-6xl">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             {/* Banner Card 1 */}
-            <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-[#0A3D91] to-[#041B4D] p-8 text-white shadow-xl hover:scale-[1.02] transition-transform duration-300 flex items-center justify-between min-h-[180px]">
+            <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-[#041B4D] via-[#0A3D91] to-[#38BDF8] p-8 text-white shadow-xl hover:scale-[1.02] transition-transform duration-300 flex items-center justify-between min-h-[180px]">
               <div className="max-w-[60%] flex flex-col items-start gap-2">
                 <span className="text-[10px] font-black tracking-widest uppercase text-[#F4C542] bg-[#0A3D91]/30 px-2.5 py-1 rounded">
                   Premium Quality
@@ -880,7 +880,7 @@ const Index = () => {
       </section>
 
       {/* Dynamic Diwali Celebration Countdown */}
-      <section className="py-20 bg-gradient-to-br from-[#0A3D91] via-[#062868] to-[#041B4D] border-y border-[#F4C542]/20 relative overflow-hidden">
+      <section className="py-20 bg-gradient-to-br from-[#041B4D] via-[#0A3D91] to-[#38BDF8] border-y border-[#F4C542]/20 relative overflow-hidden">
         {/* Glowing sparkles background */}
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-white/5 via-transparent to-transparent pointer-events-none" />
 

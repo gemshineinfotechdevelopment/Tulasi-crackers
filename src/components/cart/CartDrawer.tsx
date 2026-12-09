@@ -493,7 +493,7 @@ const CartDrawer = () => {
                       setIsCartOpen(false);
                       navigate("/cart?step=cart");
                     }}
-                    className="w-full border-2 border-[#0A3D91] text-[#0A3D91] hover:bg-[#0A3D91] hover:text-white font-extrabold tracking-wider py-5 rounded-md uppercase text-xs sm:text-sm shadow-xs transition-all cursor-pointer"
+                    className="w-full border-2 border-[#0A3D91] bg-none bg-transparent text-[#0A3D91] hover:bg-gradient-to-r hover:from-[#041B4D] hover:via-[#0A3D91] hover:to-[#0EA5E9] hover:text-white hover:border-transparent font-extrabold tracking-wider py-5 rounded-md uppercase text-xs sm:text-sm shadow-xs transition-all cursor-pointer"
                   >
                     VIEW CART
                   </Button>
@@ -501,12 +501,12 @@ const CartDrawer = () => {
                   {canPlaceOrder ? (
                     <Button 
                       onClick={handleStartEnquiry}
-                      className="w-full bg-[#0A3D91] hover:bg-[#062868] text-white font-extrabold tracking-wider py-5 rounded-md uppercase text-xs sm:text-sm shadow-sm transition-all cursor-pointer"
+                      className="w-full bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] hover:brightness-110 text-white font-extrabold tracking-wider py-5 rounded-md uppercase text-xs sm:text-sm shadow-sm transition-all cursor-pointer"
                     >
                       PROCEED TO CHECKOUT
                     </Button>
                   ) : (
-                    <div className="text-center py-2 px-3 bg-blue-50 text-[#0A3D91] border border-blue-200/80 rounded-md text-xs font-black tracking-wide">
+                    <div className="text-center py-2 px-3 bg-gradient-to-r from-blue-50 to-sky-50 text-[#0A3D91] border border-blue-200/80 rounded-md text-xs font-black tracking-wide">
                       Add ₹{(activeMinPurchase - totalPrice).toLocaleString('en-IN')} more to unlock Checkout
                     </div>
                   )}
@@ -795,7 +795,7 @@ const CartDrawer = () => {
                   <Button 
                     onClick={handlePlaceOrder} 
                     disabled={isPlacingOrder} 
-                    className="flex-1 bg-[#0A3D91] hover:bg-[#062868] text-white font-bold tracking-wider py-5 rounded-md uppercase text-xs shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="flex-1 bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] hover:brightness-110 text-white font-bold tracking-wider py-5 rounded-md uppercase text-xs shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {isPlacingOrder ? "Placing Order..." : "Place Order"}
                   </Button>
@@ -805,7 +805,7 @@ const CartDrawer = () => {
                       setIsCartOpen(false);
                       navigate("/catalog");
                     }} 
-                    className="flex-1 bg-[#0A3D91] hover:bg-[#062868] text-white font-bold tracking-wider py-5 rounded-md uppercase text-[11px] sm:text-xs shadow-sm flex items-center justify-center gap-1 cursor-pointer"
+                    className="flex-1 bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] hover:brightness-110 text-white font-bold tracking-wider py-5 rounded-md uppercase text-[11px] sm:text-xs shadow-sm flex items-center justify-center gap-1 cursor-pointer"
                   >
                     <span>Add ₹{(dialogMinPurchase - totalPrice).toLocaleString('en-IN')} More</span>
                   </Button>
@@ -893,7 +893,7 @@ const CartDrawer = () => {
             </Button>
             <Button
               onClick={handleConfirmAndSubmitTerms}
-              className="w-full sm:w-auto bg-[#0A3D91] hover:bg-[#062868] text-white font-bold tracking-wider py-2.5 px-6 rounded-md uppercase text-xs shadow-md flex items-center justify-center gap-2"
+              className="w-full sm:w-auto bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] hover:brightness-110 text-white font-bold tracking-wider py-2.5 px-6 rounded-md uppercase text-xs shadow-md flex items-center justify-center gap-2"
             >
               <CheckCircle2 className="h-4 w-4" />
               Confirm & Submit
@@ -926,7 +926,7 @@ const CartDrawer = () => {
 
             <Button
               onClick={handleCloseSuccessModal}
-              className="w-full sm:w-36 bg-[#0A3D91] hover:bg-[#062868] text-white font-black tracking-wider py-3 rounded-xl uppercase text-xs shadow-md transition-all cursor-pointer"
+              className="w-full sm:w-36 bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] hover:brightness-110 text-white font-black tracking-wider py-3 rounded-xl uppercase text-xs shadow-md transition-all cursor-pointer"
             >
               OK
             </Button>

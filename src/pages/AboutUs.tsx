@@ -45,7 +45,7 @@ const AboutUs = () => {
                 <h2 className="font-display text-2xl sm:text-4xl font-black text-gray-900 leading-tight">
                   Spreading Joy, Safely & Sustainably
                 </h2>
-                <div className="w-16 h-1 bg-[#0A3D91] my-4 rounded-full"></div>
+                <div className="w-16 h-1 bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#38BDF8] my-4 rounded-full"></div>
                 <p className="text-gray-600 text-xs sm:text-sm leading-relaxed mb-6 font-semibold">
                   At Thulasi Crackers, our mission is to be the pulse of every celebration. We strive to provide premium fireworks that create unforgettable memories for families while ensuring absolute peace of mind through rigorous safety protocols and environmental responsibility.
                 </p>
@@ -65,7 +65,7 @@ const AboutUs = () => {
 
             {/* Right Stat Cards */}
             <div className="lg:col-span-5 grid grid-cols-2 gap-3 sm:gap-6 w-full">
-              <div className="bg-[#0A3D91] text-white p-4 sm:p-8 rounded-2xl flex flex-col justify-end shadow-xl min-h-[110px] sm:min-h-[220px] transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl border border-blue-500/20 relative overflow-hidden group">
+              <div className="bg-gradient-to-br from-[#041B4D] via-[#0A3D91] to-[#38BDF8] text-white p-4 sm:p-8 rounded-2xl flex flex-col justify-end shadow-xl min-h-[110px] sm:min-h-[220px] transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl border border-sky-400/30 relative overflow-hidden group">
                 <div className="absolute top-0 right-0 w-16 sm:w-24 h-16 sm:h-24 bg-white/5 rounded-full blur-xl transition-all group-hover:scale-125"></div>
                 <div className="font-display text-3xl sm:text-5xl font-black text-[#F4C542] tracking-tight mb-1 sm:mb-2">
                   35+
@@ -107,7 +107,7 @@ const AboutUs = () => {
             </div>
 
             {/* Safety First Card */}
-            <div className="bg-gradient-to-br from-[#0A3D91] to-[#041B4D] text-white p-8 md:p-10 rounded-3xl shadow-xl flex flex-col justify-between hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 text-left border border-[#0A3D91]/20">
+            <div className="bg-gradient-to-br from-[#041B4D] via-[#0A3D91] to-[#38BDF8] text-white p-8 md:p-10 rounded-3xl shadow-xl flex flex-col justify-between hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 text-left border border-sky-400/30">
               <div>
                 <div className="bg-white/10 text-white w-12 h-12 rounded-2xl flex items-center justify-center mb-6 border border-white/20 shadow-sm">
                   <ShieldCheck className="w-6 h-6" />
@@ -140,7 +140,7 @@ const AboutUs = () => {
         </section>
 
         {/* Why Choose Thulasi Section */}
-        <section className="bg-gradient-to-br from-[#0A3D91] via-[#062868] to-[#041B4D] py-20 px-4 text-white w-full border-t border-[#F4C542]/20">
+        <section className="bg-gradient-to-br from-[#041B4D] via-[#0A3D91] to-[#38BDF8] py-20 px-4 text-white w-full border-t border-[#F4C542]/20">
           <div className="max-w-7xl mx-auto">
             <h2 className="font-display text-2xl sm:text-4xl font-black text-white text-center mb-12 uppercase tracking-widest">
               Why Choose Thulasi?
@@ -210,7 +210,7 @@ const AboutUs = () => {
             <div className="flex flex-wrap items-center gap-4 w-full md:w-auto shrink-0 z-10">
               <Link
                 to="/catalog"
-                className="w-full sm:w-auto text-center bg-[#0A3D91] hover:bg-[#062868] text-white px-7 py-3.5 rounded-xl font-black text-xs uppercase tracking-widest shadow-md hover:scale-[1.02] transition-all"
+                className="w-full sm:w-auto text-center bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] hover:brightness-110 text-white px-7 py-3.5 rounded-xl font-black text-xs uppercase tracking-widest shadow-md hover:scale-[1.02] transition-all"
               >
                 Explore Products
               </Link>

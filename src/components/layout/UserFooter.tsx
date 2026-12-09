@@ -66,7 +66,7 @@ const UserFooter = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       title={platform.charAt(0).toUpperCase() + platform.slice(1)}
-                      className="w-8 h-8 flex items-center justify-center bg-[#0A3D91] rounded text-white hover:bg-[#062868] transition-colors duration-200"
+                      className="w-8 h-8 flex items-center justify-center bg-gradient-to-br from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] rounded text-white hover:brightness-110 transition-all duration-200 shadow-xs"
                     >
                       {icon}
                     </a>

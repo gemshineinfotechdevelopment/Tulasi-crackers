@@ -79,7 +79,7 @@ export const QuickEnquiryFilters: React.FC<QuickEnquiryFiltersProps> = ({
           {/* Cart Total & Checkout Box */}
           <div
             onClick={() => setIsCartOpen(true)}
-            className="w-full md:w-auto bg-[#0A3D91] hover:bg-[#062868] text-white rounded-lg sm:rounded-2xl px-3 sm:px-4 py-1.5 sm:py-2.5 flex items-center justify-between gap-3 shadow-md sm:shadow-lg border border-[#041B4D] cursor-pointer hover:scale-[1.02] active:scale-95 transition-all shrink-0"
+            className="w-full md:w-auto bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] hover:brightness-110 text-white rounded-lg sm:rounded-2xl px-3 sm:px-4 py-1.5 sm:py-2.5 flex items-center justify-between gap-3 shadow-md sm:shadow-lg border border-sky-400/30 cursor-pointer hover:scale-[1.02] active:scale-95 transition-all shrink-0"
             title="Click to view Cart & Checkout"
           >
             <div className="flex items-center gap-2">

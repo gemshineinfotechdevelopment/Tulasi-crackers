@@ -44,7 +44,7 @@ const Contact = () => {
             <div className="lg:col-span-7 bg-white border border-gray-200/80 rounded-3xl p-4 md:p-6 shadow-xl flex flex-col justify-between">
               <div className="flex items-center justify-between mb-4 px-2">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-9 h-9 rounded-xl bg-[#0A3D91] text-white flex items-center justify-center shadow-md">
+                  <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] text-white flex items-center justify-center shadow-md">
                     <Navigation className="w-5 h-5" />
                   </div>
                   <div>
@@ -61,7 +61,7 @@ const Contact = () => {
                   href="https://maps.app.goo.gl/2rSEUcrmFBpJ2qcA7"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hidden sm:inline-flex items-center gap-1.5 bg-[#0A3D91] hover:bg-[#062868] text-white text-xs font-black px-4 py-2 rounded-xl shadow-sm transition-all hover:scale-105"
+                  className="hidden sm:inline-flex items-center gap-1.5 bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] hover:brightness-110 text-white text-xs font-black px-4 py-2 rounded-xl shadow-sm transition-all hover:scale-105"
                 >
                   <span>Get Directions</span>
                 </a>
@@ -96,7 +96,7 @@ const Contact = () => {
 
               {/* Physical Office Card */}
               <div className="flex items-start gap-4 p-5 rounded-2xl bg-white border border-gray-200 shadow-xs">
-                <div className="w-11 h-11 bg-[#0A3D91] rounded-xl flex items-center justify-center shrink-0 shadow-md text-white">
+                <div className="w-11 h-11 bg-gradient-to-br from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] rounded-xl flex items-center justify-center shrink-0 shadow-md text-white">
                   <MapPin className="h-6 w-6" />
                 </div>
                 <div>
@@ -117,7 +117,7 @@ const Contact = () => {
                 href={`tel:${cleanPhone}`}
                 className="flex items-center gap-4 bg-white border border-blue-200 rounded-2xl px-5 py-4 hover:bg-blue-50/60 hover:border-blue-300 transition-all shadow-md group cursor-pointer"
               >
-                <div className="w-11 h-11 bg-[#0A3D91] rounded-xl flex items-center justify-center shrink-0 shadow-md">
+                <div className="w-11 h-11 bg-gradient-to-br from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] rounded-xl flex items-center justify-center shrink-0 shadow-md">
                   <Phone className="h-5 w-5 text-white" />
                 </div>
                 <div>
@@ -161,7 +161,7 @@ const Contact = () => {
           <h2 className="font-display text-2xl sm:text-3xl font-black text-gray-900 mb-2 uppercase tracking-wide">
             What Happens Next?
           </h2>
-          <div className="w-16 h-1 bg-[#0A3D91] mx-auto my-3 rounded-full"></div>
+          <div className="w-16 h-1 bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#38BDF8] mx-auto my-3 rounded-full"></div>
           <p className="text-xs text-gray-500 font-semibold uppercase tracking-wider mb-12">
             Our step-by-step process for confirming and delivering your order.
           </p>

@@ -32,7 +32,7 @@ const AdminNavbar = () => {
   };
 
   return (
-    <nav className="lg:hidden sticky top-0 z-50 border-b border-border bg-sidebar">
+    <nav className="lg:hidden sticky top-0 z-50 border-b border-sky-400/20 bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9]">
       <div className="flex items-center justify-between p-4">
         <Link to="/admin" className="flex items-center gap-3">
           <img src={companyLogo} alt="Thulasi" className="h-14 object-contain" />
@@ -59,7 +59,7 @@ const AdminNavbar = () => {
 
         {/* Drawer content */}
         <div
-          className={`absolute top-0 left-0 h-full w-[75vw] max-w-[300px] bg-sidebar shadow-2xl flex flex-col transition-transform duration-300 ease-in-out ${menuOpen ? "translate-x-0" : "-translate-x-full"
+          className={`absolute top-0 left-0 h-full w-[75vw] max-w-[300px] bg-gradient-to-b from-[#041B4D] via-[#0A3D91] to-[#0284C7] shadow-2xl flex flex-col transition-transform duration-300 ease-in-out ${menuOpen ? "translate-x-0" : "-translate-x-full"
             }`}
         >
           <div className="p-4 border-b border-border flex justify-between items-center bg-sidebar-accent/50">
@@ -84,8 +84,8 @@ const AdminNavbar = () => {
                   className={cn(
                     "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors",
                     isActive
-                      ? "bg-sidebar-primary text-sidebar-primary-foreground"
-                      : "text-sidebar-foreground hover:bg-sidebar-accent"
+                      ? "bg-gradient-to-r from-white/25 via-sky-400/30 to-sky-300/20 text-white shadow-sm border border-white/20"
+                      : "text-sidebar-foreground hover:bg-white/10"
                   )}
                 >
                   <Icon className="h-4 w-4" />
@@ -95,11 +95,11 @@ const AdminNavbar = () => {
             })}
           </div>
 
-          <div className="p-4 border-t border-border mt-auto bg-sidebar">
+          <div className="p-4 border-t border-white/15 mt-auto bg-black/15">
             <Link
               to="/"
               onClick={() => setMenuOpen(false)}
-              className="flex items-center justify-center px-3 py-2.5 mb-3 rounded-lg text-sm font-medium text-sidebar-foreground hover:bg-sidebar-accent transition-colors"
+              className="flex items-center justify-center px-3 py-2.5 mb-3 rounded-lg text-sm font-medium text-sidebar-foreground hover:bg-white/10 transition-colors"
             >
               ← Back to Store
             </Link>
@@ -110,7 +110,7 @@ const AdminNavbar = () => {
                 setMenuOpen(false);
               }}
               variant="default"
-              className="w-full flex items-center justify-center gap-2 bg-[#0A3D91] hover:bg-[#062868] text-white border-none"
+              className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] hover:brightness-110 text-white border border-white/20"
             >
               <LogOut className="h-4 w-4" />
               Logout

@@ -267,7 +267,7 @@ const AdminCategories = () => {
               </div>
               <Link to="/" className="text-sm text-primary hover:underline lg:hidden mt-1">← Store</Link>
             </div>
-            <Button onClick={openCreate} className="gap-2 bg-[#0A3D91] hover:bg-[#062868] text-white font-bold w-full md:w-auto">
+            <Button onClick={openCreate} className="gap-2 bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] hover:brightness-110 text-white font-bold w-full md:w-auto">
               <Plus className="h-4 w-4" /> New Category
             </Button>
           </div>
@@ -410,7 +410,7 @@ const AdminCategories = () => {
               </div>
               <DialogFooter>
                 <Button variant="outline" onClick={() => setDialogOpen(false)} disabled={isSubmitting}>Cancel</Button>
-                <Button onClick={handleSave} disabled={!form.name.trim() || isSubmitting} className="bg-[#0A3D91] hover:bg-[#062868] text-white font-bold">
+                <Button onClick={handleSave} disabled={!form.name.trim() || isSubmitting} className="bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] hover:brightness-110 text-white font-bold">
                   {isSubmitting ? (editing ? "Saving..." : "Creating...") : (editing ? "Save Changes" : "Create")}
                 </Button>
               </DialogFooter>

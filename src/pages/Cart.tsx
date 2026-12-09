@@ -397,7 +397,7 @@ const Cart: React.FC = () => {
             </p>
             <Button
               onClick={() => navigate("/catalog")}
-              className="bg-[#0A3D91] hover:bg-[#062868] text-white font-extrabold px-8 py-6 rounded-xl uppercase text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2 mx-auto"
+              className="bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] hover:brightness-110 text-white font-extrabold px-8 py-6 rounded-xl uppercase text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2 mx-auto"
             >
               <span>Explore Products</span>
               <ArrowRight className="w-4 h-4" />
@@ -411,7 +411,7 @@ const Cart: React.FC = () => {
                 onClick={handleBackToCart}
                 className={`flex-1 py-2.5 px-3 sm:px-4 rounded-xl text-xs sm:text-sm font-black uppercase tracking-wide transition-all flex items-center justify-center gap-2 cursor-pointer ${
                   currentStep === "cart"
-                    ? "bg-[#0A3D91] text-white shadow-md"
+                    ? "bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] text-white shadow-md"
                     : "text-gray-700 hover:text-gray-900 hover:bg-gray-100"
                 }`}
               >
@@ -423,7 +423,7 @@ const Cart: React.FC = () => {
                 onClick={handleProceedToCheckout}
                 className={`flex-1 py-2.5 px-3 sm:px-4 rounded-xl text-xs sm:text-sm font-black uppercase tracking-wide transition-all flex items-center justify-center gap-2 cursor-pointer ${
                   currentStep === "checkout"
-                    ? "bg-[#0A3D91] text-white shadow-md"
+                    ? "bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] text-white shadow-md"
                     : "text-gray-700 hover:text-gray-900 hover:bg-gray-100"
                 }`}
               >
@@ -589,7 +589,7 @@ const Cart: React.FC = () => {
                   <div className="pt-2">
                     <Button
                       onClick={handleProceedToCheckout}
-                      className="w-full bg-[#0A3D91] hover:bg-[#062868] text-white font-extrabold py-6 sm:py-7 rounded-2xl uppercase text-sm sm:text-base tracking-wider shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-3 cursor-pointer active:scale-[0.99]"
+                      className="w-full bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] hover:brightness-110 text-white font-extrabold py-6 sm:py-7 rounded-2xl uppercase text-sm sm:text-base tracking-wider shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-3 cursor-pointer active:scale-[0.99]"
                     >
                       <ShoppingBag className="w-5 h-5" />
                       <span>PROCEED TO CHECKOUT</span>
@@ -951,7 +951,7 @@ const Cart: React.FC = () => {
 
                             <Button
                               onClick={() => navigate("/catalog")}
-                              className="w-full bg-[#0A3D91] hover:bg-[#062868] text-white font-extrabold py-5 rounded-xl uppercase text-xs tracking-wider shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer mt-1"
+                              className="w-full bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] hover:brightness-110 text-white font-extrabold py-5 rounded-xl uppercase text-xs tracking-wider shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer mt-1"
                             >
                               <ShoppingCart className="w-4 h-4" />
                               <span>Add More Products to Cart</span>
@@ -962,7 +962,7 @@ const Cart: React.FC = () => {
                           <Button
                             onClick={handlePlaceOrder}
                             disabled={isPlacingOrder}
-                            className="w-full bg-[#0A3D91] hover:bg-[#062868] text-white font-extrabold py-6 rounded-xl uppercase text-xs tracking-wider shadow-md transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed mt-2"
+                            className="w-full bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] hover:brightness-110 text-white font-extrabold py-6 rounded-xl uppercase text-xs tracking-wider shadow-md transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed mt-2"
                           >
                             {isPlacingOrder ? "PLACING ENQUIRY..." : "PLACE ENQUIRY ORDER"}
                           </Button>
@@ -1074,7 +1074,7 @@ const Cart: React.FC = () => {
             <div className="flex justify-end gap-3 pt-4 border-t border-gray-100">
               <Button
                 onClick={handleConfirmAndSubmitTerms}
-                className="bg-[#0A3D91] hover:bg-[#062868] text-white font-extrabold px-6 py-2 rounded-xl text-xs uppercase"
+                className="bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] hover:brightness-110 text-white font-extrabold px-6 py-2 rounded-xl text-xs uppercase"
               >
                 Accept &amp; Download Estimate
               </Button>
@@ -1116,7 +1116,7 @@ const Cart: React.FC = () => {
                   setShowSuccessModal(false);
                   navigate("/my-enquiry");
                 }}
-                className="bg-[#0A3D91] hover:bg-[#062868] text-white font-bold text-xs uppercase px-5 py-2.5 rounded-xl"
+                className="bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] hover:brightness-110 text-white font-bold text-xs uppercase px-5 py-2.5 rounded-xl"
               >
                 View My Enquiries
               </Button>

@@ -226,7 +226,7 @@ const AdminBrands = () => {
               </div>
               <Link to="/" className="text-sm text-primary hover:underline lg:hidden mt-1">← Store</Link>
             </div>
-            <Button onClick={handleOpenAddDialog} className="bg-[#0A3D91] hover:bg-[#062868] text-white font-bold gap-2 w-full md:w-auto">
+            <Button onClick={handleOpenAddDialog} className="bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] hover:brightness-110 text-white font-bold gap-2 w-full md:w-auto">
               <Plus className="h-4 w-4" /> Add New Brand
             </Button>
           </div>
@@ -452,7 +452,7 @@ const AdminBrands = () => {
               <Button type="button" variant="outline" onClick={() => setIsDialogOpen(false)} disabled={submitting}>
                 Cancel
               </Button>
-              <Button type="submit" className="bg-[#0A3D91] hover:bg-[#062868] text-white font-bold" disabled={submitting}>
+              <Button type="submit" className="bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] hover:brightness-110 text-white font-bold" disabled={submitting}>
                 {submitting ? "Saving..." : editingBrand ? "Update Brand" : "Save Brand"}
               </Button>
             </DialogFooter>

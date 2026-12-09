@@ -55,7 +55,7 @@ export function AppSidebar() {
       <Sidebar collapsible="icon" className="border-r border-sidebar-border bg-sidebar">
         <SidebarContent>
           <div className={`px-4 py-5 flex items-center gap-2 transition-all ${collapsed ? "flex-col py-6" : "flex-row"}`}>
-            <div className="w-9 h-9 rounded-xl bg-primary flex items-center justify-center shrink-0 neon-glow">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#041B4D] via-[#0A3D91] to-[#38BDF8] flex items-center justify-center shrink-0 neon-glow">
               <Shield className="w-4.5 h-4.5 text-primary-foreground" />
             </div>
             {!collapsed && (
@@ -115,7 +115,7 @@ export function AppSidebar() {
       <SidebarContent>
         <div className={`px-4 py-5 flex items-center justify-between gap-2 transition-all ${collapsed ? "flex-col py-6" : "flex-row"}`}>
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-9 h-9 rounded-xl bg-primary flex items-center justify-center shrink-0 neon-glow">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#041B4D] via-[#0A3D91] to-[#38BDF8] flex items-center justify-center shrink-0 neon-glow">
               <Flame className="w-4.5 h-4.5 text-primary-foreground" />
             </div>
             {!collapsed && (
