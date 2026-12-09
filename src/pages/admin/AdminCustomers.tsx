@@ -29,7 +29,7 @@ export interface Customer {
   deliveryAddress?: string;
   state?: string;
   district?: string;
-  sources: ("normal_login" | "chit_scheme" | "product_enquiry")[];
+  sources: ("normal_login" | "product_enquiry")[];
   productEnquiries: ProductEnquiryItem[];
   lastOrderDate?: string;
   totalOrders: number;
@@ -84,11 +84,6 @@ const SourceBadges: React.FC<{ sources: string[] }> = ({ sources }) => {
           🔐 Login
         </span>
       )}
-      {list.includes('chit_scheme') && (
-        <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200/80 whitespace-nowrap">
-          🎁 Chit Scheme
-        </span>
-      )}
       {list.includes('product_enquiry') && (
         <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-purple-50 text-purple-700 border border-purple-200/80 whitespace-nowrap">
           🔎 Enquiry
@@ -111,8 +106,8 @@ const buildMergedCustomers = (apiCustomers: any[], ordersData: any[]): Customer[
     const pKey = cleanPhone(c.phone) || c.email || c._id;
     if (!pKey) return;
 
-    const sourcesSet = new Set<"normal_login" | "chit_scheme" | "product_enquiry">(
-      Array.isArray(c.sources) ? c.sources : ["normal_login"]
+    const sourcesSet = new Set<"normal_login" | "product_enquiry">(
+      Array.isArray(c.sources) ? c.sources.filter((s: string) => s !== "chit_scheme") : ["normal_login"]
     );
 
     map.set(pKey, {
@@ -230,7 +225,7 @@ const buildMergedCustomers = (apiCustomers: any[], ordersData: any[]): Customer[
   });
 
   return Array.from(map.values()).map(c => {
-    if (c.sources.includes("chit_scheme") || c.sources.includes("product_enquiry")) {
+    if (c.sources.includes("product_enquiry")) {
       c.sources = c.sources.filter(s => s !== "normal_login");
     }
     if (Array.isArray(c.productEnquiries)) {
@@ -282,7 +277,7 @@ const AdminCustomers = () => {
   const { settings } = useSiteSettings();
   const [orders, setOrders] = useState<any[]>([]);
   const [apiCustomersList, setApiCustomersList] = useState<any[]>([]);
-  const [sourceTab, setSourceTab] = useState<'all' | 'normal_login' | 'chit_scheme' | 'product_enquiry'>('all');
+  const [sourceTab, setSourceTab] = useState<'all' | 'normal_login' | 'product_enquiry'>('all');
   const [phoneFilter, setPhoneFilter] = useState("");
   const [sortAsc, setSortAsc] = useState(false);
   const [selectedCustomer, setSelectedCustomer] = useState<Customer | null>(null);
@@ -349,7 +344,7 @@ const AdminCustomers = () => {
                 <Users className="h-6 w-6 text-primary" /> Customers Management
               </h1>
               <p className="text-sm text-muted-foreground">
-                {filteredCustomers.length} of {customers.length} unique customers registered across Login, Chit Scheme & Enquiries
+                {filteredCustomers.length} of {customers.length} unique customers registered across Login & Enquiries
               </p>
             </div>
             <Link to="/" className="text-sm text-primary hover:underline lg:hidden mt-1">← Store</Link>
@@ -377,17 +372,6 @@ const AdminCustomers = () => {
               }`}
             >
               <span>🔐</span> Normal Login ({customers.filter(c => c.sources.includes('normal_login')).length})
-            </button>
-
-            <button
-              onClick={() => { setSourceTab('chit_scheme'); setCurrentPage(1); }}
-              className={`px-4 py-2 text-xs font-bold rounded-xl transition-all cursor-pointer flex items-center gap-1.5 ${
-                sourceTab === 'chit_scheme'
-                  ? 'bg-amber-600 text-white shadow-xs'
-                  : 'bg-card border border-border text-muted-foreground hover:text-foreground hover:bg-muted/50'
-              }`}
-            >
-              <span>🎁</span> Chit Scheme ({customers.filter(c => c.sources.includes('chit_scheme')).length})
             </button>
 
             <button

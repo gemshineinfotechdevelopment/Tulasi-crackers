@@ -18,7 +18,6 @@ import Contact from "./pages/Contact";
 import QuickEnquiry from "./pages/QuickEnquiry";
 import ProductList from "./pages/ProductList";
 import AboutUs from "./pages/AboutUs";
-import ChitScheme from "./pages/ChitScheme";
 import MyEnquiry from "./pages/MyEnquiry";
 import MyAccount from "./pages/MyAccount";
 import Terms from "./pages/Terms";
@@ -29,7 +28,6 @@ import AdminProducts from "./pages/admin/AdminProducts";
 import AdminOrders from "./pages/admin/AdminOrders";
 import AdminCategories from "./pages/admin/AdminCategories";
 import AdminCustomers from "./pages/admin/AdminCustomers";
-import AdminChitScheme from "./pages/admin/AdminChitScheme";
 import AdminReports from "./pages/admin/AdminReports";
 import AdminContent from "./pages/admin/AdminContent";
 import AdminPriceList from "./pages/admin/AdminPriceList";
@@ -62,7 +60,6 @@ const App = () => (
                 <Routes>
                   <Route path="/" element={<Index />} />
                   <Route path="/combo-packs" element={<ComboPacks />} />
-                  <Route path="/chit-scheme" element={<ChitScheme />} />
                   <Route path="/my-enquiry" element={<MyEnquiry />} />
                   <Route path="/my-account" element={<MyAccount />} />
                   <Route path="/catalog" element={<Catalog />} />
@@ -125,14 +122,6 @@ const App = () => (
                     element={
                       <ProtectedRoute>
                         <AdminCustomers />
-                      </ProtectedRoute>
-                    }
-                  />
-                  <Route
-                    path="/admin/chit-scheme"
-                    element={
-                      <ProtectedRoute>
-                        <AdminChitScheme />
                       </ProtectedRoute>
                     }
                   />

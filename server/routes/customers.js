@@ -11,7 +11,7 @@ import { auth, adminOnly } from '../middleware/auth.js';
 
 const router = express.Router();
 
-// Public / User route for tracking customer action (Login, Chit Scheme, Enquiry)
+// Public / User route for tracking customer action (Login, Enquiry)
 router.post('/track', trackCustomerAction);
 
 // Admin protected routes

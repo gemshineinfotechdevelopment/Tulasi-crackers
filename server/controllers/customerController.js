@@ -29,13 +29,6 @@ export const trackCustomerAction = async (req, res, next) => {
       }
     }
 
-    if (source === 'chit_scheme') {
-      customer.sources = customer.sources.filter(s => s !== 'normal_login');
-      if (!customer.sources.includes('chit_scheme')) {
-        customer.sources.push('chit_scheme');
-      }
-    }
-
     if ((source === 'product_enquiry' || (enquiry && enquiry.productName))) {
       customer.sources = customer.sources.filter(s => s !== 'normal_login');
       if (!customer.sources.includes('product_enquiry')) {
@@ -175,8 +168,8 @@ export const getAllCustomers = async (req, res, next) => {
 
     // 3. Format final list
     const result = Array.from(customerMap.values()).map((entry) => {
-      // If customer has chit_scheme or product_enquiry, remove normal_login
-      if (entry.sources.has('chit_scheme') || entry.sources.has('product_enquiry')) {
+      // If customer has product_enquiry, remove normal_login
+      if (entry.sources.has('product_enquiry')) {
         entry.sources.delete('normal_login');
       }
 

@@ -31,9 +31,6 @@ const UserHeader: React.FC<UserHeaderProps> = ({ isHidden = false }) => {
     if (path === '/catalog') {
       return currentPath === '/catalog' || currentPath.startsWith('/product/');
     }
-    if (path === '/chit-scheme') {
-      return currentPath === '/chit-scheme';
-    }
     return currentPath === path;
   };
 
@@ -102,9 +99,6 @@ const UserHeader: React.FC<UserHeaderProps> = ({ isHidden = false }) => {
             </Link>
             <Link to="/price-list" className={getLinkClass('/price-list')}>
               Price List
-            </Link>
-            <Link to="/chit-scheme" className={getLinkClass('/chit-scheme')}>
-              Chit Scheme
             </Link>
             <Link to="/about-us" className={getLinkClass('/about-us')}>
               About Us
@@ -199,7 +193,6 @@ const UserHeader: React.FC<UserHeaderProps> = ({ isHidden = false }) => {
               QUICK ENQUIRY <span className="bg-[#DDAA55] text-white text-[8px] px-1 py-0.5 rounded">NEW</span>
             </Link>
             <Link to="/price-list" onClick={() => setMenuOpen(false)} className={getMobileLinkClass('/price-list')}>Price List</Link>
-            <Link to="/chit-scheme" onClick={() => setMenuOpen(false)} className={getMobileLinkClass('/chit-scheme')}>CHIT SCHEME</Link>
             <Link to="/about-us" onClick={() => setMenuOpen(false)} className={getMobileLinkClass('/about-us')}>ABOUT US</Link>
             <Link to="/safety-tips" onClick={() => setMenuOpen(false)} className={getMobileLinkClass('/safety-tips')}>SAFETY TIPS</Link>
             <Link to="/contact" onClick={() => setMenuOpen(false)} className={getMobileLinkClass('/contact')}>CONTACT US</Link>

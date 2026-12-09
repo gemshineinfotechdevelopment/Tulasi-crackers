@@ -67,7 +67,7 @@ const customerSchema = new mongoose.Schema(
     },
     sources: {
       type: [String],
-      enum: ['normal_login', 'chit_scheme', 'product_enquiry'],
+      enum: ['normal_login', 'product_enquiry'],
       default: ['normal_login']
     },
     productEnquiries: [

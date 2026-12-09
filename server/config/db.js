@@ -1,9 +1,51 @@
 import mongoose from 'mongoose';
+import bcryptjs from 'bcryptjs';
 import logger from '../utils/logger.js';
 import Category from '../models/Category.js';
 import Product from '../models/Product.js';
+import User from '../models/User.js';
+
+const ensureDefaultAdmin = async () => {
+  try {
+    const adminEmails = Array.from(
+      new Set(
+        [
+          'admin@crackerhub.com',
+          'cracker@saiyogi.com',
+          process.env.ADMIN_EMAIL?.trim().toLowerCase()
+        ].filter(Boolean)
+      )
+    );
+
+    const existingCount = await User.countDocuments({
+      email: { $in: adminEmails },
+      role: { $in: ['SUPER ADMIN', 'ADMIN'] }
+    });
+
+    if (existingCount === 0) {
+      const password = process.env.ADMIN_PASSWORD || 'admin123';
+      const hashedPassword = await bcryptjs.hash(password, 10);
+      for (const email of adminEmails) {
+        const exists = await User.findOne({ email });
+        if (!exists) {
+          await User.create({
+            name: 'Super Admin',
+            email,
+            password: hashedPassword,
+            role: 'SUPER ADMIN',
+            isActive: true
+          });
+        }
+      }
+      logger.info('Default admin user(s) ensured in database.');
+    }
+  } catch (err) {
+    logger.warn('Default admin check encountered warning:', err.message);
+  }
+};
 
 const autoSeedIfEmpty = async () => {
+  await ensureDefaultAdmin();
   try {
     const catCount = await Category.countDocuments();
     if (catCount === 0) {
