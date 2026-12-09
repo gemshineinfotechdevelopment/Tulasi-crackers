@@ -19,17 +19,17 @@ const UserFooter = () => {
         <div className="container mx-auto px-3 sm:px-4">
           <div className="grid grid-cols-3 gap-2 md:gap-6 text-center divide-x divide-gray-200">
             <div className="flex flex-col items-center justify-center gap-1.5 px-2">
-              <Tag className="h-6 w-6 md:h-8 md:w-8 text-[#A80000]" />
+              <Tag className="h-6 w-6 md:h-8 md:w-8 text-[#0A3D91]" />
               <h4 className="font-bold text-xs md:text-sm text-gray-800 leading-tight">Best Price &amp; Discounts</h4>
               <p className="text-[10px] text-gray-500 hidden md:block">Direct from Sivakasi</p>
             </div>
             <div className="flex flex-col items-center justify-center gap-1.5 px-2 md:pl-6">
-              <Truck className="h-6 w-6 md:h-8 md:w-8 text-[#A80000]" />
+              <Truck className="h-6 w-6 md:h-8 md:w-8 text-[#0A3D91]" />
               <h4 className="font-bold text-xs md:text-sm text-gray-800 leading-tight">Fast Shipping</h4>
               <p className="text-[10px] text-gray-500 hidden md:block">Pan India delivery</p>
             </div>
             <div className="flex flex-col items-center justify-center gap-1.5 px-2 md:pl-6">
-              <HeadphonesIcon className="h-6 w-6 md:h-8 md:w-8 text-[#A80000]" />
+              <HeadphonesIcon className="h-6 w-6 md:h-8 md:w-8 text-[#0A3D91]" />
               <h4 className="font-bold text-xs md:text-sm text-gray-800 leading-tight">Customer Support</h4>
               <p className="text-[10px] text-gray-500 hidden md:block">24/7 dedicated support</p>
             </div>
@@ -43,7 +43,7 @@ const UserFooter = () => {
           {/* About Section */}
           <div>
             <div className="flex flex-col items-start mb-4">
-              <img src={companyLogo} alt="Sai Yogi Logo" className="h-24 w-auto object-contain" />
+              <img src={companyLogo} alt="Thulasi Logo" className="h-24 w-auto object-contain" />
             </div>
             <p className="text-xs text-gray-600 leading-relaxed mb-6">
               {settings.siteDescription || "Premium crackers and fireworks store based in Sivakasi. We offer the best quality crackers at wholesale prices for all your celebrations."}
@@ -66,7 +66,7 @@ const UserFooter = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       title={platform.charAt(0).toUpperCase() + platform.slice(1)}
-                      className="w-8 h-8 flex items-center justify-center bg-[#A80000] rounded text-white hover:bg-[#9c1b1e] transition-colors duration-200"
+                      className="w-8 h-8 flex items-center justify-center bg-[#0A3D91] rounded text-white hover:bg-[#062868] transition-colors duration-200"
                     >
                       {icon}
                     </a>
@@ -89,16 +89,16 @@ const UserFooter = () => {
           <div>
             <h4 className="font-bold text-black mb-6 text-sm uppercase">Quick Links</h4>
             <nav className="flex flex-col gap-3 text-xs text-gray-600 font-semibold">
-              <Link to="/" className="hover:text-[#A80000] transition-colors duration-200">
+              <Link to="/" className="hover:text-[#0A3D91] transition-colors duration-200">
                 Home
               </Link>
-              <Link to="/about-us" className="hover:text-[#A80000] transition-colors duration-200">
+              <Link to="/about-us" className="hover:text-[#0A3D91] transition-colors duration-200">
                 About Us
               </Link>
-              <Link to="/privacy-policy" className="hover:text-[#A80000] transition-colors duration-200">
+              <Link to="/privacy-policy" className="hover:text-[#0A3D91] transition-colors duration-200">
                 Privacy Policy
               </Link>
-              <Link to="/terms" className="hover:text-[#A80000] transition-colors duration-200">
+              <Link to="/terms" className="hover:text-[#0A3D91] transition-colors duration-200">
                 Terms & Conditions
               </Link>
             </nav>
@@ -108,10 +108,10 @@ const UserFooter = () => {
           <div>
             <h4 className="font-bold text-black mb-6 text-sm uppercase">Customer Service</h4>
             <nav className="flex flex-col gap-3 text-xs text-gray-600 font-semibold">
-              <Link to="/my-account" className="hover:text-[#A80000] cursor-pointer transition-colors duration-200">
+              <Link to="/my-account" className="hover:text-[#0A3D91] cursor-pointer transition-colors duration-200">
                 My Account
               </Link>
-              <Link to="/contact" className="hover:text-[#A80000] cursor-pointer transition-colors duration-200">
+              <Link to="/contact" className="hover:text-[#0A3D91] cursor-pointer transition-colors duration-200">
                 Returns/Exchange
               </Link>
             </nav>
@@ -126,12 +126,12 @@ const UserFooter = () => {
               <span>🏢 GST Registration: <b>33ACBPI9592C2ZP</b></span>
               <div className="flex flex-col gap-1 mt-2">
                 {settings.contact?.phone && (
-                  <a href={`tel:${settings.contact.phone.replace(/[^0-9+]/g, '')}`} className="flex items-center gap-2 border border-gray-300 bg-white px-3 py-1.5 rounded text-[#A80000] hover:bg-gray-50 transition-colors w-max">
+                  <a href={`tel:${settings.contact.phone.replace(/[^0-9+]/g, '')}`} className="flex items-center gap-2 border border-gray-300 bg-white px-3 py-1.5 rounded text-[#0A3D91] hover:bg-gray-50 transition-colors w-max">
                     📞 {settings.contact.phone}
                   </a>
                 )}
                 {settings.contact?.email && (
-                  <a href={`mailto:${settings.contact.email}`} className="hover:text-[#A80000] transition-colors mt-2">
+                  <a href={`mailto:${settings.contact.email}`} className="hover:text-[#0A3D91] transition-colors mt-2">
                     ✉️ {settings.contact.email}
                   </a>
                 )}
@@ -151,7 +151,7 @@ const UserFooter = () => {
         <div className="bg-[#EBEBEB] border-t border-gray-300 py-4">
           <div className="container mx-auto px-4 flex flex-col sm:flex-row justify-between items-center text-[10px] text-gray-500 uppercase tracking-widest font-semibold gap-2 text-center sm:text-left">
             <div>
-              © 2026 {settings.siteName || "Sai Yogi Crackers"}. All rights reserved.
+              © 2026 {settings.siteName || "Thulasi Crackers"}. All rights reserved.
             </div>
           </div>
         </div>

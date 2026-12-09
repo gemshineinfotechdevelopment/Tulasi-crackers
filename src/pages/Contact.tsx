@@ -44,7 +44,7 @@ const Contact = () => {
             <div className="lg:col-span-7 bg-white border border-gray-200/80 rounded-3xl p-4 md:p-6 shadow-xl flex flex-col justify-between">
               <div className="flex items-center justify-between mb-4 px-2">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-9 h-9 rounded-xl bg-[#A80000] text-white flex items-center justify-center shadow-md">
+                  <div className="w-9 h-9 rounded-xl bg-[#0A3D91] text-white flex items-center justify-center shadow-md">
                     <Navigation className="w-5 h-5" />
                   </div>
                   <div>
@@ -61,7 +61,7 @@ const Contact = () => {
                   href="https://maps.app.goo.gl/2rSEUcrmFBpJ2qcA7"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hidden sm:inline-flex items-center gap-1.5 bg-[#A80000] hover:bg-red-800 text-white text-xs font-black px-4 py-2 rounded-xl shadow-sm transition-all hover:scale-105"
+                  className="hidden sm:inline-flex items-center gap-1.5 bg-[#0A3D91] hover:bg-[#062868] text-white text-xs font-black px-4 py-2 rounded-xl shadow-sm transition-all hover:scale-105"
                 >
                   <span>Get Directions</span>
                 </a>
@@ -70,7 +70,7 @@ const Contact = () => {
               {/* Responsive Map iFrame */}
               <div className="w-full flex-1 min-h-[380px] md:min-h-[460px] rounded-2xl overflow-hidden border border-gray-200 shadow-inner relative bg-gray-100">
                 <iframe
-                  title="Sai Yogi Crackers Map Location"
+                  title="Thulasi Crackers Map Location"
                   src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3110.7130149435898!2d77.81535597375743!3d9.439364682433059!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b06cffcd663a897%3A0xe2760844220366de!2sSai%20Yogi%20crackers!5e1!3m2!1sen!2sin!4v1786702640495!5m2!1sen!2sin"
                   width="100%"
                   height="100%"
@@ -86,7 +86,7 @@ const Contact = () => {
             {/* ─── Right: Global Headquarters & Support Cards ─── */}
             <div className="lg:col-span-5 bg-white border border-gray-200/80 rounded-3xl p-6 md:p-8 shadow-xl flex flex-col justify-between space-y-6">
               <div>
-                <h3 className="font-display text-2xl font-black text-[#A80000] mb-2 uppercase tracking-wide">
+                <h3 className="font-display text-2xl font-black text-[#0A3D91] mb-2 uppercase tracking-wide">
                   Global Headquarters
                 </h3>
                 <p className="text-xs text-gray-600 font-semibold leading-relaxed">
@@ -96,15 +96,15 @@ const Contact = () => {
 
               {/* Physical Office Card */}
               <div className="flex items-start gap-4 p-5 rounded-2xl bg-white border border-gray-200 shadow-xs">
-                <div className="w-11 h-11 bg-[#A80000] rounded-xl flex items-center justify-center shrink-0 shadow-md text-white">
+                <div className="w-11 h-11 bg-[#0A3D91] rounded-xl flex items-center justify-center shrink-0 shadow-md text-white">
                   <MapPin className="h-6 w-6" />
                 </div>
                 <div>
-                  <p className="text-[10px] uppercase tracking-widest text-[#A80000] font-black mb-1">
+                  <p className="text-[10px] uppercase tracking-widest text-[#0A3D91] font-black mb-1">
                     Physical Office &amp; Factory
                   </p>
                   <p className="text-xs font-black text-gray-900 uppercase">
-                    Sai Yogi Crackers
+                    Thulasi Crackers
                   </p>
                   <p className="text-xs text-gray-600 font-semibold mt-0.5 leading-relaxed">
                     3/1255/1B, Sri Ram Nagar, Paraipatti, Viswanatham, Sivakasi 626189
@@ -115,13 +115,13 @@ const Contact = () => {
               {/* Call Support Card */}
               <a
                 href={`tel:${cleanPhone}`}
-                className="flex items-center gap-4 bg-white border border-red-200 rounded-2xl px-5 py-4 hover:bg-red-50/60 hover:border-red-300 transition-all shadow-md group cursor-pointer"
+                className="flex items-center gap-4 bg-white border border-blue-200 rounded-2xl px-5 py-4 hover:bg-blue-50/60 hover:border-blue-300 transition-all shadow-md group cursor-pointer"
               >
-                <div className="w-11 h-11 bg-[#A80000] rounded-xl flex items-center justify-center shrink-0 shadow-md">
+                <div className="w-11 h-11 bg-[#0A3D91] rounded-xl flex items-center justify-center shrink-0 shadow-md">
                   <Phone className="h-5 w-5 text-white" />
                 </div>
                 <div>
-                  <p className="text-xs font-black text-[#A80000] uppercase tracking-wider group-hover:text-red-900 transition-colors">
+                  <p className="text-xs font-black text-[#0A3D91] uppercase tracking-wider group-hover:text-[#041B4D] transition-colors">
                     Direct Phone Call
                   </p>
                   <p className="text-xs font-black text-gray-900 mt-0.5">
@@ -161,7 +161,7 @@ const Contact = () => {
           <h2 className="font-display text-2xl sm:text-3xl font-black text-gray-900 mb-2 uppercase tracking-wide">
             What Happens Next?
           </h2>
-          <div className="w-16 h-1 bg-[#A80000] mx-auto my-3 rounded-full"></div>
+          <div className="w-16 h-1 bg-[#0A3D91] mx-auto my-3 rounded-full"></div>
           <p className="text-xs text-gray-500 font-semibold uppercase tracking-wider mb-12">
             Our step-by-step process for confirming and delivering your order.
           </p>
@@ -169,9 +169,9 @@ const Contact = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 max-w-5xl mx-auto">
             {/* Step 1 */}
             <div className="flex flex-col items-center text-center group">
-              <div className="w-16 h-16 rounded-2xl bg-white border border-gray-200 shadow-md flex items-center justify-center mb-5 group-hover:shadow-lg group-hover:border-[#A80000]/25 hover:scale-105 transition-all duration-300">
+              <div className="w-16 h-16 rounded-2xl bg-white border border-gray-200 shadow-md flex items-center justify-center mb-5 group-hover:shadow-lg group-hover:border-[#0A3D91]/25 hover:scale-105 transition-all duration-300">
                 <svg
-                  className="w-7 h-7 text-[#A80000]"
+                  className="w-7 h-7 text-[#0A3D91]"
                   fill="none"
                   stroke="currentColor"
                   strokeWidth={1.8}
@@ -184,7 +184,7 @@ const Contact = () => {
                   />
                 </svg>
               </div>
-              <p className="text-[9px] uppercase tracking-widest text-[#A80000] font-black mb-1">
+              <p className="text-[9px] uppercase tracking-widest text-[#0A3D91] font-black mb-1">
                 01. Review
               </p>
               <h4 className="text-sm font-black text-gray-900 mb-2 uppercase tracking-wider">
@@ -197,9 +197,9 @@ const Contact = () => {
 
             {/* Step 2 */}
             <div className="flex flex-col items-center text-center group">
-              <div className="w-16 h-16 rounded-2xl bg-white border border-gray-200 shadow-md flex items-center justify-center mb-5 group-hover:shadow-lg group-hover:border-[#A80000]/25 hover:scale-105 transition-all duration-300">
+              <div className="w-16 h-16 rounded-2xl bg-white border border-gray-200 shadow-md flex items-center justify-center mb-5 group-hover:shadow-lg group-hover:border-[#0A3D91]/25 hover:scale-105 transition-all duration-300">
                 <svg
-                  className="w-7 h-7 text-[#A80000]"
+                  className="w-7 h-7 text-[#0A3D91]"
                   fill="none"
                   stroke="currentColor"
                   strokeWidth={1.8}
@@ -212,7 +212,7 @@ const Contact = () => {
                   />
                 </svg>
               </div>
-              <p className="text-[9px] uppercase tracking-widest text-[#A80000] font-black mb-1">
+              <p className="text-[9px] uppercase tracking-widest text-[#0A3D91] font-black mb-1">
                 02. Curation
               </p>
               <h4 className="text-sm font-black text-gray-900 mb-2 uppercase tracking-wider">
@@ -225,9 +225,9 @@ const Contact = () => {
 
             {/* Step 3 */}
             <div className="flex flex-col items-center text-center group">
-              <div className="w-16 h-16 rounded-2xl bg-white border border-gray-200 shadow-md flex items-center justify-center mb-5 group-hover:shadow-lg group-hover:border-[#A80000]/25 hover:scale-105 transition-all duration-300">
+              <div className="w-16 h-16 rounded-2xl bg-white border border-gray-200 shadow-md flex items-center justify-center mb-5 group-hover:shadow-lg group-hover:border-[#0A3D91]/25 hover:scale-105 transition-all duration-300">
                 <svg
-                  className="w-7 h-7 text-[#A80000]"
+                  className="w-7 h-7 text-[#0A3D91]"
                   fill="none"
                   stroke="currentColor"
                   strokeWidth={1.8}
@@ -240,7 +240,7 @@ const Contact = () => {
                   />
                 </svg>
               </div>
-              <p className="text-[9px] uppercase tracking-widest text-[#A80000] font-black mb-1">
+              <p className="text-[9px] uppercase tracking-widest text-[#0A3D91] font-black mb-1">
                 03. Confirmation
               </p>
               <h4 className="text-sm font-black text-gray-900 mb-2 uppercase tracking-wider">
@@ -253,9 +253,9 @@ const Contact = () => {
 
             {/* Step 4 */}
             <div className="flex flex-col items-center text-center group">
-              <div className="w-16 h-16 rounded-2xl bg-white border border-gray-200 shadow-md flex items-center justify-center mb-5 group-hover:shadow-lg group-hover:border-[#A80000]/25 hover:scale-105 transition-all duration-300">
+              <div className="w-16 h-16 rounded-2xl bg-white border border-gray-200 shadow-md flex items-center justify-center mb-5 group-hover:shadow-lg group-hover:border-[#0A3D91]/25 hover:scale-105 transition-all duration-300">
                 <svg
-                  className="w-7 h-7 text-[#A80000]"
+                  className="w-7 h-7 text-[#0A3D91]"
                   fill="none"
                   stroke="currentColor"
                   strokeWidth={1.8}
@@ -268,7 +268,7 @@ const Contact = () => {
                   />
                 </svg>
               </div>
-              <p className="text-[9px] uppercase tracking-widest text-[#A80000] font-black mb-1">
+              <p className="text-[9px] uppercase tracking-widest text-[#0A3D91] font-black mb-1">
                 04. Shipping
               </p>
               <h4 className="text-sm font-black text-gray-900 mb-2 uppercase tracking-wider">

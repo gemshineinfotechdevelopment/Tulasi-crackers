@@ -37,15 +37,15 @@ const UserHeader: React.FC<UserHeaderProps> = ({ isHidden = false }) => {
   const getLinkClass = (path: string) => {
     const active = isActive(path);
     return active
-      ? "text-[#A80000] border-b-2 border-[#A80000] pb-1 transition-colors font-extrabold"
-      : "text-gray-700 hover:text-[#A80000] pb-1 transition-colors font-bold";
+      ? "text-[#0A3D91] border-b-2 border-[#0A3D91] pb-1 transition-colors font-extrabold"
+      : "text-gray-700 hover:text-[#0A3D91] pb-1 transition-colors font-bold";
   };
 
   const getMobileLinkClass = (path: string) => {
     const active = isActive(path);
     return active
-      ? "text-[#A80000] font-extrabold border-l-4 border-[#A80000] pl-2"
-      : "text-gray-700 hover:text-[#A80000] font-bold";
+      ? "text-[#0A3D91] font-extrabold border-l-4 border-[#0A3D91] pl-2"
+      : "text-gray-700 hover:text-[#0A3D91] font-bold";
   };
 
   const isHomePage = location.pathname === "/";
@@ -65,24 +65,11 @@ const UserHeader: React.FC<UserHeaderProps> = ({ isHidden = false }) => {
   return (
     <>
       <header className={`fixed top-0 left-0 right-0 z-50 bg-white shadow-md border-b border-gray-100 transition-transform duration-300 w-full ${isHidden ? "-translate-y-full" : "translate-y-0"}`}>
-        {/* Top Announcement Bar */}
-        <div className="bg-[#A80000] text-[#FEF200] text-xs py-1.5 overflow-hidden relative z-50">
-          <div className="flex items-center justify-between container mx-auto px-4">
-            <div className="w-full overflow-hidden">
-              <div className="animate-marquee whitespace-nowrap flex items-center gap-4 text-[11px] sm:text-xs font-black tracking-wider text-[#FEF200]">
-                <span>DIWALI 2026 BOOKING OPENS! | In compliance with the 2018 Supreme Court order, online sale of firecrackers is strictly prohibited. This site only provides price estimates for reference. </span>
-                <span className="text-white">✦</span>
-                <span>DIWALI 2026 BOOKING OPENS! | In compliance with the 2018 Supreme Court order, online sale of firecrackers is strictly prohibited. This site only provides price estimates for reference. </span>
-              </div>
-            </div>
-          </div>
-        </div>
-
         {/* Main Header & Navbar Row */}
         <div className="container mx-auto px-4 py-2 flex items-center justify-between gap-4">
           {/* Logo */}
           <Link to="/" className="flex items-center shrink-0">
-            <img src={companyLogo} alt="Sai Yogi Crackers" className="h-14 md:h-16 scale-110 md:scale-125 origin-left object-contain transition-all duration-200" />
+            <img src={companyLogo} alt="Thulasi Crackers" className="h-14 md:h-16 scale-110 md:scale-125 origin-left object-contain transition-all duration-200" />
           </Link>
 
           {/* Navigation Bar (Desktop) */}
@@ -117,8 +104,8 @@ const UserHeader: React.FC<UserHeaderProps> = ({ isHidden = false }) => {
             <button
               onClick={handleUserClick}
               className={`p-2 sm:p-2.5 rounded-xl border transition-all flex items-center gap-1.5 shadow-md hover:scale-105 active:scale-95 cursor-pointer ${isUserLoggedIn
-                ? "bg-red-50 border-[#A80000] text-[#A80000] font-bold"
-                : "bg-gray-50 border-gray-200 text-gray-700 hover:text-[#A80000] hover:border-[#A80000]"
+                ? "bg-blue-50 border-[#0A3D91] text-[#0A3D91] font-bold"
+                : "bg-gray-50 border-gray-200 text-gray-700 hover:text-[#0A3D91] hover:border-[#0A3D91]"
                 }`}
               title={isUserLoggedIn ? `User Account (${userName && userName !== "Customer" ? userName : (userPhone ? `+91 ${userPhone}` : "")})` : "Login"}
             >
@@ -133,7 +120,7 @@ const UserHeader: React.FC<UserHeaderProps> = ({ isHidden = false }) => {
             {/* Cart Logo Button */}
             <button
               onClick={() => setIsCartOpen(true)}
-              className="relative p-2.5 bg-[#A80000] hover:bg-red-800 text-white rounded-xl transition-all flex items-center justify-center shadow-md hover:scale-105 active:scale-95 cursor-pointer"
+              className="relative p-2.5 bg-[#0A3D91] hover:bg-[#062868] text-white rounded-xl transition-all flex items-center justify-center shadow-md hover:scale-105 active:scale-95 cursor-pointer"
               title="View Cart"
             >
               <ShoppingCart className="h-5 w-5 text-white" />
@@ -153,13 +140,13 @@ const UserHeader: React.FC<UserHeaderProps> = ({ isHidden = false }) => {
 
         {/* Marquee Banner between Header and Content (Home Page Only) */}
         {isHomePage && (
-          <div className="relative overflow-hidden bg-[#A80000] text-white py-2 border-y border-red-900 select-none z-[110]">
+          <div className="relative overflow-hidden bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#041B4D] text-white py-2 border-y border-blue-900 select-none z-[110]">
             <div className="animate-top-marquee font-bold text-[10px] md:text-xs uppercase tracking-widest py-1">
               <div className="flex gap-16 whitespace-nowrap">
-                <span>{settings?.news || "✨ Welcome to Sai Yogi Crackers - Sivakasi's Premium Fireworks at Wholesale Price! ✨ 💥 Special Diwali Offer: Up to 50% discount on all Family Packs! 💥 🚚 Direct delivery from Sivakasi to your doorstep! 🚚 📞 WhatsApp us now to place your inquiry and custom orders! 📞"}</span>
+                <span>{settings?.news || "✨ Welcome to Thulasi Crackers - Sivakasi's Premium Fireworks at Wholesale Price! ✨ 💥 Special Diwali Offer: Up to 50% discount on all Family Packs! 💥 🚚 Direct delivery from Sivakasi to your doorstep! 🚚 📞 WhatsApp us now to place your inquiry and custom orders! 📞"}</span>
               </div>
               <div className="flex gap-16 whitespace-nowrap">
-                <span>{settings?.news || "✨ Welcome to Sai Yogi Crackers - Sivakasi's Premium Fireworks at Wholesale Price! ✨ 💥 Special Diwali Offer: Up to 50% discount on all Family Packs! 💥 🚚 Direct delivery from Sivakasi to your doorstep! 🚚 📞 WhatsApp us now to place your inquiry and custom orders! 📞"}</span>
+                <span>{settings?.news || "✨ Welcome to Thulasi Crackers - Sivakasi's Premium Fireworks at Wholesale Price! ✨ 💥 Special Diwali Offer: Up to 50% discount on all Family Packs! 💥 🚚 Direct delivery from Sivakasi to your doorstep! 🚚 📞 WhatsApp us now to place your inquiry and custom orders! 📞"}</span>
               </div>
             </div>
           </div>
@@ -181,7 +168,7 @@ const UserHeader: React.FC<UserHeaderProps> = ({ isHidden = false }) => {
             }`}
         >
           <div className="p-4 border-b border-gray-100 flex justify-between items-center bg-gray-50">
-            <img src={companyLogo} alt="Sai Yogi" className="h-14 object-contain" />
+            <img src={companyLogo} alt="Thulasi" className="h-14 object-contain" />
             <button onClick={() => setMenuOpen(false)} className="p-2 text-gray-500 hover:text-black hover:bg-gray-200 rounded-full transition-colors">
               <X className="h-5 w-5" />
             </button>
@@ -201,7 +188,7 @@ const UserHeader: React.FC<UserHeaderProps> = ({ isHidden = false }) => {
       </div>
 
       {/* Responsive layout spacer so fixed header doesn't cover top of page content */}
-      <div className={isHomePage ? "w-full shrink-0 h-[112px] md:h-[142px]" : "w-full shrink-0 h-[60px] md:h-[108px]"} />
+      <div className={isHomePage ? "w-full shrink-0 h-[108px] md:h-[118px]" : "w-full shrink-0 h-[72px] md:h-[80px]"} />
     </>
   );
 };

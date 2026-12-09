@@ -31,7 +31,7 @@ const SafetyTips = () => {
       <main className="container mx-auto px-4 py-12 max-w-6xl flex-1">
         
         {/* Beautiful Header Banner */}
-        <div className="bg-gradient-to-br from-[#A80000] via-[#5c0a0b] to-[#1A1A1A] text-center py-16 px-6 rounded-3xl mb-12 relative overflow-hidden border border-[#F4C542]/20 shadow-xl">
+        <div className="bg-gradient-to-br from-[#0A3D91] via-[#062868] to-[#041B4D] text-center py-16 px-6 rounded-3xl mb-12 relative overflow-hidden border border-[#F4C542]/20 shadow-xl">
           <div className="absolute top-0 left-10 w-24 h-24 bg-[#F4C542]/10 rounded-full blur-xl"></div>
           <div className="absolute bottom-0 right-10 w-32 h-32 bg-white/5 rounded-full blur-2xl"></div>
           <span className="text-[#F4C542] text-xs font-black tracking-widest uppercase mb-2 inline-block">✨ Celebrate Responsibly ✨</span>
@@ -58,8 +58,8 @@ const SafetyTips = () => {
             onClick={() => setActiveTab('donts')}
             className={`flex-1 flex items-center justify-center gap-2 px-5 py-3 rounded-2xl text-xs font-black uppercase tracking-wider transition-all duration-300 ${
               activeTab === 'donts'
-                ? "bg-[#A80000] text-white shadow-md scale-105"
-                : "text-gray-600 hover:text-[#A80000] hover:bg-red-50/50"
+                ? "bg-[#0A3D91] text-white shadow-md scale-105"
+                : "text-gray-600 hover:text-[#0A3D91] hover:bg-blue-50/50"
             }`}
           >
             <AlertShield className="h-4 w-4" /> Things to Avoid
@@ -96,7 +96,7 @@ const SafetyTips = () => {
               </div>
               
               <div className="bg-gradient-to-br from-green-50 to-emerald-50/50 border border-green-200/50 p-6 rounded-2xl shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-left">
-                <div className="bg-[#FFF6E5] text-[#A80000] w-11 h-11 rounded-xl flex items-center justify-center mb-4 border border-[#F4C542]/20">
+                <div className="bg-[#FFF6E5] text-[#0A3D91] w-11 h-11 rounded-xl flex items-center justify-center mb-4 border border-[#F4C542]/20">
                   <MapPin className="h-5 w-5" />
                 </div>
                 <h3 className="font-extrabold text-sm text-green-955 uppercase tracking-wide mb-1">02. Open Outdoor Spaces</h3>
@@ -173,7 +173,7 @@ const SafetyTips = () => {
               </div>
 
               <div className="bg-gradient-to-br from-red-50 to-rose-50/50 border border-red-200/50 p-6 rounded-2xl shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-left">
-                <div className="bg-[#FFF6E5] text-[#A80000] w-11 h-11 rounded-xl flex items-center justify-center mb-4 border border-[#F4C542]/20">
+                <div className="bg-[#FFF6E5] text-[#0A3D91] w-11 h-11 rounded-xl flex items-center justify-center mb-4 border border-[#F4C542]/20">
                   <ShieldAlert className="h-5 w-5" />
                 </div>
                 <h3 className="font-extrabold text-sm text-red-955 uppercase tracking-wide mb-1">04. No Intoxication</h3>
@@ -205,7 +205,7 @@ const SafetyTips = () => {
             
             {/* Essentials Kit */}
             <div className="text-center">
-              <h2 className="text-xl md:text-2xl font-black uppercase text-[#A80000] mb-2 tracking-widest font-display">Safety Essentials Kit</h2>
+              <h2 className="text-xl md:text-2xl font-black uppercase text-[#0A3D91] mb-2 tracking-widest font-display">Safety Essentials Kit</h2>
               <p className="text-xs text-gray-500 font-bold uppercase mb-8 tracking-wider">Keep these items ready before igniting any fireworks</p>
               
               <div className="grid grid-cols-2 md:grid-cols-4 gap-6">

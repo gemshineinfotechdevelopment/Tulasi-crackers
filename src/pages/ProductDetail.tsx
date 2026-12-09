@@ -52,7 +52,7 @@ const ProductDetail = () => {
       <div className="min-h-screen flex flex-col bg-white">
         <UserHeader />
         <div className="flex-1 flex items-center justify-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-red-600"></div>
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#0A3D91]"></div>
         </div>
         <UserFooter />
       </div>
@@ -65,8 +65,8 @@ const ProductDetail = () => {
         <UserHeader />
         <div className="flex-1 flex items-center justify-center">
           <div className="text-center">
-            <h1 className="font-display text-2xl font-bold mb-4 text-red-900">Product Not Found</h1>
-            <Button asChild className="bg-red-600 hover:bg-red-700 text-white"><Link to="/catalog">Back to Shop</Link></Button>
+            <h1 className="font-display text-2xl font-bold mb-4 text-[#041B4D]">Product Not Found</h1>
+            <Button asChild className="bg-[#0A3D91] hover:bg-[#062868] text-white"><Link to="/catalog">Back to Shop</Link></Button>
           </div>
         </div>
         <UserFooter />
@@ -97,7 +97,7 @@ const ProductDetail = () => {
     <div className="min-h-screen flex flex-col bg-white">
       <UserHeader />
       <main className="container py-8 flex-1">
-        <Link to="/catalog" className="inline-flex items-center gap-1 text-sm text-red-700 hover:text-red-900 transition-colors mb-6 font-semibold">
+        <Link to="/catalog" className="inline-flex items-center gap-1 text-sm text-[#0A3D91] hover:text-[#041B4D] transition-colors mb-6 font-semibold">
           <ArrowLeft className="h-4 w-4" /> Back to Shop
         </Link>
 
@@ -107,38 +107,38 @@ const ProductDetail = () => {
           </div>
 
           <div className="space-y-4">
-            <p className="text-sm text-red-700 font-semibold uppercase">{product.brand}</p>
-            <h1 className="product-title-font text-3xl font-black text-red-900">{product.name}</h1>
+            <p className="text-sm text-[#0A3D91] font-semibold uppercase">{product.brand}</p>
+            <h1 className="product-title-font text-3xl font-black text-[#041B4D]">{product.name}</h1>
 
 
 
             <div className="flex flex-col md:flex-row md:items-center gap-3 pt-2">
               <div className="flex items-baseline gap-3">
-                <span className="text-3xl font-bold text-red-700">₹{discountPrice}</span>
+                <span className="text-3xl font-bold text-[#0A3D91]">₹{discountPrice}</span>
                 {discount > 0 && (
                   <div className="flex items-center gap-2.5">
-                    <span className="text-xl text-red-600 line-through font-semibold">₹{product.price}</span>
+                    <span className="text-xl text-blue-600 line-through font-semibold">₹{product.price}</span>
                     <DiscountTag discount={discount} className="w-14 sm:w-16 h-auto" />
                   </div>
                 )}
               </div>
             </div>
 
-            <p className="text-red-800">{product.description}</p>
+            <p className="text-blue-900">{product.description}</p>
 
-            <div className="space-y-2 text-sm text-red-800">
+            <div className="space-y-2 text-sm text-blue-900">
               <p><span className="font-semibold">Availability:</span> {!isOutOfStock ? <span className="text-green-600 font-bold">In Stock ({stockVal} left)</span> : <span className="text-red-600 font-bold">Out of Stock</span>}</p>
             </div>
 
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-4">
-              <div className="flex items-center border-2 border-red-300 rounded-lg">
-                <button onClick={() => setQty(Math.max(1, qty - 1))} className="p-2 hover:bg-red-100 transition-colors text-red-700" disabled={isOutOfStock}><Minus className="h-4 w-4" /></button>
-                <span className="px-4 font-semibold text-red-900">{qty}</span>
-                <button onClick={() => setQty(Math.min(stockVal, qty + 1))} className="p-2 hover:bg-red-100 transition-colors text-red-700" disabled={isOutOfStock || qty >= stockVal}><Plus className="h-4 w-4" /></button>
+              <div className="flex items-center border-2 border-blue-300 rounded-lg">
+                <button onClick={() => setQty(Math.max(1, qty - 1))} className="p-2 hover:bg-blue-100 transition-colors text-[#0A3D91]" disabled={isOutOfStock}><Minus className="h-4 w-4" /></button>
+                <span className="px-4 font-semibold text-[#041B4D]">{qty}</span>
+                <button onClick={() => setQty(Math.min(stockVal, qty + 1))} className="p-2 hover:bg-blue-100 transition-colors text-[#0A3D91]" disabled={isOutOfStock || qty >= stockVal}><Plus className="h-4 w-4" /></button>
               </div>
               <Button
                 onClick={handleAdd}
-                className={`flex-1 ${isOutOfStock ? 'bg-gray-400 cursor-not-allowed' : 'bg-red-600 hover:bg-red-700'} text-white`}
+                className={`flex-1 ${isOutOfStock ? 'bg-gray-400 cursor-not-allowed' : 'bg-[#0A3D91] hover:bg-[#062868]'} text-white`}
                 disabled={isOutOfStock}
               >
                 <ShoppingCart className="h-4 w-4 mr-2" /> {isOutOfStock ? 'Out of Stock' : 'Add to Cart'}
@@ -149,7 +149,7 @@ const ProductDetail = () => {
 
         {related.length > 0 && (
           <section>
-            <h2 className="font-display text-2xl font-bold mb-6 text-red-900">Related Products</h2>
+            <h2 className="font-display text-2xl font-bold mb-6 text-[#041B4D]">Related Products</h2>
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 md:gap-4">
               {related.map((p) => <ProductCard key={p.id} product={p} />)}
             </div>

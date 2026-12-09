@@ -83,11 +83,11 @@ const Terms: React.FC<TermsProps> = ({ defaultTab = "transport" }) => {
       {/* Breadcrumb Header Bar */}
       <div className="bg-[#F8F7FA] border-b border-gray-200/80 py-3.5 px-4 sm:px-12">
         <div className="max-w-6xl mx-auto flex items-center gap-2 text-xs text-gray-600 font-medium">
-          <Link to="/" className="hover:text-[#A80000] transition-colors">
+          <Link to="/" className="hover:text-[#0A3D91] transition-colors">
             Home
           </Link>
           <span>/</span>
-          <span className="text-[#A80000] font-bold">
+          <span className="text-[#0A3D91] font-bold">
             {activeTab === "privacy" ? "Privacy Policy" : "Terms & Conditions"}
           </span>
         </div>
@@ -96,7 +96,7 @@ const Terms: React.FC<TermsProps> = ({ defaultTab = "transport" }) => {
       <main className="container mx-auto px-4 py-10 max-w-6xl flex-1">
 
         {/* Banner */}
-        <div className="bg-gradient-to-br from-[#A80000] via-[#7A1416] to-[#2A1B54] text-center py-12 px-6 rounded-3xl mb-10 relative overflow-hidden border border-[#F4C542]/20 shadow-xl text-white">
+        <div className="bg-gradient-to-br from-[#0A3D91] via-[#062868] to-[#041B4D] text-center py-12 px-6 rounded-3xl mb-10 relative overflow-hidden border border-[#F4C542]/20 shadow-xl text-white">
           <div className="absolute -top-10 -left-10 w-40 h-40 bg-[#F4C542]/10 rounded-full blur-2xl"></div>
           <div className="absolute -bottom-10 -right-10 w-48 h-48 bg-white/5 rounded-full blur-2xl"></div>
 
@@ -107,7 +107,7 @@ const Terms: React.FC<TermsProps> = ({ defaultTab = "transport" }) => {
             {activeTab === "privacy" ? "Privacy Policy" : "Terms & Conditions"}
           </h1>
           <p className="text-gray-200 text-xs sm:text-sm max-w-2xl mx-auto leading-relaxed">
-            Please read these official terms, conditions, and transport policies carefully before placing your order with Sai Yogi Crackers.
+            Please read these official terms, conditions, and transport policies carefully before placing your order with Thulasi Crackers.
           </p>
         </div>
 
@@ -116,8 +116,8 @@ const Terms: React.FC<TermsProps> = ({ defaultTab = "transport" }) => {
           <button
             onClick={() => setActiveTab('transport')}
             className={`flex-1 min-w-[160px] flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-xs font-black uppercase tracking-wider transition-all duration-300 ${activeTab === 'transport'
-                ? "bg-[#A80000] text-white shadow-md scale-[1.02]"
-                : "text-gray-600 hover:text-[#A80000] hover:bg-red-50/50"
+                ? "bg-[#0A3D91] text-white shadow-md scale-[1.02]"
+                : "text-gray-600 hover:text-[#0A3D91] hover:bg-blue-50/50"
               }`}
           >
             <Truck className="h-4 w-4" /> Transport Charges
@@ -148,10 +148,10 @@ const Terms: React.FC<TermsProps> = ({ defaultTab = "transport" }) => {
         {activeTab === 'transport' && (
           <div className="space-y-8 animate-fade-in">
             {/* Special Highlight Header Card */}
-            <div className="bg-gradient-to-r from-amber-500/10 via-red-500/5 to-amber-500/10 border-2 border-amber-300/80 rounded-3xl p-6 sm:p-8 shadow-sm">
+            <div className="bg-gradient-to-r from-amber-500/10 via-blue-500/5 to-amber-500/10 border-2 border-amber-300/80 rounded-3xl p-6 sm:p-8 shadow-sm">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-amber-200/80 pb-6 mb-6">
                 <div className="flex items-center gap-4">
-                  <div className="w-14 h-14 rounded-2xl bg-[#A80000] text-white flex items-center justify-center shadow-md shrink-0">
+                  <div className="w-14 h-14 rounded-2xl bg-[#0A3D91] text-white flex items-center justify-center shadow-md shrink-0">
                     <Truck className="h-7 w-7" />
                   </div>
                   <div>
@@ -163,7 +163,7 @@ const Terms: React.FC<TermsProps> = ({ defaultTab = "transport" }) => {
                     </p>
                   </div>
                 </div>
-                <span className="bg-[#A80000] text-white font-extrabold text-xs px-3.5 py-1.5 rounded-full uppercase tracking-wider shadow-2xs">
+                <span className="bg-[#0A3D91] text-white font-extrabold text-xs px-3.5 py-1.5 rounded-full uppercase tracking-wider shadow-2xs">
                   10 Core Guidelines
                 </span>
               </div>
@@ -175,7 +175,7 @@ const Terms: React.FC<TermsProps> = ({ defaultTab = "transport" }) => {
                     key={index}
                     className="bg-white border border-gray-200/90 rounded-2xl p-5 shadow-2xs hover:shadow-md hover:border-amber-400 transition-all duration-200 flex items-start gap-4"
                   >
-                    <div className="w-9 h-9 rounded-xl bg-red-50 text-[#A80000] font-black text-sm flex items-center justify-center border border-red-100 shrink-0 mt-0.5">
+                    <div className="w-9 h-9 rounded-xl bg-blue-50 text-[#0A3D91] font-black text-sm flex items-center justify-center border border-blue-100 shrink-0 mt-0.5">
                       {String(index + 1).padStart(2, '0')}
                     </div>
                     <div className="space-y-1">
@@ -222,7 +222,7 @@ const Terms: React.FC<TermsProps> = ({ defaultTab = "transport" }) => {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs sm:text-sm text-gray-700">
               <div className="bg-slate-50 border border-gray-200/80 rounded-2xl p-5 space-y-2">
-                <div className="flex items-center gap-2 font-bold text-[#A80000] text-base">
+                <div className="flex items-center gap-2 font-bold text-[#0A3D91] text-base">
                   <CreditCard className="h-5 w-5" /> 100% Advance Payment
                 </div>
                 <p className="text-gray-600 leading-relaxed">
@@ -231,7 +231,7 @@ const Terms: React.FC<TermsProps> = ({ defaultTab = "transport" }) => {
               </div>
 
               <div className="bg-slate-50 border border-gray-200/80 rounded-2xl p-5 space-y-2">
-                <div className="flex items-center gap-2 font-bold text-[#A80000] text-base">
+                <div className="flex items-center gap-2 font-bold text-[#0A3D91] text-base">
                   <Package className="h-5 w-5" /> Stock & Substitutions
                 </div>
                 <p className="text-gray-600 leading-relaxed">
@@ -240,7 +240,7 @@ const Terms: React.FC<TermsProps> = ({ defaultTab = "transport" }) => {
               </div>
 
               <div className="bg-slate-50 border border-gray-200/80 rounded-2xl p-5 space-y-2">
-                <div className="flex items-center gap-2 font-bold text-[#A80000] text-base">
+                <div className="flex items-center gap-2 font-bold text-[#0A3D91] text-base">
                   <Scale className="h-5 w-5" /> Price Revision & GST
                 </div>
                 <p className="text-gray-600 leading-relaxed">
@@ -249,7 +249,7 @@ const Terms: React.FC<TermsProps> = ({ defaultTab = "transport" }) => {
               </div>
 
               <div className="bg-slate-50 border border-gray-200/80 rounded-2xl p-5 space-y-2">
-                <div className="flex items-center gap-2 font-bold text-[#A80000] text-base">
+                <div className="flex items-center gap-2 font-bold text-[#0A3D91] text-base">
                   <AlertCircle className="h-5 w-5" /> No Return / Cancellation
                 </div>
                 <p className="text-gray-600 leading-relaxed">
@@ -268,7 +268,7 @@ const Terms: React.FC<TermsProps> = ({ defaultTab = "transport" }) => {
                 Privacy Policy
               </h2>
               <p className="text-xs sm:text-sm text-gray-500 mt-1">
-                How we protect and use your contact information at Sai Yogi Crackers.
+                How we protect and use your contact information at Thulasi Crackers.
               </p>
             </div>
 
@@ -308,7 +308,7 @@ const Terms: React.FC<TermsProps> = ({ defaultTab = "transport" }) => {
           </div>
           <Link
             to="/contact"
-            className="bg-[#A80000] text-white text-xs font-extrabold uppercase px-6 py-3 rounded-xl hover:bg-red-800 transition-colors shrink-0 shadow-xs"
+            className="bg-[#0A3D91] text-white text-xs font-extrabold uppercase px-6 py-3 rounded-xl hover:bg-[#062868] transition-colors shrink-0 shadow-xs"
           >
             Contact Customer Support
           </Link>

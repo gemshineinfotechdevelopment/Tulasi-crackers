@@ -76,16 +76,16 @@ const ProductCard = ({ product, categoryName, onCardClick, className, showDetail
       <button
         onClick={handleDecrement}
         disabled={quantity <= 0}
-        className="h-7 w-7 sm:h-8 sm:w-8 flex items-center justify-center rounded-xl bg-gradient-to-b from-white to-gray-100 border border-gray-300 border-b-4 border-b-gray-400 text-[#A80000] hover:bg-red-50 active:border-b-0 active:translate-y-0.5 transition-all font-black shadow-xs disabled:opacity-40 cursor-pointer"
+        className="h-7 w-7 sm:h-8 sm:w-8 flex items-center justify-center rounded-xl bg-gradient-to-b from-white to-gray-100 border border-gray-300 border-b-4 border-b-gray-400 text-[#0A3D91] hover:bg-blue-50 active:border-b-0 active:translate-y-0.5 transition-all font-black shadow-xs disabled:opacity-40 cursor-pointer"
       >
         <Minus className="h-3.5 w-3.5 sm:h-4 sm:w-4 stroke-[3]" />
       </button>
-      <span className="w-12 sm:w-14 py-1 text-center font-black text-white bg-gradient-to-b from-[#C80000] via-[#A80000] to-[#880000] border-b-2 border-[#660000] rounded-xl text-xs sm:text-sm shadow-md">
+      <span className="w-12 sm:w-14 py-1 text-center font-black text-white bg-gradient-to-b from-[#1557C0] via-[#0A3D91] to-[#062868] border-b-2 border-[#041B4D] rounded-xl text-xs sm:text-sm shadow-md">
         {quantity}
       </span>
       <button
         onClick={handleIncrement}
-        className="h-7 w-7 sm:h-8 sm:w-8 flex items-center justify-center rounded-xl bg-gradient-to-b from-white to-gray-100 border border-gray-300 border-b-4 border-b-gray-400 text-[#A80000] hover:bg-red-50 active:border-b-0 active:translate-y-0.5 transition-all font-black shadow-xs disabled:opacity-40 cursor-pointer"
+        className="h-7 w-7 sm:h-8 sm:w-8 flex items-center justify-center rounded-xl bg-gradient-to-b from-white to-gray-100 border border-gray-300 border-b-4 border-b-gray-400 text-[#0A3D91] hover:bg-blue-50 active:border-b-0 active:translate-y-0.5 transition-all font-black shadow-xs disabled:opacity-40 cursor-pointer"
         disabled={isOutOfStock || quantity >= stockVal}
       >
         <Plus className="h-3.5 w-3.5 sm:h-4 sm:w-4 stroke-[3]" />
@@ -107,7 +107,7 @@ const ProductCard = ({ product, categoryName, onCardClick, className, showDetail
           {/* Top Right Selected Amount Badge */}
           {quantity > 0 && (
             <div className="absolute top-1.5 right-1.5 sm:top-2 sm:right-2 z-20">
-              <span className="bg-[#A80000] text-white text-xs sm:text-sm font-bold px-2 py-0.5 rounded-md shadow-md">
+              <span className="bg-[#0A3D91] text-white text-xs sm:text-sm font-bold px-2 py-0.5 rounded-md shadow-md">
                 ₹ {selectedAmount}
               </span>
             </div>
@@ -171,21 +171,21 @@ const ProductCard = ({ product, categoryName, onCardClick, className, showDetail
                   {product.name}
                 </h3>
                 {product.quantity && (
-                  <span className="bg-red-50 text-[#A80000] border border-red-200/80 text-[10px] sm:text-xs font-black px-2.5 py-0.5 rounded-md shadow-2xs">
+                  <span className="bg-blue-50 text-[#0A3D91] border border-blue-200/80 text-[10px] sm:text-xs font-black px-2.5 py-0.5 rounded-md shadow-2xs">
                     {product.quantity}
                   </span>
                 )}
               </div>
 
-              {/* Sai Yogi Verified Ribbon Badge & Dynamic Star Rating */}
+              {/* Thulasi Verified Ribbon Badge & Dynamic Star Rating */}
               <div className="flex flex-col items-center justify-center min-h-[48px] my-1 gap-1">
                 {product.isSaiYogiVerified ? (
-                  <div className="inline-flex items-center justify-center my-0.5 select-none shrink-0 shadow-xs rounded-md overflow-hidden border border-red-500/20">
+                  <div className="inline-flex items-center justify-center my-0.5 select-none shrink-0 shadow-xs rounded-md overflow-hidden border border-blue-500/20">
                     <div className="bg-gradient-to-r from-amber-400 to-amber-500 text-white font-black text-[10px] sm:text-[11px] px-2 py-0.5 italic border-r border-amber-300 flex items-center justify-center leading-none">
-                      SY
+                      TH
                     </div>
-                    <div className="bg-gradient-to-r from-red-600 via-red-700 to-red-600 text-white font-black text-[10px] sm:text-[11px] px-2.5 py-0.5 italic tracking-wide font-serif leading-none whitespace-nowrap flex items-center justify-center">
-                      Sai Yogi Verified
+                    <div className="bg-gradient-to-r from-[#0A3D91] via-[#062868] to-[#0A3D91] text-white font-black text-[10px] sm:text-[11px] px-2.5 py-0.5 italic tracking-wide font-serif leading-none whitespace-nowrap flex items-center justify-center">
+                      Thulasi Verified
                     </div>
                   </div>
                 ) : (
@@ -232,7 +232,7 @@ const ProductCard = ({ product, categoryName, onCardClick, className, showDetail
                       "w-full h-9 sm:h-10 rounded-xl flex items-center justify-center gap-1.5 text-xs sm:text-sm font-black uppercase tracking-wider transition-all duration-150 transform active:translate-y-0.5 select-none",
                       isOutOfStock
                         ? "bg-gray-200 text-gray-400 border-b-2 border-gray-300 cursor-not-allowed"
-                        : "bg-gradient-to-b from-[#C80000] via-[#A80000] to-[#880000] text-white border-b-4 border-[#660000] hover:border-[#550000] shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_3px_6px_rgba(168,0,0,0.3)] hover:brightness-110 active:border-b-0 active:shadow-inner cursor-pointer"
+                        : "bg-gradient-to-b from-[#1557C0] via-[#0A3D91] to-[#062868] text-white border-b-4 border-[#041B4D] hover:border-[#020E2B] shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_3px_6px_rgba(10,61,145,0.3)] hover:brightness-110 active:border-b-0 active:shadow-inner cursor-pointer"
                     )}
                   >
                     <ShoppingCart className="w-4 h-4 sm:w-4.5 sm:h-4.5 drop-shadow-xs" />
@@ -258,7 +258,7 @@ const ProductCard = ({ product, categoryName, onCardClick, className, showDetail
               onClick={handleCloseDetails}
               className="absolute top-4 right-4 z-10 bg-white/20 backdrop-blur-md border border-white/30 rounded-full p-2 hover:bg-white transition-colors shadow-lg"
             >
-              <X className="h-5 w-5 text-red-900" />
+              <X className="h-5 w-5 text-[#041B4D]" />
             </button>
 
             <div className="w-full md:w-1/2 aspect-square md:aspect-auto bg-[#FDFBF7] p-4 md:p-8 flex items-center justify-center">
@@ -271,21 +271,21 @@ const ProductCard = ({ product, categoryName, onCardClick, className, showDetail
 
             <div className="p-6 md:p-8 flex-1 flex flex-col justify-center">
               <div className="flex items-center gap-2 mb-2 flex-wrap">
-                <span className="text-xs text-red-600 font-black uppercase tracking-widest">{product.brand}</span>
-                {(categoryName || product.category) && <span className="h-1 w-1 bg-red-200 rounded-full" />}
+                <span className="text-xs text-[#0A3D91] font-black uppercase tracking-widest">{product.brand}</span>
+                {(categoryName || product.category) && <span className="h-1 w-1 bg-blue-200 rounded-full" />}
                 <span className="text-xs text-gray-500 font-medium uppercase tracking-widest">{categoryName || (typeof product.category === 'object' && product.category !== null ? (product.category as any).name : product.category)}</span>
                 {product.isSaiYogiVerified && (
                   <span className="inline-flex items-center gap-1 bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-black px-2.5 py-0.5 rounded-full shadow-2xs">
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 fill-emerald-100" />
-                    <span>Sai Yogi Verified</span>
+                    <span>Thulasi Verified</span>
                   </span>
                 )}
               </div>
 
-              <h2 className="product-title-font text-2xl md:text-3xl font-black text-red-950 mb-1 leading-tight">{product.name}</h2>
+              <h2 className="product-title-font text-2xl md:text-3xl font-black text-[#041B4D] mb-1 leading-tight">{product.name}</h2>
               {product.quantity && (
                 <div className="mb-3">
-                  <span className="inline-block bg-red-50 text-[#A80000] border border-red-200/80 text-xs font-black px-2.5 py-0.5 rounded-md shadow-2xs">
+                  <span className="inline-block bg-blue-50 text-[#0A3D91] border border-blue-200/80 text-xs font-black px-2.5 py-0.5 rounded-md shadow-2xs">
                     {product.quantity}
                   </span>
                 </div>
@@ -306,7 +306,7 @@ const ProductCard = ({ product, categoryName, onCardClick, className, showDetail
               </div>
 
               <div className="flex items-baseline gap-2 md:gap-3 mb-4 md:mb-6">
-                <span className="text-2xl md:text-4xl font-black text-red-700">₹{discountPrice}</span>
+                <span className="text-2xl md:text-4xl font-black text-[#0A3D91]">₹{discountPrice}</span>
                 {product.hasDiscount && !isNetRate && (
                   <span className="text-base md:text-xl text-gray-300 line-through font-medium">₹{product.price}</span>
                 )}
@@ -325,7 +325,7 @@ const ProductCard = ({ product, categoryName, onCardClick, className, showDetail
                 {quantity > 0 ? (
                   <div className="flex items-center gap-4">
                     <QuantitySelector className="p-1 gap-4" />
-                    <span className="text-sm font-bold text-red-600">Added to Cart</span>
+                    <span className="text-sm font-bold text-[#0A3D91]">Added to Cart</span>
                   </div>
                 ) : (
                   <Button
@@ -333,7 +333,7 @@ const ProductCard = ({ product, categoryName, onCardClick, className, showDetail
                       "w-full h-11 md:h-14 rounded-2xl text-base md:text-lg font-black uppercase tracking-wider transition-all duration-150 transform active:translate-y-1 select-none",
                       isOutOfStock
                         ? "bg-gray-200 text-gray-400 border-b-4 border-gray-300 cursor-not-allowed"
-                        : "bg-gradient-to-b from-red-600 via-red-700 to-red-900 text-white border-b-4 border-red-950 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_6px_15px_rgba(185,28,28,0.4)] hover:brightness-110 active:border-b-0 active:shadow-inner cursor-pointer"
+                        : "bg-gradient-to-b from-[#1557C0] via-[#0A3D91] to-[#041B4D] text-white border-b-4 border-[#020E2B] shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_6px_15px_rgba(10,61,145,0.4)] hover:brightness-110 active:border-b-0 active:shadow-inner cursor-pointer"
                     )}
                     onClick={handleAddToCart}
                     disabled={isOutOfStock}

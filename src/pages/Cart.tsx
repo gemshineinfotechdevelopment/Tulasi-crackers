@@ -346,21 +346,21 @@ const Cart: React.FC = () => {
       <div className="bg-white border-b border-gray-200 py-3.5 px-4 shadow-xs">
         <div className="container mx-auto max-w-5xl flex items-center justify-between">
           <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-gray-500">
-            <Link to="/" className="flex items-center gap-1 hover:text-[#900000] transition-colors">
+            <Link to="/" className="flex items-center gap-1 hover:text-[#0A3D91] transition-colors">
               <Home className="w-3.5 h-3.5" />
               <span>Home</span>
             </Link>
             <ChevronRight className="w-3.5 h-3.5 text-gray-400" />
             <span
               onClick={handleBackToCart}
-              className={`cursor-pointer hover:text-[#900000] ${currentStep === "cart" ? "text-[#900000] font-extrabold" : ""}`}
+              className={`cursor-pointer hover:text-[#0A3D91] ${currentStep === "cart" ? "text-[#0A3D91] font-extrabold" : ""}`}
             >
               Cart
             </span>
             {currentStep === "checkout" && (
               <>
                 <ChevronRight className="w-3.5 h-3.5 text-gray-400" />
-                <span className="text-[#900000] font-extrabold">Checkout</span>
+                <span className="text-[#0A3D91] font-extrabold">Checkout</span>
               </>
             )}
           </div>
@@ -373,7 +373,7 @@ const Cart: React.FC = () => {
                 navigate(-1);
               }
             }} 
-            className="flex items-center gap-1 text-xs font-bold text-gray-600 hover:text-[#900000] transition-colors"
+            className="flex items-center gap-1 text-xs font-bold text-gray-600 hover:text-[#0A3D91] transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">{currentStep === "checkout" ? "Back to Cart" : "Back"}</span>
@@ -386,7 +386,7 @@ const Cart: React.FC = () => {
         {items.length === 0 ? (
           /* Empty Cart State */
           <div className="bg-white rounded-3xl border border-gray-200/80 shadow-md p-8 sm:p-12 text-center max-w-lg mx-auto my-8">
-            <div className="w-20 h-20 bg-red-50 border border-red-100 rounded-full flex items-center justify-center mx-auto mb-5 text-[#900000] shadow-inner">
+            <div className="w-20 h-20 bg-blue-50 border border-blue-100 rounded-full flex items-center justify-center mx-auto mb-5 text-[#0A3D91] shadow-inner">
               <ShoppingCart className="w-10 h-10" />
             </div>
             <h1 className="text-2xl font-black text-gray-900 mb-2 uppercase tracking-wide">
@@ -397,7 +397,7 @@ const Cart: React.FC = () => {
             </p>
             <Button
               onClick={() => navigate("/catalog")}
-              className="bg-[#900000] hover:bg-[#700000] text-white font-extrabold px-8 py-6 rounded-xl uppercase text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2 mx-auto"
+              className="bg-[#0A3D91] hover:bg-[#062868] text-white font-extrabold px-8 py-6 rounded-xl uppercase text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2 mx-auto"
             >
               <span>Explore Products</span>
               <ArrowRight className="w-4 h-4" />
@@ -411,7 +411,7 @@ const Cart: React.FC = () => {
                 onClick={handleBackToCart}
                 className={`flex-1 py-2.5 px-3 sm:px-4 rounded-xl text-xs sm:text-sm font-black uppercase tracking-wide transition-all flex items-center justify-center gap-2 cursor-pointer ${
                   currentStep === "cart"
-                    ? "bg-[#900000] text-white shadow-md"
+                    ? "bg-[#0A3D91] text-white shadow-md"
                     : "text-gray-700 hover:text-gray-900 hover:bg-gray-100"
                 }`}
               >
@@ -423,7 +423,7 @@ const Cart: React.FC = () => {
                 onClick={handleProceedToCheckout}
                 className={`flex-1 py-2.5 px-3 sm:px-4 rounded-xl text-xs sm:text-sm font-black uppercase tracking-wide transition-all flex items-center justify-center gap-2 cursor-pointer ${
                   currentStep === "checkout"
-                    ? "bg-[#900000] text-white shadow-md"
+                    ? "bg-[#0A3D91] text-white shadow-md"
                     : "text-gray-700 hover:text-gray-900 hover:bg-gray-100"
                 }`}
               >
@@ -440,7 +440,7 @@ const Cart: React.FC = () => {
                   {/* Cart Table Header */}
                   <div className="flex items-center justify-between border-b border-gray-100 pb-4">
                     <div className="flex items-center gap-2.5">
-                      <div className="p-2 bg-red-50 rounded-xl text-[#900000] border border-red-100">
+                      <div className="p-2 bg-blue-50 rounded-xl text-[#0A3D91] border border-blue-100">
                         <ShoppingBag className="w-5 h-5" />
                       </div>
                       <div>
@@ -455,7 +455,7 @@ const Cart: React.FC = () => {
 
                     <button
                       onClick={clearCart}
-                      className="text-xs font-bold text-red-600 hover:text-red-800 hover:underline transition-colors flex items-center gap-1 bg-red-50 px-3 py-1.5 rounded-lg border border-red-100"
+                      className="text-xs font-bold text-[#0A3D91] hover:text-[#041B4D] hover:underline transition-colors flex items-center gap-1 bg-blue-50 px-3 py-1.5 rounded-lg border border-blue-100"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                       <span>Clear Cart</span>
@@ -486,7 +486,7 @@ const Cart: React.FC = () => {
                           <div className="flex items-center gap-3.5 min-w-0 flex-1">
                             <div 
                               onClick={() => setSelectedProduct(product)}
-                              className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-white border border-gray-200 p-1 flex items-center justify-center shrink-0 shadow-2xs cursor-pointer hover:border-[#900000]/50 transition-all"
+                              className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-white border border-gray-200 p-1 flex items-center justify-center shrink-0 shadow-2xs cursor-pointer hover:border-[#0A3D91]/50 transition-all"
                             >
                               <img 
                                 src={stockVal <= 0 ? '/saiyogi-logo-1.png' : product.image} 
@@ -497,11 +497,11 @@ const Cart: React.FC = () => {
                             <div className="min-w-0">
                               <h3 
                                 onClick={() => setSelectedProduct(product)}
-                                className="font-extrabold text-gray-900 text-xs sm:text-sm truncate hover:text-[#900000] cursor-pointer"
+                                className="font-extrabold text-gray-900 text-xs sm:text-sm truncate hover:text-[#0A3D91] cursor-pointer"
                               >
                                 {product.name}
                               </h3>
-                              <div className="text-xs sm:text-sm font-bold text-[#900000] mt-0.5">
+                              <div className="text-xs sm:text-sm font-bold text-[#0A3D91] mt-0.5">
                                 ₹{dp.toLocaleString('en-IN')}.00
                               </div>
                             </div>
@@ -535,7 +535,7 @@ const Cart: React.FC = () => {
 
                             <button
                               onClick={() => removeFromCart(productId)}
-                              className="text-gray-400 hover:text-red-600 transition-colors p-1.5 rounded-lg hover:bg-red-50"
+                              className="text-gray-400 hover:text-[#0A3D91] transition-colors p-1.5 rounded-lg hover:bg-blue-50"
                               title="Remove item"
                             >
                               <Trash2 className="h-4 w-4" />
@@ -566,21 +566,21 @@ const Cart: React.FC = () => {
 
                     <div className="flex justify-between items-center pt-3 border-t border-gray-200/80 font-black text-gray-900 text-sm sm:text-lg">
                       <span className="uppercase text-gray-900">ESTIMATED TOTAL</span>
-                      <span className="text-[#900000] text-xl sm:text-2xl font-black">
+                      <span className="text-[#0A3D91] text-xl sm:text-2xl font-black">
                         ₹{Math.round(estimatedTotal).toLocaleString('en-IN')}.00
                       </span>
                     </div>
                   </div>
 
                   {/* Minimum Purchase Requirement Banner */}
-                  <div className="bg-red-50/90 border border-red-200/90 rounded-2xl p-4 text-xs space-y-1.5">
-                    <div className="flex items-center gap-1.5 font-black uppercase text-[#900000] text-xs tracking-wider">
-                      <AlertTriangle className="w-4 h-4 text-[#900000] shrink-0" />
+                  <div className="bg-blue-50/90 border border-blue-200/90 rounded-2xl p-4 text-xs space-y-1.5">
+                    <div className="flex items-center gap-1.5 font-black uppercase text-[#0A3D91] text-xs tracking-wider">
+                      <AlertTriangle className="w-4 h-4 text-[#0A3D91] shrink-0" />
                       <span>MINIMUM SUBTOTAL REQUIREMENT</span>
                     </div>
                     <div className="flex justify-between items-center text-gray-700 font-semibold pt-0.5 text-xs sm:text-sm">
                       <span>Tamil Nadu: <strong className="text-gray-900 font-black">₹{tnMinPurchase.toLocaleString('en-IN')}</strong></span>
-                      <span className="text-red-300">|</span>
+                      <span className="text-blue-300">|</span>
                       <span>Other States: <strong className="text-gray-900 font-black">₹{otherMinPurchase.toLocaleString('en-IN')}</strong></span>
                     </div>
                   </div>
@@ -589,7 +589,7 @@ const Cart: React.FC = () => {
                   <div className="pt-2">
                     <Button
                       onClick={handleProceedToCheckout}
-                      className="w-full bg-[#900000] hover:bg-[#700000] text-white font-extrabold py-6 sm:py-7 rounded-2xl uppercase text-sm sm:text-base tracking-wider shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-3 cursor-pointer active:scale-[0.99]"
+                      className="w-full bg-[#0A3D91] hover:bg-[#062868] text-white font-extrabold py-6 sm:py-7 rounded-2xl uppercase text-sm sm:text-base tracking-wider shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-3 cursor-pointer active:scale-[0.99]"
                     >
                       <ShoppingBag className="w-5 h-5" />
                       <span>PROCEED TO CHECKOUT</span>
@@ -610,14 +610,14 @@ const Cart: React.FC = () => {
                 <div className="flex items-center justify-between bg-white p-4 rounded-2xl border border-gray-200/80 shadow-xs">
                   <button
                     onClick={handleBackToCart}
-                    className="flex items-center gap-2 text-xs sm:text-sm font-extrabold text-[#900000] hover:text-[#700000] transition-colors cursor-pointer bg-red-50 hover:bg-red-100 px-4 py-2 rounded-xl border border-red-100"
+                    className="flex items-center gap-2 text-xs sm:text-sm font-extrabold text-[#0A3D91] hover:text-[#062868] transition-colors cursor-pointer bg-blue-50 hover:bg-blue-100 px-4 py-2 rounded-xl border border-blue-100"
                   >
                     <ArrowLeft className="w-4 h-4" />
                     <span>Back to Cart Table ({totalItems} items)</span>
                   </button>
                   <div className="text-right">
                     <div className="text-[11px] text-gray-500 font-semibold uppercase">Estimated Total</div>
-                    <div className="text-[#900000] text-base sm:text-xl font-black">₹{Math.round(estimatedTotal).toLocaleString('en-IN')}.00</div>
+                    <div className="text-[#0A3D91] text-base sm:text-xl font-black">₹{Math.round(estimatedTotal).toLocaleString('en-IN')}.00</div>
                   </div>
                 </div>
 
@@ -628,7 +628,7 @@ const Cart: React.FC = () => {
                     {/* SECTION 1: CUSTOMER DETAILS & VERIFICATION */}
                     <div className="bg-white rounded-2xl border border-gray-200/80 shadow-sm p-5 sm:p-6 space-y-5">
                       <div className="flex items-center gap-3 border-b border-gray-100 pb-4">
-                        <div className="w-9 h-9 rounded-xl bg-red-50 text-[#900000] border border-red-100 flex items-center justify-center font-bold">
+                        <div className="w-9 h-9 rounded-xl bg-blue-50 text-[#0A3D91] border border-blue-100 flex items-center justify-center font-bold">
                           <User className="w-5 h-5" />
                         </div>
                         <div>
@@ -759,7 +759,7 @@ const Cart: React.FC = () => {
                                 <button 
                                   type="button" 
                                   onClick={() => setOtpStep("number")} 
-                                  className="text-red-700 font-bold hover:underline"
+                                  className="text-[#0A3D91] font-bold hover:underline"
                                 >
                                   ← Change Phone Number
                                 </button>
@@ -794,7 +794,7 @@ const Cart: React.FC = () => {
                                 value={formData.name} 
                                 onChange={handleInputChange} 
                                 placeholder="Your Full Name" 
-                                className="border-gray-300 bg-white focus:border-[#900000] h-10 text-xs font-semibold" 
+                                className="border-gray-300 bg-white focus:border-[#0A3D91] h-10 text-xs font-semibold" 
                               />
                             </div>
 
@@ -826,7 +826,7 @@ const Cart: React.FC = () => {
                               value={formData.email} 
                               onChange={handleInputChange} 
                               placeholder="yourname@example.com" 
-                              className="border-gray-300 bg-white focus:border-[#900000] h-10 text-xs font-semibold" 
+                              className="border-gray-300 bg-white focus:border-[#0A3D91] h-10 text-xs font-semibold" 
                             />
                           </div>
                         </div>
@@ -836,7 +836,7 @@ const Cart: React.FC = () => {
                     {/* SECTION 2: DELIVERY ADDRESS DETAILS */}
                     <div className="bg-white rounded-2xl border border-gray-200/80 shadow-sm p-5 sm:p-6 space-y-5">
                       <div className="flex items-center gap-3 border-b border-gray-100 pb-4">
-                        <div className="w-9 h-9 rounded-xl bg-red-50 text-[#900000] border border-red-100 flex items-center justify-center font-bold">
+                        <div className="w-9 h-9 rounded-xl bg-blue-50 text-[#0A3D91] border border-blue-100 flex items-center justify-center font-bold">
                           <MapPin className="w-5 h-5" />
                         </div>
                         <div>
@@ -895,7 +895,7 @@ const Cart: React.FC = () => {
                             value={formData.deliveryAddress} 
                             onChange={handleInputChange} 
                             placeholder="House/Door No, Street Name, Area" 
-                            className="border-gray-300 bg-white focus:border-[#900000] text-xs font-medium" 
+                            className="border-gray-300 bg-white focus:border-[#0A3D91] text-xs font-medium" 
                             rows={3} 
                           />
                         </div>
@@ -909,7 +909,7 @@ const Cart: React.FC = () => {
                               value={formData.pincode} 
                               onChange={handleInputChange} 
                               placeholder="6-digit Pincode" 
-                              className="border-gray-300 bg-white focus:border-[#900000] h-10 text-xs font-semibold" 
+                              className="border-gray-300 bg-white focus:border-[#0A3D91] h-10 text-xs font-semibold" 
                               maxLength={6} 
                             />
                           </div>
@@ -922,36 +922,36 @@ const Cart: React.FC = () => {
                               value={formData.preferredTransport} 
                               onChange={handleInputChange} 
                               placeholder="e.g. VRL Logistics, Krishnan Transport" 
-                              className="border-gray-300 bg-white focus:border-[#900000] h-10 text-xs font-semibold" 
+                              className="border-gray-300 bg-white focus:border-[#0A3D91] h-10 text-xs font-semibold" 
                             />
                           </div>
                         </div>
 
                         {/* Place Order Button or Minimum Purchase Warning Banner */}
                         {!canPlaceOrder ? (
-                          <div className="bg-gradient-to-br from-red-50 via-orange-50 to-amber-50 border-2 border-red-200/90 rounded-2xl p-4 sm:p-5 space-y-3 mt-3 text-center shadow-xs">
-                            <div className="flex items-center justify-center gap-2 text-[#900000] font-black text-xs sm:text-sm uppercase tracking-wide">
-                              <AlertTriangle className="w-5 h-5 text-red-600 shrink-0" />
+                          <div className="bg-gradient-to-br from-blue-50 via-sky-50 to-amber-50 border-2 border-blue-200/90 rounded-2xl p-4 sm:p-5 space-y-3 mt-3 text-center shadow-xs">
+                            <div className="flex items-center justify-center gap-2 text-[#0A3D91] font-black text-xs sm:text-sm uppercase tracking-wide">
+                              <AlertTriangle className="w-5 h-5 text-[#0A3D91] shrink-0" />
                               <span>Minimum Purchase Limit Required</span>
                             </div>
 
                             <p className="text-xs text-gray-700 font-semibold leading-relaxed max-w-md mx-auto">
-                              For delivery to <strong className="text-gray-900 font-black">{formData.state || "out of state"}</strong>, the minimum order subtotal requirement is <strong className="text-[#900000] font-black">₹{dialogMinPurchase.toLocaleString('en-IN')}</strong>.
+                              For delivery to <strong className="text-gray-900 font-black">{formData.state || "out of state"}</strong>, the minimum order subtotal requirement is <strong className="text-[#0A3D91] font-black">₹{dialogMinPurchase.toLocaleString('en-IN')}</strong>.
                             </p>
 
-                            <div className="bg-white/90 border border-red-200/80 rounded-xl p-2.5 max-w-xs mx-auto shadow-2xs text-xs font-bold text-gray-800 flex justify-between items-center px-4">
+                            <div className="bg-white/90 border border-blue-200/80 rounded-xl p-2.5 max-w-xs mx-auto shadow-2xs text-xs font-bold text-gray-800 flex justify-between items-center px-4">
                               <span>Current: <b className="text-gray-900">₹{totalPrice.toLocaleString('en-IN')}</b></span>
-                              <span className="text-red-300">|</span>
-                              <span>Shortfall: <b className="text-red-700 text-sm">₹{(dialogMinPurchase - totalPrice).toLocaleString('en-IN')}</b></span>
+                              <span className="text-blue-300">|</span>
+                              <span>Shortfall: <b className="text-[#0A3D91] text-sm">₹{(dialogMinPurchase - totalPrice).toLocaleString('en-IN')}</b></span>
                             </div>
 
-                            <p className="text-xs font-extrabold text-[#900000] uppercase tracking-wide">
+                            <p className="text-xs font-extrabold text-[#0A3D91] uppercase tracking-wide">
                               Please add ₹{(dialogMinPurchase - totalPrice).toLocaleString('en-IN')} more worth of products to proceed!
                             </p>
 
                             <Button
                               onClick={() => navigate("/catalog")}
-                              className="w-full bg-[#900000] hover:bg-[#700000] text-white font-extrabold py-5 rounded-xl uppercase text-xs tracking-wider shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer mt-1"
+                              className="w-full bg-[#0A3D91] hover:bg-[#062868] text-white font-extrabold py-5 rounded-xl uppercase text-xs tracking-wider shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer mt-1"
                             >
                               <ShoppingCart className="w-4 h-4" />
                               <span>Add More Products to Cart</span>
@@ -962,7 +962,7 @@ const Cart: React.FC = () => {
                           <Button
                             onClick={handlePlaceOrder}
                             disabled={isPlacingOrder}
-                            className="w-full bg-[#900000] hover:bg-[#700000] text-white font-extrabold py-6 rounded-xl uppercase text-xs tracking-wider shadow-md transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed mt-2"
+                            className="w-full bg-[#0A3D91] hover:bg-[#062868] text-white font-extrabold py-6 rounded-xl uppercase text-xs tracking-wider shadow-md transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed mt-2"
                           >
                             {isPlacingOrder ? "PLACING ENQUIRY..." : "PLACE ENQUIRY ORDER"}
                           </Button>
@@ -980,12 +980,12 @@ const Cart: React.FC = () => {
                   <div className="lg:col-span-5 bg-white rounded-2xl border border-gray-200/80 shadow-sm p-5 sm:p-6 space-y-4 sticky top-20">
                     <div className="flex items-center justify-between border-b border-gray-100 pb-3">
                       <h3 className="font-black text-gray-900 text-sm uppercase tracking-wide flex items-center gap-2">
-                        <ShoppingBag className="w-4 h-4 text-[#900000]" />
+                        <ShoppingBag className="w-4 h-4 text-[#0A3D91]" />
                         <span>Order Summary ({totalItems})</span>
                       </h3>
                       <button
                         onClick={handleBackToCart}
-                        className="text-xs font-bold text-[#900000] hover:underline"
+                        className="text-xs font-bold text-[#0A3D91] hover:underline"
                       >
                         Edit Cart
                       </button>
@@ -1026,7 +1026,7 @@ const Cart: React.FC = () => {
                       )}
                       <div className="flex justify-between items-center border-t border-gray-100 pt-2 text-sm font-black text-gray-900">
                         <span>Estimated Total</span>
-                        <span className="text-[#900000] text-lg font-black">₹{Math.round(estimatedTotal).toLocaleString('en-IN')}.00</span>
+                        <span className="text-[#0A3D91] text-lg font-black">₹{Math.round(estimatedTotal).toLocaleString('en-IN')}.00</span>
                       </div>
                     </div>
 
@@ -1051,7 +1051,7 @@ const Cart: React.FC = () => {
           <DialogContent className="sm:max-w-lg p-6 bg-white rounded-2xl">
             <DialogHeader className="border-b border-gray-100 pb-3">
               <DialogTitle className="text-lg font-bold text-gray-900 flex items-center gap-2">
-                <FileText className="w-5 h-5 text-[#900000]" />
+                <FileText className="w-5 h-5 text-[#0A3D91]" />
                 <span>Terms &amp; Conditions</span>
               </DialogTitle>
               <DialogDescription className="text-xs text-gray-500">
@@ -1074,7 +1074,7 @@ const Cart: React.FC = () => {
             <div className="flex justify-end gap-3 pt-4 border-t border-gray-100">
               <Button
                 onClick={handleConfirmAndSubmitTerms}
-                className="bg-[#900000] hover:bg-[#700000] text-white font-extrabold px-6 py-2 rounded-xl text-xs uppercase"
+                className="bg-[#0A3D91] hover:bg-[#062868] text-white font-extrabold px-6 py-2 rounded-xl text-xs uppercase"
               >
                 Accept &amp; Download Estimate
               </Button>
@@ -1116,7 +1116,7 @@ const Cart: React.FC = () => {
                   setShowSuccessModal(false);
                   navigate("/my-enquiry");
                 }}
-                className="bg-[#900000] hover:bg-[#700000] text-white font-bold text-xs uppercase px-5 py-2.5 rounded-xl"
+                className="bg-[#0A3D91] hover:bg-[#062868] text-white font-bold text-xs uppercase px-5 py-2.5 rounded-xl"
               >
                 View My Enquiries
               </Button>
@@ -1137,14 +1137,14 @@ const Cart: React.FC = () => {
       {/* Full-screen Loading Overlay for Order Placement */}
       {isPlacingOrder && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-xs z-[100] flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl p-6 sm:p-8 max-w-sm w-full text-center space-y-4 shadow-2xl border border-red-100 font-sans">
-            <div className="w-16 h-16 bg-red-50 text-[#900000] rounded-full flex items-center justify-center mx-auto border border-red-200 shadow-inner">
+          <div className="bg-white rounded-3xl p-6 sm:p-8 max-w-sm w-full text-center space-y-4 shadow-2xl border border-blue-100 font-sans">
+            <div className="w-16 h-16 bg-blue-50 text-[#0A3D91] rounded-full flex items-center justify-center mx-auto border border-blue-200 shadow-inner">
               <Loader2 className="w-9 h-9 animate-spin" />
             </div>
             <div>
               <h3 className="text-lg font-black text-gray-900 uppercase tracking-tight">Processing Order...</h3>
-              <div className="text-xs font-black text-red-600 bg-red-50 border border-red-200/80 p-3 rounded-xl mt-3 flex items-center justify-center gap-1.5 shadow-2xs">
-                <AlertTriangle className="w-4 h-4 text-red-600 shrink-0" />
+              <div className="text-xs font-black text-[#0A3D91] bg-blue-50 border border-blue-200/80 p-3 rounded-xl mt-3 flex items-center justify-center gap-1.5 shadow-2xs">
+                <AlertTriangle className="w-4 h-4 text-[#0A3D91] shrink-0" />
                 <span>Please don't refresh or close the page!</span>
               </div>
             </div>

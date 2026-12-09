@@ -342,12 +342,12 @@ const CartDrawer = () => {
             <div className="flex items-center gap-2">
               <button 
                 onClick={() => setViewMode("cart")} 
-                className="p-1 text-gray-600 hover:text-red-700 hover:bg-red-50 rounded-full transition-colors"
+                className="p-1 text-gray-600 hover:text-[#0A3D91] hover:bg-blue-50 rounded-full transition-colors"
                 title="Back to Cart"
               >
                 <ArrowLeft className="h-5 w-5" />
               </button>
-              <SheetTitle className="text-[#a41a1c] font-black uppercase tracking-wider text-base m-0">
+              <SheetTitle className="text-[#0A3D91] font-black uppercase tracking-wider text-base m-0">
                 CHECKOUT
               </SheetTitle>
               <SheetDescription className="sr-only">Shopping cart items and checkout drawer</SheetDescription>
@@ -356,7 +356,7 @@ const CartDrawer = () => {
             <div className="flex items-center gap-2">
               <button 
                 onClick={() => setViewMode("cart")} 
-                className="p-1 text-gray-600 hover:text-red-700 hover:bg-red-50 rounded-full transition-colors"
+                className="p-1 text-gray-600 hover:text-[#0A3D91] hover:bg-blue-50 rounded-full transition-colors"
                 title="Back to Cart"
               >
                 <ArrowLeft className="h-5 w-5" />
@@ -367,7 +367,7 @@ const CartDrawer = () => {
             </div>
           ) : (
             <div>
-              <SheetTitle className="text-[#a41a1c] font-black uppercase tracking-wider text-base m-0">
+              <SheetTitle className="text-[#0A3D91] font-black uppercase tracking-wider text-base m-0">
                 MY CART ({totalItems})
               </SheetTitle>
               <SheetDescription className="sr-only">
@@ -375,7 +375,7 @@ const CartDrawer = () => {
               </SheetDescription>
             </div>
           )}
-          <SheetClose className="rounded-full p-1.5 text-gray-500 hover:text-red-700 hover:bg-red-50 transition-colors focus:outline-none">
+          <SheetClose className="rounded-full p-1.5 text-gray-500 hover:text-[#0A3D91] hover:bg-blue-50 transition-colors focus:outline-none">
             <X className="h-5 w-5" />
             <span className="sr-only">Close</span>
           </SheetClose>
@@ -400,18 +400,18 @@ const CartDrawer = () => {
                       <img
                         src={stockVal <= 0 ? '/saiyogi-logo-1.png' : product.image}
                         alt={product.name}
-                        className="w-14 h-14 rounded-md object-contain shrink-0 border border-gray-100 p-0.5 cursor-pointer hover:border-[#A80000]/40 transition-colors"
+                        className="w-14 h-14 rounded-md object-contain shrink-0 border border-gray-100 p-0.5 cursor-pointer hover:border-[#0A3D91]/40 transition-colors"
                         onClick={() => setSelectedCartProduct(product)}
                       />
                       <div className="flex-1 min-w-0">
                         <div className="flex justify-between items-start gap-2 mb-1">
                           <h4
-                            className="product-title-font font-extrabold sm:font-bold text-base sm:text-sm text-gray-900 truncate cursor-pointer hover:text-[#A80000] transition-colors"
+                            className="product-title-font font-extrabold sm:font-bold text-base sm:text-sm text-gray-900 truncate cursor-pointer hover:text-[#0A3D91] transition-colors"
                             onClick={() => setSelectedCartProduct(product)}
                           >{product.name}</h4>
                           <button 
                             onClick={() => removeFromCart(productId)} 
-                            className="text-gray-400 hover:text-red-500 transition-colors p-0.5 shrink-0"
+                            className="text-gray-400 hover:text-[#0A3D91] transition-colors p-0.5 shrink-0"
                             title="Remove item"
                           >
                             <Trash2 className="h-4 w-4" />
@@ -419,7 +419,7 @@ const CartDrawer = () => {
                         </div>
                         
                         <div className="flex items-center justify-between gap-1">
-                          <span className="font-bold text-[#a41a1c] text-sm shrink-0">₹{dp.toLocaleString('en-IN')}</span>
+                          <span className="font-bold text-[#0A3D91] text-sm shrink-0">₹{dp.toLocaleString('en-IN')}</span>
                           
                           {/* Quantity Controls */}
                           <div className="flex items-center border border-gray-300 rounded divide-x divide-gray-300 bg-white">
@@ -468,8 +468,8 @@ const CartDrawer = () => {
                   </div>
                 )}
                 <div className="flex justify-between items-center py-2 pt-3 border-t border-gray-100">
-                  <span className="font-bold text-[#a41a1c] text-sm tracking-wide">ESTIMATED TOTAL</span>
-                  <span className="font-black text-[#a41a1c] text-xl">₹{Math.round(estimatedTotal).toLocaleString('en-IN')}</span>
+                  <span className="font-bold text-[#0A3D91] text-sm tracking-wide">ESTIMATED TOTAL</span>
+                  <span className="font-black text-[#0A3D91] text-xl">₹{Math.round(estimatedTotal).toLocaleString('en-IN')}</span>
                 </div>
 
                 {/* Minimum Subtotal Limit Warning Card (Compact) */}
@@ -480,7 +480,7 @@ const CartDrawer = () => {
                   </span>
                   <div className="glamics-cart-warning-text text-[11px] flex justify-between items-center mt-1">
                     <span>TN: <b className="text-gray-900 font-bold">₹{tnMinPurchase.toLocaleString('en-IN')}</b></span>
-                    <span className="text-[#f43f5e]/40">|</span>
+                    <span className="text-blue-400/60">|</span>
                     <span>Other States: <b className="text-gray-900 font-bold">₹{otherMinPurchase.toLocaleString('en-IN')}</b></span>
                   </div>
                 </div>
@@ -493,7 +493,7 @@ const CartDrawer = () => {
                       setIsCartOpen(false);
                       navigate("/cart?step=cart");
                     }}
-                    className="w-full border-2 border-[#900000] text-[#900000] hover:bg-[#900000] hover:text-white font-extrabold tracking-wider py-5 rounded-md uppercase text-xs sm:text-sm shadow-xs transition-all cursor-pointer"
+                    className="w-full border-2 border-[#0A3D91] text-[#0A3D91] hover:bg-[#0A3D91] hover:text-white font-extrabold tracking-wider py-5 rounded-md uppercase text-xs sm:text-sm shadow-xs transition-all cursor-pointer"
                   >
                     VIEW CART
                   </Button>
@@ -501,12 +501,12 @@ const CartDrawer = () => {
                   {canPlaceOrder ? (
                     <Button 
                       onClick={handleStartEnquiry}
-                      className="w-full bg-[#900000] hover:bg-[#700000] text-white font-extrabold tracking-wider py-5 rounded-md uppercase text-xs sm:text-sm shadow-sm transition-all cursor-pointer"
+                      className="w-full bg-[#0A3D91] hover:bg-[#062868] text-white font-extrabold tracking-wider py-5 rounded-md uppercase text-xs sm:text-sm shadow-sm transition-all cursor-pointer"
                     >
                       PROCEED TO CHECKOUT
                     </Button>
                   ) : (
-                    <div className="text-center py-2 px-3 bg-red-50 text-[#900000] border border-red-200/80 rounded-md text-xs font-black tracking-wide">
+                    <div className="text-center py-2 px-3 bg-blue-50 text-[#0A3D91] border border-blue-200/80 rounded-md text-xs font-black tracking-wide">
                       Add ₹{(activeMinPurchase - totalPrice).toLocaleString('en-IN')} more to unlock Checkout
                     </div>
                   )}
@@ -539,7 +539,7 @@ const CartDrawer = () => {
                   </div>
 
                   <div className="space-y-2">
-                    <Label htmlFor="verifyPhone" className="text-red-900 font-semibold text-xs mb-1 block">
+                    <Label htmlFor="verifyPhone" className="text-[#041B4D] font-semibold text-xs mb-1 block">
                       WhatsApp Mobile Number *
                     </Label>
                     <div className="flex gap-2">
@@ -552,7 +552,7 @@ const CartDrawer = () => {
                         value={verifyPhone} 
                         onChange={(e) => setVerifyPhone(e.target.value.replace(/\D/g, "").slice(0, 10))}
                         placeholder="10-digit mobile number" 
-                        className="border-red-200 bg-white focus:border-red-500 h-10 text-xs font-bold" 
+                        className="border-blue-200 bg-white focus:border-[#0A3D91] h-10 text-xs font-bold" 
                         maxLength={10}
                       />
                     </div>
@@ -591,7 +591,7 @@ const CartDrawer = () => {
                   </div>
 
                   <div className="space-y-2">
-                    <Label htmlFor="userOtp" className="text-red-900 font-semibold text-xs mb-1 block">
+                    <Label htmlFor="userOtp" className="text-[#041B4D] font-semibold text-xs mb-1 block">
                       Verification Code *
                     </Label>
                     <Input 
@@ -600,14 +600,14 @@ const CartDrawer = () => {
                       value={userOtp} 
                       onChange={(e) => setUserOtp(e.target.value.replace(/\D/g, "").slice(0, 6))}
                       placeholder="Enter verification code (e.g. 1234)" 
-                      className="border-red-200 bg-white focus:border-red-500 h-11 text-center font-black tracking-widest text-lg" 
+                      className="border-blue-200 bg-white focus:border-[#0A3D91] h-11 text-center font-black tracking-widest text-lg" 
                       maxLength={6}
                     />
                   </div>
 
                   {/* Name Field below OTP */}
                   <div className="space-y-1.5">
-                    <Label htmlFor="checkoutName" className="text-red-900 font-semibold text-xs mb-1 block">
+                    <Label htmlFor="checkoutName" className="text-[#041B4D] font-semibold text-xs mb-1 block">
                       Your Full Name *
                     </Label>
                     <Input
@@ -616,7 +616,7 @@ const CartDrawer = () => {
                       value={formData.name}
                       onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
                       placeholder="Enter your full name"
-                      className="border-red-200 bg-white focus:border-red-500 h-10 text-xs font-semibold"
+                      className="border-blue-200 bg-white focus:border-[#0A3D91] h-10 text-xs font-semibold"
                       required
                     />
                   </div>
@@ -625,7 +625,7 @@ const CartDrawer = () => {
                     <button 
                       type="button" 
                       onClick={() => setOtpStep("number")} 
-                      className="text-red-700 font-bold hover:underline"
+                      className="text-[#0A3D91] font-bold hover:underline"
                     >
                       ← Change Phone Number
                     </button>
@@ -661,46 +661,46 @@ const CartDrawer = () => {
           <div className="flex-1 flex flex-col justify-between overflow-y-auto">
             <div className="p-4 space-y-4 overflow-y-auto flex-1">
               {/* Section 1: Customer Details */}
-              <div className="border border-red-200/80 bg-red-50/30 rounded-xl p-3.5 space-y-3">
-                <div className="flex items-center gap-2 text-[#a41a1c] font-bold text-xs uppercase tracking-wide border-b border-red-200/60 pb-2">
+              <div className="border border-blue-200/80 bg-blue-50/30 rounded-xl p-3.5 space-y-3">
+                <div className="flex items-center gap-2 text-[#0A3D91] font-bold text-xs uppercase tracking-wide border-b border-blue-200/60 pb-2">
                   <User className="h-4 w-4" />
                   <span>1. Customer Details</span>
                 </div>
                 <div className="space-y-3">
                   <div>
-                    <Label htmlFor="name" className="text-red-900 font-semibold text-xs mb-1 block">Full Name *</Label>
-                    <Input id="name" name="name" value={formData.name} onChange={handleInputChange} placeholder="Your Full Name" className="border-red-200 bg-white focus:border-red-500 h-9 text-xs" />
+                    <Label htmlFor="name" className="text-[#041B4D] font-semibold text-xs mb-1 block">Full Name *</Label>
+                    <Input id="name" name="name" value={formData.name} onChange={handleInputChange} placeholder="Your Full Name" className="border-blue-200 bg-white focus:border-[#0A3D91] h-9 text-xs" />
                   </div>
                   <div>
-                    <Label htmlFor="email" className="text-red-900 font-semibold text-xs mb-1 block">Email Address *</Label>
-                    <Input id="email" name="email" type="email" value={formData.email} onChange={handleInputChange} placeholder="your@email.com" className="border-red-200 bg-white focus:border-red-500 h-9 text-xs" />
+                    <Label htmlFor="email" className="text-[#041B4D] font-semibold text-xs mb-1 block">Email Address *</Label>
+                    <Input id="email" name="email" type="email" value={formData.email} onChange={handleInputChange} placeholder="your@email.com" className="border-blue-200 bg-white focus:border-[#0A3D91] h-9 text-xs" />
                   </div>
                   <div>
                     <div className="flex items-center justify-between mb-1">
-                      <Label htmlFor="phoneNumber" className="text-red-900 font-semibold text-xs block">Phone Number *</Label>
+                      <Label htmlFor="phoneNumber" className="text-[#041B4D] font-semibold text-xs block">Phone Number *</Label>
                       {(isPhoneVerified || isUserLoggedIn) && (
                         <span className="text-[10px] bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
                           <CheckCircle2 className="w-3 h-3 text-emerald-600" /> {isUserLoggedIn ? "Logged In" : "Verified"}
                         </span>
                       )}
                     </div>
-                    <Input id="phoneNumber" name="phoneNumber" value={formData.phoneNumber || (isUserLoggedIn ? userPhone : "")} onChange={handleInputChange} placeholder="10-digit mobile number" className="border-red-200 bg-white focus:border-red-500 h-9 text-xs font-bold" maxLength={10} disabled={isPhoneVerified || isUserLoggedIn} />
+                    <Input id="phoneNumber" name="phoneNumber" value={formData.phoneNumber || (isUserLoggedIn ? userPhone : "")} onChange={handleInputChange} placeholder="10-digit mobile number" className="border-blue-200 bg-white focus:border-[#0A3D91] h-9 text-xs font-bold" maxLength={10} disabled={isPhoneVerified || isUserLoggedIn} />
                   </div>
                 </div>
               </div>
 
               {/* Section 2: Delivery & Shipping Address */}
-              <div className="border border-red-200/80 bg-red-50/30 rounded-xl p-3.5 space-y-3">
-                <div className="flex items-center gap-2 text-[#a41a1c] font-bold text-xs uppercase tracking-wide border-b border-red-200/60 pb-2">
+              <div className="border border-blue-200/80 bg-blue-50/30 rounded-xl p-3.5 space-y-3">
+                <div className="flex items-center gap-2 text-[#0A3D91] font-bold text-xs uppercase tracking-wide border-b border-blue-200/60 pb-2">
                   <MapPin className="h-4 w-4" />
                   <span>2. Delivery Address</span>
                 </div>
                 <div className="space-y-3">
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <Label htmlFor="state" className="text-red-900 font-semibold text-xs mb-1 block">State *</Label>
+                      <Label htmlFor="state" className="text-[#041B4D] font-semibold text-xs mb-1 block">State *</Label>
                       <Select value={formData.state} onValueChange={(value) => setFormData(prev => ({ ...prev, state: value, district: "" }))}>
-                        <SelectTrigger className="border-red-200 bg-white h-9 text-xs">
+                        <SelectTrigger className="border-blue-200 bg-white h-9 text-xs">
                           <SelectValue placeholder="Select State" />
                         </SelectTrigger>
                         <SelectContent>
@@ -711,9 +711,9 @@ const CartDrawer = () => {
                       </Select>
                     </div>
                     <div>
-                      <Label htmlFor="district" className="text-red-900 font-semibold text-xs mb-1 block">District *</Label>
+                      <Label htmlFor="district" className="text-[#041B4D] font-semibold text-xs mb-1 block">District *</Label>
                       <Select value={formData.district} onValueChange={(value) => setFormData(prev => ({ ...prev, district: value }))} disabled={!formData.state}>
-                        <SelectTrigger className="border-red-200 bg-white h-9 text-xs">
+                        <SelectTrigger className="border-blue-200 bg-white h-9 text-xs">
                           <SelectValue placeholder="Select District" />
                         </SelectTrigger>
                         <SelectContent>
@@ -726,18 +726,18 @@ const CartDrawer = () => {
                   </div>
 
                   <div>
-                    <Label htmlFor="deliveryAddress" className="text-red-900 font-semibold text-xs mb-1 block">Street / Door No / Area *</Label>
-                    <Textarea id="deliveryAddress" name="deliveryAddress" value={formData.deliveryAddress} onChange={handleInputChange} placeholder="House/Door No, Street Name, Area" className="border-red-200 bg-white focus:border-red-500 text-xs" rows={2} />
+                    <Label htmlFor="deliveryAddress" className="text-[#041B4D] font-semibold text-xs mb-1 block">Street / Door No / Area *</Label>
+                    <Textarea id="deliveryAddress" name="deliveryAddress" value={formData.deliveryAddress} onChange={handleInputChange} placeholder="House/Door No, Street Name, Area" className="border-blue-200 bg-white focus:border-[#0A3D91] text-xs" rows={2} />
                   </div>
 
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <Label htmlFor="pincode" className="text-red-900 font-semibold text-xs mb-1 block">Pincode *</Label>
-                      <Input id="pincode" name="pincode" value={formData.pincode} onChange={handleInputChange} placeholder="6-digit Pincode" className="border-red-200 bg-white focus:border-red-500 h-9 text-xs" maxLength={6} />
+                      <Label htmlFor="pincode" className="text-[#041B4D] font-semibold text-xs mb-1 block">Pincode *</Label>
+                      <Input id="pincode" name="pincode" value={formData.pincode} onChange={handleInputChange} placeholder="6-digit Pincode" className="border-blue-200 bg-white focus:border-[#0A3D91] h-9 text-xs" maxLength={6} />
                     </div>
                     <div>
-                      <Label htmlFor="preferredTransport" className="text-red-900 font-semibold text-xs mb-1 block">Preferred Transport</Label>
-                      <Input id="preferredTransport" name="preferredTransport" value={formData.preferredTransport} onChange={handleInputChange} placeholder="e.g. VRL Logistics, etc." className="border-red-200 bg-white focus:border-red-500 h-9 text-xs" />
+                      <Label htmlFor="preferredTransport" className="text-[#041B4D] font-semibold text-xs mb-1 block">Preferred Transport</Label>
+                      <Input id="preferredTransport" name="preferredTransport" value={formData.preferredTransport} onChange={handleInputChange} placeholder="e.g. VRL Logistics, etc." className="border-blue-200 bg-white focus:border-[#0A3D91] h-9 text-xs" />
                     </div>
                   </div>
                 </div>
@@ -764,20 +764,20 @@ const CartDrawer = () => {
                   <span className="text-gray-900 font-bold">{(Math.round(estimatedTotal) - estimatedTotal) > 0 ? '+' : ''}₹{(Math.round(estimatedTotal) - estimatedTotal).toLocaleString('en-IN')}</span>
                 </div>
               )}
-              <div className="flex justify-between items-center py-2 pt-3 border-t border-gray-100 font-bold text-[#a41a1c] text-sm">
+              <div className="flex justify-between items-center py-2 pt-3 border-t border-gray-100 font-bold text-[#0A3D91] text-sm">
                 <span>ESTIMATED TOTAL ({totalItems} Items)</span>
                 <span className="text-lg font-black">₹{Math.round(estimatedTotal).toLocaleString('en-IN')}</span>
               </div>
 
               {!canPlaceOrder && formData.state && (
-                <div className="bg-red-50 border border-red-200 rounded-xl p-3 text-xs text-red-950 space-y-1">
-                  <p className="font-extrabold text-[#900000] flex items-center gap-1.5 uppercase text-[11px]">
+                <div className="bg-blue-50 border border-blue-200 rounded-xl p-3 text-xs text-[#041B4D] space-y-1">
+                  <p className="font-extrabold text-[#0A3D91] flex items-center gap-1.5 uppercase text-[11px]">
                     ⚠️ Minimum Purchase Limit Required ({formData.state})
                   </p>
                   <p className="text-gray-700">
                     Minimum required: <strong className="text-gray-900 font-bold">₹{dialogMinPurchase.toLocaleString('en-IN')}</strong>. Current: <strong className="text-gray-900 font-bold">₹{totalPrice.toLocaleString('en-IN')}</strong>.
                   </p>
-                  <p className="font-extrabold text-red-700 text-[11px]">
+                  <p className="font-extrabold text-[#0A3D91] text-[11px]">
                     Please add ₹{(dialogMinPurchase - totalPrice).toLocaleString('en-IN')} more to place order.
                   </p>
                 </div>
@@ -795,7 +795,7 @@ const CartDrawer = () => {
                   <Button 
                     onClick={handlePlaceOrder} 
                     disabled={isPlacingOrder} 
-                    className="flex-1 bg-[#900000] hover:bg-[#700000] text-white font-bold tracking-wider py-5 rounded-md uppercase text-xs shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="flex-1 bg-[#0A3D91] hover:bg-[#062868] text-white font-bold tracking-wider py-5 rounded-md uppercase text-xs shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {isPlacingOrder ? "Placing Order..." : "Place Order"}
                   </Button>
@@ -805,7 +805,7 @@ const CartDrawer = () => {
                       setIsCartOpen(false);
                       navigate("/catalog");
                     }} 
-                    className="flex-1 bg-[#900000] hover:bg-[#700000] text-white font-bold tracking-wider py-5 rounded-md uppercase text-[11px] sm:text-xs shadow-sm flex items-center justify-center gap-1 cursor-pointer"
+                    className="flex-1 bg-[#0A3D91] hover:bg-[#062868] text-white font-bold tracking-wider py-5 rounded-md uppercase text-[11px] sm:text-xs shadow-sm flex items-center justify-center gap-1 cursor-pointer"
                   >
                     <span>Add ₹{(dialogMinPurchase - totalPrice).toLocaleString('en-IN')} More</span>
                   </Button>
@@ -832,7 +832,7 @@ const CartDrawer = () => {
           </DialogHeader>
 
           <div className="p-5 sm:p-6 max-h-[65vh] overflow-y-auto space-y-4 text-gray-800 bg-white leading-normal">
-            <h2 className="text-xl sm:text-2xl font-black text-[#900000] uppercase tracking-wide border-b border-gray-100 pb-3">
+            <h2 className="text-xl sm:text-2xl font-black text-[#0A3D91] uppercase tracking-wide border-b border-gray-100 pb-3">
               TERMS & CONDITIONS
             </h2>
 
@@ -842,7 +842,7 @@ const CartDrawer = () => {
               </p>
 
               <div className="bg-amber-50/80 border border-amber-200 rounded-xl p-3.5 space-y-1">
-                <strong className="font-extrabold text-[#900000] flex items-center gap-1.5 text-xs sm:text-sm">
+                <strong className="font-extrabold text-[#0A3D91] flex items-center gap-1.5 text-xs sm:text-sm">
                   🚚 2. Transport Charges:
                 </strong>
                 <p className="text-gray-700 text-xs leading-relaxed">
@@ -870,7 +870,7 @@ const CartDrawer = () => {
                 <Link 
                   to="/terms" 
                   onClick={() => setShowTermsModal(false)}
-                  className="text-xs font-extrabold text-[#900000] hover:underline"
+                  className="text-xs font-extrabold text-[#0A3D91] hover:underline"
                 >
                   Read Full Transport Charges & Terms & Conditions →
                 </Link>
@@ -893,7 +893,7 @@ const CartDrawer = () => {
             </Button>
             <Button
               onClick={handleConfirmAndSubmitTerms}
-              className="w-full sm:w-auto bg-[#900000] hover:bg-[#700000] text-white font-bold tracking-wider py-2.5 px-6 rounded-md uppercase text-xs shadow-md flex items-center justify-center gap-2"
+              className="w-full sm:w-auto bg-[#0A3D91] hover:bg-[#062868] text-white font-bold tracking-wider py-2.5 px-6 rounded-md uppercase text-xs shadow-md flex items-center justify-center gap-2"
             >
               <CheckCircle2 className="h-4 w-4" />
               Confirm & Submit
@@ -916,7 +916,7 @@ const CartDrawer = () => {
             </DialogTitle>
 
             <DialogDescription className="text-sm text-gray-600 leading-relaxed mb-4 font-medium max-w-[260px]">
-              You enquiry request <strong className="text-[#900000] font-bold">#{completedOrderNumber}</strong> was submitted successfully
+              You enquiry request <strong className="text-[#0A3D91] font-bold">#{completedOrderNumber}</strong> was submitted successfully
             </DialogDescription>
 
             <div className="bg-amber-50 border border-amber-200 text-amber-900 rounded-xl p-2.5 text-xs font-bold flex items-center justify-center gap-1.5 mb-4">
@@ -926,7 +926,7 @@ const CartDrawer = () => {
 
             <Button
               onClick={handleCloseSuccessModal}
-              className="w-full sm:w-36 bg-[#900000] hover:bg-[#700000] text-white font-black tracking-wider py-3 rounded-xl uppercase text-xs shadow-md transition-all cursor-pointer"
+              className="w-full sm:w-36 bg-[#0A3D91] hover:bg-[#062868] text-white font-black tracking-wider py-3 rounded-xl uppercase text-xs shadow-md transition-all cursor-pointer"
             >
               OK
             </Button>
@@ -937,14 +937,14 @@ const CartDrawer = () => {
       {/* Full-screen Loading Overlay for Order Placement */}
       {isPlacingOrder && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-xs z-[100] flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl p-6 sm:p-8 max-w-sm w-full text-center space-y-4 shadow-2xl border border-red-100 font-sans">
-            <div className="w-16 h-16 bg-red-50 text-[#900000] rounded-full flex items-center justify-center mx-auto border border-red-200 shadow-inner">
+          <div className="bg-white rounded-3xl p-6 sm:p-8 max-w-sm w-full text-center space-y-4 shadow-2xl border border-blue-100 font-sans">
+            <div className="w-16 h-16 bg-blue-50 text-[#0A3D91] rounded-full flex items-center justify-center mx-auto border border-blue-200 shadow-inner">
               <Loader2 className="w-9 h-9 animate-spin" />
             </div>
             <div>
               <h3 className="text-lg font-black text-gray-900 uppercase tracking-tight">Processing Order...</h3>
-              <div className="text-xs font-black text-red-600 bg-red-50 border border-red-200/80 p-3 rounded-xl mt-3 flex items-center justify-center gap-1.5 shadow-2xs">
-                <AlertTriangle className="w-4 h-4 text-red-600 shrink-0" />
+              <div className="text-xs font-black text-[#0A3D91] bg-blue-50 border border-blue-200/80 p-3 rounded-xl mt-3 flex items-center justify-center gap-1.5 shadow-2xs">
+                <AlertTriangle className="w-4 h-4 text-[#0A3D91] shrink-0" />
                 <span>Please don't refresh or close the page!</span>
               </div>
             </div>

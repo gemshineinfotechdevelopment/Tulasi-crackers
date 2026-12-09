@@ -35,7 +35,7 @@ const AdminNavbar = () => {
     <nav className="lg:hidden sticky top-0 z-50 border-b border-border bg-sidebar">
       <div className="flex items-center justify-between p-4">
         <Link to="/admin" className="flex items-center gap-3">
-          <img src={companyLogo} alt="Sai Yogi" className="h-14 object-contain" />
+          <img src={companyLogo} alt="Thulasi" className="h-14 object-contain" />
           <span className="font-display font-bold text-sidebar-primary hidden sm:inline text-lg leading-none">Admin Panel</span>
           <span className="font-display font-bold text-sidebar-primary sm:hidden text-lg leading-none">Admin</span>
         </Link>
@@ -64,7 +64,7 @@ const AdminNavbar = () => {
         >
           <div className="p-4 border-b border-border flex justify-between items-center bg-sidebar-accent/50">
             <div className="flex items-center gap-2">
-              <img src={companyLogo} alt="Sai Yogi" className="h-14 object-contain" />
+              <img src={companyLogo} alt="Thulasi" className="h-14 object-contain" />
               <span className="font-display font-bold text-sidebar-primary">Admin</span>
             </div>
             <button onClick={() => setMenuOpen(false)} className="p-2 text-sidebar-foreground hover:text-white hover:bg-sidebar-accent rounded-full transition-colors">
@@ -110,7 +110,7 @@ const AdminNavbar = () => {
                 setMenuOpen(false);
               }}
               variant="default"
-              className="w-full flex items-center justify-center gap-2 bg-red-600 hover:bg-red-700 text-white border-none"
+              className="w-full flex items-center justify-center gap-2 bg-[#0A3D91] hover:bg-[#062868] text-white border-none"
             >
               <LogOut className="h-4 w-4" />
               Logout

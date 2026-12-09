@@ -213,7 +213,7 @@ const AdminPageContent = () => {
                 <CardDescription className="space-y-1 mt-1">
                   <div>Upload high-quality images for the main left-side hero carousel.</div>
                   <div className="text-xs bg-gray-100 p-2.5 rounded-md border border-gray-200 text-gray-700 font-mono mt-2">
-                    <strong className="text-[#A80000] font-sans">Ideal Dimensions:</strong> 1920 × 800 px (Landscape, ~16:7 aspect ratio) or 1920 × 1080 px (16:9 aspect ratio).<br />
+                    <strong className="text-[#0A3D91] font-sans">Ideal Dimensions:</strong> 1920 × 800 px (Landscape, ~16:7 aspect ratio) or 1920 × 1080 px (16:9 aspect ratio).<br />
                     <strong>Formats:</strong> JPG, PNG, WebP | <strong>Max File Size:</strong> &lt; 500 KB per image.
                   </div>
                 </CardDescription>
@@ -306,7 +306,7 @@ const AdminPageContent = () => {
                 <CardDescription className="space-y-1 mt-1">
                   <div>Upload images for the secondary carousel on the right side of the home page.</div>
                   <div className="text-xs bg-gray-100 p-2.5 rounded-md border border-gray-200 text-gray-700 font-mono mt-2">
-                    <strong className="text-[#A80000] font-sans">Ideal Dimensions:</strong> 800 × 1200 px or 600 × 800 px (Portrait / 2:3 or 3:4 aspect ratio).<br />
+                    <strong className="text-[#0A3D91] font-sans">Ideal Dimensions:</strong> 800 × 1200 px or 600 × 800 px (Portrait / 2:3 or 3:4 aspect ratio).<br />
                     <strong>Formats:</strong> JPG, PNG, WebP | <strong>Max File Size:</strong> &lt; 500 KB per image.
                   </div>
                 </CardDescription>

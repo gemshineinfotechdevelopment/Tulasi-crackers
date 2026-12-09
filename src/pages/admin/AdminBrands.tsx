@@ -217,7 +217,7 @@ const AdminBrands = () => {
             <div className="flex items-start justify-between w-full md:w-auto">
               <div>
                 <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
-                  <Tag className="h-6 w-6 text-red-600" />
+                  <Tag className="h-6 w-6 text-[#0A3D91]" />
                   Brand Management
                 </h1>
                 <p className="text-sm text-gray-500 mt-1">
@@ -226,7 +226,7 @@ const AdminBrands = () => {
               </div>
               <Link to="/" className="text-sm text-primary hover:underline lg:hidden mt-1">← Store</Link>
             </div>
-            <Button onClick={handleOpenAddDialog} className="bg-red-600 hover:bg-red-700 text-white font-bold gap-2 w-full md:w-auto">
+            <Button onClick={handleOpenAddDialog} className="bg-[#0A3D91] hover:bg-[#062868] text-white font-bold gap-2 w-full md:w-auto">
               <Plus className="h-4 w-4" /> Add New Brand
             </Button>
           </div>
@@ -284,10 +284,10 @@ const AdminBrands = () => {
                           <TableRow 
                             key={brand._id || brand.id} 
                             onClick={() => handleOpenViewProductsDialog(brand)}
-                            className="hover:bg-red-50/40 cursor-pointer transition-colors"
+                            className="hover:bg-blue-50/40 cursor-pointer transition-colors"
                           >
                             <TableCell className="py-2.5">
-                              <Badge variant="outline" className="font-mono font-bold text-red-700 bg-red-50 border-red-200">
+                              <Badge variant="outline" className="font-mono font-bold text-[#0A3D91] bg-blue-50 border-blue-200">
                                 {brand.brandId}
                               </Badge>
                             </TableCell>
@@ -325,7 +325,7 @@ const AdminBrands = () => {
                                   size="sm"
                                   variant="outline"
                                   onClick={() => handleOpenViewProductsDialog(brand)}
-                                  className="h-8 w-8 p-0 text-gray-700 border-gray-200 hover:bg-gray-100 hover:text-red-700"
+                                  className="h-8 w-8 p-0 text-gray-700 border-gray-200 hover:bg-gray-100 hover:text-[#0A3D91]"
                                   title="View Brand Products"
                                 >
                                   <Eye className="h-4 w-4" />
@@ -367,7 +367,7 @@ const AdminBrands = () => {
         <DialogContent className="w-[92vw] sm:max-w-md max-h-[85vh] overflow-y-auto p-4 sm:p-6 rounded-2xl">
           <DialogHeader>
             <DialogTitle className="text-base sm:text-lg font-bold text-gray-900 flex items-center gap-2">
-              <Tag className="h-5 w-5 text-red-600 shrink-0" />
+              <Tag className="h-5 w-5 text-[#0A3D91] shrink-0" />
               {editingBrand ? `Edit Brand (${editingBrand.brandId})` : "Add New Brand"}
             </DialogTitle>
             <DialogDescription className="sr-only">Form to add or edit brand details</DialogDescription>
@@ -380,7 +380,7 @@ const AdminBrands = () => {
               <Input
                 value={editingBrand ? editingBrand.brandId : `${nextAutoId} (Auto Created)`}
                 disabled
-                className="mt-1 font-mono font-bold bg-gray-100 text-red-700 border-red-200"
+                className="mt-1 font-mono font-bold bg-gray-100 text-[#0A3D91] border-blue-200"
               />
             </div>
 
@@ -408,7 +408,7 @@ const AdminBrands = () => {
                   type="file"
                   accept="image/*"
                   onChange={handleFileUpload}
-                  className="cursor-pointer text-xs file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:text-xs file:font-semibold file:bg-red-50 file:text-red-700 hover:file:bg-red-100"
+                  className="cursor-pointer text-xs file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-[#0A3D91] hover:file:bg-blue-100"
                 />
               </div>
 
@@ -452,7 +452,7 @@ const AdminBrands = () => {
               <Button type="button" variant="outline" onClick={() => setIsDialogOpen(false)} disabled={submitting}>
                 Cancel
               </Button>
-              <Button type="submit" className="bg-red-600 hover:bg-red-700 text-white font-bold" disabled={submitting}>
+              <Button type="submit" className="bg-[#0A3D91] hover:bg-[#062868] text-white font-bold" disabled={submitting}>
                 {submitting ? "Saving..." : editingBrand ? "Update Brand" : "Save Brand"}
               </Button>
             </DialogFooter>
@@ -471,7 +471,7 @@ const AdminBrands = () => {
               <div>
                 <div className="flex items-center gap-2">
                   <span>{viewingBrand?.name}</span>
-                  <Badge variant="outline" className="font-mono text-xs font-bold text-red-700 bg-red-50 border-red-200">
+                  <Badge variant="outline" className="font-mono text-xs font-bold text-[#0A3D91] bg-blue-50 border-blue-200">
                     {viewingBrand?.brandId}
                   </Badge>
                 </div>
@@ -529,7 +529,7 @@ const AdminBrands = () => {
                                 </div>
                               </div>
                             </TableCell>
-                            <TableCell className="py-2.5 font-bold text-red-700">₹{p.price}</TableCell>
+                            <TableCell className="py-2.5 font-bold text-[#0A3D91]">₹{p.price}</TableCell>
                             <TableCell className="py-2.5 font-medium text-gray-700">{p.netRate ? `₹${p.netRate}` : '-'}</TableCell>
                             <TableCell className="py-2.5">
                               <Badge variant={p.stock > 0 ? "outline" : "destructive"} className="text-xs font-bold">

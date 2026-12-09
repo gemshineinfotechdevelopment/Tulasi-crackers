@@ -17,7 +17,7 @@ const ProductList = () => {
       // Format Cloudinary URL if available to force attachment download
       let pdfUrl = settings.priceListPdf;
       if (pdfUrl.includes('/upload/') && !pdfUrl.includes('fl_attachment')) {
-        pdfUrl = pdfUrl.replace('/upload/', '/upload/fl_attachment:Saiyogi_Crackers_Pricelist/');
+        pdfUrl = pdfUrl.replace('/upload/', '/upload/fl_attachment:Thulasi_Crackers_Pricelist/');
       }
 
       const response = await fetch(pdfUrl);
@@ -27,22 +27,22 @@ const ProductList = () => {
 
       const link = document.createElement('a');
       link.href = blobUrl;
-      link.download = 'Saiyogi Crackers Pricelist.pdf';
+      link.download = 'Thulasi Crackers Pricelist.pdf';
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
       window.URL.revokeObjectURL(blobUrl);
 
-      toast.success("Saiyogi Crackers Pricelist downloaded successfully!");
+      toast.success("Thulasi Crackers Pricelist downloaded successfully!");
     } catch (error) {
       console.error("Direct blob download failed, fallback to attachment link:", error);
       let fallbackUrl = settings.priceListPdf;
       if (fallbackUrl.includes('/upload/') && !fallbackUrl.includes('fl_attachment')) {
-        fallbackUrl = fallbackUrl.replace('/upload/', '/upload/fl_attachment:Saiyogi_Crackers_Pricelist/');
+        fallbackUrl = fallbackUrl.replace('/upload/', '/upload/fl_attachment:Thulasi_Crackers_Pricelist/');
       }
       const link = document.createElement('a');
       link.href = fallbackUrl;
-      link.download = 'Saiyogi Crackers Pricelist.pdf';
+      link.download = 'Thulasi Crackers Pricelist.pdf';
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);

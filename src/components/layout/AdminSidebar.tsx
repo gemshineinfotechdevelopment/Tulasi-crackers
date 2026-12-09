@@ -115,7 +115,7 @@ const AdminSidebar: React.FC<AdminSidebarProps> = () => {
         <Button 
           onClick={handleLogout} 
           variant="default" 
-          className={cn("flex items-center justify-center bg-red-600 hover:bg-red-700 text-white border-none", isCollapsed ? "w-10 h-10 p-0" : "w-full gap-2")}
+          className={cn("flex items-center justify-center bg-[#0A3D91] hover:bg-[#062868] text-white border-none", isCollapsed ? "w-10 h-10 p-0" : "w-full gap-2")}
           title={isCollapsed ? "Logout" : undefined}
         >
           <LogOut className="h-5 w-5 shrink-0" />
