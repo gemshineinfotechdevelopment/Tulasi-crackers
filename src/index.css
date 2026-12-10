@@ -711,3 +711,25 @@ select.bg-secondary option {
 .animate-continuous-rtl:hover {
   animation-play-state: paused;
 }
+
+/* Continuous Left-to-Right Infinite Scroller */
+@keyframes continuousScrollLTR {
+  0% {
+    transform: translateX(-50%);
+  }
+
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.animate-continuous-ltr {
+  display: flex;
+  gap: 1.25rem;
+  animation: continuousScrollLTR 50s linear infinite;
+  width: max-content;
+}
+
+.animate-continuous-ltr:hover {
+  animation-play-state: paused;
+}

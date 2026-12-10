@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "react-router-dom";
-import { Play, ChevronLeft, ChevronRight, X, ShieldCheck, Sparkles, Tag, Award, Smile, Calendar, ArrowRight, Handshake, ChevronDown } from "lucide-react";
+import { Play, ChevronLeft, ChevronRight, X, ShieldCheck, Sparkles, Tag, Award, Smile, Calendar, ArrowRight, Handshake, ChevronDown, Sun, Moon } from "lucide-react";
 import companyLogo from "@/assets/saiyogi-logo-1.png";
 import UserHeader from "@/components/layout/UserHeader";
 import UserFooter from "@/components/layout/UserFooter";
@@ -305,105 +305,195 @@ const Index = () => {
 
 
 
-      {/* Separate Day Crackers & Night Crackers Sections */}
-      {[
-        {
-          type: 'Day Crackers' as const,
-          heading: '☀️ Day Crackers',
-          subtitle: 'Bright & vibrant fireworks for daytime celebrations',
-          badgeText: '☀️ DAY',
-          badgeClass: 'bg-gradient-to-r from-amber-500 to-orange-600 border-amber-300',
-          scrollRef: dayScrollRef,
-          sectionBg: 'bg-white',
-        },
-        {
-          type: 'Night Crackers' as const,
-          heading: '🌙 Night Crackers',
-          subtitle: 'Dazzling lights, rockets & aerial fireworks for night sky',
-          badgeText: '🌙 NIGHT',
-          badgeClass: 'bg-gradient-to-r from-purple-600 to-indigo-600 border-purple-300',
-          scrollRef: nightScrollRef,
-          sectionBg: 'bg-slate-50/70',
-        },
-      ].map((sectionCfg) => {
-        const filteredList = products.filter((p) => p.crackerType === sectionCfg.type);
-        const displayList =
-          filteredList.length > 0
-            ? filteredList
-            : sectionCfg.type === 'Day Crackers'
-            ? products.length > 0
-              ? products.filter((p) => !p.crackerType || p.crackerType === 'Day Crackers')
-              : staticDayCrackers
-            : staticNightCrackers;
+      {/* Separate Day Crackers (Sunny Split Showcase) & Night Crackers (Starlit Midnight Showcase) */}
+      {(() => {
+        const buildRepeated = (type: 'Day Crackers' | 'Night Crackers') => {
+          const filteredList = products.filter((p) => p.crackerType === type);
+          const displayList =
+            filteredList.length > 0
+              ? filteredList
+              : type === 'Day Crackers'
+              ? products.length > 0
+                ? products.filter((p) => !p.crackerType || p.crackerType === 'Day Crackers')
+                : staticDayCrackers
+              : staticNightCrackers;
 
-        const targetTotal = 16;
-        let repeatTimes = Math.max(2, Math.ceil(targetTotal / (displayList.length || 1)));
-        if (repeatTimes % 2 !== 0) repeatTimes += 1;
-        let repeatedList: Product[] = [];
-        for (let i = 0; i < repeatTimes; i++) {
-          repeatedList = repeatedList.concat(displayList);
-        }
+          const targetTotal = 16;
+          let repeatTimes = Math.max(2, Math.ceil(targetTotal / (displayList.length || 1)));
+          if (repeatTimes % 2 !== 0) repeatTimes += 1;
+          let repeatedList: Product[] = [];
+          for (let i = 0; i < repeatTimes; i++) {
+            repeatedList = repeatedList.concat(displayList);
+          }
+          return repeatedList;
+        };
+
+        const dayList = buildRepeated('Day Crackers');
+        const nightList = buildRepeated('Night Crackers');
 
         return (
-          <section key={sectionCfg.type} className={`py-12 sm:py-14 ${sectionCfg.sectionBg} border-b border-gray-100 relative`}>
-            <div className="container mx-auto px-4 text-center mb-8">
-              <span className="bg-gradient-to-r from-[#041B4D]/10 via-[#0A3D91]/10 to-sky-400/20 text-[#0A3D91] text-[10px] font-black px-3 py-1 uppercase tracking-widest mb-2 inline-block rounded-full border border-sky-200/60">
-                ✨ EXPLORE COLLECTION ✨
-              </span>
-              <h2 className="font-black bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] bg-clip-text text-transparent text-2xl sm:text-3xl md:text-4xl uppercase tracking-widest font-display">
-                {sectionCfg.heading}
-              </h2>
-              <p className="text-gray-600 text-xs font-bold uppercase tracking-wider mt-1.5">
-                {sectionCfg.subtitle}
-              </p>
-            </div>
-
-            {/* Full-Width Edge-to-Edge Continuous Right-to-Left Infinite Scroller */}
-            <div className="relative w-full">
-              <button
-                onClick={() => scrollRow(sectionCfg.scrollRef, 'left')}
-                className="hidden sm:flex absolute left-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/95 border border-gray-200 hover:bg-[#0A3D91] hover:text-white text-[#0A3D91] items-center justify-center transition-all shadow-lg cursor-pointer"
-                aria-label={`Scroll ${sectionCfg.type} Left`}
-              >
-                <ChevronLeft className="w-5 h-5" />
-              </button>
-
+          <>
+            {/* 1. DAY CRACKERS — Bright Sunlit Warm Showcase */}
+            <section className="py-12 sm:py-16 bg-gradient-to-br from-[#FFFDF5] via-[#FFF8E1] to-[#FEF3C7]/70 border-b border-amber-200/60 relative overflow-hidden">
               <div
-                ref={sectionCfg.scrollRef}
-                className="w-full overflow-x-auto no-scrollbar scroll-smooth py-4 select-none"
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-amber-300/25 blur-3xl"
+              />
+
+              <div className="container mx-auto px-4 max-w-6xl relative z-10 mb-8">
+                <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                  <div className="text-center md:text-left">
+                    <span className="inline-flex items-center gap-1.5 bg-amber-100 text-amber-900 border border-amber-300/80 text-[10px] font-black px-3.5 py-1.5 uppercase tracking-widest mb-2.5 rounded-full shadow-2xs">
+                      <Sun className="w-3.5 h-3.5 text-orange-500" />
+                      <span>Daytime Celebrations</span>
+                    </span>
+                    <h2 className="font-display font-black bg-gradient-to-r from-amber-700 via-orange-600 to-amber-500 bg-clip-text text-transparent text-2xl sm:text-3xl md:text-4xl uppercase tracking-wider">
+                      ☀️ Day Crackers
+                    </h2>
+                    <p className="text-amber-900/75 text-xs font-bold uppercase tracking-wider mt-1">
+                      Bright &amp; vibrant fireworks for daytime celebrations
+                    </p>
+                  </div>
+
+                  <div className="flex items-center justify-center md:justify-end gap-2.5">
+                    <button
+                      onClick={() => scrollRow(dayScrollRef, 'left')}
+                      className="w-9 h-9 rounded-full bg-white border border-amber-200 hover:bg-orange-500 hover:text-white hover:border-orange-500 text-amber-800 flex items-center justify-center transition-all shadow-sm cursor-pointer"
+                      aria-label="Scroll Day Crackers Left"
+                    >
+                      <ChevronLeft className="w-4 h-4" />
+                    </button>
+                    <button
+                      onClick={() => scrollRow(dayScrollRef, 'right')}
+                      className="w-9 h-9 rounded-full bg-white border border-amber-200 hover:bg-orange-500 hover:text-white hover:border-orange-500 text-amber-800 flex items-center justify-center transition-all shadow-sm cursor-pointer"
+                      aria-label="Scroll Day Crackers Right"
+                    >
+                      <ChevronRight className="w-4 h-4" />
+                    </button>
+                    <Link
+                      to="/catalog?category=Day%20Crackers"
+                      className="inline-flex items-center gap-1.5 bg-gradient-to-r from-amber-500 to-orange-600 hover:brightness-110 text-white text-xs font-black uppercase tracking-wider px-4 py-2 rounded-full shadow-sm transition-all"
+                    >
+                      <span>View All</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
+                </div>
+              </div>
+
+              {/* Sunlit Horizontal Scroller */}
+              <div
+                ref={dayScrollRef}
+                className="w-full overflow-x-auto no-scrollbar scroll-smooth py-4 select-none relative z-10"
               >
                 <div className="flex flex-nowrap gap-4 sm:gap-6 w-max animate-continuous-rtl hover:[animation-play-state:paused] transition-all duration-500">
-                  {repeatedList.map((item, idx) => {
+                  {dayList.map((item, idx) => {
                     const prodId = item._id || item.id;
                     return (
-                      <div key={`${sectionCfg.type}-${prodId}-${idx}`} className="w-[155px] sm:w-[175px] md:w-[190px] shrink-0 relative group/card">
+                      <div key={`day-${prodId}-${idx}`} className="w-[155px] sm:w-[175px] md:w-[190px] shrink-0 relative group/card">
                         <div className="absolute -top-2.5 right-2 z-20 pointer-events-none">
-                          <span className={`text-white text-[9px] font-black px-2 py-0.5 rounded-full shadow-md uppercase tracking-wider flex items-center gap-0.5 border ${sectionCfg.badgeClass}`}>
-                            {sectionCfg.badgeText}
+                          <span className="text-white text-[9px] font-black px-2.5 py-0.5 rounded-full shadow-md uppercase tracking-wider flex items-center gap-0.5 border bg-gradient-to-r from-amber-500 to-orange-600 border-amber-300">
+                            ☀️ DAY
                           </span>
                         </div>
                         <ProductCard
                           product={item as Product}
-                          onCardClick={() => navigate(`/catalog?category=${encodeURIComponent(sectionCfg.type)}`)}
-                          className="bg-[#FDFBF7] border-amber-200/90 hover:border-[#0A3D91]/70 hover:shadow-xl hover:shadow-blue-900/10 transition-all duration-300"
+                          onCardClick={() => navigate(`/catalog?category=${encodeURIComponent('Day Crackers')}`)}
+                          className="bg-white border-amber-200 hover:border-orange-400 hover:shadow-xl hover:shadow-amber-500/15 transition-all duration-300"
                         />
                       </div>
                     );
                   })}
                 </div>
               </div>
+            </section>
 
-              <button
-                onClick={() => scrollRow(sectionCfg.scrollRef, 'right')}
-                className="hidden sm:flex absolute right-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/95 border border-gray-200 hover:bg-[#0A3D91] hover:text-white text-[#0A3D91] items-center justify-center transition-all shadow-lg cursor-pointer"
-                aria-label={`Scroll ${sectionCfg.type} Right`}
-              >
-                <ChevronRight className="w-5 h-5" />
-              </button>
-            </div>
-          </section>
+            {/* 2. NIGHT CRACKERS — Starlit Midnight-Blue Sky Showcase */}
+            <section className="py-14 sm:py-16 bg-gradient-to-br from-[#041B4D] via-[#0A2568] to-[#1E1B4B] border-b border-indigo-900/60 relative overflow-hidden text-white">
+              {/* Twinkling night-sky nebula & stars */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-24 left-1/4 w-80 h-80 rounded-full bg-sky-400/15 blur-3xl"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-24 right-1/4 w-80 h-80 rounded-full bg-purple-500/20 blur-3xl"
+              />
+              <span aria-hidden="true" className="pointer-events-none absolute top-10 left-[12%] w-1.5 h-1.5 rounded-full bg-[#F4C542] animate-twinkle" />
+              <span aria-hidden="true" className="pointer-events-none absolute top-16 right-[18%] w-2 h-2 rounded-full bg-sky-300 animate-twinkle" />
+              <span aria-hidden="true" className="pointer-events-none absolute bottom-12 left-[22%] w-1.5 h-1.5 rounded-full bg-white/80 animate-twinkle" />
+              <span aria-hidden="true" className="pointer-events-none absolute bottom-14 right-[10%] w-2 h-2 rounded-full bg-[#F4C542] animate-twinkle" />
+
+              <div className="container mx-auto px-4 text-center mb-8 relative z-10">
+                <span className="inline-flex items-center gap-1.5 bg-white/10 border border-sky-300/30 text-[#F4C542] text-[10px] font-black px-3.5 py-1.5 uppercase tracking-widest mb-3 rounded-full backdrop-blur-sm">
+                  <Moon className="w-3.5 h-3.5" />
+                  <span>Night Sky Spectacle</span>
+                </span>
+                <h2 className="font-display font-black text-white text-2xl sm:text-3xl md:text-4xl uppercase tracking-widest">
+                  🌙 Night <span className="text-[#F4C542]">Crackers</span>
+                </h2>
+                <p className="text-blue-100/85 text-xs font-bold uppercase tracking-wider mt-1.5">
+                  Dazzling lights, rockets &amp; aerial fireworks for night sky
+                </p>
+              </div>
+
+              {/* Starlit Opposite-Direction Scroller */}
+              <div className="relative w-full z-10">
+                <button
+                  onClick={() => scrollRow(nightScrollRef, 'left')}
+                  className="hidden sm:flex absolute left-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/15 border border-white/25 hover:bg-[#F4C542] hover:text-[#041B4D] hover:border-[#F4C542] text-white items-center justify-center transition-all shadow-lg backdrop-blur-md cursor-pointer"
+                  aria-label="Scroll Night Crackers Left"
+                >
+                  <ChevronLeft className="w-5 h-5" />
+                </button>
+
+                <div
+                  ref={nightScrollRef}
+                  className="w-full overflow-x-auto no-scrollbar scroll-smooth py-4 select-none"
+                >
+                  <div className="flex flex-nowrap gap-4 sm:gap-6 w-max animate-continuous-ltr hover:[animation-play-state:paused] transition-all duration-500">
+                    {nightList.map((item, idx) => {
+                      const prodId = item._id || item.id;
+                      return (
+                        <div key={`night-${prodId}-${idx}`} className="w-[155px] sm:w-[175px] md:w-[190px] shrink-0 relative group/card">
+                          <div className="absolute -top-2.5 right-2 z-20 pointer-events-none">
+                            <span className="text-white text-[9px] font-black px-2.5 py-0.5 rounded-full shadow-md uppercase tracking-wider flex items-center gap-0.5 border bg-gradient-to-r from-purple-600 to-indigo-600 border-purple-300">
+                              🌙 NIGHT
+                            </span>
+                          </div>
+                          <ProductCard
+                            product={item as Product}
+                            onCardClick={() => navigate(`/catalog?category=${encodeURIComponent('Night Crackers')}`)}
+                            className="bg-white border-indigo-300/60 hover:border-[#F4C542] hover:shadow-2xl hover:shadow-sky-400/20 transition-all duration-300"
+                          />
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <button
+                  onClick={() => scrollRow(nightScrollRef, 'right')}
+                  className="hidden sm:flex absolute right-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/15 border border-white/25 hover:bg-[#F4C542] hover:text-[#041B4D] hover:border-[#F4C542] text-white items-center justify-center transition-all shadow-lg backdrop-blur-md cursor-pointer"
+                  aria-label="Scroll Night Crackers Right"
+                >
+                  <ChevronRight className="w-5 h-5" />
+                </button>
+              </div>
+
+              <div className="text-center mt-6 relative z-10">
+                <Link
+                  to="/catalog?category=Night%20Crackers"
+                  className="inline-flex items-center gap-2 bg-[#F4C542] hover:bg-amber-300 text-[#041B4D] font-black text-xs uppercase tracking-wider px-6 py-2.5 rounded-full shadow-lg transition-transform hover:scale-105"
+                >
+                  <span>Explore All Night Crackers</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+            </section>
+          </>
         );
-      })}
+      })()}
 
       {/* Videos Section: Shown only when admin adds at least 1 valid YouTube URL */}
       {(() => {

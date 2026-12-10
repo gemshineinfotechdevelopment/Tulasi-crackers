@@ -82,6 +82,7 @@ export const getInventory = async (req, res, next) => {
 };
 
 import InventoryTransaction from '../models/InventoryTransaction.js';
+import { withOptionalTransaction } from '../utils/dbTransaction.js';
 
 export const transferStock = async (req, res, next) => {
   try {
@@ -94,10 +95,7 @@ export const transferStock = async (req, res, next) => {
     const qtyCases = parseInt(quantity);
     if (qtyCases <= 0) return next(new AppError('Quantity must be greater than zero', 400));
 
-    const session = await Product.startSession();
-    session.startTransaction();
-
-    try {
+    const transaction = await withOptionalTransaction(async (session) => {
       const product = await Product.findById(productId).session(session);
       if (!product) throw new Error('Product not found');
 
@@ -120,7 +118,7 @@ export const transferStock = async (req, res, next) => {
 
       await product.save({ session });
 
-      const transaction = new InventoryTransaction({
+      const txn = new InventoryTransaction({
         product: productId,
         type: 'IN', // Shop Perspective
         source: INVENTORY_SOURCES.TRANSFER_TO_SHOP,
@@ -135,16 +133,11 @@ export const transferStock = async (req, res, next) => {
         notes: remarks || 'Godown to Shop Transfer'
       });
 
-      await transaction.save({ session });
-      await session.commitTransaction();
+      await txn.save({ session });
+      return txn;
+    });
 
-      res.json({ message: 'Stock transferred successfully', transfer: transaction });
-    } catch (err) {
-      await session.abortTransaction();
-      throw err;
-    } finally {
-      session.endSession();
-    }
+    res.json({ message: 'Stock transferred successfully', transfer: transaction });
   } catch (error) {
     next(error);
   }
@@ -187,10 +180,7 @@ export const adjustCustomStock = async (req, res, next) => {
       return next(new AppError('Invalid input data', 400));
     }
 
-    const session = await Product.startSession();
-    session.startTransaction();
-
-    try {
+    const transaction = await withOptionalTransaction(async (session) => {
       const product = await Product.findById(productId).session(session);
       if (!product) throw new Error('Product not found');
 
@@ -219,7 +209,7 @@ export const adjustCustomStock = async (req, res, next) => {
 
       await product.save({ session });
 
-      const transaction = new InventoryTransaction({
+      const txn = new InventoryTransaction({
         product: productId,
         type: adjustmentType === 'INCREASE' ? 'IN' : 'OUT',
         source: INVENTORY_SOURCES.STOCK_ADJUSTMENT,
@@ -234,16 +224,11 @@ export const adjustCustomStock = async (req, res, next) => {
         notes: reason || 'Manual stock adjustment'
       });
 
-      await transaction.save({ session });
-      await session.commitTransaction();
+      await txn.save({ session });
+      return txn;
+    });
 
-      res.json({ message: 'Stock adjusted successfully', transaction });
-    } catch (err) {
-      await session.abortTransaction();
-      throw err;
-    } finally {
-      session.endSession();
-    }
+    res.json({ message: 'Stock adjusted successfully', transaction });
   } catch (error) {
     next(error);
   }

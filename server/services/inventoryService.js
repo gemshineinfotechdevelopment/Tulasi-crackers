@@ -4,6 +4,7 @@ import InventoryTransaction from '../models/InventoryTransaction.js';
 import Inventory from '../models/Inventory.js';
 import StockTransferHistory from '../models/StockTransferHistory.js';
 import { INVENTORY_SOURCES } from '../constants/inventorySources.js';
+import { withOptionalTransaction } from '../utils/dbTransaction.js';
 
 class InventoryService {
   /**
@@ -43,10 +44,8 @@ class InventoryService {
     if (!productId || !mongoose.Types.ObjectId.isValid(productId)) {
       return null;
     }
-    const session = externalSession || await Product.startSession();
-    if (!externalSession) session.startTransaction();
-    
-    try {
+
+    return withOptionalTransaction(async (session) => {
       // Ensure product storeStockPieces is synced and sufficient before atomic reduction
       const currentProd = await Product.findById(productId).session(session);
       if (currentProd) {
@@ -104,15 +103,8 @@ class InventoryService {
       });
 
       await transaction.save({ session });
-
-      if (!externalSession) await session.commitTransaction();
       return transaction;
-    } catch (error) {
-      if (!externalSession) await session.abortTransaction();
-      throw error;
-    } finally {
-      if (!externalSession) session.endSession();
-    }
+    }, externalSession);
   }
 
   /**
@@ -122,10 +114,8 @@ class InventoryService {
     if (!productId || !mongoose.Types.ObjectId.isValid(productId)) {
       return null;
     }
-    const session = externalSession || await Product.startSession();
-    if (!externalSession) session.startTransaction();
-    
-    try {
+
+    return withOptionalTransaction(async (session) => {
       const product = await Product.findOneAndUpdate(
         { _id: productId },
         { $inc: { storeStockPieces: quantity, stock: quantity } },
@@ -160,25 +150,15 @@ class InventoryService {
       });
 
       await transaction.save({ session });
-
-      if (!externalSession) await session.commitTransaction();
       return transaction;
-    } catch (error) {
-      if (!externalSession) await session.abortTransaction();
-      throw error;
-    } finally {
-      if (!externalSession) session.endSession();
-    }
+    }, externalSession);
   }
 
   /**
    * Manually adjust stock (Adjusts Shop Stock)
    */
   async adjustStock(productId, newStockQuantity, userId, notes = 'Manual stock adjustment') {
-    const session = await Product.startSession();
-    session.startTransaction();
-    
-    try {
+    return withOptionalTransaction(async (session) => {
       const inventory = await this._ensureInventory(productId, session);
 
       const previousStock = inventory.shopStock;
@@ -209,15 +189,8 @@ class InventoryService {
       });
 
       await transaction.save({ session });
-
-      await session.commitTransaction();
       return transaction;
-    } catch (error) {
-      await session.abortTransaction();
-      throw error;
-    } finally {
-      session.endSession();
-    }
+    });
   }
 
   /**
@@ -225,11 +198,8 @@ class InventoryService {
    */
   async transferStock(productId, quantity, userId, remarks = '') {
     if (quantity <= 0) throw new Error('Transfer quantity must be greater than zero');
-    
-    const session = await Product.startSession();
-    session.startTransaction();
-    
-    try {
+
+    return withOptionalTransaction(async (session) => {
       const inventory = await this._ensureInventory(productId, session);
 
       if (inventory.godownStock < quantity) {
@@ -254,15 +224,8 @@ class InventoryService {
       });
 
       await transfer.save({ session });
-
-      await session.commitTransaction();
       return transfer;
-    } catch (error) {
-      await session.abortTransaction();
-      throw error;
-    } finally {
-      session.endSession();
-    }
+    });
   }
 
   /**
