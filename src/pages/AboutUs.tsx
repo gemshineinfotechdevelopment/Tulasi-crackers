@@ -1,226 +1,518 @@
+import React, { useState } from "react";
+import { Link } from "react-router-dom";
 import UserHeader from "@/components/layout/UserHeader";
 import UserFooter from "@/components/layout/UserFooter";
-import { Link } from "react-router-dom";
-import { Award, ShieldCheck, Sparkles, Truck, Medal, Tag, Leaf, Check } from "lucide-react";
-import aboutImg from "@/assets/about.png";
+import { useSiteSettings } from "@/context/SiteSettingsContext";
+import skyCrackersImg from "@/assets/sky-crackers.jpeg";
+import {
+  Award,
+  ShieldCheck,
+  Sparkles,
+  Truck,
+  Medal,
+  Tag,
+  Leaf,
+  Check,
+  Package,
+  Users,
+  Building2,
+  PartyPopper,
+  FileCheck2,
+  ArrowRight,
+  Phone,
+  Flame,
+} from "lucide-react";
 
-const AboutUs = () => {
+const pillars = [
+  {
+    step: "01",
+    title: "Factory-Direct Pricing",
+    desc: "Sourced directly from Sivakasi production units with zero middleman markups, giving you genuine wholesale rates.",
+    icon: Tag,
+  },
+  {
+    step: "02",
+    title: "Trusted Sivakasi Brands",
+    desc: "Carefully curated crackers from heritage manufacturers known for consistent performance and vibrant displays.",
+    icon: Medal,
+  },
+  {
+    step: "03",
+    title: "Weather-Safe Packing",
+    desc: "Every estimate order is packed in sturdy, moisture-resistant cartons designed for safe interstate transport.",
+    icon: Package,
+  },
+  {
+    step: "04",
+    title: "Reliable Dispatch Desk",
+    desc: "Dedicated team coordinating with licensed transport partners so your parcel reaches your town safely on time.",
+    icon: Truck,
+  },
+];
+
+const audienceCards = [
+  {
+    title: "Family Diwali Packs",
+    subtitle: "Kids-safe sparklers, flower pots, chakkars & curated family gift boxes.",
+    icon: Users,
+    tag: "Homes & Families",
+  },
+  {
+    title: "Weddings & Receptions",
+    subtitle: "Grand aerial sky shots, colour fountains & celebratory cold-sparkle displays.",
+    icon: PartyPopper,
+    tag: "Grand Events",
+  },
+  {
+    title: "Corporate Festive Gifting",
+    subtitle: "Custom-budgeted assorted cracker boxes packed neatly for employees & clients.",
+    icon: Building2,
+    tag: "Bulk & B2B",
+  },
+  {
+    title: "Community Celebrations",
+    subtitle: "High-impact night garlands & multi-shot sequences for temple & society fests.",
+    icon: Flame,
+    tag: "Festivals",
+  },
+];
+
+const qualityChecklist = [
+  "100% Authentic Sivakasi Pyrotechnic Craftsmanship",
+  "Low-Smoke & Eco-Conscious Green Cracker Options",
+  "Batch-Checked Quality Before Every Dispatch",
+  "Moisture-Proof & Tamper-Evident Carton Packing",
+  "Transparent Digital Price Estimator & Offline Billing",
+];
+
+const AboutUs: React.FC = () => {
+  const { settings } = useSiteSettings();
+  const brandName = settings.siteName || "Thulasi Crackers";
+  const phoneNum = settings.contact?.phone || "+91 95859 75756";
+  const cleanPhone = phoneNum.replace(/[^0-9]/g, "");
+
+  const [activeTab, setActiveTab] = useState<"pillars" | "serve" | "compliance">("pillars");
+
   return (
-    <div className="min-h-screen flex flex-col bg-white font-sans text-gray-900 antialiased">
+    <div className="min-h-screen flex flex-col bg-slate-50 font-sans text-gray-800 antialiased">
       <UserHeader />
 
-      <main className="flex-1">
-        {/* Premium Hero Banner Section */}
-        <section className="relative w-full py-24 md:py-32 px-4 overflow-hidden bg-black flex items-center justify-center">
-          {/* Background image with mix-blend opacity */}
-          <div 
-            className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-40 mix-blend-luminosity scale-105"
-            style={{ backgroundImage: `url(${aboutImg})` }}
-          />
-          {/* Elegant Dark Vignette Overlay */}
-          <div className="absolute inset-0 bg-gradient-to-b from-black/85 via-black/50 to-black/90" />
-          
-          <div className="relative max-w-4xl mx-auto text-center z-10 space-y-6">
-            <span className="inline-flex items-center px-4 py-1.5 rounded-full border border-[#F4C542] bg-black/40 text-[#F4C542] text-[10px] font-black tracking-widest uppercase mb-2 shadow-sm">
-              ✨ SHINING BRIGHT FOR DECADES ✨
-            </span>
-            <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-white drop-shadow-md uppercase">
-              Light Up Celebrations <br className="hidden sm:inline" /> Since 1985
-            </h1>
-            <p className="text-gray-200 text-xs sm:text-sm md:text-base max-w-2xl mx-auto leading-relaxed opacity-95">
-              Rooted in the historical heart of Sivakasi, Thulasi Crackers brings you the finest quality fireworks that blend generations of traditional craftsmanship with modern safety standards.
-            </p>
-          </div>
-        </section>
+      {/* Gradient Blue Hero Banner */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#041B4D] via-[#0A3D91] to-[#38BDF8] text-white py-14 sm:py-20 px-4 border-b border-[#F4C542]/25">
+        <img
+          src={skyCrackersImg}
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-20 mix-blend-luminosity"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 left-1/4 w-96 h-96 rounded-full bg-sky-300/20 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-24 right-1/4 w-80 h-80 rounded-full bg-[#F4C542]/15 blur-3xl"
+        />
 
-        {/* Our Mission & Stats Section */}
-        <section className="py-16 md:py-24 px-4 max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            {/* Left Info Column */}
-            <div className="lg:col-span-7 flex flex-col space-y-6 text-left">
+        <div className="container mx-auto max-w-6xl relative z-10 text-center space-y-5">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-[#F4C542]/40 text-[#F4C542] text-[11px] font-black tracking-widest uppercase shadow-sm">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>Sivakasi Heritage • Direct Factory Wholesale</span>
+          </div>
+
+          <h1 className="font-display text-3xl sm:text-5xl font-black uppercase tracking-wide leading-tight">
+            Lighting Up Celebrations With{" "}
+            <span className="text-[#F4C542]">{brandName}</span>
+          </h1>
+
+          <p className="text-blue-100/90 text-xs sm:text-base max-w-2xl mx-auto leading-relaxed font-medium">
+            Rooted in Sivakasi—India&apos;s fireworks capital—we connect families and bulk buyers
+            directly to genuine, safety-tested crackers at honest factory prices.
+          </p>
+
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+            <Link
+              to="/catalog"
+              className="inline-flex items-center gap-2 bg-[#F4C542] hover:bg-amber-300 text-[#041B4D] font-black text-xs sm:text-sm uppercase tracking-wider px-6 py-3 rounded-xl shadow-lg transition-transform hover:scale-105"
+            >
+              <span>Explore All Products</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link
+              to="/quick-enquiry"
+              className="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 text-white border border-white/30 font-black text-xs sm:text-sm uppercase tracking-wider px-6 py-3 rounded-xl shadow-lg backdrop-blur-sm transition-transform hover:scale-105"
+            >
+              <span>Quick Estimate</span>
+            </Link>
+          </div>
+
+          {/* Highlight Metrics Bar */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl mx-auto pt-4">
+            {[
+              { value: "1985", label: "Sivakasi Legacy" },
+              { value: "500+", label: "Cracker Varieties" },
+              { value: "100%", label: "Quality Checked" },
+              { value: "Pan-India", label: "Transport Network" },
+            ].map((stat, idx) => (
+              <div
+                key={idx}
+                className="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl py-3 px-4 text-center"
+              >
+                <div className="font-display text-xl sm:text-2xl font-black text-[#F4C542]">
+                  {stat.value}
+                </div>
+                <div className="text-[11px] font-bold uppercase tracking-wider text-blue-100 mt-0.5">
+                  {stat.label}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <main className="container mx-auto px-4 py-10 sm:py-14 max-w-6xl flex-1 space-y-12">
+        {/* Visual Gallery Showcase */}
+        <section className="grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch">
+          <div className="md:col-span-7 relative rounded-3xl overflow-hidden border border-gray-200 shadow-md min-h-[240px] sm:min-h-[300px] group">
+            <img
+              src="/celebration_hero.png"
+              alt="Sivakasi Festive Fireworks Celebration"
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#041B4D]/90 via-[#0A3D91]/25 to-transparent" />
+            <div className="absolute bottom-5 left-5 right-5 text-white">
+              <span className="inline-block bg-[#F4C542] text-[#041B4D] text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full mb-2">
+                Sivakasi Tradition
+              </span>
+              <h2 className="font-display text-lg sm:text-2xl font-black uppercase tracking-wide">
+                Authentic Sparklers, Fountains &amp; Aerial Displays
+              </h2>
+            </div>
+          </div>
+
+          <div className="md:col-span-5 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 gap-5">
+            <div className="relative rounded-3xl overflow-hidden border border-gray-200 bg-white shadow-sm min-h-[140px] flex items-center gap-4 p-4 group">
+              <img
+                src="/family_star_kit.png"
+                alt="Family Star Cracker Combo Pack"
+                className="w-24 h-24 sm:w-28 sm:h-28 object-contain shrink-0 group-hover:scale-105 transition-transform duration-300"
+              />
               <div>
-                <span className="text-[#0A3D91] font-black text-xs tracking-widest uppercase mb-2 block">
-                  OUR MISSION
+                <span className="text-[10px] font-black uppercase tracking-wider text-[#0A3D91] bg-gradient-to-r from-blue-50 to-sky-50 border border-blue-100 px-2.5 py-0.5 rounded-full inline-block mb-1.5">
+                  Family Combos
                 </span>
-                <h2 className="font-display text-2xl sm:text-4xl font-black text-gray-900 leading-tight">
-                  Spreading Joy, Safely & Sustainably
-                </h2>
-                <div className="w-16 h-1 bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#38BDF8] my-4 rounded-full"></div>
-                <p className="text-gray-600 text-xs sm:text-sm leading-relaxed mb-6 font-semibold">
-                  At Thulasi Crackers, our mission is to be the pulse of every celebration. We strive to provide premium fireworks that create unforgettable memories for families while ensuring absolute peace of mind through rigorous safety protocols and environmental responsibility.
-                </p>
-              </div>
-
-              {/* Certified Quality Badge */}
-              <div className="bg-white/50 backdrop-blur-md border border-white/60 p-5 rounded-2xl flex items-center gap-4 max-w-md shadow-lg">
-                <div className="w-12 h-12 rounded-xl bg-blue-50 text-[#0A3D91] flex items-center justify-center shrink-0 border border-blue-100/50 shadow-sm">
-                  <Award className="w-6 h-6" />
-                </div>
-                <div>
-                  <h4 className="font-black text-gray-900 text-sm uppercase tracking-wide">Certified Quality</h4>
-                  <p className="text-xs text-gray-500 font-semibold">Meeting all national fireworks safety guidelines in India.</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Right Stat Cards */}
-            <div className="lg:col-span-5 grid grid-cols-2 gap-3 sm:gap-6 w-full">
-              <div className="bg-gradient-to-br from-[#041B4D] via-[#0A3D91] to-[#38BDF8] text-white p-4 sm:p-8 rounded-2xl flex flex-col justify-end shadow-xl min-h-[110px] sm:min-h-[220px] transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl border border-sky-400/30 relative overflow-hidden group">
-                <div className="absolute top-0 right-0 w-16 sm:w-24 h-16 sm:h-24 bg-white/5 rounded-full blur-xl transition-all group-hover:scale-125"></div>
-                <div className="font-display text-3xl sm:text-5xl font-black text-[#F4C542] tracking-tight mb-1 sm:mb-2">
-                  35+
-                </div>
-                <p className="text-[10px] sm:text-sm font-black uppercase tracking-wider sm:tracking-widest text-blue-100 leading-tight">
-                  Years of Excellence
-                </p>
-              </div>
-
-              <div className="bg-white/80 border border-gray-200/50 text-gray-950 p-4 sm:p-8 rounded-2xl flex flex-col justify-end shadow-xl min-h-[110px] sm:min-h-[220px] transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl relative overflow-hidden group">
-                <div className="absolute top-0 right-0 w-16 sm:w-24 h-16 sm:h-24 bg-[#F4C542]/10 rounded-full blur-xl transition-all group-hover:scale-125"></div>
-                <div className="font-display text-3xl sm:text-5xl font-black text-[#0A3D91] tracking-tight mb-1 sm:mb-2">
-                  500+
-                </div>
-                <p className="text-[10px] sm:text-sm font-black uppercase tracking-wider sm:tracking-widest text-gray-500 leading-tight">
-                  Product Varieties
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Our Heritage & Safety First Section */}
-        <section className="bg-white/40 border-y border-gray-200/50 py-16 px-4 md:px-8">
-          <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
-            {/* Our Heritage Card */}
-            <div className="bg-white/80 border border-gray-200/60 p-8 md:p-10 rounded-3xl shadow-lg flex flex-col justify-between hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-left">
-              <div>
-                <div className="bg-blue-50 text-[#0A3D91] w-12 h-12 rounded-2xl flex items-center justify-center mb-6 border border-blue-100/50 shadow-sm">
-                  <Sparkles className="w-6 h-6 fill-current" />
-                </div>
-                <h3 className="font-display text-2xl md:text-3xl font-black text-gray-900 mb-4 uppercase tracking-wide">
-                  Our Heritage
+                <h3 className="font-extrabold text-sm text-gray-900">
+                  Curated Celebration Kits
                 </h3>
-                <p className="text-gray-600 text-xs sm:text-sm leading-relaxed font-semibold">
-                  Established in Sivakasi, the fireworks capital of India, Thulasi Crackers started as a small, family unit with a single vision: to perfect the art of the firework. Over decades, we have preserved traditional techniques while integrating state-of-the-art manufacturing processes. Each sparkle is a testament to our legacy of quality and devotion to the craft.
+                <p className="text-[11px] text-gray-500 font-medium mt-0.5 leading-relaxed">
+                  Balanced assortments for kids &amp; family Diwali nights.
                 </p>
               </div>
             </div>
 
-            {/* Safety First Card */}
-            <div className="bg-gradient-to-br from-[#041B4D] via-[#0A3D91] to-[#38BDF8] text-white p-8 md:p-10 rounded-3xl shadow-xl flex flex-col justify-between hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 text-left border border-sky-400/30">
+            <div className="relative rounded-3xl overflow-hidden border border-sky-400/30 bg-gradient-to-br from-[#041B4D] via-[#0A3D91] to-[#38BDF8] text-white shadow-md min-h-[140px] flex items-center gap-4 p-4 group">
+              <img
+                src="/grand_sky_delight.png"
+                alt="Grand Sky Delight Fireworks Box"
+                className="w-24 h-24 sm:w-28 sm:h-28 object-contain shrink-0 drop-shadow-lg group-hover:scale-105 transition-transform duration-300"
+              />
               <div>
-                <div className="bg-white/10 text-white w-12 h-12 rounded-2xl flex items-center justify-center mb-6 border border-white/20 shadow-sm">
-                  <ShieldCheck className="w-6 h-6" />
-                </div>
-                <h3 className="font-display text-2xl md:text-3xl font-black text-[#F4C542] mb-3 uppercase tracking-wide">
-                  Safety First
+                <span className="text-[10px] font-black uppercase tracking-wider bg-[#F4C542] text-[#041B4D] px-2.5 py-0.5 rounded-full inline-block mb-1.5">
+                  Wholesale Packs
+                </span>
+                <h3 className="font-extrabold text-sm text-white">
+                  Premium Sky Collections
                 </h3>
-                <p className="text-blue-100/90 text-xs sm:text-sm mb-6 leading-relaxed font-semibold">
-                  Your safety is our non-negotiable priority. We employ multi-stage testing for every single batch produced in our Sivakasi facility.
-                </p>
-
-                <ul className="space-y-3">
-                  {[
-                    "ISO Certified Manufacturing Standards",
-                    "Low-Emission Green Formulations",
-                    "Child-Safe Distance Guidelines Included",
-                    "Secure Tamper-Proof & Moisture-Proof Packing"
-                  ].map((item, idx) => (
-                    <li key={idx} className="flex items-center gap-3 text-xs font-black uppercase tracking-wider text-white/95">
-                      <span className="w-5 h-5 rounded-full border border-white/30 flex items-center justify-center text-[#F4C542] shrink-0 bg-white/5">
-                        <Check className="w-3 h-3" />
-                      </span>
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Why Choose Thulasi Section */}
-        <section className="bg-gradient-to-br from-[#041B4D] via-[#0A3D91] to-[#38BDF8] py-20 px-4 text-white w-full border-t border-[#F4C542]/20">
-          <div className="max-w-7xl mx-auto">
-            <h2 className="font-display text-2xl sm:text-4xl font-black text-white text-center mb-12 uppercase tracking-widest">
-              Why Choose Thulasi?
-            </h2>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {/* Feature 1 */}
-              <div className="bg-white/[0.06] backdrop-blur-md border border-white/10 p-6 md:p-8 rounded-2xl text-center flex flex-col items-center hover:bg-white/[0.12] hover:scale-105 transition-all duration-300">
-                <div className="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center mb-4 border border-white/10">
-                  <Truck className="w-6 h-6 text-[#F4C542]" />
-                </div>
-                <h4 className="font-black text-sm uppercase tracking-wider text-white mb-2">Express Delivery</h4>
-                <p className="text-[11px] text-blue-100/80 leading-relaxed font-semibold">
-                  On-time shipping across India to ensure your festival is bright and loud.
-                </p>
-              </div>
-
-              {/* Feature 2 */}
-              <div className="bg-white/[0.06] backdrop-blur-md border border-white/10 p-6 md:p-8 rounded-2xl text-center flex flex-col items-center hover:bg-white/[0.12] hover:scale-105 transition-all duration-300">
-                <div className="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center mb-4 border border-white/10">
-                  <Medal className="w-6 h-6 text-[#F4C542]" />
-                </div>
-                <h4 className="font-black text-sm uppercase tracking-wider text-white mb-2">Premium Quality</h4>
-                <p className="text-[11px] text-blue-100/80 leading-relaxed font-semibold">
-                  Hand-picked Sivakasi ingredients for the longest-lasting vibrant colors.
-                </p>
-              </div>
-
-              {/* Feature 3 */}
-              <div className="bg-white/[0.06] backdrop-blur-md border border-white/10 p-6 md:p-8 rounded-2xl text-center flex flex-col items-center hover:bg-white/[0.12] hover:scale-105 transition-all duration-300">
-                <div className="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center mb-4 border border-white/10">
-                  <Tag className="w-6 h-6 text-[#F4C542]" />
-                </div>
-                <h4 className="font-black text-sm uppercase tracking-wider text-white mb-2">Best Pricing</h4>
-                <p className="text-[11px] text-blue-100/80 leading-relaxed font-semibold">
-                  Direct factory-to-door wholesale pricing with zero middleman markup.
-                </p>
-              </div>
-
-              {/* Feature 4 */}
-              <div className="bg-white/[0.06] backdrop-blur-md border border-white/10 p-6 md:p-8 rounded-2xl text-center flex flex-col items-center hover:bg-white/[0.12] hover:scale-105 transition-all duration-300">
-                <div className="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center mb-4 border border-white/10">
-                  <Leaf className="w-6 h-6 text-[#F4C542]" />
-                </div>
-                <h4 className="font-black text-sm uppercase tracking-wider text-white mb-2">Eco-Friendly</h4>
-                <p className="text-[11px] text-blue-100/80 leading-relaxed font-semibold">
-                  Sustainable low-smoke green formulations for a cleaner celebration.
+                <p className="text-[11px] text-blue-100 font-medium mt-0.5 leading-relaxed">
+                  High-value boxes packed safely for pan-India transport.
                 </p>
               </div>
             </div>
           </div>
         </section>
 
-        {/* CTA Banner Section */}
-        <section className="py-16 px-4 md:px-8 bg-transparent max-w-7xl mx-auto">
-          <div className="bg-gradient-to-br from-[#F4C542] to-[#D4A31C] rounded-3xl p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-6 shadow-2xl border border-[#F4C542]/30 relative overflow-hidden group">
-            <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full blur-2xl"></div>
-            <div className="text-left">
-              <h3 className="font-display text-2xl sm:text-3xl font-black text-[#0A3D91] mb-2 uppercase tracking-wide">
-                Ready for a Grand Celebration?
-              </h3>
-              <p className="text-amber-950 font-black text-xs md:text-sm uppercase tracking-wider">
-                Browse our exclusive collections and build your custom estimate today.
+        {/* Our Story & Safety Promise */}
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          {/* Left: Who We Are */}
+          <div className="lg:col-span-7 bg-white border border-gray-200 rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col justify-between space-y-6">
+            <div className="space-y-4">
+              <span className="text-[10px] font-black uppercase tracking-widest text-[#0A3D91] bg-gradient-to-r from-blue-50 to-sky-50 border border-blue-100 px-3 py-1 rounded-full inline-block">
+                Our Story &amp; Mission
+              </span>
+
+              <h2 className="font-display text-2xl sm:text-3xl font-black bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] bg-clip-text text-transparent uppercase tracking-wide leading-tight">
+                Craftsmanship, Safety &amp; Honest Pricing Since Day One
+              </h2>
+
+              <div className="w-16 h-1 bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#38BDF8] rounded-full" />
+
+              <p className="text-xs sm:text-sm text-gray-600 leading-relaxed font-medium">
+                {brandName} began as a dedicated family-run enterprise in Sivakasi with one clear
+                goal: delivering authentic, brightly burning fireworks without inflated retail
+                margins. Every item in our catalog is hand-picked for consistent ignition, rich
+                colours, and dependable family safety.
+              </p>
+
+              <p className="text-xs sm:text-sm text-gray-600 leading-relaxed font-medium">
+                Whether you are shopping for a joyful home Diwali, planning wedding sky displays, or
+                ordering corporate festive hampers, our digital estimator helps you plan your list
+                in minutes and get seamless support from our Sivakasi dispatch team.
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-4 w-full md:w-auto shrink-0 z-10">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+              <div className="bg-slate-50 border border-gray-200/80 rounded-2xl p-4 flex items-start gap-3">
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] text-white flex items-center justify-center shrink-0 shadow-sm">
+                  <Award className="w-5 h-5" />
+                </div>
+                <div>
+                  <h4 className="font-extrabold text-xs uppercase tracking-wider text-gray-900">
+                    Certified Standards
+                  </h4>
+                  <p className="text-[11px] text-gray-500 font-medium mt-0.5 leading-relaxed">
+                    Compliant with Indian safety &amp; green cracker guidelines.
+                  </p>
+                </div>
+              </div>
+
+              <div className="bg-slate-50 border border-gray-200/80 rounded-2xl p-4 flex items-start gap-3">
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] text-[#F4C542] flex items-center justify-center shrink-0 shadow-sm">
+                  <Leaf className="w-5 h-5" />
+                </div>
+                <div>
+                  <h4 className="font-extrabold text-xs uppercase tracking-wider text-gray-900">
+                    Green Formulations
+                  </h4>
+                  <p className="text-[11px] text-gray-500 font-medium mt-0.5 leading-relaxed">
+                    Low-emission varieties for cleaner neighbourhood celebrations.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Right: Gradient Blue Quality & Safety Promise Card */}
+          <div className="lg:col-span-5 bg-gradient-to-br from-[#041B4D] via-[#0A3D91] to-[#38BDF8] text-white rounded-3xl p-6 sm:p-8 shadow-xl border border-sky-400/30 flex flex-col justify-between relative overflow-hidden">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-16 -right-16 w-48 h-48 rounded-full bg-white/10 blur-2xl"
+            />
+            <div className="relative z-10 space-y-5">
+              <div className="w-12 h-12 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center shadow-sm">
+                <ShieldCheck className="w-6 h-6 text-[#F4C542]" />
+              </div>
+
+              <div>
+                <p className="text-[10px] font-black uppercase tracking-widest text-[#F4C542] mb-1">
+                  Our Non-Negotiable Standard
+                </p>
+                <h3 className="font-display text-2xl sm:text-3xl font-black uppercase tracking-wide">
+                  The {brandName} Promise
+                </h3>
+                <p className="text-xs sm:text-sm text-blue-100/90 mt-2 leading-relaxed font-medium">
+                  Every carton leaves our Sivakasi facility only after strict inspection for box
+                  integrity, safety labeling, and dry storage protection.
+                </p>
+              </div>
+
+              <ul className="space-y-3 pt-1">
+                {qualityChecklist.map((point, idx) => (
+                  <li
+                    key={idx}
+                    className="flex items-start gap-3 text-xs sm:text-[13px] font-bold text-white/95 leading-snug"
+                  >
+                    <span className="w-5 h-5 rounded-full bg-[#F4C542] text-[#041B4D] flex items-center justify-center shrink-0 mt-0.5 shadow-xs">
+                      <Check className="w-3 h-3 stroke-[3]" />
+                    </span>
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="relative z-10 pt-6 mt-6 border-t border-white/20 flex items-center justify-between text-xs">
+              <span className="text-blue-100 font-semibold">Need safety tips before lighting?</span>
               <Link
-                to="/catalog"
-                className="w-full sm:w-auto text-center bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] hover:brightness-110 text-white px-7 py-3.5 rounded-xl font-black text-xs uppercase tracking-widest shadow-md hover:scale-[1.02] transition-all"
+                to="/safety-tips"
+                className="font-black text-[#F4C542] hover:underline inline-flex items-center gap-1"
               >
-                Explore Products
-              </Link>
-              <Link
-                to="/contact"
-                className="w-full sm:w-auto text-center bg-white hover:bg-gray-50 text-gray-900 px-7 py-3.5 rounded-xl font-black text-xs uppercase tracking-widest shadow-md hover:scale-[1.02] transition-all border border-gray-200"
-              >
-                Wholesale Inquiry
+                <span>Safety Guide</span>
+                <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
+          </div>
+        </section>
+
+        {/* Interactive Explorer Tabs */}
+        <section className="space-y-6">
+          <div className="flex flex-wrap items-center justify-center gap-2.5 bg-white border border-gray-200 p-2 rounded-2xl max-w-2xl mx-auto shadow-2xs">
+            {[
+              { key: "pillars", label: "Why Choose Us" },
+              { key: "serve", label: "Who We Serve" },
+              { key: "compliance", label: "License & Compliance" },
+            ].map((tab) => (
+              <button
+                key={tab.key}
+                type="button"
+                onClick={() => setActiveTab(tab.key as typeof activeTab)}
+                className={`flex-1 min-w-[140px] px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${
+                  activeTab === tab.key
+                    ? "bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] text-white shadow-md"
+                    : "text-gray-600 hover:text-[#0A3D91] hover:bg-blue-50"
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+
+          {activeTab === "pillars" && (
+            <div className="bg-white border border-gray-200 rounded-3xl p-6 sm:p-10 shadow-2xs">
+              <div className="text-center max-w-2xl mx-auto mb-8">
+                <span className="text-[10px] font-black uppercase tracking-widest text-[#0A3D91] bg-gradient-to-r from-blue-50 to-sky-50 border border-blue-100 px-3 py-1 rounded-full">
+                  4 Core Advantages
+                </span>
+                <h2 className="font-display text-2xl sm:text-3xl font-black bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] bg-clip-text text-transparent mt-2 uppercase tracking-wide">
+                  Why Customers Trust {brandName}
+                </h2>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                {pillars.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <div
+                      key={item.step}
+                      className="bg-slate-50/80 border border-gray-200/80 rounded-2xl p-5 hover:border-blue-300 hover:bg-blue-50/30 transition-all flex flex-col"
+                    >
+                      <div className="flex items-center justify-between mb-4">
+                        <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] text-[#F4C542] flex items-center justify-center shadow-sm">
+                          <Icon className="w-5 h-5" />
+                        </div>
+                        <span className="font-display text-2xl font-black text-sky-300">
+                          {item.step}
+                        </span>
+                      </div>
+                      <h3 className="font-extrabold text-sm text-gray-900 uppercase tracking-wide mb-1.5">
+                        {item.title}
+                      </h3>
+                      <p className="text-xs text-gray-600 font-medium leading-relaxed">
+                        {item.desc}
+                      </p>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {activeTab === "serve" && (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              {audienceCards.map((card) => {
+                const Icon = card.icon;
+                return (
+                  <div
+                    key={card.title}
+                    className="bg-white border border-gray-200 rounded-2xl p-6 text-center shadow-2xs hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col items-center"
+                  >
+                    <span className="text-[10px] font-black uppercase tracking-wider text-[#0A3D91] bg-gradient-to-r from-blue-50 to-sky-50 px-2.5 py-0.5 rounded-full mb-3 border border-blue-100">
+                      {card.tag}
+                    </span>
+                    <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#041B4D] via-[#0A3D91] to-[#38BDF8] text-[#F4C542] flex items-center justify-center shadow-md mb-4">
+                      <Icon className="w-7 h-7" />
+                    </div>
+                    <h3 className="font-extrabold text-sm text-gray-900 uppercase tracking-wide mb-1.5">
+                      {card.title}
+                    </h3>
+                    <p className="text-xs text-gray-500 font-medium leading-relaxed">
+                      {card.subtitle}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+
+          {activeTab === "compliance" && (
+            <div className="bg-white border border-gray-200 rounded-3xl p-6 sm:p-8 shadow-2xs grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+              <div className="md:col-span-8 space-y-3">
+                <div className="inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-[#0A3D91] bg-gradient-to-r from-blue-50 to-sky-50 border border-blue-100 px-3 py-1 rounded-full">
+                  <FileCheck2 className="w-3.5 h-3.5" />
+                  <span>Legal &amp; Transport Compliance</span>
+                </div>
+                <h3 className="font-display text-xl sm:text-2xl font-black text-gray-900">
+                  100% Transparent Offline Ordering &amp; Licensed Dispatch
+                </h3>
+                <p className="text-xs sm:text-sm text-gray-600 leading-relaxed font-medium">
+                  In accordance with the 2018 Supreme Court directive prohibiting direct online sale
+                  of firecrackers, this portal functions strictly as a digital catalog and price
+                  estimator. Submitted enquiries are reviewed by our Sivakasi office, confirmed
+                  through official offline channels, and dispatched exclusively via licensed parcel
+                  transport partners.
+                </p>
+              </div>
+              <div className="md:col-span-4 bg-slate-50 border border-gray-200 rounded-2xl p-5 space-y-2.5 text-xs">
+                <div>
+                  <span className="text-[10px] font-black uppercase tracking-wider text-gray-400 block">
+                    Explosive License No.
+                  </span>
+                  <span className="font-extrabold text-[#0A3D91]">E/SC/TN/24/937 (E79455)</span>
+                </div>
+                <div>
+                  <span className="text-[10px] font-black uppercase tracking-wider text-gray-400 block">
+                    GST Registration
+                  </span>
+                  <span className="font-extrabold text-gray-900">
+                    {settings.billing?.gstNumber || "33ACBPI9592C2ZP"}
+                  </span>
+                </div>
+                <div className="pt-1">
+                  <Link
+                    to="/terms"
+                    className="inline-flex items-center gap-1 text-xs font-black text-[#0A3D91] hover:underline"
+                  >
+                    <span>Read Transport Terms</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
+              </div>
+            </div>
+          )}
+        </section>
+
+        {/* Bottom Gradient Blue CTA Banner */}
+        <section className="bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#38BDF8] text-white rounded-3xl p-6 sm:p-10 shadow-xl border border-[#F4C542]/25 flex flex-col lg:flex-row items-center justify-between gap-6 relative overflow-hidden">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-12 -bottom-12 w-56 h-56 rounded-full bg-[#F4C542]/15 blur-2xl"
+          />
+          <div className="relative z-10 text-center lg:text-left space-y-1.5">
+            <span className="text-[10px] font-black uppercase tracking-widest text-[#F4C542]">
+              Ready To Celebrate?
+            </span>
+            <h3 className="font-display text-2xl sm:text-3xl font-black uppercase tracking-wide">
+              Build Your Custom Cracker Estimate Today
+            </h3>
+            <p className="text-xs sm:text-sm text-blue-100/90 font-medium max-w-xl">
+              Explore 500+ Sivakasi items, pick value family combo packs, or contact our wholesale
+              desk directly for bulk orders.
+            </p>
+          </div>
+
+          <div className="relative z-10 flex flex-wrap items-center justify-center gap-3 shrink-0 w-full lg:w-auto">
+            <Link
+              to="/combo-packs"
+              className="px-5 py-3 rounded-xl bg-[#F4C542] hover:bg-amber-300 text-[#041B4D] text-xs font-black uppercase tracking-wider transition-colors shadow-md"
+            >
+              View Combo Packs
+            </Link>
+            <Link
+              to="/contact"
+              className="px-5 py-3 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white text-xs font-black uppercase tracking-wider transition-colors inline-flex items-center gap-1.5"
+            >
+              <Phone className="w-3.5 h-3.5" />
+              <span>Contact Us</span>
+            </Link>
           </div>
         </section>
       </main>
