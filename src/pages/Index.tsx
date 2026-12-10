@@ -35,15 +35,6 @@ const staticNightCrackers: Product[] = [
   { id: 18, name: "Dazzling Star Flowerpot", price: 480, image: "/flower_pots.png", crackerType: "Night Crackers" },
 ];
 
-const staticFamilyPacks: Product[] = [
-  { id: 7, name: "Mega Family Pack", oldPrice: 4500, price: 3200, image: "/sky_rocket_box.png" },
-  { id: 8, name: "Grand Celebration Combo", oldPrice: 6000, price: 4500, image: "/flower_pots.png" },
-  { id: 9, name: "Sky Show Magic", oldPrice: 7500, price: 5500, image: "/sky_rocket_box.png" },
-  { id: 10, name: "Classic Family Pack", oldPrice: 3000, price: 2100, image: "/flower_pots.png" },
-  { id: 11, name: "Royal Festival Pack", oldPrice: 10000, price: 7200, image: "/sky_rocket_box.png" },
-  { id: 12, name: "Kids Joy Cracker", oldPrice: 2000, price: 1500, image: "/flower_pots.png" },
-];
-
 const premiumCategories = [
   { name: "Sparklers", image: "/flower_pots.png", categoryId: "cat-1" },
   { name: "Flower Pots", image: "/sky_rocket_box.png", categoryId: "cat-2" },
@@ -726,37 +717,68 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Combo Packs */}
-      <section className="py-16 bg-white border-b border-gray-100">
-        <div className="text-center mb-10 container mx-auto px-4">
-          <span className="bg-gradient-to-r from-[#041B4D]/10 via-[#0A3D91]/10 to-sky-400/20 text-[#0A3D91] text-[10px] font-black px-3.5 py-1.5 uppercase tracking-widest mb-3 inline-block rounded-full border border-sky-200/60">
-            🎁 GREAT VALUE COMBOS 🎁
-          </span>
-          <h2 className="font-black bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] bg-clip-text text-transparent text-3xl md:text-4xl uppercase tracking-widest mb-2 font-display">Combo Packs</h2>
-          <p className="text-gray-700 text-xs font-bold uppercase">Our Special combo packages for you and your whole family</p>
-        </div>
+      {/* Combo Packs: Shown only when combo products exist, seamless infinite rotation */}
+      {(() => {
+        const comboPacksList = products.filter((p) => {
+          const name = (p.name || "").toLowerCase();
+          const cat = p.category as any;
+          const catId = typeof cat === "object" && cat !== null ? cat._id || cat.id : cat;
+          const catName =
+            typeof cat === "object" && cat !== null
+              ? String(cat.name || "").toLowerCase()
+              : String(
+                  categories.find((c) => (c._id || c.id) === catId)?.name || cat || ""
+                ).toLowerCase();
+          return (
+            name.includes("combo") ||
+            name.includes("pack") ||
+            catName.includes("combo") ||
+            catName.includes("pack")
+          );
+        });
 
-        {/* Infinite scrolling combo packs marquee from right to left */}
-        <div className="relative w-full overflow-hidden py-4">
-          <div className="flex flex-nowrap gap-4 sm:gap-6 animate-marquee hover:[animation-play-state:paused] w-max select-none">
-            {(() => {
-              const comboPacksList = products.filter(p => p.name.toLowerCase().includes('combo') || p.name.toLowerCase().includes('pack')).length > 0
-                ? products.filter(p => p.name.toLowerCase().includes('combo') || p.name.toLowerCase().includes('pack'))
-                : staticFamilyPacks;
-              const displayList = [...comboPacksList, ...comboPacksList, ...comboPacksList];
+        if (comboPacksList.length === 0) return null;
 
-              return displayList.map((item: Product, idx: number) => (
-                <div
-                  key={`combo-marquee-${item._id || item.id || idx}-${idx}`}
-                  className="w-[250px] sm:w-[280px] md:w-[320px] shrink-0"
-                >
-                  <ProductCard product={item} />
-                </div>
-              ));
-            })()}
-          </div>
-        </div>
-      </section>
+        let baseBatch: Product[] = [];
+        const minCardsPerHalf = 8;
+        while (baseBatch.length < minCardsPerHalf) {
+          baseBatch = baseBatch.concat(comboPacksList);
+        }
+        const displayList = [...baseBatch, ...baseBatch];
+
+        return (
+          <section className="py-16 bg-white border-b border-gray-100">
+            <div className="text-center mb-10 container mx-auto px-4">
+              <span className="bg-gradient-to-r from-[#041B4D]/10 via-[#0A3D91]/10 to-sky-400/20 text-[#0A3D91] text-[10px] font-black px-3.5 py-1.5 uppercase tracking-widest mb-3 inline-block rounded-full border border-sky-200/60">
+                🎁 GREAT VALUE COMBOS 🎁
+              </span>
+              <h2 className="font-black bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] bg-clip-text text-transparent text-3xl md:text-4xl uppercase tracking-widest mb-2 font-display">
+                Combo Packs
+              </h2>
+              <p className="text-gray-700 text-xs font-bold uppercase">
+                Our Special combo packages for you and your whole family
+              </p>
+            </div>
+
+            {/* Seamless infinite rotation without breaks */}
+            <div className="relative w-full overflow-hidden py-4">
+              <div
+                className="flex flex-nowrap animate-marquee hover:[animation-play-state:paused] w-max select-none"
+                style={{ animationDuration: `${Math.max(22, baseBatch.length * 3.5)}s` }}
+              >
+                {displayList.map((item: Product, idx: number) => (
+                  <div
+                    key={`combo-marquee-${item._id || item.id || idx}-${idx}`}
+                    className="w-[250px] sm:w-[280px] md:w-[320px] shrink-0 mr-4 sm:mr-6"
+                  >
+                    <ProductCard product={item} />
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        );
+      })()}
 
       {/* Dynamic Diwali Celebration Countdown - Modern Split Showcase (Directly below Combo Packs) */}
       <section className="py-14 sm:py-20 bg-white border-b border-gray-100">
@@ -861,125 +883,144 @@ const Index = () => {
         </div>
       </section>
 
-      {/* The Sivakasi Promise — 4 Corners Scroll Animation */}
+      {/* Why Choose Thulasi Crackers — Exact 3-Column Layout + 4 Corners Scroll Animation */}
       <section
         ref={promiseRef}
-        className="py-12 sm:py-16 bg-gradient-to-b from-amber-50/60 via-[#FFFDF7] to-blue-50/40 relative overflow-hidden"
+        className="py-16 sm:py-24 bg-gradient-to-b from-[#FFFDF5] via-[#FFF9EC] to-[#FFFDF5] relative overflow-hidden border-b border-amber-100/70"
       >
-        <div className="container mx-auto px-4 max-w-3xl">
+        <div className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10">
           {/* Header */}
-          <div className="text-center max-w-xl mx-auto mb-8 sm:mb-10">
-            <span className="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-white border border-amber-200/80 shadow-xs text-[#041B4D] text-[10px] sm:text-[11px] font-black uppercase tracking-widest">
-              <Sparkles className="w-3.5 h-3.5 text-[#0A3D91]" />
-              <span>The Sivakasi Promise</span>
-            </span>
-            <h2 className="font-display text-2xl sm:text-4xl font-black bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] bg-clip-text text-transparent mt-3 leading-tight">
+          <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-black bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] bg-clip-text text-transparent leading-tight">
               Why Choose Thulasi Crackers?
             </h2>
-            <p className="text-xs sm:text-sm text-gray-600 font-medium mt-2.5 leading-relaxed max-w-md mx-auto">
+            <p className="text-sm sm:text-base text-gray-600 font-medium mt-3 leading-relaxed max-w-xl mx-auto">
               When you celebrate Diwali with your loved ones, you deserve genuine quality,
               tested safety, and honest factory pricing.
             </p>
           </div>
 
-          {/* Top 2 Corners */}
-          <div className="grid grid-cols-2 gap-4 sm:gap-10 items-start relative z-10">
-            {/* Top-Left Corner: Quality */}
-            <div
-              className={`flex flex-col items-center text-center transition-all duration-700 ease-out transform ${
-                promiseVisible
-                  ? "translate-x-0 translate-y-0 opacity-100"
-                  : "-translate-x-16 -translate-y-12 opacity-0"
-              }`}
-            >
-              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-amber-100/90 text-amber-600 border border-amber-200 flex items-center justify-center shadow-sm mb-2">
-                <Award className="w-6 h-6" />
-              </div>
-              <h3 className="font-extrabold text-sm sm:text-base text-[#0A3D91] mb-1">
-                Quality
-              </h3>
-              <p className="text-[11px] sm:text-xs text-gray-600 font-medium leading-relaxed max-w-[190px]">
-                Quality &amp; innovation are the key behind our success
-              </p>
-            </div>
-
-            {/* Top-Right Corner: Genuine Price */}
-            <div
-              className={`flex flex-col items-center text-center transition-all duration-700 ease-out delay-100 transform ${
-                promiseVisible
-                  ? "translate-x-0 translate-y-0 opacity-100"
-                  : "translate-x-16 -translate-y-12 opacity-0"
-              }`}
-            >
-              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-blue-100/90 text-[#0A3D91] border border-blue-200 flex items-center justify-center shadow-sm mb-2">
-                <Tag className="w-5 h-5" />
-              </div>
-              <h3 className="font-extrabold text-sm sm:text-base text-[#0A3D91] mb-1">
-                Genuine Price
-              </h3>
-              <p className="text-[11px] sm:text-xs text-gray-600 font-medium leading-relaxed max-w-[190px]">
-                Quality products at economic price is the main motto for us
-              </p>
-            </div>
-          </div>
-
-          {/* Center Crackers Visual */}
-          <div
-            className={`flex justify-center my-2 sm:my-1 relative z-0 transition-all duration-700 ease-out delay-150 transform ${
-              promiseVisible ? "scale-100 opacity-100" : "scale-75 opacity-0"
-            }`}
-          >
-            <div className="relative flex items-center justify-center">
+          {/* 3-Column Desktop Layout: Left Features | Center Crackers Visual | Right Features */}
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-6 lg:gap-8 items-center">
+            {/* Left Column: Quality (Top-Left) & Safe to Use (Bottom-Left) */}
+            <div className="md:col-span-4 flex flex-col gap-12 md:gap-16 order-2 md:order-1">
+              {/* Quality */}
               <div
-                aria-hidden="true"
-                className="absolute w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-amber-200/35 blur-2xl"
-              />
-              <img
-                src={promiseCrackersImg}
-                alt="Thulasi Crackers Collection"
-                className="relative w-40 h-40 sm:w-52 sm:h-52 object-contain drop-shadow-xl"
-              />
-            </div>
-          </div>
+                className={`flex flex-col items-center text-center transition-all duration-700 ease-out transform ${
+                  promiseVisible
+                    ? "translate-x-0 translate-y-0 opacity-100"
+                    : "-translate-x-16 -translate-y-12 opacity-0"
+                }`}
+              >
+                <div className="w-16 h-16 flex items-center justify-center mb-3">
+                  <svg viewBox="0 0 48 48" className="w-14 h-14 drop-shadow-sm" fill="none">
+                    <path d="M18 29L15 44L24 39L33 44L30 29" fill="#EF4444" />
+                    <circle cx="24" cy="20" r="13" fill="#FBBF24" />
+                    <circle cx="24" cy="20" r="10" fill="#F59E0B" />
+                    <path d="M19.5 20L22.5 23L28.5 17" stroke="#FFFFFF" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </div>
+                <h3 className="font-black text-lg sm:text-xl text-[#0A3D91] mb-1.5">
+                  Quality
+                </h3>
+                <p className="text-sm sm:text-[15px] text-gray-600 font-medium leading-relaxed max-w-[290px] sm:max-w-[310px]">
+                  Quality &amp; innovation are the key behind our success
+                </p>
+              </div>
 
-          {/* Bottom 2 Corners */}
-          <div className="grid grid-cols-2 gap-4 sm:gap-10 items-start relative z-10">
-            {/* Bottom-Left Corner: Safe to Use */}
+              {/* Safe to Use */}
+              <div
+                className={`flex flex-col items-center text-center transition-all duration-700 ease-out delay-150 transform ${
+                  promiseVisible
+                    ? "translate-x-0 translate-y-0 opacity-100"
+                    : "-translate-x-16 translate-y-12 opacity-0"
+                }`}
+              >
+                <div className="w-16 h-16 flex items-center justify-center mb-3">
+                  <svg viewBox="0 0 48 48" className="w-14 h-14 drop-shadow-sm" fill="none">
+                    <path d="M24 5L8 12V23C8 33.2 14.8 41.9 24 44C33.2 41.9 40 33.2 40 23V12L24 5Z" fill="#10B981" />
+                    <circle cx="24" cy="24" r="9" fill="#ECFDF5" />
+                    <path d="M20 24L22.8 26.8L28.2 21.4" stroke="#10B981" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </div>
+                <h3 className="font-black text-lg sm:text-xl text-[#0A3D91] mb-1.5">
+                  Safe to Use
+                </h3>
+                <p className="text-sm sm:text-[15px] text-gray-600 font-medium leading-relaxed max-w-[290px] sm:max-w-[310px]">
+                  Crackers we offer are safe &amp; are made from fine quality raw materials
+                </p>
+              </div>
+            </div>
+
+            {/* Center Column: Crackers Assortment Visual */}
             <div
-              className={`flex flex-col items-center text-center transition-all duration-700 ease-out delay-150 transform ${
-                promiseVisible
-                  ? "translate-x-0 translate-y-0 opacity-100"
-                  : "-translate-x-16 translate-y-12 opacity-0"
+              className={`md:col-span-4 flex justify-center items-center order-1 md:order-2 transition-all duration-700 ease-out delay-100 transform ${
+                promiseVisible ? "scale-100 opacity-100" : "scale-75 opacity-0"
               }`}
             >
-              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-emerald-100/90 text-emerald-600 border border-emerald-200 flex items-center justify-center shadow-sm mb-2">
-                <ShieldCheck className="w-6 h-6" />
+              <div className="relative flex items-center justify-center">
+                <div
+                  aria-hidden="true"
+                  className="absolute w-64 h-64 sm:w-72 sm:h-72 lg:w-80 lg:h-80 rounded-full bg-amber-200/35 blur-2xl"
+                />
+                <img
+                  src={promiseCrackersImg}
+                  alt="Thulasi Crackers Collection"
+                  className="relative w-64 h-64 sm:w-72 sm:h-72 md:w-80 md:h-80 lg:w-96 lg:h-96 object-contain drop-shadow-2xl"
+                />
               </div>
-              <h3 className="font-extrabold text-sm sm:text-base text-[#0A3D91] mb-1">
-                Safe to Use
-              </h3>
-              <p className="text-[11px] sm:text-xs text-gray-600 font-medium leading-relaxed max-w-[190px]">
-                Crackers we offer are safe &amp; are made from fine quality raw materials
-              </p>
             </div>
 
-            {/* Bottom-Right Corner: Customer Satisfaction */}
-            <div
-              className={`flex flex-col items-center text-center transition-all duration-700 ease-out delay-200 transform ${
-                promiseVisible
-                  ? "translate-x-0 translate-y-0 opacity-100"
-                  : "translate-x-16 translate-y-12 opacity-0"
-              }`}
-            >
-              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-amber-100/90 text-amber-700 border border-amber-200 flex items-center justify-center shadow-sm mb-2">
-                <Smile className="w-6 h-6" />
+            {/* Right Column: Genuine Price (Top-Right) & Customer Satisfaction (Bottom-Right) */}
+            <div className="md:col-span-4 flex flex-col gap-12 md:gap-16 order-3">
+              {/* Genuine Price */}
+              <div
+                className={`flex flex-col items-center text-center transition-all duration-700 ease-out delay-100 transform ${
+                  promiseVisible
+                    ? "translate-x-0 translate-y-0 opacity-100"
+                    : "translate-x-16 -translate-y-12 opacity-0"
+                }`}
+              >
+                <div className="w-16 h-16 flex items-center justify-center mb-3">
+                  <svg viewBox="0 0 48 48" className="w-14 h-14 drop-shadow-sm" fill="none">
+                    <path d="M25.2 7H38C39.6569 7 41 8.34315 41 10V22.8C41 23.5956 40.6839 24.3587 40.1213 24.9213L24.9213 40.1213C23.7497 41.2929 21.8503 41.2929 20.6787 40.1213L7.87868 27.3213C6.70711 26.1497 6.70711 24.2503 7.87868 23.0787L23.0787 7.87868C23.6413 7.31607 24.4044 7 25.2 7Z" fill="#EC4899" />
+                    <circle cx="33.5" cy="14.5" r="2.8" fill="#FFFFFF" />
+                  </svg>
+                </div>
+                <h3 className="font-black text-lg sm:text-xl text-[#0A3D91] mb-1.5">
+                  Genuine Price
+                </h3>
+                <p className="text-sm sm:text-[15px] text-gray-600 font-medium leading-relaxed max-w-[290px] sm:max-w-[310px]">
+                  Quality products at economic price is the main motto for us
+                </p>
               </div>
-              <h3 className="font-extrabold text-sm sm:text-base text-[#0A3D91] mb-1">
-                Customer Satisfaction
-              </h3>
-              <p className="text-[11px] sm:text-xs text-gray-600 font-medium leading-relaxed max-w-[190px]">
-                Our quality and timely delivery has attracted customers easily
-              </p>
+
+              {/* Customer Satisfaction */}
+              <div
+                className={`flex flex-col items-center text-center transition-all duration-700 ease-out delay-200 transform ${
+                  promiseVisible
+                    ? "translate-x-0 translate-y-0 opacity-100"
+                    : "translate-x-16 translate-y-12 opacity-0"
+                }`}
+              >
+                <div className="w-16 h-16 flex items-center justify-center mb-3">
+                  <svg viewBox="0 0 48 48" className="w-14 h-14 drop-shadow-sm" fill="none">
+                    <path d="M24 6L26.2 10.6L31.2 11.3L27.6 14.8L28.5 19.8L24 17.4L19.5 19.8L20.4 14.8L16.8 11.3L21.8 10.6L24 6Z" fill="#FBBF24" stroke="#78350F" strokeWidth="1.2" />
+                    <path d="M12 13L13.5 16.1L17 16.6L14.5 19L15.1 22.5L12 20.8L8.9 22.5L9.5 19L7 16.6L10.5 16.1L12 13Z" fill="#FBBF24" stroke="#78350F" strokeWidth="1.2" />
+                    <path d="M36 13L37.5 16.1L41 16.6L38.5 19L39.1 22.5L36 20.8L32.9 22.5L33.5 19L31 16.6L34.5 16.1L36 13Z" fill="#FBBF24" stroke="#78350F" strokeWidth="1.2" />
+                    <circle cx="24" cy="34" r="8.5" fill="#FDE68A" stroke="#92400E" strokeWidth="1.5" />
+                    <path d="M20.5 35.5C21.3 37 22.6 37.8 24 37.8C25.4 37.8 26.7 37 27.5 35.5" stroke="#92400E" strokeWidth="1.6" strokeLinecap="round" />
+                    <circle cx="21.2" cy="32.2" r="1" fill="#92400E" />
+                    <circle cx="26.8" cy="32.2" r="1" fill="#92400E" />
+                  </svg>
+                </div>
+                <h3 className="font-black text-lg sm:text-xl text-[#0A3D91] mb-1.5">
+                  Customer Satisfaction
+                </h3>
+                <p className="text-sm sm:text-[15px] text-gray-600 font-medium leading-relaxed max-w-[290px] sm:max-w-[310px]">
+                  Our quality and timely delivery has attracted customers easily
+                </p>
+              </div>
             </div>
           </div>
         </div>

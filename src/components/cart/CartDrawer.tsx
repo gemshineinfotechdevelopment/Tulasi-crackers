@@ -323,11 +323,11 @@ const CartDrawer = () => {
 
   const packingCharge = settings.enablePackingCharge !== false ? (totalPrice <= 3999 ? 120 : Math.round(totalPrice * 0.03)) : 0;
   const estimatedTotal = totalPrice + packingCharge;
-  const tnMinPurchase = settings.minimumPurchaseAmount || 3000;
-  const otherMinPurchase = settings.minPurchaseOutsideTN || 5000;
+  const tnMinPurchase = Number(settings.minimumPurchaseAmount ?? 3000);
+  const otherMinPurchase = Number(settings.minPurchaseOutsideTN ?? 5000);
   const activeMinPurchase = formData.state === "Tamil Nadu" ? tnMinPurchase : (formData.state ? otherMinPurchase : tnMinPurchase);
   const dialogMinPurchase = formData.state === "Tamil Nadu" ? tnMinPurchase : otherMinPurchase;
-  const canPlaceOrder = totalPrice >= activeMinPurchase;
+  const canPlaceOrder = !formData.state || totalPrice >= dialogMinPurchase;
 
   return (
     <Sheet open={isCartOpen} onOpenChange={(open) => {
@@ -498,18 +498,12 @@ const CartDrawer = () => {
                     VIEW CART
                   </Button>
 
-                  {canPlaceOrder ? (
-                    <Button 
-                      onClick={handleStartEnquiry}
-                      className="w-full bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] hover:brightness-110 text-white font-extrabold tracking-wider py-5 rounded-md uppercase text-xs sm:text-sm shadow-sm transition-all cursor-pointer"
-                    >
-                      PROCEED TO CHECKOUT
-                    </Button>
-                  ) : (
-                    <div className="text-center py-2 px-3 bg-gradient-to-r from-blue-50 to-sky-50 text-[#0A3D91] border border-blue-200/80 rounded-md text-xs font-black tracking-wide">
-                      Add ₹{(activeMinPurchase - totalPrice).toLocaleString('en-IN')} more to unlock Checkout
-                    </div>
-                  )}
+                  <Button 
+                    onClick={handleStartEnquiry}
+                    className="w-full bg-[#0A3D91] hover:bg-[#062868] text-white font-extrabold tracking-wider py-5 rounded-md uppercase text-xs sm:text-sm shadow-sm transition-all cursor-pointer"
+                  >
+                    PROCEED TO CHECKOUT
+                  </Button>
                 </div>
                 
                 <p className="text-center text-[11px] text-gray-500 mt-2 font-normal">
@@ -770,14 +764,14 @@ const CartDrawer = () => {
               </div>
 
               {!canPlaceOrder && formData.state && (
-                <div className="bg-blue-50 border border-blue-200 rounded-xl p-3 text-xs text-[#041B4D] space-y-1">
-                  <p className="font-extrabold text-[#0A3D91] flex items-center gap-1.5 uppercase text-[11px]">
+                <div className="bg-red-50 border border-red-300 rounded-xl p-3 text-xs text-red-950 space-y-1">
+                  <p className="font-extrabold text-red-700 flex items-center gap-1.5 uppercase text-[11px]">
                     ⚠️ Minimum Purchase Limit Required ({formData.state})
                   </p>
-                  <p className="text-gray-700">
-                    Minimum required: <strong className="text-gray-900 font-bold">₹{dialogMinPurchase.toLocaleString('en-IN')}</strong>. Current: <strong className="text-gray-900 font-bold">₹{totalPrice.toLocaleString('en-IN')}</strong>.
+                  <p className="text-red-900">
+                    Minimum required: <strong className="text-red-950 font-bold">₹{dialogMinPurchase.toLocaleString('en-IN')}</strong>. Current: <strong className="text-red-950 font-bold">₹{totalPrice.toLocaleString('en-IN')}</strong>.
                   </p>
-                  <p className="font-extrabold text-[#0A3D91] text-[11px]">
+                  <p className="font-extrabold text-red-700 text-[11px]">
                     Please add ₹{(dialogMinPurchase - totalPrice).toLocaleString('en-IN')} more to place order.
                   </p>
                 </div>
