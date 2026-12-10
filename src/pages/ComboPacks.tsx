@@ -127,7 +127,7 @@ const ComboPacks = () => {
       <main className="flex-1 container mx-auto px-4 py-8 max-w-7xl">
         {/* Floating Current Estimate Floating Bar */}
         <div className="flex justify-end mb-6">
-          <div className="inline-flex items-center gap-3 bg-[#041B4D] text-white px-4 py-2 rounded-full shadow-lg border border-blue-900">
+          <div className="inline-flex items-center gap-3 bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] text-white px-4 py-2 rounded-full shadow-lg border border-sky-400/30">
             <div className="relative flex items-center justify-center">
               <ShoppingBag className="w-5 h-5 text-amber-400" />
               <span className="absolute -top-1 -right-1.5 bg-green-600 text-white text-[9px] w-3.5 h-3.5 rounded-full flex items-center justify-center font-extrabold">
@@ -179,7 +179,7 @@ const ComboPacks = () => {
       </main>
 
       {/* Large Events & Early Bird Offers Banner */}
-      <section className="bg-[#041B4D] text-white py-12 px-4 border-t border-blue-950">
+      <section className="bg-gradient-to-br from-[#041B4D] via-[#0A3D91] to-[#38BDF8] text-white py-12 px-4 border-t border-sky-400/30">
         <div className="container mx-auto max-w-7xl">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
             {/* Left: Plan for Large Events */}
@@ -198,7 +198,7 @@ const ComboPacks = () => {
             </div>
 
             {/* Right: Get Early Bird Offers */}
-            <div className="bg-[#062868] border border-blue-900/60 rounded-xl p-6 md:p-8 shadow-inner">
+            <div className="bg-gradient-to-br from-[#041B4D]/60 via-[#0A3D91]/50 to-sky-400/20 backdrop-blur-sm border border-white/20 rounded-xl p-6 md:p-8 shadow-inner">
               <h3 className="text-lg md:text-xl font-extrabold text-white mb-2">
                 Get Early Bird Offers
               </h3>

@@ -200,7 +200,7 @@ export const UserLoginModal: React.FC<UserLoginModalProps> = ({ isOpen, onClose,
           {isUserLoggedIn ? (
             /* LOGGED IN USER PROFILE VIEW */
             <div className="space-y-4 font-sans max-w-md mx-auto">
-              <div className="bg-blue-50/60 rounded-2xl p-4 border border-blue-100 text-center relative overflow-hidden">
+              <div className="bg-gradient-to-br from-blue-50 to-sky-50 rounded-2xl p-4 border border-blue-100 text-center relative overflow-hidden">
                 <div className="relative inline-block mx-auto mb-2">
                   <div className="w-14 h-14 rounded-full bg-blue-100 border-2 border-blue-200 flex items-center justify-center shadow-xs">
                     <User className="w-7 h-7 text-[#0A3D91]" />
@@ -217,7 +217,7 @@ export const UserLoginModal: React.FC<UserLoginModalProps> = ({ isOpen, onClose,
 
                 <div className="bg-white border border-blue-200 rounded-xl p-3 flex items-center justify-between shadow-2xs">
                   <div className="flex items-center gap-2">
-                    <div className="w-7 h-7 rounded-full bg-[#0A3D91] text-white flex items-center justify-center shadow-xs shrink-0">
+                    <div className="w-7 h-7 rounded-full bg-gradient-to-br from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] text-white flex items-center justify-center shadow-xs shrink-0">
                       <Phone className="w-3.5 h-3.5" />
                     </div>
                     <span className="text-sm font-black text-gray-900 tracking-wider">
@@ -317,7 +317,7 @@ export const UserLoginModal: React.FC<UserLoginModalProps> = ({ isOpen, onClose,
                 <button
                   type="submit"
                   disabled={isSubmitting || phone.length !== 10}
-                  className="w-full sm:w-auto bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#041B4D] hover:opacity-95 text-white font-extrabold tracking-wider py-3.5 px-8 sm:px-12 rounded-xl sm:rounded-2xl uppercase text-xs sm:text-sm shadow-md disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer transition-all min-w-[200px]"
+                  className="w-full sm:w-auto bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] hover:brightness-110 text-white font-extrabold tracking-wider py-3.5 px-8 sm:px-12 rounded-xl sm:rounded-2xl uppercase text-xs sm:text-sm shadow-md disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer transition-all min-w-[200px]"
                 >
                   {isSubmitting ? (
                     <RefreshCw className="w-4 h-4 animate-spin" />
@@ -417,7 +417,7 @@ export const UserLoginModal: React.FC<UserLoginModalProps> = ({ isOpen, onClose,
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full sm:w-auto bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#041B4D] hover:opacity-95 text-white font-extrabold tracking-wider py-3.5 px-8 sm:px-12 rounded-xl sm:rounded-2xl uppercase text-xs sm:text-sm shadow-md disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer transition-all min-w-[200px]"
+                  className="w-full sm:w-auto bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] hover:brightness-110 text-white font-extrabold tracking-wider py-3.5 px-8 sm:px-12 rounded-xl sm:rounded-2xl uppercase text-xs sm:text-sm shadow-md disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer transition-all min-w-[200px]"
                 >
                   {isSubmitting ? (
                     <RefreshCw className="w-4 h-4 animate-spin" />

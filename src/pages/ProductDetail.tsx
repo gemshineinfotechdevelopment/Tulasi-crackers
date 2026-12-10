@@ -66,7 +66,7 @@ const ProductDetail = () => {
         <div className="flex-1 flex items-center justify-center">
           <div className="text-center">
             <h1 className="font-display text-2xl font-bold mb-4 text-[#041B4D]">Product Not Found</h1>
-            <Button asChild className="bg-[#0A3D91] hover:bg-[#062868] text-white"><Link to="/catalog">Back to Shop</Link></Button>
+            <Button asChild className="bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] hover:brightness-110 text-white"><Link to="/catalog">Back to Shop</Link></Button>
           </div>
         </div>
         <UserFooter />
@@ -138,7 +138,7 @@ const ProductDetail = () => {
               </div>
               <Button
                 onClick={handleAdd}
-                className={`flex-1 ${isOutOfStock ? 'bg-gray-400 cursor-not-allowed' : 'bg-[#0A3D91] hover:bg-[#062868]'} text-white`}
+                className={`flex-1 ${isOutOfStock ? 'bg-none bg-gray-400 cursor-not-allowed' : 'bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] hover:brightness-110'} text-white`}
                 disabled={isOutOfStock}
               >
                 <ShoppingCart className="h-4 w-4 mr-2" /> {isOutOfStock ? 'Out of Stock' : 'Add to Cart'}

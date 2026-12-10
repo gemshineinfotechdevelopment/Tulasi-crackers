@@ -61,11 +61,11 @@ const Contact: React.FC = () => {
     <div className="min-h-screen flex flex-col bg-slate-50 font-sans text-gray-800 antialiased">
       <UserHeader />
 
-      {/* Deep Banner-Blue Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#041B4D] via-[#062868] to-[#0A3D91] text-white py-14 sm:py-20 px-4 border-b border-[#F4C542]/25">
+      {/* Gradient Blue Hero Section */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#041B4D] via-[#0A3D91] to-[#38BDF8] text-white py-14 sm:py-20 px-4 border-b border-[#F4C542]/25">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-24 left-1/4 w-96 h-96 rounded-full bg-sky-400/15 blur-3xl"
+          className="pointer-events-none absolute -top-24 left-1/4 w-96 h-96 rounded-full bg-sky-300/20 blur-3xl"
         />
         <div
           aria-hidden="true"
@@ -115,7 +115,7 @@ const Contact: React.FC = () => {
             href={`tel:${cleanPhone}`}
             className="bg-white border border-gray-200 hover:border-[#0A3D91] rounded-2xl p-5 shadow-2xs hover:shadow-lg transition-all group flex flex-col justify-between"
           >
-            <div className="w-11 h-11 rounded-xl bg-blue-50 text-[#0A3D91] border border-blue-100 flex items-center justify-center mb-4 group-hover:bg-[#0A3D91] group-hover:text-white transition-colors">
+            <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-50 to-sky-50 text-[#0A3D91] border border-blue-100 flex items-center justify-center mb-4 group-hover:bg-gradient-to-br group-hover:from-[#041B4D] group-hover:via-[#0A3D91] group-hover:to-[#0EA5E9] group-hover:text-white transition-all">
               <Phone className="w-5 h-5" />
             </div>
             <div>
@@ -157,7 +157,7 @@ const Contact: React.FC = () => {
             href={`mailto:${emailAddr}`}
             className="bg-white border border-gray-200 hover:border-[#0A3D91] rounded-2xl p-5 shadow-2xs hover:shadow-lg transition-all group flex flex-col justify-between"
           >
-            <div className="w-11 h-11 rounded-xl bg-blue-50 text-[#0A3D91] border border-blue-100 flex items-center justify-center mb-4 group-hover:bg-[#0A3D91] group-hover:text-white transition-colors">
+            <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-50 to-sky-50 text-[#0A3D91] border border-blue-100 flex items-center justify-center mb-4 group-hover:bg-gradient-to-br group-hover:from-[#041B4D] group-hover:via-[#0A3D91] group-hover:to-[#0EA5E9] group-hover:text-white transition-all">
               <Mail className="w-5 h-5" />
             </div>
             <div>
@@ -197,7 +197,7 @@ const Contact: React.FC = () => {
             <div className="lg:col-span-5 flex flex-col justify-between gap-5">
               <div className="space-y-4">
                 <div className="flex items-center gap-3">
-                  <div className="w-11 h-11 rounded-xl bg-[#0A3D91] text-white flex items-center justify-center shadow-md shrink-0">
+                  <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] text-white flex items-center justify-center shadow-md shrink-0">
                     <MapPin className="w-5 h-5" />
                   </div>
                   <div>
@@ -230,7 +230,7 @@ const Contact: React.FC = () => {
                 href="https://maps.google.com/?q=Sivakasi,Tamil+Nadu+626123"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 bg-[#0A3D91] hover:bg-[#062868] text-white text-xs sm:text-sm font-black uppercase tracking-wider px-5 py-3.5 rounded-xl transition-colors shadow-sm w-full sm:w-fit"
+                className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] hover:brightness-110 text-white text-xs sm:text-sm font-black uppercase tracking-wider px-5 py-3.5 rounded-xl transition-all shadow-sm w-full sm:w-fit"
               >
                 <Navigation className="w-4 h-4" />
                 <span>Get Directions on Google Maps</span>
@@ -256,10 +256,10 @@ const Contact: React.FC = () => {
         {/* How Your Enquiry Works (4-Step Process) */}
         <section className="bg-white border border-gray-200 rounded-3xl p-6 sm:p-10 shadow-2xs">
           <div className="text-center max-w-2xl mx-auto mb-8">
-            <span className="text-[10px] font-black uppercase tracking-widest text-[#0A3D91] bg-blue-50 border border-blue-100 px-3 py-1 rounded-full">
+            <span className="text-[10px] font-black uppercase tracking-widest text-[#0A3D91] bg-gradient-to-r from-blue-50 to-sky-50 border border-blue-100 px-3 py-1 rounded-full">
               Transparent Offline Process
             </span>
-            <h2 className="font-display text-2xl sm:text-3xl font-black text-[#041B4D] mt-2 uppercase tracking-wide">
+            <h2 className="font-display text-2xl sm:text-3xl font-black bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] bg-clip-text text-transparent mt-2 uppercase tracking-wide">
               How Your Enquiry Works
             </h2>
             <p className="text-xs sm:text-sm text-gray-500 font-medium mt-1">
@@ -276,10 +276,10 @@ const Contact: React.FC = () => {
                   className="bg-slate-50/80 border border-gray-200/80 rounded-2xl p-5 hover:border-blue-300 hover:bg-blue-50/30 transition-all flex flex-col"
                 >
                   <div className="flex items-center justify-between mb-4">
-                    <div className="w-11 h-11 rounded-xl bg-[#0A3D91] text-[#F4C542] flex items-center justify-center shadow-sm">
+                    <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] text-[#F4C542] flex items-center justify-center shadow-sm">
                       <Icon className="w-5 h-5" />
                     </div>
-                    <span className="font-display text-2xl font-black text-blue-200">
+                    <span className="font-display text-2xl font-black text-sky-300">
                       {item.step}
                     </span>
                   </div>
@@ -294,7 +294,7 @@ const Contact: React.FC = () => {
             })}
           </div>
 
-          <div className="mt-8 pt-6 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-between gap-4 bg-gradient-to-r from-[#041B4D] to-[#0A3D91] text-white rounded-2xl p-5 sm:p-6">
+          <div className="mt-8 pt-6 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-between gap-4 bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#38BDF8] text-white rounded-2xl p-5 sm:p-6">
             <div>
               <h4 className="font-display text-base sm:text-lg font-black">
                 Ready to build your custom crackers estimate?

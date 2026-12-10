@@ -234,7 +234,7 @@ const MyAccount: React.FC = () => {
                 </div>
                 <button
                   onClick={openLoginModal}
-                  className="bg-[#0A3D91] hover:bg-[#062868] text-white text-xs font-bold px-4 py-2 rounded-xl transition-all shadow-md shrink-0 cursor-pointer uppercase tracking-wider"
+                  className="bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] hover:brightness-110 text-white text-xs font-bold px-4 py-2 rounded-xl transition-all shadow-md shrink-0 cursor-pointer uppercase tracking-wider"
                 >
                   Login with Mobile
                 </button>
@@ -370,7 +370,7 @@ const MyAccount: React.FC = () => {
               </button>
               <button
                 onClick={() => handleDownloadEstimate(selectedEnquiry)}
-                className="px-4 py-2 bg-[#0A3D91] hover:bg-[#062868] text-white rounded-xl text-xs font-bold transition-colors flex items-center gap-1.5 shadow-sm cursor-pointer"
+                className="px-4 py-2 bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] hover:brightness-110 text-white rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 shadow-sm cursor-pointer"
               >
                 <FileText className="w-4 h-4" />
                 <span>Download Estimate</span>

@@ -218,7 +218,7 @@ const AdminProducts = () => {
             <div className="flex gap-2 w-full md:w-auto">
               <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
                 <DialogTrigger asChild>
-                  <Button onClick={openCreate} className="w-full md:w-auto bg-[#0A3D91] hover:bg-[#062868] text-white font-bold gap-2"><Plus className="h-4 w-4" /> Add Product</Button>
+                  <Button onClick={openCreate} className="w-full md:w-auto bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] hover:brightness-110 text-white font-bold gap-2"><Plus className="h-4 w-4" /> Add Product</Button>
                 </DialogTrigger>
                 <DialogContent className="max-w-3xl">
                   <DialogHeader>
@@ -464,7 +464,7 @@ const AdminProducts = () => {
                         placeholder="Product description..." 
                       />
                     </div>
-                    <Button className="w-full bg-[#0A3D91] hover:bg-[#062868] text-white font-bold" disabled={isSubmitting} onClick={async () => {
+                    <Button className="w-full bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] hover:brightness-110 text-white font-bold" disabled={isSubmitting} onClick={async () => {
                       if (isSubmitting) return;
                       // basic client-side validation
                       if (!form.name.trim()) return toast.error('Name required');

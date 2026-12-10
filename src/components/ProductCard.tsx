@@ -80,7 +80,7 @@ const ProductCard = ({ product, categoryName, onCardClick, className, showDetail
       >
         <Minus className="h-3.5 w-3.5 sm:h-4 sm:w-4 stroke-[3]" />
       </button>
-      <span className="w-12 sm:w-14 py-1 text-center font-black text-white bg-gradient-to-b from-[#1557C0] via-[#0A3D91] to-[#062868] border-b-2 border-[#041B4D] rounded-xl text-xs sm:text-sm shadow-md">
+      <span className="w-12 sm:w-14 py-1 text-center font-black text-white bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] border-b-2 border-[#041B4D] rounded-xl text-xs sm:text-sm shadow-md">
         {quantity}
       </span>
       <button
@@ -107,7 +107,7 @@ const ProductCard = ({ product, categoryName, onCardClick, className, showDetail
           {/* Top Right Selected Amount Badge */}
           {quantity > 0 && (
             <div className="absolute top-1.5 right-1.5 sm:top-2 sm:right-2 z-20">
-              <span className="bg-[#0A3D91] text-white text-xs sm:text-sm font-bold px-2 py-0.5 rounded-md shadow-md">
+              <span className="bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] text-white text-xs sm:text-sm font-bold px-2 py-0.5 rounded-md shadow-md">
                 ₹ {selectedAmount}
               </span>
             </div>
@@ -171,7 +171,7 @@ const ProductCard = ({ product, categoryName, onCardClick, className, showDetail
                   {product.name}
                 </h3>
                 {product.quantity && (
-                  <span className="bg-blue-50 text-[#0A3D91] border border-blue-200/80 text-[10px] sm:text-xs font-black px-2.5 py-0.5 rounded-md shadow-2xs">
+                  <span className="bg-gradient-to-r from-blue-50 to-sky-50 text-[#0A3D91] border border-blue-200/80 text-[10px] sm:text-xs font-black px-2.5 py-0.5 rounded-md shadow-2xs">
                     {product.quantity}
                   </span>
                 )}
@@ -184,7 +184,7 @@ const ProductCard = ({ product, categoryName, onCardClick, className, showDetail
                     <div className="bg-gradient-to-r from-amber-400 to-amber-500 text-white font-black text-[10px] sm:text-[11px] px-2 py-0.5 italic border-r border-amber-300 flex items-center justify-center leading-none">
                       TH
                     </div>
-                    <div className="bg-gradient-to-r from-[#0A3D91] via-[#062868] to-[#0A3D91] text-white font-black text-[10px] sm:text-[11px] px-2.5 py-0.5 italic tracking-wide font-serif leading-none whitespace-nowrap flex items-center justify-center">
+                    <div className="bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] text-white font-black text-[10px] sm:text-[11px] px-2.5 py-0.5 italic tracking-wide font-serif leading-none whitespace-nowrap flex items-center justify-center">
                       Thulasi Verified
                     </div>
                   </div>
@@ -232,7 +232,7 @@ const ProductCard = ({ product, categoryName, onCardClick, className, showDetail
                       "w-full h-9 sm:h-10 rounded-xl flex items-center justify-center gap-1.5 text-xs sm:text-sm font-black uppercase tracking-wider transition-all duration-150 transform active:translate-y-0.5 select-none",
                       isOutOfStock
                         ? "bg-gray-200 text-gray-400 border-b-2 border-gray-300 cursor-not-allowed"
-                        : "bg-gradient-to-b from-[#1557C0] via-[#0A3D91] to-[#062868] text-white border-b-4 border-[#041B4D] hover:border-[#020E2B] shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_3px_6px_rgba(10,61,145,0.3)] hover:brightness-110 active:border-b-0 active:shadow-inner cursor-pointer"
+                        : "bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] text-white border-b-4 border-[#041B4D] hover:border-[#020E2B] shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_3px_6px_rgba(10,61,145,0.3)] hover:brightness-110 active:border-b-0 active:shadow-inner cursor-pointer"
                     )}
                   >
                     <ShoppingCart className="w-4 h-4 sm:w-4.5 sm:h-4.5 drop-shadow-xs" />
@@ -285,7 +285,7 @@ const ProductCard = ({ product, categoryName, onCardClick, className, showDetail
               <h2 className="product-title-font text-2xl md:text-3xl font-black text-[#041B4D] mb-1 leading-tight">{product.name}</h2>
               {product.quantity && (
                 <div className="mb-3">
-                  <span className="inline-block bg-blue-50 text-[#0A3D91] border border-blue-200/80 text-xs font-black px-2.5 py-0.5 rounded-md shadow-2xs">
+                  <span className="inline-block bg-gradient-to-r from-blue-50 to-sky-50 text-[#0A3D91] border border-blue-200/80 text-xs font-black px-2.5 py-0.5 rounded-md shadow-2xs">
                     {product.quantity}
                   </span>
                 </div>
@@ -333,7 +333,7 @@ const ProductCard = ({ product, categoryName, onCardClick, className, showDetail
                       "w-full h-11 md:h-14 rounded-2xl text-base md:text-lg font-black uppercase tracking-wider transition-all duration-150 transform active:translate-y-1 select-none",
                       isOutOfStock
                         ? "bg-gray-200 text-gray-400 border-b-4 border-gray-300 cursor-not-allowed"
-                        : "bg-gradient-to-b from-[#1557C0] via-[#0A3D91] to-[#041B4D] text-white border-b-4 border-[#020E2B] shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_6px_15px_rgba(10,61,145,0.4)] hover:brightness-110 active:border-b-0 active:shadow-inner cursor-pointer"
+                        : "bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] text-white border-b-4 border-[#041B4D] hover:border-[#020E2B] shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_6px_15px_rgba(10,61,145,0.4)] hover:brightness-110 active:border-b-0 active:shadow-inner cursor-pointer"
                     )}
                     onClick={handleAddToCart}
                     disabled={isOutOfStock}

@@ -45,7 +45,7 @@ const AdminLogin = () => {
   };
 
   return (
-    <div className="admin-scope min-h-screen flex items-center justify-center bg-gradient-to-br from-sky-50 to-blue-100 p-4">
+    <div className="admin-scope min-h-screen flex items-center justify-center bg-gradient-to-br from-[#041B4D] via-[#0A3D91] to-[#38BDF8] p-4">
       <Card className="w-full max-w-md shadow-lg">
         <div className="p-8">
           <div className="text-center mb-8">

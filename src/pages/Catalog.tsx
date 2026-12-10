@@ -259,7 +259,7 @@ const Catalog = () => {
           <div className="flex justify-end mb-3">
             <button
               onClick={() => setIsQuickSearchOpen(false)}
-              className="bg-[#0A3D91] text-white p-2 rounded-full shadow-xl hover:bg-[#062868] active:scale-90 transition-all flex items-center gap-2 px-5"
+              className="bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] text-white p-2 rounded-full shadow-xl hover:brightness-110 active:scale-90 transition-all flex items-center gap-2 px-5"
             >
               <X className="h-5 w-5" />
               <span className="font-bold text-sm">Close Search</span>
@@ -336,7 +336,7 @@ const Catalog = () => {
             </div>
             <p className="text-2xl font-display font-bold text-[#041B4D]">No products found</p>
             <p className="text-[#0A3D91] mt-2 mb-8">Try adjusting your search or filters</p>
-            <Button className="bg-[#0A3D91] hover:bg-[#062868] text-white px-8 h-12 rounded-xl shadow-lg transition-all hover:-translate-y-1" onClick={() => { handleCategorySelect("All Categories"); handleBrandSelect("All Brands"); handleSearchChange(""); }}>Clear All Filters</Button>
+            <Button className="bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] hover:brightness-110 text-white px-8 h-12 rounded-xl shadow-lg transition-all hover:-translate-y-1" onClick={() => { handleCategorySelect("All Categories"); handleBrandSelect("All Brands"); handleSearchChange(""); }}>Clear All Filters</Button>
           </div>
         )}
       </main>

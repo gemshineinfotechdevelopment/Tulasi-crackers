@@ -96,7 +96,7 @@ const Terms: React.FC<TermsProps> = ({ defaultTab = "transport" }) => {
       <main className="container mx-auto px-4 py-10 max-w-6xl flex-1">
 
         {/* Banner */}
-        <div className="bg-gradient-to-br from-[#0A3D91] via-[#062868] to-[#041B4D] text-center py-12 px-6 rounded-3xl mb-10 relative overflow-hidden border border-[#F4C542]/20 shadow-xl text-white">
+        <div className="bg-gradient-to-br from-[#041B4D] via-[#0A3D91] to-[#38BDF8] text-center py-12 px-6 rounded-3xl mb-10 relative overflow-hidden border border-[#F4C542]/20 shadow-xl text-white">
           <div className="absolute -top-10 -left-10 w-40 h-40 bg-[#F4C542]/10 rounded-full blur-2xl"></div>
           <div className="absolute -bottom-10 -right-10 w-48 h-48 bg-white/5 rounded-full blur-2xl"></div>
 
@@ -116,7 +116,7 @@ const Terms: React.FC<TermsProps> = ({ defaultTab = "transport" }) => {
           <button
             onClick={() => setActiveTab('transport')}
             className={`flex-1 min-w-[160px] flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-xs font-black uppercase tracking-wider transition-all duration-300 ${activeTab === 'transport'
-                ? "bg-[#0A3D91] text-white shadow-md scale-[1.02]"
+                ? "bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] text-white shadow-md scale-[1.02]"
                 : "text-gray-600 hover:text-[#0A3D91] hover:bg-blue-50/50"
               }`}
           >
@@ -151,7 +151,7 @@ const Terms: React.FC<TermsProps> = ({ defaultTab = "transport" }) => {
             <div className="bg-gradient-to-r from-amber-500/10 via-blue-500/5 to-amber-500/10 border-2 border-amber-300/80 rounded-3xl p-6 sm:p-8 shadow-sm">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-amber-200/80 pb-6 mb-6">
                 <div className="flex items-center gap-4">
-                  <div className="w-14 h-14 rounded-2xl bg-[#0A3D91] text-white flex items-center justify-center shadow-md shrink-0">
+                  <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] text-white flex items-center justify-center shadow-md shrink-0">
                     <Truck className="h-7 w-7" />
                   </div>
                   <div>
@@ -163,7 +163,7 @@ const Terms: React.FC<TermsProps> = ({ defaultTab = "transport" }) => {
                     </p>
                   </div>
                 </div>
-                <span className="bg-[#0A3D91] text-white font-extrabold text-xs px-3.5 py-1.5 rounded-full uppercase tracking-wider shadow-2xs">
+                <span className="bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] text-white font-extrabold text-xs px-3.5 py-1.5 rounded-full uppercase tracking-wider shadow-2xs">
                   10 Core Guidelines
                 </span>
               </div>
@@ -308,7 +308,7 @@ const Terms: React.FC<TermsProps> = ({ defaultTab = "transport" }) => {
           </div>
           <Link
             to="/contact"
-            className="bg-[#0A3D91] text-white text-xs font-extrabold uppercase px-6 py-3 rounded-xl hover:bg-[#062868] transition-colors shrink-0 shadow-xs"
+            className="bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] text-white text-xs font-extrabold uppercase px-6 py-3 rounded-xl hover:brightness-110 transition-all shrink-0 shadow-xs"
           >
             Contact Customer Support
           </Link>

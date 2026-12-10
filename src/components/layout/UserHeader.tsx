@@ -104,7 +104,7 @@ const UserHeader: React.FC<UserHeaderProps> = ({ isHidden = false }) => {
             <button
               onClick={handleUserClick}
               className={`p-2 sm:p-2.5 rounded-xl border transition-all flex items-center gap-1.5 shadow-md hover:scale-105 active:scale-95 cursor-pointer ${isUserLoggedIn
-                ? "bg-blue-50 border-[#0A3D91] text-[#0A3D91] font-bold"
+                ? "bg-gradient-to-r from-blue-50 to-sky-50 border-[#0A3D91] text-[#0A3D91] font-bold"
                 : "bg-gray-50 border-gray-200 text-gray-700 hover:text-[#0A3D91] hover:border-[#0A3D91]"
                 }`}
               title={isUserLoggedIn ? `User Account (${userName && userName !== "Customer" ? userName : (userPhone ? `+91 ${userPhone}` : "")})` : "Login"}
@@ -120,7 +120,7 @@ const UserHeader: React.FC<UserHeaderProps> = ({ isHidden = false }) => {
             {/* Cart Logo Button */}
             <button
               onClick={() => setIsCartOpen(true)}
-              className="relative p-2.5 bg-[#0A3D91] hover:bg-[#062868] text-white rounded-xl transition-all flex items-center justify-center shadow-md hover:scale-105 active:scale-95 cursor-pointer"
+              className="relative p-2.5 bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] hover:brightness-110 text-white rounded-xl transition-all flex items-center justify-center shadow-md hover:scale-105 active:scale-95 cursor-pointer"
               title="View Cart"
             >
               <ShoppingCart className="h-5 w-5 text-white" />
@@ -140,7 +140,7 @@ const UserHeader: React.FC<UserHeaderProps> = ({ isHidden = false }) => {
 
         {/* Marquee Banner between Header and Content (Home Page Only) */}
         {isHomePage && (
-          <div className="relative overflow-hidden bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#041B4D] text-white py-2 border-y border-blue-900 select-none z-[110]">
+          <div className="relative overflow-hidden bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#38BDF8] text-white py-2 border-y border-sky-400/30 select-none z-[110]">
             <div className="animate-top-marquee font-bold text-[10px] md:text-xs uppercase tracking-widest py-1">
               <div className="flex gap-16 whitespace-nowrap">
                 <span>{settings?.news || "✨ Welcome to Thulasi Crackers - Sivakasi's Premium Fireworks at Wholesale Price! ✨ 💥 Special Diwali Offer: Up to 50% discount on all Family Packs! 💥 🚚 Direct delivery from Sivakasi to your doorstep! 🚚 📞 WhatsApp us now to place your inquiry and custom orders! 📞"}</span>

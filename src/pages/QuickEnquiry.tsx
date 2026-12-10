@@ -238,7 +238,7 @@ const QuickEnquiry = () => {
                         ? 'top-[118px] sm:top-[122px] md:top-[52px]'
                         : 'top-[184px] sm:top-[198px] md:top-[160px]'
                     }`}>
-                      <div className="bg-[#0A3D91] text-white px-3.5 py-2 md:px-5 md:py-2.5 text-xs md:text-sm font-black uppercase tracking-wider font-sans flex items-center rounded-xl md:rounded-2xl shadow-md mx-1 md:mx-0 border border-[#041B4D]">
+                      <div className="bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#38BDF8] text-white px-3.5 py-2 md:px-5 md:py-2.5 text-xs md:text-sm font-black uppercase tracking-wider font-sans flex items-center rounded-xl md:rounded-2xl shadow-md mx-1 md:mx-0 border border-sky-400/30">
                         <span className="mr-2 opacity-90 text-lg leading-none mt-[-2px]">•</span>
                         {group.categoryName}
                       </div>
@@ -295,7 +295,7 @@ const QuickEnquiry = () => {
                                   <button
                                     onClick={() => handleQtyChange(item, -1)}
                                     disabled={qty <= 0}
-                                    className="w-5 h-full flex items-center justify-center text-[#0A3D91] hover:bg-[#0A3D91] hover:text-white transition-colors rounded-l font-bold text-xs leading-none pb-0.5 disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-[#0A3D91]"
+                                    className="w-5 h-full flex items-center justify-center text-[#0A3D91] hover:bg-gradient-to-r hover:from-[#041B4D] hover:to-[#0EA5E9] hover:text-white transition-colors rounded-l font-bold text-xs leading-none pb-0.5 disabled:opacity-30 disabled:hover:bg-none disabled:hover:bg-transparent disabled:hover:text-[#0A3D91]"
                                   >
                                     -
                                   </button>
@@ -303,7 +303,7 @@ const QuickEnquiry = () => {
                                   <button
                                     onClick={() => handleQtyChange(item, 1)}
                                     disabled={isOutOfStock || qty >= stockVal}
-                                    className="w-5 h-full flex items-center justify-center text-[#0A3D91] hover:bg-[#0A3D91] hover:text-white transition-colors rounded-r font-bold text-xs leading-none pb-0.5 disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-[#0A3D91]"
+                                    className="w-5 h-full flex items-center justify-center text-[#0A3D91] hover:bg-gradient-to-r hover:from-[#041B4D] hover:to-[#0EA5E9] hover:text-white transition-colors rounded-r font-bold text-xs leading-none pb-0.5 disabled:opacity-30 disabled:hover:bg-none disabled:hover:bg-transparent disabled:hover:text-[#0A3D91]"
                                   >
                                     +
                                   </button>
@@ -354,7 +354,7 @@ const QuickEnquiry = () => {
                                   <button
                                     onClick={() => handleQtyChange(item, -1)}
                                     disabled={qty <= 0}
-                                    className="flex-1 h-full flex items-center justify-center text-[#0A3D91] hover:bg-[#0A3D91] hover:text-white transition-colors rounded-l-lg font-bold text-base leading-none pb-0.5 disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-[#0A3D91]"
+                                    className="flex-1 h-full flex items-center justify-center text-[#0A3D91] hover:bg-gradient-to-r hover:from-[#041B4D] hover:to-[#0EA5E9] hover:text-white transition-colors rounded-l-lg font-bold text-base leading-none pb-0.5 disabled:opacity-30 disabled:hover:bg-none disabled:hover:bg-transparent disabled:hover:text-[#0A3D91]"
                                   >
                                     -
                                   </button>
@@ -362,7 +362,7 @@ const QuickEnquiry = () => {
                                   <button
                                     onClick={() => handleQtyChange(item, 1)}
                                     disabled={isOutOfStock || qty >= stockVal}
-                                    className="flex-1 h-full flex items-center justify-center text-[#0A3D91] hover:bg-[#0A3D91] hover:text-white transition-colors rounded-r-lg font-bold text-base leading-none pb-0.5 disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-[#0A3D91]"
+                                    className="flex-1 h-full flex items-center justify-center text-[#0A3D91] hover:bg-gradient-to-r hover:from-[#041B4D] hover:to-[#0EA5E9] hover:text-white transition-colors rounded-r-lg font-bold text-base leading-none pb-0.5 disabled:opacity-30 disabled:hover:bg-none disabled:hover:bg-transparent disabled:hover:text-[#0A3D91]"
                                   >
                                     +
                                   </button>
@@ -416,7 +416,7 @@ const QuickEnquiry = () => {
             <div className="w-full mb-5">
               <button
                 onClick={() => setIsCartOpen(true)}
-                className="w-full bg-[#0A3D91] hover:bg-[#F4C542] hover:text-[#1A1A1A] text-white font-extrabold py-4 px-6 rounded-2xl shadow-lg shadow-blue-900/20 transition-all flex items-center justify-center gap-2 text-base uppercase tracking-wider cursor-pointer active:scale-[0.99]"
+                className="w-full bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] hover:bg-none hover:bg-[#F4C542] hover:text-[#1A1A1A] text-white font-extrabold py-4 px-6 rounded-2xl shadow-lg shadow-blue-900/20 transition-all flex items-center justify-center gap-2 text-base uppercase tracking-wider cursor-pointer active:scale-[0.99]"
               >
                 <ShoppingCart className="w-5 h-5 fill-current" />
                 <span>Proceed to Checkout</span>
