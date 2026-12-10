@@ -625,26 +625,26 @@ const Index = () => {
                   onClick={() => navigate(`/catalog?category=${encodeURIComponent(categoryParam)}`)}
                   className="bg-white border border-gray-200 p-2.5 sm:p-4 flex flex-col items-center text-center shadow-md rounded-xl sm:rounded-2xl w-[135px] sm:w-[170px] md:w-[200px] shrink-0 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:border-[#0A3D91]/20 group cursor-pointer"
                 >
-                <div className="w-full aspect-square bg-gray-50 flex items-center justify-center p-1.5 sm:p-2 mb-2 sm:mb-3 rounded-lg sm:rounded-xl overflow-hidden relative border border-gray-100/50">
-                  <img
-                    src={cat.image || "/sky_rocket_box.png"}
-                    alt={cat.name}
-                    className="max-w-full max-h-full object-contain transition-transform duration-300 group-hover:scale-110"
-                  />
-                  <span className="absolute top-1.5 left-1.5 sm:top-2 sm:left-2 bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] text-[#F4C542] font-black text-[8px] sm:text-[9px] px-1.5 sm:px-2.5 py-0.5 rounded-full shadow uppercase">
-                    SHOP
-                  </span>
-                </div>
-                <h3 className="font-bold text-[10px] sm:text-xs text-gray-800 uppercase text-center min-h-[26px] sm:min-h-[32px] line-clamp-2 transition-colors group-hover:text-[#0A3D91] mb-2 sm:mb-3">{cat.name}</h3>
+                  <div className="w-full aspect-square bg-gray-50 flex items-center justify-center p-1.5 sm:p-2 mb-2 sm:mb-3 rounded-lg sm:rounded-xl overflow-hidden relative border border-gray-100/50">
+                    <img
+                      src={cat.image || "/sky_rocket_box.png"}
+                      alt={cat.name}
+                      className="max-w-full max-h-full object-contain transition-transform duration-300 group-hover:scale-110"
+                    />
+                    <span className="absolute top-1.5 left-1.5 sm:top-2 sm:left-2 bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] text-[#F4C542] font-black text-[8px] sm:text-[9px] px-1.5 sm:px-2.5 py-0.5 rounded-full shadow uppercase">
+                      SHOP
+                    </span>
+                  </div>
+                  <h3 className="font-bold text-[10px] sm:text-xs text-gray-800 uppercase text-center min-h-[26px] sm:min-h-[32px] line-clamp-2 transition-colors group-hover:text-[#0A3D91] mb-2 sm:mb-3">{cat.name}</h3>
 
-                <div className="w-full mt-auto">
-                  <button className="w-full bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] text-white py-1 sm:py-1.5 rounded-md sm:rounded-lg text-[9px] sm:text-xs font-bold hover:bg-none hover:bg-[#F4C542] hover:text-[#1A1A1A] transition-all uppercase shadow-xs">
-                    View Products
-                  </button>
+                  <div className="w-full mt-auto">
+                    <button className="w-full bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] text-white py-1 sm:py-1.5 rounded-md sm:rounded-lg text-[9px] sm:text-xs font-bold hover:bg-none hover:bg-[#F4C542] hover:text-[#1A1A1A] transition-all uppercase shadow-xs">
+                      View Products
+                    </button>
+                  </div>
                 </div>
-              </div>
-            );
-          })}
+              );
+            })}
           </div>
         </div>
       </section>
