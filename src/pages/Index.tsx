@@ -1,17 +1,17 @@
 import { Link, useNavigate } from "react-router-dom";
-import { Play, Pause, ChevronLeft, ChevronRight, ShoppingCart, X, Sparkles, Calendar, ArrowRight, ShieldCheck, Handshake, Award, ChevronDown } from "lucide-react";
+import { Play, ChevronLeft, ChevronRight, X, ShieldCheck, Sparkles, Tag, Award, Smile, Calendar, ArrowRight, Handshake, ChevronDown } from "lucide-react";
+import companyLogo from "@/assets/saiyogi-logo-1.png";
 import UserHeader from "@/components/layout/UserHeader";
 import UserFooter from "@/components/layout/UserFooter";
-import { useCart } from "@/context/CartContext";
 import { useSiteSettings } from "@/context/SiteSettingsContext";
-import companyLogo from "@/assets/saiyogi-logo-1.png";
 import heroBanner1 from "@/assets/hero_banner_1.jpg";
 import heroBanner2 from "@/assets/hero_banner_2.jpg";
 import heroBanner3 from "@/assets/hero_banner_3.jpg";
 import heroBanner4 from "@/assets/hero_banner_4.jpg";
 import offerBanner from "@/assets/banner -1.jpeg";
+import promiseCrackersImg from "@/assets/promise-crackers.png";
 import { useState, useEffect, useRef } from "react";
-import { getProducts, getCategories, getBrands, Brand } from "@/lib/api";
+import { getProducts, getCategories } from "@/lib/api";
 import { Product, Category } from "@/data/products";
 import ProductCard from "@/components/ProductCard";
 import { getUpcomingDiwaliInfo, calculateTimeLeft, UpcomingDiwaliInfo } from "@/lib/diwaliCountdown";
@@ -53,109 +53,24 @@ const premiumCategories = [
   { name: "Gift Boxes", image: "/bestseller_pack.png", categoryId: "all" },
 ];
 
-const demoVideos = [
-  {
-    id: 1,
-    title: "Golden Fountain Flowerpot",
-    url: "https://assets.mixkit.co/videos/preview/mixkit-bright-fireworks-in-the-night-sky-40292-large.mp4",
-    thumbnail: "/fireworks_bg.png"
-  },
-  {
-    id: 2,
-    title: "Sky Shot Aerial Display",
-    url: "https://assets.mixkit.co/videos/preview/mixkit-fireworks-illuminating-the-dark-sky-40291-large.mp4",
-    thumbnail: "/fireworks_bg.png"
-  },
-  {
-    id: 3,
-    title: "Colorful Garland Celebration",
-    url: "https://assets.mixkit.co/videos/preview/mixkit-dramatic-fireworks-display-in-the-night-sky-40293-large.mp4",
-    thumbnail: "/fireworks_bg.png"
-  },
-  {
-    id: 4,
-    title: "Sparkling Stars Close Up",
-    url: "https://assets.mixkit.co/videos/preview/mixkit-sparks-from-a-sparkler-40295-large.mp4",
-    thumbnail: "/fireworks_bg.png"
-  },
-  {
-    id: 5,
-    title: "Ultimate Night Celebration",
-    url: "https://assets.mixkit.co/videos/preview/mixkit-bright-fireworks-in-the-night-sky-40292-large.mp4",
-    thumbnail: "/fireworks_bg.png"
-  },
-  {
-    id: 6,
-    title: "Vibrant Ring Aerial Shot",
-    url: "https://assets.mixkit.co/videos/preview/mixkit-fireworks-illuminating-the-dark-sky-40291-large.mp4",
-    thumbnail: "/fireworks_bg.png"
-  },
-  {
-    id: 7,
-    title: "Ground Crackling Sparklers",
-    url: "https://assets.mixkit.co/videos/preview/mixkit-sparks-from-a-sparkler-40295-large.mp4",
-    thumbnail: "/fireworks_bg.png"
-  },
-  {
-    id: 8,
-    title: "Dazzling Rainbow Fountain",
-    url: "https://assets.mixkit.co/videos/preview/mixkit-dramatic-fireworks-display-in-the-night-sky-40293-large.mp4",
-    thumbnail: "/fireworks_bg.png"
-  }
-];
-
-const shopByBrands = [
-  { name: "Standard", subtitle: "Standard Fireworks", tag: "Most Popular", image: "/sky_rocket_box.png" },
-  { name: "Ajanta", subtitle: "Ajanta Pyrotechnics", tag: "Top Quality", image: "/flower_pots.png" },
-  { name: "Coronation", subtitle: "Coronation Sparklers", tag: "High Demand", image: "/bestseller_pack.png" },
-  { name: "Vadivel", subtitle: "Vadivel Fireworks", tag: "Sivakasi Original", image: "/grand_sky_delight.png" },
-  { name: "Sony", subtitle: "Sony Crackers", tag: "Festive Special", image: "/family_star_kit.png" },
-  { name: "Kaliswari", subtitle: "Sri Kaliswari Cock", tag: "Heritage Brand", image: "/royal_celebration.png" },
-];
-
-const manufacturers = [
-  { name: "Standard Fireworks", logo: "SF" },
-  { name: "Ajanta Pyrotechnics", logo: "AP" },
-  { name: "Coronation Sparklers", logo: "CS" },
-  { name: "Vadivel Fireworks", logo: "VF" },
-  { name: "Sony Crackers", logo: "SC" },
-  { name: "Sri Kaliswari", logo: "SK" },
-];
-
 const Index = () => {
   const navigate = useNavigate();
   const { settings } = useSiteSettings();
-  const { items: cartItems, addToCart, updateQuantity } = useCart();
   const [products, setProducts] = useState<Product[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
-  const [brands, setBrands] = useState<Brand[]>([]);
-  const [selectedCrackerType, setSelectedCrackerType] = useState<'Day Crackers' | 'Night Crackers'>('Day Crackers');
-  const [crackerTypeSlideKey, setCrackerTypeSlideKey] = useState(0);
   const [playingVideo, setPlayingVideo] = useState<string | null>(null);
-  const [videoIndex, setVideoIndex] = useState(0);
   const [activePromiseCard, setActivePromiseCard] = useState<number | null>(null);
+  const [promiseVisible, setPromiseVisible] = useState(false);
+  const promiseRef = useRef<HTMLElement>(null);
   const videoScrollRef = useRef<HTMLDivElement>(null);
-  const crackerScrollRef = useRef<HTMLDivElement>(null);
+  const dayScrollRef = useRef<HTMLDivElement>(null);
+  const nightScrollRef = useRef<HTMLDivElement>(null);
 
-  const scrollCrackers = (direction: 'left' | 'right') => {
-    if (crackerScrollRef.current) {
+  const scrollRow = (ref: React.RefObject<HTMLDivElement>, direction: 'left' | 'right') => {
+    if (ref.current) {
       const scrollAmount = direction === 'left' ? -380 : 380;
-      crackerScrollRef.current.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+      ref.current.scrollBy({ left: scrollAmount, behavior: 'smooth' });
     }
-  };
-
-  // Auto-slide between Day & Night Crackers
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setSelectedCrackerType((prev) => (prev === 'Day Crackers' ? 'Night Crackers' : 'Day Crackers'));
-      setCrackerTypeSlideKey((k) => k + 1);
-    }, 5000);
-    return () => clearInterval(timer);
-  }, []);
-
-  const handleCrackerTypeToggle = (type: 'Day Crackers' | 'Night Crackers') => {
-    setSelectedCrackerType(type);
-    setCrackerTypeSlideKey((k) => k + 1);
   };
 
   const scrollVideos = (direction: 'left' | 'right') => {
@@ -164,14 +79,6 @@ const Index = () => {
       videoScrollRef.current.scrollBy({ left: scrollAmount, behavior: 'smooth' });
     }
   };
-
-  const [isMobileView, setIsMobileView] = useState(typeof window !== 'undefined' ? window.innerWidth < 768 : false);
-
-  useEffect(() => {
-    const handleResize = () => setIsMobileView(window.innerWidth < 768);
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
 
   // Hero image slideshow (right-to-left slide)
   const heroImages = settings?.heroBanners && settings.heroBanners.length > 0
@@ -234,9 +141,6 @@ const Index = () => {
       getCategories().then((cats) => {
         setCategories(Array.isArray(cats) ? cats : []);
       });
-      getBrands().then((b) => {
-        setBrands(Array.isArray(b) ? b.filter((brand) => brand.isActive !== false) : []);
-      });
     };
 
     loadAll();
@@ -249,6 +153,27 @@ const Index = () => {
       clearInterval(interval);
       window.removeEventListener('focus', onFocus);
     };
+  }, []);
+
+  // Trigger 4-corner entrance animation when scrolled into view
+  useEffect(() => {
+    const el = promiseRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setPromiseVisible(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          setPromiseVisible(entry.isIntersecting);
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
 
   // Listen for YouTube video ENDED (0), PAUSED (2), or UNSTARTED (-1) events to automatically resume marquee scrolling
@@ -380,264 +305,281 @@ const Index = () => {
 
 
 
-      {/* Day Crackers & Night Crackers Section */}
-      <section className="py-16 bg-white border-b border-gray-100">
-        <div className="container mx-auto px-4 max-w-6xl">
-          <div className="text-center mb-8">
-            <span className="bg-gradient-to-r from-[#041B4D]/10 via-[#0A3D91]/10 to-sky-400/20 text-[#0A3D91] text-[10px] font-black px-3.5 py-1.5 uppercase tracking-widest mb-3 inline-block rounded-full border border-sky-200/60">
-              ✨ EXPLORE BY TYPE ✨
-            </span>
-            <h2 className="font-black bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] bg-clip-text text-transparent text-3xl md:text-4xl uppercase tracking-widest mb-3 font-display">
-              {selectedCrackerType === 'Day Crackers' ? '☀️ Day Crackers' : '🌙 Night Crackers'}
-            </h2>
-            <p className="text-gray-600 text-xs font-bold uppercase tracking-wider mb-6">
-              {selectedCrackerType === 'Day Crackers'
-                ? 'Bright & vibrant fireworks for daytime celebrations'
-                : 'Dazzling lights, rockets & aerial fireworks for night sky'}
-            </p>
+      {/* Separate Day Crackers & Night Crackers Sections */}
+      {[
+        {
+          type: 'Day Crackers' as const,
+          heading: '☀️ Day Crackers',
+          subtitle: 'Bright & vibrant fireworks for daytime celebrations',
+          badgeText: '☀️ DAY',
+          badgeClass: 'bg-gradient-to-r from-amber-500 to-orange-600 border-amber-300',
+          scrollRef: dayScrollRef,
+          sectionBg: 'bg-white',
+        },
+        {
+          type: 'Night Crackers' as const,
+          heading: '🌙 Night Crackers',
+          subtitle: 'Dazzling lights, rockets & aerial fireworks for night sky',
+          badgeText: '🌙 NIGHT',
+          badgeClass: 'bg-gradient-to-r from-purple-600 to-indigo-600 border-purple-300',
+          scrollRef: nightScrollRef,
+          sectionBg: 'bg-slate-50/70',
+        },
+      ].map((sectionCfg) => {
+        const filteredList = products.filter((p) => p.crackerType === sectionCfg.type);
+        const displayList =
+          filteredList.length > 0
+            ? filteredList
+            : sectionCfg.type === 'Day Crackers'
+            ? products.length > 0
+              ? products.filter((p) => !p.crackerType || p.crackerType === 'Day Crackers')
+              : staticDayCrackers
+            : staticNightCrackers;
 
-            {/* Type Selector Tabs & Scroll Buttons */}
-            <div className="flex items-center justify-center gap-3">
+        const targetTotal = 16;
+        let repeatTimes = Math.max(2, Math.ceil(targetTotal / (displayList.length || 1)));
+        if (repeatTimes % 2 !== 0) repeatTimes += 1;
+        let repeatedList: Product[] = [];
+        for (let i = 0; i < repeatTimes; i++) {
+          repeatedList = repeatedList.concat(displayList);
+        }
+
+        return (
+          <section key={sectionCfg.type} className={`py-12 sm:py-14 ${sectionCfg.sectionBg} border-b border-gray-100 relative`}>
+            <div className="container mx-auto px-4 text-center mb-8">
+              <span className="bg-gradient-to-r from-[#041B4D]/10 via-[#0A3D91]/10 to-sky-400/20 text-[#0A3D91] text-[10px] font-black px-3 py-1 uppercase tracking-widest mb-2 inline-block rounded-full border border-sky-200/60">
+                ✨ EXPLORE COLLECTION ✨
+              </span>
+              <h2 className="font-black bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] bg-clip-text text-transparent text-2xl sm:text-3xl md:text-4xl uppercase tracking-widest font-display">
+                {sectionCfg.heading}
+              </h2>
+              <p className="text-gray-600 text-xs font-bold uppercase tracking-wider mt-1.5">
+                {sectionCfg.subtitle}
+              </p>
+            </div>
+
+            {/* Full-Width Edge-to-Edge Continuous Right-to-Left Infinite Scroller */}
+            <div className="relative w-full">
               <button
-                onClick={() => scrollCrackers('left')}
-                className="w-10 h-10 rounded-full bg-gray-100 hover:bg-gradient-to-r hover:from-[#041B4D] hover:via-[#0A3D91] hover:to-[#0EA5E9] hover:text-white text-gray-700 flex items-center justify-center transition-all duration-300 shadow-sm cursor-pointer"
-                title="Scroll Left"
+                onClick={() => scrollRow(sectionCfg.scrollRef, 'left')}
+                className="hidden sm:flex absolute left-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/95 border border-gray-200 hover:bg-[#0A3D91] hover:text-white text-[#0A3D91] items-center justify-center transition-all shadow-lg cursor-pointer"
+                aria-label={`Scroll ${sectionCfg.type} Left`}
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
 
-              <div className="inline-flex p-1.5 bg-gray-100/90 rounded-2xl border border-gray-200/80 shadow-inner gap-2">
-                <button
-                  onClick={() => handleCrackerTypeToggle('Day Crackers')}
-                  className={`px-5 py-2.5 rounded-xl font-black text-xs sm:text-sm uppercase tracking-wider transition-all duration-300 flex items-center gap-2 cursor-pointer ${selectedCrackerType === 'Day Crackers'
-                    ? 'bg-amber-500 text-white shadow-lg shadow-amber-500/30 scale-105'
-                    : 'text-gray-600 hover:text-gray-900 hover:bg-gray-200/50'
-                    }`}
-                >
-                  <span>☀️</span> Day Crackers
-                </button>
-                <button
-                  onClick={() => handleCrackerTypeToggle('Night Crackers')}
-                  className={`px-5 py-2.5 rounded-xl font-black text-xs sm:text-sm uppercase tracking-wider transition-all duration-300 flex items-center gap-2 cursor-pointer ${selectedCrackerType === 'Night Crackers'
-                    ? 'bg-purple-700 text-white shadow-lg shadow-purple-700/30 scale-105'
-                    : 'text-gray-600 hover:text-gray-900 hover:bg-gray-200/50'
-                    }`}
-                >
-                  <span>🌙</span> Night Crackers
-                </button>
+              <div
+                ref={sectionCfg.scrollRef}
+                className="w-full overflow-x-auto no-scrollbar scroll-smooth py-4 select-none"
+              >
+                <div className="flex flex-nowrap gap-4 sm:gap-6 w-max animate-continuous-rtl hover:[animation-play-state:paused] transition-all duration-500">
+                  {repeatedList.map((item, idx) => {
+                    const prodId = item._id || item.id;
+                    return (
+                      <div key={`${sectionCfg.type}-${prodId}-${idx}`} className="w-[155px] sm:w-[175px] md:w-[190px] shrink-0 relative group/card">
+                        <div className="absolute -top-2.5 right-2 z-20 pointer-events-none">
+                          <span className={`text-white text-[9px] font-black px-2 py-0.5 rounded-full shadow-md uppercase tracking-wider flex items-center gap-0.5 border ${sectionCfg.badgeClass}`}>
+                            {sectionCfg.badgeText}
+                          </span>
+                        </div>
+                        <ProductCard
+                          product={item as Product}
+                          onCardClick={() => navigate(`/catalog?category=${encodeURIComponent(sectionCfg.type)}`)}
+                          className="bg-[#FDFBF7] border-amber-200/90 hover:border-[#0A3D91]/70 hover:shadow-xl hover:shadow-blue-900/10 transition-all duration-300"
+                        />
+                      </div>
+                    );
+                  })}
+                </div>
               </div>
 
               <button
-                onClick={() => scrollCrackers('right')}
-                className="w-10 h-10 rounded-full bg-gray-100 hover:bg-gradient-to-r hover:from-[#041B4D] hover:via-[#0A3D91] hover:to-[#0EA5E9] hover:text-white text-gray-700 flex items-center justify-center transition-all duration-300 shadow-sm cursor-pointer"
-                title="Scroll Right"
+                onClick={() => scrollRow(sectionCfg.scrollRef, 'right')}
+                className="hidden sm:flex absolute right-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/95 border border-gray-200 hover:bg-[#0A3D91] hover:text-white text-[#0A3D91] items-center justify-center transition-all shadow-lg cursor-pointer"
+                aria-label={`Scroll ${sectionCfg.type} Right`}
               >
                 <ChevronRight className="w-5 h-5" />
               </button>
             </div>
-          </div>
+          </section>
+        );
+      })}
 
-          {/* Continuous Right-to-Left Infinite Scroller Container */}
-          <div
-            ref={crackerScrollRef}
-            className="w-full overflow-x-auto no-scrollbar scroll-smooth py-4 px-2 select-none"
-          >
-            <div
-              key={`cracker-slide-${selectedCrackerType}-${crackerTypeSlideKey}`}
-              className="flex flex-nowrap gap-4 sm:gap-6 w-max animate-continuous-rtl hover:[animation-play-state:paused] transition-all duration-500"
-            >
-              {(() => {
-                const filteredList = products.filter(p => p.crackerType === selectedCrackerType);
-                const displayList = filteredList.length > 0
-                  ? filteredList
-                  : (selectedCrackerType === 'Day Crackers'
-                    ? (products.length > 0 ? products.filter(p => !p.crackerType || p.crackerType === 'Day Crackers') : staticDayCrackers)
-                    : staticNightCrackers);
+      {/* Videos Section: Shown only when admin adds at least 1 valid YouTube URL */}
+      {(() => {
+        const validVideos = (settings?.youtubeVideos || []).filter(
+          (v: any) => v && typeof v.url === "string" && v.url.trim().length > 0
+        );
+        if (validVideos.length === 0) return null;
 
-                const targetTotal = 16;
-                const repeatTimes = Math.max(2, Math.ceil(targetTotal / (displayList.length || 1)));
-                let repeatedList: Product[] = [];
-                for (let i = 0; i < repeatTimes; i++) {
-                  repeatedList = repeatedList.concat(displayList);
-                }
+        const isSingleVideo = validVideos.length === 1;
+        const displayVideos = isSingleVideo
+          ? validVideos
+          : [...validVideos, ...validVideos, ...validVideos];
 
-                return repeatedList.map((item, idx) => {
-                  const prodId = item._id || item.id;
-                  return (
-                    <div key={`cracker-type-${prodId}-${idx}`} className="w-[140px] sm:w-[160px] shrink-0 relative group/card">
-                      <div className="absolute -top-2.5 right-2 z-20 pointer-events-none">
-                        <span className={`text-white text-[9px] font-black px-2 py-0.5 rounded-full shadow-md uppercase tracking-wider flex items-center gap-0.5 border ${selectedCrackerType === 'Night Crackers'
-                          ? 'bg-gradient-to-r from-purple-600 to-indigo-600 border-purple-300'
-                          : 'bg-gradient-to-r from-amber-500 to-orange-600 border-amber-300'
-                          }`}>
-                          {selectedCrackerType === 'Night Crackers' ? '🌙 NIGHT' : '☀️ DAY'}
-                        </span>
-                      </div>
-                      <ProductCard
-                        product={item as Product}
-                        onCardClick={() => navigate(`/catalog?category=${encodeURIComponent(selectedCrackerType)}`)}
-                        className="bg-[#FDFBF7] border-amber-200/90 hover:border-[#0A3D91]/70 hover:shadow-xl hover:shadow-blue-900/10 transition-all duration-300"
-                      />
-                    </div>
-                  );
-                });
-              })()}
-            </div>
-          </div>
-        </div>
-      </section>
+        const getYouTubeId = (url: string) => {
+          if (!url) return null;
+          const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=|shorts\/)([^#&?]*).*/;
+          const match = url.match(regExp);
+          return match && match[2].length === 11 ? match[2] : null;
+        };
 
-      {/* Videos Section */}
-      <section className="py-16 bg-white border-b border-gray-100 relative overflow-hidden">
-        <div className="container mx-auto px-4 max-w-6xl relative">
+        return (
+          <section className="py-16 bg-white border-b border-gray-100 relative overflow-hidden">
+            <div className="container mx-auto px-4 max-w-6xl relative">
+              {/* Left Decorative Garland */}
+              <div className="absolute -left-3 sm:left-0 md:-left-12 lg:-left-20 top-1/2 -translate-y-1/2 z-30 pointer-events-none hidden xs:flex flex-col items-center">
+                <img
+                  src="/garland_crackers.png"
+                  alt="Left Garland Decoration"
+                  className="w-14 sm:w-20 md:w-28 lg:w-36 h-auto drop-shadow-2xl"
+                />
+              </div>
 
-          {/* Left Decorative Garland */}
-          <div className="absolute -left-3 sm:left-0 md:-left-12 lg:-left-20 top-1/2 -translate-y-1/2 z-30 pointer-events-none hidden xs:flex flex-col items-center">
-            <img
-              src="/garland_crackers.png"
-              alt="Left Garland Decoration"
-              className="w-14 sm:w-20 md:w-28 lg:w-36 h-auto drop-shadow-2xl"
-            />
-          </div>
+              {/* Right Decorative Garland */}
+              <div className="absolute -right-3 sm:right-0 md:-right-12 lg:-right-20 top-1/2 -translate-y-1/2 z-30 pointer-events-none hidden xs:flex flex-col items-center">
+                <img
+                  src="/garland_crackers.png"
+                  alt="Right Garland Decoration"
+                  className="w-14 sm:w-20 md:w-28 lg:w-36 h-auto drop-shadow-2xl scale-x-[-1]"
+                />
+              </div>
 
-          {/* Right Decorative Garland */}
-          <div className="absolute -right-3 sm:right-0 md:-right-12 lg:-right-20 top-1/2 -translate-y-1/2 z-30 pointer-events-none hidden xs:flex flex-col items-center">
-            <img
-              src="/garland_crackers.png"
-              alt="Right Garland Decoration"
-              className="w-14 sm:w-20 md:w-28 lg:w-36 h-auto drop-shadow-2xl scale-x-[-1]"
-            />
-          </div>
+              <div className="text-center mb-10">
+                <span className="bg-gradient-to-r from-[#041B4D]/10 via-[#0A3D91]/10 to-sky-400/20 text-[#0A3D91] text-[10px] font-black px-3.5 py-1.5 uppercase tracking-widest mb-3 inline-block rounded-full border border-sky-200/60">
+                  ✨ Watch the Magic ✨
+                </span>
+                <h2 className="font-black bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] bg-clip-text text-transparent text-2xl md:text-3xl uppercase tracking-widest mb-2 font-display">
+                  Fireworks Showcase
+                </h2>
+                <p className="text-gray-500 text-xs mt-2 max-w-md mx-auto">
+                  Click on any video to watch our premium Sivakasi crackers light up the night sky!
+                </p>
+              </div>
 
-          <div className="text-center mb-10">
-            <span className="bg-gradient-to-r from-[#041B4D]/10 via-[#0A3D91]/10 to-sky-400/20 text-[#0A3D91] text-[10px] font-black px-3.5 py-1.5 uppercase tracking-widest mb-3 inline-block rounded-full border border-sky-200/60">
-              ✨ Watch the Magic ✨
-            </span>
-            <h2 className="font-black bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] bg-clip-text text-transparent text-2xl md:text-3xl uppercase tracking-widest mb-2 font-display">
-              Fireworks Showcase
-            </h2>
-            <p className="text-gray-500 text-xs mt-2 max-w-md mx-auto">
-              Click on any video to watch our premium Sivakasi crackers light up the night sky!
-            </p>
-          </div>
+              <div className="relative flex items-center justify-center">
+                {!isSingleVideo && (
+                  <button
+                    onClick={() => scrollVideos('left')}
+                    className="absolute -left-2 md:-left-6 z-20 w-10 h-10 rounded-full bg-white/90 text-[#0A3D91] border border-gray-200 flex items-center justify-center shadow-lg hover:bg-[#F4C542] hover:text-[#1A1A1A] transition-all cursor-pointer"
+                    aria-label="Scroll Left"
+                  >
+                    <ChevronLeft className="w-5 h-5" />
+                  </button>
+                )}
 
-          <div className="relative flex items-center justify-center">
-            {/* Left Button */}
-            <button
-              onClick={() => scrollVideos('left')}
-              className="absolute -left-2 md:-left-6 z-20 w-10 h-10 rounded-full bg-white/90 text-[#0A3D91] border border-gray-200 flex items-center justify-center shadow-lg hover:bg-[#F4C542] hover:text-[#1A1A1A] transition-all cursor-pointer"
-              aria-label="Scroll Left"
-            >
-              <ChevronLeft className="w-5 h-5" />
-            </button>
-
-            {/* Continuous Horizontal Moving Videos Container */}
-            <div
-              ref={videoScrollRef}
-              className="w-full overflow-x-auto no-scrollbar scroll-smooth py-4 px-2 select-none"
-            >
-              <div
-                className={`flex flex-nowrap gap-3 sm:gap-6 w-max animate-marquee ${playingVideo ? "paused" : "hover:[animation-play-state:paused]"
+                <div
+                  ref={videoScrollRef}
+                  className={`w-full py-4 px-2 select-none ${
+                    isSingleVideo ? "flex justify-center" : "overflow-x-auto no-scrollbar scroll-smooth"
                   }`}
-                style={playingVideo ? { animationPlayState: 'paused' } : undefined}
-              >
-                {(() => {
-                  const baseVideos = settings.youtubeVideos && settings.youtubeVideos.length > 0 ? settings.youtubeVideos : demoVideos;
-                  const allVideos = [...baseVideos, ...baseVideos, ...baseVideos];
+                >
+                  <div
+                    className={
+                      isSingleVideo
+                        ? "w-full max-w-xl mx-auto"
+                        : `flex flex-nowrap gap-3 sm:gap-6 w-max animate-marquee ${
+                            playingVideo ? "paused" : "hover:[animation-play-state:paused]"
+                          }`
+                    }
+                    style={!isSingleVideo && playingVideo ? { animationPlayState: "paused" } : undefined}
+                  >
+                    {displayVideos.map((video: any, idx: number) => {
+                      const isYouTube = video.url && video.url.includes("youtu");
+                      const ytId = isYouTube ? getYouTubeId(video.url) : null;
+                      const videoId = isYouTube ? ytId || `yt-${idx}` : video.id || `vid-${idx}`;
+                      const isPlaying = playingVideo === `${videoId}-${idx}`;
+                      const thumbnail =
+                        isYouTube && ytId
+                          ? `https://img.youtube.com/vi/${ytId}/hqdefault.jpg`
+                          : video.thumbnail || "/fireworks_bg.png";
 
-                  const getYouTubeId = (url: string) => {
-                    if (!url) return null;
-                    const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=|shorts\/)([^#&?]*).*/;
-                    const match = url.match(regExp);
-                    return (match && match[2].length === 11) ? match[2] : null;
-                  };
+                      return (
+                        <div
+                          key={`showcase-video-${idx}`}
+                          className={`relative rounded-xl sm:rounded-2xl overflow-hidden aspect-video bg-black group cursor-pointer shadow-lg transition-all duration-300 hover:scale-[1.02] hover:shadow-2xl border border-white/40 ${
+                            isSingleVideo
+                              ? "w-full"
+                              : "min-w-[210px] sm:min-w-[280px] md:min-w-[360px] shrink-0"
+                          }`}
+                          onClick={() => setPlayingVideo(isPlaying ? null : `${videoId}-${idx}`)}
+                        >
+                          {isPlaying ? (
+                            <>
+                              {isYouTube && ytId ? (
+                                <iframe
+                                  width="100%"
+                                  height="100%"
+                                  src={`https://www.youtube.com/embed/${ytId}?autoplay=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(window.location.origin)}`}
+                                  title={video.title || "Fireworks Video"}
+                                  frameBorder="0"
+                                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                  allowFullScreen
+                                  className="w-full h-full"
+                                ></iframe>
+                              ) : (
+                                <video
+                                  src={video.url}
+                                  autoPlay
+                                  onPause={() => setPlayingVideo(null)}
+                                  onEnded={() => setPlayingVideo(null)}
+                                  playsInline
+                                  className="w-full h-full object-cover"
+                                />
+                              )}
+                              <button
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  setPlayingVideo(null);
+                                }}
+                                className="absolute top-2 right-2 z-30 w-7 h-7 bg-black/70 hover:bg-[#0A3D91] text-white rounded-full flex items-center justify-center backdrop-blur-sm transition-all cursor-pointer shadow-md"
+                                title="Stop Video"
+                              >
+                                <X className="w-4 h-4" />
+                              </button>
+                            </>
+                          ) : (
+                            <img
+                              src={thumbnail}
+                              alt={video.title || "Fireworks Video"}
+                              className="w-full h-full object-cover opacity-80 group-hover:opacity-95 transition-opacity"
+                            />
+                          )}
 
-                  return allVideos.map((video: any, idx: number) => {
-                    const isYouTube = video.url && video.url.includes('youtu');
-                    const ytId = isYouTube ? getYouTubeId(video.url) : null;
-                    const videoId = isYouTube ? (ytId || `yt-${idx}`) : (video.id || `vid-${idx}`);
-                    const isPlaying = playingVideo === `${videoId}-${idx}`;
-                    const thumbnail = (isYouTube && ytId) ? `https://img.youtube.com/vi/${ytId}/hqdefault.jpg` : (video.thumbnail || "/fireworks_bg.png");
-
-                    return (
-                      <div
-                        key={`showcase-video-${idx}`}
-                        className="relative rounded-xl sm:rounded-2xl overflow-hidden aspect-video bg-black group cursor-pointer shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-2xl border border-white/40 min-w-[210px] sm:min-w-[280px] md:min-w-[360px] shrink-0"
-                        onClick={() => setPlayingVideo(isPlaying ? null : `${videoId}-${idx}`)}
-                      >
-                        {isPlaying ? (
-                          <>
-                            {isYouTube && ytId ? (
-                              <iframe
-                                width="100%"
-                                height="100%"
-                                src={`https://www.youtube.com/embed/${ytId}?autoplay=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(window.location.origin)}`}
-                                title={video.title}
-                                frameBorder="0"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                allowFullScreen
-                                className="w-full h-full"
-                              ></iframe>
-                            ) : (
-                              <video
-                                src={video.url}
-                                autoPlay
-                                onPause={() => setPlayingVideo(null)}
-                                onEnded={() => setPlayingVideo(null)}
-                                playsInline
-                                className="w-full h-full object-cover"
-                              />
-                            )}
-                            <button
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                setPlayingVideo(null);
-                              }}
-                              className="absolute top-2 right-2 z-30 w-7 h-7 bg-black/70 hover:bg-[#0A3D91] text-white rounded-full flex items-center justify-center backdrop-blur-sm transition-all cursor-pointer shadow-md"
-                              title="Stop Video & Resume Scroll"
-                            >
-                              <X className="w-4 h-4" />
-                            </button>
-                          </>
-                        ) : (
-                          <img
-                            src={thumbnail}
-                            alt={video.title}
-                            className="w-full h-full object-cover opacity-75 group-hover:opacity-90 transition-opacity"
-                          />
-                        )}
-
-                        {/* Button overlay */}
-                        {!isPlaying && (
-                          <div className="absolute inset-0 flex flex-col justify-between p-2.5 sm:p-4 bg-gradient-to-t from-black/70 via-transparent to-black/30">
-                            <span className="text-white font-bold text-[10px] sm:text-xs bg-black/50 px-2 sm:px-3 py-0.5 sm:py-1 rounded-full backdrop-blur-sm self-start truncate max-w-[85%]">
-                              {video.title}
-                            </span>
-                            <div className="absolute inset-0 flex items-center justify-center">
-                              <div className="w-9 h-9 sm:w-12 sm:h-12 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center border border-white/40 shadow-xl transition-all duration-300 group-hover:scale-110 group-hover:bg-gradient-to-r group-hover:from-[#041B4D] group-hover:via-[#0A3D91] group-hover:to-[#0EA5E9] group-hover:border-sky-400">
-                                <Play className="text-white fill-white w-4 h-4 sm:w-5 sm:h-5 ml-0.5" />
+                          {!isPlaying && (
+                            <div className="absolute inset-0 flex flex-col justify-between p-2.5 sm:p-4 bg-gradient-to-t from-black/70 via-transparent to-black/30">
+                              {video.title && (
+                                <span className="text-white font-bold text-[10px] sm:text-xs bg-black/50 px-2 sm:px-3 py-0.5 sm:py-1 rounded-full backdrop-blur-sm self-start truncate max-w-[85%]">
+                                  {video.title}
+                                </span>
+                              )}
+                              <div className="absolute inset-0 flex items-center justify-center">
+                                <div className="w-10 h-10 sm:w-14 sm:h-14 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center border border-white/40 shadow-xl transition-all duration-300 group-hover:scale-110 group-hover:bg-[#0A3D91] group-hover:border-[#F4C542]">
+                                  <Play className="text-white fill-white w-4 h-4 sm:w-6 sm:h-6 ml-0.5" />
+                                </div>
                               </div>
                             </div>
-                          </div>
-                        )}
-                      </div>
-                    );
-                  });
-                })()}
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {!isSingleVideo && (
+                  <button
+                    onClick={() => scrollVideos('right')}
+                    className="absolute -right-2 md:-right-6 z-20 w-10 h-10 rounded-full bg-white/90 text-[#0A3D91] border border-gray-200 flex items-center justify-center shadow-lg hover:bg-[#F4C542] hover:text-[#1A1A1A] transition-all cursor-pointer"
+                    aria-label="Scroll Right"
+                  >
+                    <ChevronRight className="w-5 h-5" />
+                  </button>
+                )}
               </div>
             </div>
-
-            {/* Right Button */}
-            <button
-              onClick={() => scrollVideos('right')}
-              className="absolute -right-2 md:-right-6 z-20 w-10 h-10 rounded-full bg-white/90 text-[#0A3D91] border border-gray-200 flex items-center justify-center shadow-lg hover:bg-[#F4C542] hover:text-[#1A1A1A] transition-all cursor-pointer"
-              aria-label="Scroll Right"
-            >
-              <ChevronRight className="w-5 h-5" />
-            </button>
-          </div>
-        </div>
-      </section>
+          </section>
+        );
+      })()}
 
       {/* Shop By Category */}
       <section className="py-16 bg-white border-b border-gray-100">
@@ -677,46 +619,6 @@ const Index = () => {
                     <button className="w-full bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] text-white py-1 sm:py-1.5 rounded-md sm:rounded-lg text-[9px] sm:text-xs font-bold hover:bg-none hover:bg-[#F4C542] hover:text-[#1A1A1A] transition-all uppercase shadow-xs">
                       View Products
                     </button>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Shop By Brand */}
-      <section className="py-16 bg-white border-b border-gray-100">
-        <div className="text-center mb-10 container mx-auto px-4">
-          <h2 className="font-black text-[#0EA5E9] text-2xl uppercase tracking-widest mb-2 font-display">Trusted Manufacturers</h2>
-          <h2 className="font-black bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] bg-clip-text text-transparent text-3xl sm:text-4xl md:text-5xl uppercase tracking-tight mb-2 drop-shadow-2xs font-display">
-            Shop By Brand
-          </h2>
-          <p className="text-gray-600 text-xs font-bold uppercase tracking-wider max-w-xl mx-auto">
-            We supply 100% genuine and high quality fireworks directly from Sivakasi's top trusted manufacturers.
-          </p>
-        </div>
-
-        {/* Infinite scrolling brands marquee from right to left */}
-        <div className="relative w-full overflow-hidden py-4">
-          <div className="flex flex-nowrap gap-3 sm:gap-6 animate-marquee hover:[animation-play-state:paused] w-max select-none">
-            {[...(brands.length > 0 ? brands : shopByBrands), ...(brands.length > 0 ? brands : shopByBrands), ...(brands.length > 0 ? brands : shopByBrands)].map((brand: any, i: number) => {
-              const brandId = brand._id || brand.id || i;
-              return (
-                <div
-                  key={`${brandId}-${i}`}
-                  onClick={() => navigate(`/catalog?search=${encodeURIComponent(brand.name)}`)}
-                  className="bg-white border border-gray-200 hover:border-[#0A3D91] rounded-xl sm:rounded-2xl p-2.5 sm:p-4 flex flex-col items-center justify-between text-center shadow-sm hover:shadow-lg transition-all duration-300 cursor-pointer group hover:-translate-y-1 w-[130px] sm:w-[160px] md:w-[180px] shrink-0"
-                >
-                  <span className="text-[7px] sm:text-[9px] font-extrabold text-[#0A3D91] bg-blue-50 border border-blue-100 px-1 sm:px-2 py-0.5 rounded-full mb-1 sm:mb-2 font-mono">
-                    {brand.tag || "BRAND"}
-                  </span>
-                  <div className="w-full aspect-square flex items-center justify-center p-0.5 sm:p-2 mb-0.5 sm:mb-2 group-hover:scale-105 transition-transform duration-300">
-                    <img src={brand.logo || brand.image || "/sky_rocket_box.png"} alt={brand.name} className="max-w-full max-h-full object-contain drop-shadow-md" />
-                  </div>
-                  <div>
-                    <h3 className="font-black text-[10px] sm:text-sm text-gray-800 uppercase tracking-wide group-hover:text-[#0A3D91] transition-colors line-clamp-1">{brand.name}</h3>
-                    <p className="text-[8px] sm:text-[10px] text-gray-500 font-medium mt-0.5 line-clamp-1">{brand.subtitle || brand.description || "Original Sivakasi"}</p>
                   </div>
                 </div>
               );
@@ -864,6 +766,130 @@ const Index = () => {
                   </div>
                 </div>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* The Sivakasi Promise — 4 Corners Scroll Animation */}
+      <section
+        ref={promiseRef}
+        className="py-12 sm:py-16 bg-gradient-to-b from-amber-50/60 via-[#FFFDF7] to-blue-50/40 relative overflow-hidden"
+      >
+        <div className="container mx-auto px-4 max-w-3xl">
+          {/* Header */}
+          <div className="text-center max-w-xl mx-auto mb-8 sm:mb-10">
+            <span className="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-white border border-amber-200/80 shadow-xs text-[#041B4D] text-[10px] sm:text-[11px] font-black uppercase tracking-widest">
+              <Sparkles className="w-3.5 h-3.5 text-[#0A3D91]" />
+              <span>The Sivakasi Promise</span>
+            </span>
+            <h2 className="font-display text-2xl sm:text-4xl font-black bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] bg-clip-text text-transparent mt-3 leading-tight">
+              Why Choose Thulasi Crackers?
+            </h2>
+            <p className="text-xs sm:text-sm text-gray-600 font-medium mt-2.5 leading-relaxed max-w-md mx-auto">
+              When you celebrate Diwali with your loved ones, you deserve genuine quality,
+              tested safety, and honest factory pricing.
+            </p>
+          </div>
+
+          {/* Top 2 Corners */}
+          <div className="grid grid-cols-2 gap-4 sm:gap-10 items-start relative z-10">
+            {/* Top-Left Corner: Quality */}
+            <div
+              className={`flex flex-col items-center text-center transition-all duration-700 ease-out transform ${
+                promiseVisible
+                  ? "translate-x-0 translate-y-0 opacity-100"
+                  : "-translate-x-16 -translate-y-12 opacity-0"
+              }`}
+            >
+              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-amber-100/90 text-amber-600 border border-amber-200 flex items-center justify-center shadow-sm mb-2">
+                <Award className="w-6 h-6" />
+              </div>
+              <h3 className="font-extrabold text-sm sm:text-base text-[#0A3D91] mb-1">
+                Quality
+              </h3>
+              <p className="text-[11px] sm:text-xs text-gray-600 font-medium leading-relaxed max-w-[190px]">
+                Quality &amp; innovation are the key behind our success
+              </p>
+            </div>
+
+            {/* Top-Right Corner: Genuine Price */}
+            <div
+              className={`flex flex-col items-center text-center transition-all duration-700 ease-out delay-100 transform ${
+                promiseVisible
+                  ? "translate-x-0 translate-y-0 opacity-100"
+                  : "translate-x-16 -translate-y-12 opacity-0"
+              }`}
+            >
+              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-blue-100/90 text-[#0A3D91] border border-blue-200 flex items-center justify-center shadow-sm mb-2">
+                <Tag className="w-5 h-5" />
+              </div>
+              <h3 className="font-extrabold text-sm sm:text-base text-[#0A3D91] mb-1">
+                Genuine Price
+              </h3>
+              <p className="text-[11px] sm:text-xs text-gray-600 font-medium leading-relaxed max-w-[190px]">
+                Quality products at economic price is the main motto for us
+              </p>
+            </div>
+          </div>
+
+          {/* Center Crackers Visual */}
+          <div
+            className={`flex justify-center my-2 sm:my-1 relative z-0 transition-all duration-700 ease-out delay-150 transform ${
+              promiseVisible ? "scale-100 opacity-100" : "scale-75 opacity-0"
+            }`}
+          >
+            <div className="relative flex items-center justify-center">
+              <div
+                aria-hidden="true"
+                className="absolute w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-amber-200/35 blur-2xl"
+              />
+              <img
+                src={promiseCrackersImg}
+                alt="Thulasi Crackers Collection"
+                className="relative w-40 h-40 sm:w-52 sm:h-52 object-contain drop-shadow-xl"
+              />
+            </div>
+          </div>
+
+          {/* Bottom 2 Corners */}
+          <div className="grid grid-cols-2 gap-4 sm:gap-10 items-start relative z-10">
+            {/* Bottom-Left Corner: Safe to Use */}
+            <div
+              className={`flex flex-col items-center text-center transition-all duration-700 ease-out delay-150 transform ${
+                promiseVisible
+                  ? "translate-x-0 translate-y-0 opacity-100"
+                  : "-translate-x-16 translate-y-12 opacity-0"
+              }`}
+            >
+              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-emerald-100/90 text-emerald-600 border border-emerald-200 flex items-center justify-center shadow-sm mb-2">
+                <ShieldCheck className="w-6 h-6" />
+              </div>
+              <h3 className="font-extrabold text-sm sm:text-base text-[#0A3D91] mb-1">
+                Safe to Use
+              </h3>
+              <p className="text-[11px] sm:text-xs text-gray-600 font-medium leading-relaxed max-w-[190px]">
+                Crackers we offer are safe &amp; are made from fine quality raw materials
+              </p>
+            </div>
+
+            {/* Bottom-Right Corner: Customer Satisfaction */}
+            <div
+              className={`flex flex-col items-center text-center transition-all duration-700 ease-out delay-200 transform ${
+                promiseVisible
+                  ? "translate-x-0 translate-y-0 opacity-100"
+                  : "translate-x-16 translate-y-12 opacity-0"
+              }`}
+            >
+              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-amber-100/90 text-amber-700 border border-amber-200 flex items-center justify-center shadow-sm mb-2">
+                <Smile className="w-6 h-6" />
+              </div>
+              <h3 className="font-extrabold text-sm sm:text-base text-[#0A3D91] mb-1">
+                Customer Satisfaction
+              </h3>
+              <p className="text-[11px] sm:text-xs text-gray-600 font-medium leading-relaxed max-w-[190px]">
+                Our quality and timely delivery has attracted customers easily
+              </p>
             </div>
           </div>
         </div>

@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Plus, Pencil, Trash2, Search, CheckCircle } from "lucide-react";
 import AdminSidebar from "@/components/layout/AdminSidebar";
 import AdminNavbar from "@/components/layout/AdminNavbar";
-import { getProducts, getCategories, getBrands, API_BASE_URL, Brand } from "@/lib/api";
+import { getProducts, getCategories, API_BASE_URL } from "@/lib/api";
 import { Product, Category } from "@/data/products";
 import { useAuth } from "@/context/AuthContext";
 import { Button } from "@/components/ui/button";
@@ -22,7 +22,6 @@ const AdminProducts = () => {
   const [search, setSearch] = useState("");
   const [dialogOpen, setDialogOpen] = useState(false);
   const [categories, setCategories] = useState<Category[]>([]);
-  const [brands, setBrands] = useState<Brand[]>([]);
 
   const [form, setForm] = useState({ name: "", sku: "", price: "", wholesalePrice: "", netRate: "", stock: "", brand: "", category: "", description: "", quantity: "", rating: "5", hasDiscount: false, displayNetRate: false, isSaiYogiVerified: true, storeStockPieces: "0", godownStockCases: "0", piecesPerCase: "1", crackerType: "Day Crackers" });
   const [imageFile, setImageFile] = useState<File | null>(null);
@@ -107,12 +106,6 @@ const AdminProducts = () => {
         .catch((err) => {
           console.error('Failed to fetch categories (AdminProducts):', err);
         });
-
-      getBrands()
-        .then((arr) => {
-          setBrands(Array.isArray(arr) ? arr : []);
-        })
-        .catch(() => {});
     };
 
     loadAll();
@@ -289,36 +282,16 @@ const AdminProducts = () => {
                       <Label className="text-xs font-bold uppercase text-gray-700">Content / Items Count (e.g. 10Pcs, 36 Items)</Label>
                       <Input value={form.quantity} onChange={(e) => setForm({ ...form, quantity: e.target.value })} type="text" placeholder="e.g. 10Pcs or 36 Items" className="mt-1" />
                     </div>
-                    <div className="grid grid-cols-2 gap-4 items-start">
-                      <div>
-                        <Label className="text-xs font-bold uppercase text-gray-700">Brand</Label>
-                        <select
-                          value={form.brand}
-                          onChange={(e) => setForm({ ...form, brand: e.target.value })}
-                          className="w-full mt-1 rounded-md border border-gray-300 bg-white p-2.5 text-sm text-gray-900 focus:border-[#0A3D91] focus:ring-1 focus:ring-[#0A3D91] outline-none font-medium shadow-xs"
-                        >
-                          <option value="">Select brand</option>
-                          {brands.filter((b) => b.isActive !== false).map((b) => (
-                            <option key={b._id || b.id} value={b.name}>
-                              {b.name} ({b.brandId})
-                            </option>
-                          ))}
-                          {form.brand && !brands.some((b) => b.name === form.brand) && (
-                            <option value={form.brand}>{form.brand}</option>
-                          )}
-                        </select>
-                      </div>
-                      <div>
-                        <Label className="text-xs font-bold uppercase text-gray-700">Crackers Type *</Label>
-                        <select
-                          value={form.crackerType}
-                          onChange={(e) => setForm({ ...form, crackerType: e.target.value })}
-                          className="w-full mt-1 rounded-md border border-gray-300 bg-white p-2.5 text-sm text-gray-900 focus:border-[#0A3D91] focus:ring-1 focus:ring-[#0A3D91] outline-none font-medium shadow-xs"
-                        >
-                          <option value="Day Crackers">☀️ Day Crackers</option>
-                          <option value="Night Crackers">🌙 Night Crackers</option>
-                        </select>
-                      </div>
+                    <div>
+                      <Label className="text-xs font-bold uppercase text-gray-700">Crackers Type *</Label>
+                      <select
+                        value={form.crackerType}
+                        onChange={(e) => setForm({ ...form, crackerType: e.target.value })}
+                        className="w-full mt-1 rounded-md border border-gray-300 bg-white p-2.5 text-sm text-gray-900 focus:border-[#0A3D91] focus:ring-1 focus:ring-[#0A3D91] outline-none font-medium shadow-xs"
+                      >
+                        <option value="Day Crackers">☀️ Day Crackers</option>
+                        <option value="Night Crackers">🌙 Night Crackers</option>
+                      </select>
                     </div>
                     <div className="flex flex-col gap-2 pt-2">
                       <div className="flex items-center gap-2">
@@ -600,16 +573,13 @@ const AdminProducts = () => {
                             <img src={p.image || '/placeholder.svg'} alt={p.name || 'Product'} className="w-12 h-12 rounded-lg object-cover border border-gray-200 shrink-0 shadow-sm" />
                             <div>
                               <p className="font-bold text-gray-900 text-base tracking-tight">{p.name}</p>
-                              <div className="flex items-center gap-2 mt-0.5">
-                                <p className="text-xs font-medium text-gray-500">
-                                  {typeof p.brand === 'object' && p.brand !== null ? (p.brand as any).name : (p.brand || 'N/A')}
-                                </p>
-                                {p.quantity && (
+                              {p.quantity && (
+                                <div className="flex items-center gap-2 mt-0.5">
                                   <span className="bg-blue-50 text-[#0A3D91] border border-blue-200/80 text-[10px] font-black px-2 py-0.5 rounded-md">
                                     {p.quantity}
                                   </span>
-                                )}
-                              </div>
+                                </div>
+                              )}
                             </div>
                           </div>
                         </td>
