@@ -64,16 +64,6 @@ const Cart: React.FC = () => {
     }
   }, [searchParams]);
 
-  const handleProceedToCheckout = () => {
-    if (items.length === 0) {
-      toast.error("Your cart is empty");
-      return;
-    }
-    setCurrentStep("checkout");
-    setSearchParams({ step: "checkout" });
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
   const handleBackToCart = () => {
     setCurrentStep("cart");
     setSearchParams({ step: "cart" });
@@ -168,10 +158,11 @@ const Cart: React.FC = () => {
     : 0;
   const estimatedTotal = totalPrice + packingCharge;
 
-  const tnMinPurchase = settings.minimumPurchaseAmount || 3000;
-  const otherMinPurchase = settings.minPurchaseOutsideTN || 5000;
-  const dialogMinPurchase = formData.state === "Tamil Nadu" ? tnMinPurchase : otherMinPurchase;
-  const canPlaceOrder = !formData.state || totalPrice >= dialogMinPurchase;
+  const tnMinPurchase = Number(settings.minimumPurchaseAmount ?? 3000);
+  const otherMinPurchase = Number(settings.minPurchaseOutsideTN ?? 5000);
+  const isTamilNaduSelected = formData.state === "Tamil Nadu";
+  const dialogMinPurchase = isTamilNaduSelected ? tnMinPurchase : otherMinPurchase;
+  const canPlaceOrder = Boolean(formData.state) && totalPrice >= dialogMinPurchase;
 
   const validateForm = () => {
     if (!formData.name.trim()) { toast.error("Full Name is required"); return false; }
@@ -189,6 +180,13 @@ const Cart: React.FC = () => {
 
   const handlePlaceOrder = async () => {
     if (!validateForm()) return;
+    const requiredMin = formData.state === "Tamil Nadu" ? tnMinPurchase : otherMinPurchase;
+    if (totalPrice < requiredMin) {
+      toast.error(
+        `Minimum order amount for ${formData.state} is ₹${requiredMin.toLocaleString("en-IN")}. Please add ₹${(requiredMin - totalPrice).toLocaleString("en-IN")} more.`
+      );
+      return;
+    }
     try {
       setIsPlacingOrder(true);
       const orderItems = items.map((item) => {
@@ -404,37 +402,10 @@ const Cart: React.FC = () => {
             </Button>
           </div>
         ) : (
-          <div className="space-y-6">
-            {/* Step Navigation Tabs / Header Pills */}
-            <div className="flex items-center justify-center max-w-md mx-auto bg-gray-200/80 p-1.5 rounded-2xl shadow-inner border border-gray-300/70">
-              <button
-                onClick={handleBackToCart}
-                className={`flex-1 py-2.5 px-3 sm:px-4 rounded-xl text-xs sm:text-sm font-black uppercase tracking-wide transition-all flex items-center justify-center gap-2 cursor-pointer ${
-                  currentStep === "cart"
-                    ? "bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] text-white shadow-md"
-                    : "text-gray-700 hover:text-gray-900 hover:bg-gray-100"
-                }`}
-              >
-                <ShoppingCart className="w-4 h-4" />
-                <span>1. View Cart ({totalItems})</span>
-              </button>
-              
-              <button
-                onClick={handleProceedToCheckout}
-                className={`flex-1 py-2.5 px-3 sm:px-4 rounded-xl text-xs sm:text-sm font-black uppercase tracking-wide transition-all flex items-center justify-center gap-2 cursor-pointer ${
-                  currentStep === "checkout"
-                    ? "bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] text-white shadow-md"
-                    : "text-gray-700 hover:text-gray-900 hover:bg-gray-100"
-                }`}
-              >
-                <ShieldCheck className="w-4 h-4" />
-                <span>2. Checkout</span>
-              </button>
-            </div>
-
-            {/* STEP 1: CART DATA ONLY */}
+          <div className="space-y-8">
+            {/* Added Products Section: Shown when viewing Cart; hidden when navigating directly via Proceed to Checkout */}
             {currentStep === "cart" && (
-              <div className="max-w-4xl mx-auto space-y-6">
+              <div className="max-w-5xl mx-auto space-y-6">
                 <div className="bg-white rounded-2xl border border-gray-200/80 shadow-sm p-5 sm:p-8 space-y-6">
                   
                   {/* Cart Table Header */}
@@ -584,42 +555,28 @@ const Cart: React.FC = () => {
                       <span>Other States: <strong className="text-gray-900 font-black">₹{otherMinPurchase.toLocaleString('en-IN')}</strong></span>
                     </div>
                   </div>
-
-                  {/* PROCEED TO CHECKOUT BUTTON AT BOTTOM OF CART TABLE */}
-                  <div className="pt-2">
-                    <Button
-                      onClick={handleProceedToCheckout}
-                      className="w-full bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] hover:brightness-110 text-white font-extrabold py-6 sm:py-7 rounded-2xl uppercase text-sm sm:text-base tracking-wider shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-3 cursor-pointer active:scale-[0.99]"
-                    >
-                      <ShoppingBag className="w-5 h-5" />
-                      <span>PROCEED TO CHECKOUT</span>
-                      <ArrowRight className="w-5 h-5" />
-                    </Button>
-                    <p className="text-center text-xs text-gray-500 font-medium mt-3">
-                      Clicking proceed will ask for customer verification &amp; delivery address details.
-                    </p>
-                  </div>
                 </div>
               </div>
             )}
 
-            {/* STEP 2: CHECKOUT (CUSTOMER DETAILS & DELIVERY ADDRESS) */}
-            {currentStep === "checkout" && (
+            {/* CHECKOUT SECTION: Shown directly below Cart items on View Cart, or standalone when moving via Proceed to Checkout */}
+            {(currentStep === "cart" || currentStep === "checkout") && (
               <div className="space-y-6">
-                {/* Back to Cart Bar & Total */}
-                <div className="flex items-center justify-between bg-white p-4 rounded-2xl border border-gray-200/80 shadow-xs">
-                  <button
-                    onClick={handleBackToCart}
-                    className="flex items-center gap-2 text-xs sm:text-sm font-extrabold text-[#0A3D91] hover:text-[#062868] transition-colors cursor-pointer bg-blue-50 hover:bg-blue-100 px-4 py-2 rounded-xl border border-blue-100"
-                  >
-                    <ArrowLeft className="w-4 h-4" />
-                    <span>Back to Cart Table ({totalItems} items)</span>
-                  </button>
-                  <div className="text-right">
-                    <div className="text-[11px] text-gray-500 font-semibold uppercase">Estimated Total</div>
-                    <div className="text-[#0A3D91] text-base sm:text-xl font-black">₹{Math.round(estimatedTotal).toLocaleString('en-IN')}.00</div>
+                {currentStep === "checkout" && (
+                  <div className="flex items-center justify-between bg-white p-4 rounded-2xl border border-gray-200/80 shadow-xs">
+                    <button
+                      onClick={handleBackToCart}
+                      className="flex items-center gap-2 text-xs sm:text-sm font-extrabold text-[#0A3D91] hover:text-[#062868] transition-colors cursor-pointer bg-blue-50 hover:bg-blue-100 px-4 py-2 rounded-xl border border-blue-100"
+                    >
+                      <ArrowLeft className="w-4 h-4" />
+                      <span>View Cart ({totalItems} items)</span>
+                    </button>
+                    <div className="text-right">
+                      <div className="text-[11px] text-gray-500 font-semibold uppercase">Estimated Total</div>
+                      <div className="text-[#0A3D91] text-base sm:text-xl font-black">₹{Math.round(estimatedTotal).toLocaleString('en-IN')}.00</div>
+                    </div>
                   </div>
-                </div>
+                )}
 
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                   {/* LEFT COLUMN: CUSTOMER & ADDRESS FORMS */}
@@ -928,41 +885,67 @@ const Cart: React.FC = () => {
                         </div>
 
                         {/* Place Order Button or Minimum Purchase Warning Banner */}
-                        {!canPlaceOrder ? (
-                          <div className="bg-gradient-to-br from-blue-50 via-sky-50 to-amber-50 border-2 border-blue-200/90 rounded-2xl p-4 sm:p-5 space-y-3 mt-3 text-center shadow-xs">
-                            <div className="flex items-center justify-center gap-2 text-[#0A3D91] font-black text-xs sm:text-sm uppercase tracking-wide">
-                              <AlertTriangle className="w-5 h-5 text-[#0A3D91] shrink-0" />
-                              <span>Minimum Purchase Limit Required</span>
+                        {!formData.state ? (
+                          <div className="space-y-3 mt-2">
+                            <div className="bg-blue-50/90 border border-blue-200 rounded-xl p-3 text-xs text-[#041B4D] font-semibold flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                              <span>Select your delivery State above to verify minimum order amount:</span>
+                              <span className="font-black text-[#0A3D91] whitespace-nowrap">
+                                TN: ₹{tnMinPurchase.toLocaleString('en-IN')} | Other States: ₹{otherMinPurchase.toLocaleString('en-IN')}
+                              </span>
                             </div>
+                            <Button
+                              onClick={handlePlaceOrder}
+                              disabled={isPlacingOrder}
+                              className="w-full bg-[#0A3D91] hover:bg-[#062868] text-white font-extrabold py-6 rounded-xl uppercase text-xs tracking-wider shadow-md transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                            >
+                              {isPlacingOrder ? "PLACING ENQUIRY..." : "PLACE ENQUIRY ORDER"}
+                            </Button>
+                          </div>
+                        ) : !canPlaceOrder ? (
+                          <div className="space-y-3 mt-3">
+                            <div className="bg-red-50 border-2 border-red-300 rounded-2xl p-4 sm:p-5 space-y-3 text-center shadow-xs">
+                              <div className="flex items-center justify-center gap-2 text-red-700 font-black text-xs sm:text-sm uppercase tracking-wide">
+                                <AlertTriangle className="w-5 h-5 text-red-600 shrink-0" />
+                                <span>Minimum Purchase Limit Required</span>
+                              </div>
 
-                            <p className="text-xs text-gray-700 font-semibold leading-relaxed max-w-md mx-auto">
-                              For delivery to <strong className="text-gray-900 font-black">{formData.state || "out of state"}</strong>, the minimum order subtotal requirement is <strong className="text-[#0A3D91] font-black">₹{dialogMinPurchase.toLocaleString('en-IN')}</strong>.
-                            </p>
+                              <p className="text-xs text-red-900 font-semibold leading-relaxed max-w-md mx-auto">
+                                For delivery to <strong className="text-red-950 font-black">{formData.state}</strong> ({isTamilNaduSelected ? "Inside Tamil Nadu" : "Outside Tamil Nadu"}), the minimum order subtotal requirement is <strong className="text-red-700 font-black">₹{dialogMinPurchase.toLocaleString('en-IN')}</strong>.
+                              </p>
 
-                            <div className="bg-white/90 border border-blue-200/80 rounded-xl p-2.5 max-w-xs mx-auto shadow-2xs text-xs font-bold text-gray-800 flex justify-between items-center px-4">
-                              <span>Current: <b className="text-gray-900">₹{totalPrice.toLocaleString('en-IN')}</b></span>
-                              <span className="text-blue-300">|</span>
-                              <span>Shortfall: <b className="text-[#0A3D91] text-sm">₹{(dialogMinPurchase - totalPrice).toLocaleString('en-IN')}</b></span>
+                              <div className="bg-white border border-red-200 rounded-xl p-2.5 max-w-xs mx-auto shadow-2xs text-xs font-bold text-gray-800 flex justify-between items-center px-4">
+                                <span>Current: <b className="text-gray-900">₹{totalPrice.toLocaleString('en-IN')}</b></span>
+                                <span className="text-red-300">|</span>
+                                <span>Shortfall: <b className="text-red-600 text-sm">₹{(dialogMinPurchase - totalPrice).toLocaleString('en-IN')}</b></span>
+                              </div>
+
+                              <p className="text-xs font-extrabold text-red-700 uppercase tracking-wide">
+                                Please add ₹{(dialogMinPurchase - totalPrice).toLocaleString('en-IN')} more worth of products to place enquiry order!
+                              </p>
+
+                              <Button
+                                onClick={() => navigate("/catalog")}
+                                className="w-full bg-red-600 hover:bg-red-700 text-white font-extrabold py-5 rounded-xl uppercase text-xs tracking-wider shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer mt-1"
+                              >
+                                <ShoppingCart className="w-4 h-4" />
+                                <span>Add More Products to Cart</span>
+                                <ArrowRight className="w-4 h-4" />
+                              </Button>
                             </div>
-
-                            <p className="text-xs font-extrabold text-[#0A3D91] uppercase tracking-wide">
-                              Please add ₹{(dialogMinPurchase - totalPrice).toLocaleString('en-IN')} more worth of products to proceed!
-                            </p>
 
                             <Button
-                              onClick={() => navigate("/catalog")}
-                              className="w-full bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] hover:brightness-110 text-white font-extrabold py-5 rounded-xl uppercase text-xs tracking-wider shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer mt-1"
+                              onClick={handlePlaceOrder}
+                              disabled
+                              className="w-full bg-gray-300 text-gray-500 font-extrabold py-6 rounded-xl uppercase text-xs tracking-wider cursor-not-allowed"
                             >
-                              <ShoppingCart className="w-4 h-4" />
-                              <span>Add More Products to Cart</span>
-                              <ArrowRight className="w-4 h-4" />
+                              PLACE ENQUIRY ORDER (Min ₹{dialogMinPurchase.toLocaleString('en-IN')} Required)
                             </Button>
                           </div>
                         ) : (
                           <Button
                             onClick={handlePlaceOrder}
                             disabled={isPlacingOrder}
-                            className="w-full bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] hover:brightness-110 text-white font-extrabold py-6 rounded-xl uppercase text-xs tracking-wider shadow-md transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed mt-2"
+                            className="w-full bg-[#0A3D91] hover:bg-[#062868] text-white font-extrabold py-6 rounded-xl uppercase text-xs tracking-wider shadow-md transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed mt-2"
                           >
                             {isPlacingOrder ? "PLACING ENQUIRY..." : "PLACE ENQUIRY ORDER"}
                           </Button>
@@ -976,46 +959,26 @@ const Cart: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* RIGHT COLUMN: ORDER SUMMARY SIDEBAR */}
+                  {/* RIGHT COLUMN: ENQUIRY TOTALS SUMMARY SIDEBAR */}
                   <div className="lg:col-span-5 bg-white rounded-2xl border border-gray-200/80 shadow-sm p-5 sm:p-6 space-y-4 sticky top-20">
                     <div className="flex items-center justify-between border-b border-gray-100 pb-3">
                       <h3 className="font-black text-gray-900 text-sm uppercase tracking-wide flex items-center gap-2">
                         <ShoppingBag className="w-4 h-4 text-[#0A3D91]" />
                         <span>Order Summary ({totalItems})</span>
                       </h3>
-                      <button
-                        onClick={handleBackToCart}
-                        className="text-xs font-bold text-[#0A3D91] hover:underline"
-                      >
-                        Edit Cart
-                      </button>
+                      {currentStep === "checkout" && (
+                        <button
+                          onClick={handleBackToCart}
+                          className="text-xs font-bold text-[#0A3D91] hover:underline"
+                        >
+                          View Cart
+                        </button>
+                      )}
                     </div>
 
-                    <div className="divide-y divide-gray-100 max-h-56 overflow-y-auto pr-1 text-xs">
-                      {items.map(({ product, quantity }) => {
-                        const dp = getDiscountPrice(
-                          product.price, 
-                          product.hasDiscount, 
-                          settings.discountPercent, 
-                          product.netRate, 
-                          product.displayNetRate
-                        );
-                        return (
-                          <div key={String(product._id || product.id)} className="py-2 flex justify-between items-center gap-2">
-                            <span className="font-semibold text-gray-800 truncate flex-1">
-                              {product.name} <b className="text-gray-500">x{quantity}</b>
-                            </span>
-                            <span className="font-extrabold text-gray-900 shrink-0">
-                              ₹{(dp * quantity).toLocaleString('en-IN')}
-                            </span>
-                          </div>
-                        );
-                      })}
-                    </div>
-
-                    <div className="space-y-2 border-t border-gray-100 pt-3 text-xs">
+                    <div className="space-y-2.5 text-xs">
                       <div className="flex justify-between items-center text-gray-600 font-semibold">
-                        <span>Items Subtotal</span>
+                        <span>Items Subtotal ({totalItems} Items)</span>
                         <span className="font-black text-gray-900">₹{totalPrice.toLocaleString('en-IN')}.00</span>
                       </div>
                       {packingCharge > 0 && (
@@ -1024,19 +987,33 @@ const Cart: React.FC = () => {
                           <span className="font-black text-gray-900">₹{packingCharge.toLocaleString('en-IN')}.00</span>
                         </div>
                       )}
-                      <div className="flex justify-between items-center border-t border-gray-100 pt-2 text-sm font-black text-gray-900">
+                      <div className="flex justify-between items-center border-t border-gray-100 pt-2.5 text-sm font-black text-gray-900">
                         <span>Estimated Total</span>
                         <span className="text-[#0A3D91] text-lg font-black">₹{Math.round(estimatedTotal).toLocaleString('en-IN')}.00</span>
                       </div>
                     </div>
 
-                    <Button
-                      variant="outline"
-                      onClick={handleBackToCart}
-                      className="w-full border-gray-300 text-gray-700 hover:bg-gray-50 font-bold text-xs py-3 rounded-xl uppercase tracking-wider mt-2"
-                    >
-                      ← Modify Cart Items
-                    </Button>
+                    <div className="bg-blue-50/70 border border-blue-100 rounded-xl p-3 text-[11px] text-gray-700 space-y-1">
+                      <div className="font-black text-[#0A3D91] uppercase tracking-wider">Minimum Subtotal Limits</div>
+                      <div className="flex justify-between">
+                        <span>Inside Tamil Nadu:</span>
+                        <strong className="text-gray-900">₹{tnMinPurchase.toLocaleString('en-IN')}</strong>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Outside Tamil Nadu:</span>
+                        <strong className="text-gray-900">₹{otherMinPurchase.toLocaleString('en-IN')}</strong>
+                      </div>
+                    </div>
+
+                    {currentStep === "checkout" && (
+                      <Button
+                        variant="outline"
+                        onClick={handleBackToCart}
+                        className="w-full border-gray-300 text-gray-700 hover:bg-gray-50 font-bold text-xs py-3 rounded-xl uppercase tracking-wider mt-2"
+                      >
+                        ← View / Modify Cart Items
+                      </Button>
+                    )}
                   </div>
                 </div>
               </div>
@@ -1062,7 +1039,7 @@ const Cart: React.FC = () => {
             <div className="space-y-3 py-2 text-xs text-gray-600 leading-relaxed max-h-60 overflow-y-auto">
               <p>1. <strong>Enquiry Basis:</strong> This order is an estimation request for wholesale fireworks purchase in compliance with legal guidelines.</p>
               <p>2. <strong>Delivery &amp; Transport:</strong> Goods will be dispatched via customer's preferred lorry transport service from Sivakasi, Tamil Nadu.</p>
-              <p>3. <strong>Minimum Purchase:</strong> Orders must meet minimum subtotal requirements (TN: ₹3,000 / Other States: ₹5,000).</p>
+              <p>3. <strong>Minimum Purchase:</strong> Orders must meet minimum subtotal requirements (TN: ₹{tnMinPurchase.toLocaleString('en-IN')} / Other States: ₹{otherMinPurchase.toLocaleString('en-IN')}).</p>
               <p>4. <strong>Support:</strong> For any changes or clarifications, please contact our support desk at +91 95859 75756.</p>
             </div>
 

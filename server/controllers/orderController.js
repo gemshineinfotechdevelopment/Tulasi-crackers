@@ -109,8 +109,20 @@ export const createOrder = async (req, res, next) => {
       });
     }
     
-    // Fetch settings to check if packing charge is enabled
+    // Fetch settings to verify minimum purchase limits and packing charge
     const settings = await Settings.findOne().session(session);
+    const tnMin = Number(settings?.minimumPurchaseAmount ?? 500);
+    const otherMin = Number(settings?.minPurchaseOutsideTN ?? 1000);
+    const isTamilNadu = String(state || '').trim().toLowerCase() === 'tamil nadu';
+    const requiredMin = isTamilNadu ? tnMin : otherMin;
+
+    if (subtotal < requiredMin) {
+      throw new AppError(
+        `Minimum order subtotal for ${isTamilNadu ? 'Tamil Nadu' : (state || 'Outside Tamil Nadu')} is ₹${requiredMin}. Current subtotal is ₹${subtotal}.`,
+        400
+      );
+    }
+
     const packingChargeEnabled = settings ? settings.enablePackingCharge !== false : true;
 
     const packingCharge = packingChargeEnabled ? (subtotal <= 3999 ? 120 : Math.round(subtotal * 0.03)) : 0;

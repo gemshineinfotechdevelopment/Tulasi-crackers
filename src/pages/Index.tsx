@@ -15,6 +15,7 @@ import { getProducts, getCategories } from "@/lib/api";
 import { Product, Category } from "@/data/products";
 import ProductCard from "@/components/ProductCard";
 import { getUpcomingDiwaliInfo, calculateTimeLeft, UpcomingDiwaliInfo } from "@/lib/diwaliCountdown";
+import FestiveParticles from "@/components/FestiveParticles";
 
 // Static Data based on the design
 const staticDayCrackers: Product[] = [
@@ -295,6 +296,9 @@ const Index = () => {
       </div> */}
 
 
+
+      {/* Colorful Sky-Shot Fireworks Canvas Overlay */}
+      <FestiveParticles />
 
       {/* Separate Day Crackers & Night Crackers Sections */}
       {[

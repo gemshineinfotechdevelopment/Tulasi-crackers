@@ -27,18 +27,30 @@ interface Spark {
   twinkle: boolean;
 }
 
-const PALETTES = [
-  ["244, 197, 66", "253, 224, 71", "255, 255, 255"], // Festive Gold & White
-  ["56, 189, 248", "125, 211, 252", "244, 197, 66"], // Sky Blue & Gold
-  ["251, 146, 60", "244, 197, 66", "254, 240, 138"], // Warm Amber / Diya Orange
-  ["52, 211, 153", "167, 243, 208", "244, 197, 66"], // Emerald & Gold
-  ["192, 132, 252", "244, 197, 66", "255, 255, 255"], // Royal Violet & Gold
+interface BurstFlash {
+  x: number;
+  y: number;
+  radius: number;
+  alpha: number;
+  color: string;
+}
+
+const VIVID_COLORS = [
+  "255, 71, 145",   // Vivid Magenta / Pink
+  "244, 197, 66",   // Festive Gold
+  "34, 211, 238",   // Electric Cyan
+  "52, 211, 153",   // Emerald Green
+  "251, 146, 60",   // Sunset Orange
+  "192, 132, 252",  // Neon Violet
+  "250, 204, 21",   // Bright Yellow
+  "244, 63, 94",    // Rose Red
+  "56, 189, 248",   // Sky Blue
 ];
 
 /**
- * Sky-shot cracker canvas animation:
- * Rockets launch from the bottom with glowing trails and burst at high
- * altitude into softly glowing, shimmering star showers.
+ * Colorful Sky-Shot Firework Animation:
+ * Launches bright rockets upward from the bottom with glowing comet tails
+ * that burst at high altitude into vivid multi-colored firework showers.
  */
 const FestiveParticles: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -49,6 +61,11 @@ const FestiveParticles: React.FC = () => {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion) return;
+
     let animId = 0;
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
@@ -56,43 +73,61 @@ const FestiveParticles: React.FC = () => {
     const isMobile = width < 768;
     const rockets: Rocket[] = [];
     const sparks: Spark[] = [];
+    const flashes: BurstFlash[] = [];
 
     const spawnRocket = () => {
-      const startX = width * (0.1 + Math.random() * 0.8);
-      const targetY = height * (0.14 + Math.random() * 0.36);
-      const speedY = -(6.5 + Math.random() * 3.2);
-      const palette = PALETTES[Math.floor(Math.random() * PALETTES.length)];
+      const startX = width * (0.08 + Math.random() * 0.84);
+      const targetY = height * (0.12 + Math.random() * 0.36);
+      const speedY = -(7.2 + Math.random() * 3.4);
+      const color = VIVID_COLORS[Math.floor(Math.random() * VIVID_COLORS.length)];
 
       rockets.push({
         x: startX,
-        y: height + 10,
-        vx: (Math.random() - 0.5) * 1.4,
+        y: height + 12,
+        vx: (Math.random() - 0.5) * 1.6,
         vy: speedY,
         targetY,
-        color: palette[0],
+        color,
         trail: [],
       });
     };
 
-    const explode = (x: number, y: number) => {
-      const palette = PALETTES[Math.floor(Math.random() * PALETTES.length)];
-      const sparkCount = isMobile ? 34 : 56;
-      const baseSpeed = isMobile ? 2.6 : 3.6;
+    const explode = (x: number, y: number, primaryColor: string) => {
+      const secondaryColor = VIVID_COLORS[Math.floor(Math.random() * VIVID_COLORS.length)];
+      const accentColor = VIVID_COLORS[Math.floor(Math.random() * VIVID_COLORS.length)];
+      const isRainbowBurst = Math.random() > 0.45;
+      const sparkCount = isMobile ? 22 : 34;
+      const baseSpeed = isMobile ? 2.5 : 3.4;
 
-      // Secondary inner ring + outer burst for realistic cracker bloom
+      flashes.push({
+        x,
+        y,
+        radius: isMobile ? 28 : 42,
+        alpha: 0.75,
+        color: primaryColor,
+      });
+
       for (let i = 0; i < sparkCount; i++) {
-        const angle = (Math.PI * 2 * i) / sparkCount + (Math.random() - 0.5) * 0.15;
-        const speed = (0.45 + Math.random() * 0.75) * baseSpeed;
+        const angle = (Math.PI * 2 * i) / sparkCount + (Math.random() - 0.5) * 0.18;
+        const speed = (0.38 + Math.random() * 0.85) * baseSpeed;
+        let sparkColor = primaryColor;
+        if (isRainbowBurst) {
+          sparkColor = VIVID_COLORS[Math.floor(Math.random() * VIVID_COLORS.length)];
+        } else {
+          const pick = i % 3;
+          sparkColor = pick === 0 ? primaryColor : pick === 1 ? secondaryColor : accentColor;
+        }
+
         sparks.push({
           x,
           y,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
-          alpha: 0.95,
-          decay: 0.012 + Math.random() * 0.012,
-          size: 1.8 + Math.random() * 2.2,
-          color: palette[Math.floor(Math.random() * palette.length)],
-          twinkle: Math.random() > 0.35,
+          alpha: 1,
+          decay: 0.011 + Math.random() * 0.013,
+          size: 2.0 + Math.random() * 2.5,
+          color: sparkColor,
+          twinkle: Math.random() > 0.3,
         });
       }
     };
@@ -105,69 +140,81 @@ const FestiveParticles: React.FC = () => {
 
     window.addEventListener("resize", handleResize);
 
-    // Launch initial pair right away
+    // Launch a single initial rocket cleanly
     spawnRocket();
-    let initialTimer: number | undefined;
-    if (!isMobile) {
-      initialTimer = window.setTimeout(spawnRocket, 450);
-    }
 
     let lastSpawn = performance.now();
-    const spawnInterval = isMobile ? 1600 : 1050;
+    const spawnInterval = isMobile ? 2800 : 2100;
 
     const render = (now: number) => {
       ctx.clearRect(0, 0, width, height);
 
       if (now - lastSpawn >= spawnInterval) {
         spawnRocket();
-        if (!isMobile && Math.random() > 0.55) {
-          spawnRocket();
-        }
         lastSpawn = now;
       }
 
-      // Update & draw ascending rockets
+      // Draw brief burst flash halos
+      for (let i = flashes.length - 1; i >= 0; i--) {
+        const f = flashes[i];
+        f.alpha -= 0.06;
+        f.radius += 1.8;
+        if (f.alpha <= 0.02) {
+          flashes.splice(i, 1);
+          continue;
+        }
+        const halo = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.radius);
+        halo.addColorStop(0, `rgba(255, 255, 255, ${f.alpha * 0.8})`);
+        halo.addColorStop(0.45, `rgba(${f.color}, ${f.alpha * 0.55})`);
+        halo.addColorStop(1, `rgba(${f.color}, 0)`);
+        ctx.fillStyle = halo;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Update & draw ascending colorful rockets
       for (let i = rockets.length - 1; i >= 0; i--) {
         const r = rockets[i];
         r.trail.push({ x: r.x, y: r.y });
-        if (r.trail.length > 10) r.trail.shift();
+        if (r.trail.length > 12) r.trail.shift();
 
         r.x += r.vx;
         r.y += r.vy;
-        r.vy *= 0.985; // Slight upward deceleration as it climbs
+        r.vy *= 0.985;
 
-        // Draw glowing rocket tail
+        // Glowing rocket tail
         for (let t = 0; t < r.trail.length; t++) {
           const pt = r.trail[t];
           const ratio = (t + 1) / r.trail.length;
-          ctx.fillStyle = `rgba(${r.color}, ${ratio * 0.65})`;
+          ctx.fillStyle = `rgba(${r.color}, ${ratio * 0.75})`;
           ctx.beginPath();
-          ctx.arc(pt.x, pt.y, 1.5 * ratio + 0.6, 0, Math.PI * 2);
+          ctx.arc(pt.x, pt.y, 1.8 * ratio + 0.7, 0, Math.PI * 2);
           ctx.fill();
         }
 
-        // Bright rocket tip
-        const tipGlow = ctx.createRadialGradient(r.x, r.y, 0, r.x, r.y, 8);
-        tipGlow.addColorStop(0, "rgba(255, 255, 255, 0.95)");
-        tipGlow.addColorStop(0.4, `rgba(${r.color}, 0.75)`);
+        // Rocket head glow
+        const tipGlow = ctx.createRadialGradient(r.x, r.y, 0, r.x, r.y, 10);
+        tipGlow.addColorStop(0, "rgba(255, 255, 255, 1)");
+        tipGlow.addColorStop(0.4, `rgba(${r.color}, 0.85)`);
         tipGlow.addColorStop(1, `rgba(${r.color}, 0)`);
         ctx.fillStyle = tipGlow;
         ctx.beginPath();
-        ctx.arc(r.x, r.y, 8, 0, Math.PI * 2);
+        ctx.arc(r.x, r.y, 10, 0, Math.PI * 2);
         ctx.fill();
 
         if (r.y <= r.targetY || r.vy >= -1.2) {
-          explode(r.x, r.y);
+          explode(r.x, r.y, r.color);
           rockets.splice(i, 1);
         }
       }
 
-      // Update & draw burst sparks
+      // Update & draw colorful burst sparks
       for (let i = sparks.length - 1; i >= 0; i--) {
         const s = sparks[i];
-        s.vx *= 0.965;
-        s.vy *= 0.965;
-        s.vy += 0.045; // Gentle gravity arc
+        s.vx *= 0.962;
+        s.vy *= 0.962;
+        s.vy += 0.048;
         s.x += s.vx;
         s.y += s.vy;
         s.alpha -= s.decay;
@@ -177,7 +224,7 @@ const FestiveParticles: React.FC = () => {
           continue;
         }
 
-        const flicker = s.twinkle && Math.random() > 0.7 ? 0.55 : 1;
+        const flicker = s.twinkle && Math.random() > 0.7 ? 0.5 : 1;
         const effectiveAlpha = Math.max(0, s.alpha * flicker);
 
         const glow = ctx.createRadialGradient(
@@ -186,20 +233,20 @@ const FestiveParticles: React.FC = () => {
           0,
           s.x,
           s.y,
-          s.size * 2.8
+          s.size * 3.1
         );
         glow.addColorStop(0, `rgba(${s.color}, ${effectiveAlpha})`);
-        glow.addColorStop(0.5, `rgba(${s.color}, ${effectiveAlpha * 0.35})`);
+        glow.addColorStop(0.5, `rgba(${s.color}, ${effectiveAlpha * 0.45})`);
         glow.addColorStop(1, `rgba(${s.color}, 0)`);
 
         ctx.fillStyle = glow;
         ctx.beginPath();
-        ctx.arc(s.x, s.y, s.size * 2.8, 0, Math.PI * 2);
+        ctx.arc(s.x, s.y, s.size * 3.1, 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.fillStyle = `rgba(255, 255, 255, ${effectiveAlpha * 0.9})`;
+        ctx.fillStyle = `rgba(255, 255, 255, ${effectiveAlpha * 0.92})`;
         ctx.beginPath();
-        ctx.arc(s.x, s.y, s.size * 0.55, 0, Math.PI * 2);
+        ctx.arc(s.x, s.y, s.size * 0.65, 0, Math.PI * 2);
         ctx.fill();
       }
 
@@ -209,9 +256,6 @@ const FestiveParticles: React.FC = () => {
     animId = window.requestAnimationFrame(render);
 
     return () => {
-      if (initialTimer !== undefined) {
-        window.clearTimeout(initialTimer);
-      }
       window.cancelAnimationFrame(animId);
       window.removeEventListener("resize", handleResize);
     };
@@ -221,7 +265,7 @@ const FestiveParticles: React.FC = () => {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="fixed inset-0 w-full h-full pointer-events-none z-40 opacity-75"
+      className="fixed inset-0 w-full h-full pointer-events-none z-40 opacity-70"
     />
   );
 };
