@@ -9,6 +9,7 @@ import heroBanner3 from "@/assets/hero_banner_3.jpg";
 import heroBanner4 from "@/assets/hero_banner_4.jpg";
 import offerBanner from "@/assets/banner -1.jpeg";
 import promiseCrackersImg from "@/assets/promise-crackers.png";
+import exploreMoreBanner from "@/assets/explore-more-banner.jpg";
 import { useState, useEffect, useRef } from "react";
 import { getProducts, getCategories } from "@/lib/api";
 import { Product, Category } from "@/data/products";
@@ -33,15 +34,6 @@ const staticNightCrackers: Product[] = [
   { id: 16, name: "Crackling Sparkler", price: 310, image: "/flower_pots.png", crackerType: "Night Crackers" },
   { id: 17, name: "Night Queen Shells", price: 1450, image: "/sky_rocket_box.png", crackerType: "Night Crackers" },
   { id: 18, name: "Dazzling Star Flowerpot", price: 480, image: "/flower_pots.png", crackerType: "Night Crackers" },
-];
-
-const staticFamilyPacks: Product[] = [
-  { id: 7, name: "Mega Family Pack", oldPrice: 4500, price: 3200, image: "/sky_rocket_box.png" },
-  { id: 8, name: "Grand Celebration Combo", oldPrice: 6000, price: 4500, image: "/flower_pots.png" },
-  { id: 9, name: "Sky Show Magic", oldPrice: 7500, price: 5500, image: "/sky_rocket_box.png" },
-  { id: 10, name: "Classic Family Pack", oldPrice: 3000, price: 2100, image: "/flower_pots.png" },
-  { id: 11, name: "Royal Festival Pack", oldPrice: 10000, price: 7200, image: "/sky_rocket_box.png" },
-  { id: 12, name: "Kids Joy Cracker", oldPrice: 2000, price: 1500, image: "/flower_pots.png" },
 ];
 
 const premiumCategories = [
@@ -407,6 +399,23 @@ const Index = () => {
         );
       })}
 
+      {/* Explore More Promotional Banner below Night Crackers */}
+      <section className="py-6 sm:py-10 bg-white border-b border-gray-100">
+        <div className="container mx-auto px-4 max-w-7xl">
+          <Link
+            to="/catalog"
+            aria-label="Explore More Thulasi Crackers Products"
+            className="block w-full rounded-2xl overflow-hidden shadow-xl border border-blue-200/70 hover:shadow-2xl transition-all duration-300 group relative"
+          >
+            <img
+              src={exploreMoreBanner}
+              alt="Thulasi Crackers - Bursting Happiness in Every Celebration - Explore More"
+              className="w-full h-auto object-cover group-hover:scale-[1.01] transition-transform duration-500"
+            />
+          </Link>
+        </div>
+      </section>
+
       {/* Videos Section: Shown only when admin adds at least 1 valid YouTube URL */}
       {(() => {
         const validVideos = (settings?.youtubeVideos || []).filter(
@@ -658,37 +667,68 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Combo Packs */}
-      <section className="py-16 bg-white border-b border-gray-100">
-        <div className="text-center mb-10 container mx-auto px-4">
-          <span className="bg-gradient-to-r from-[#041B4D]/10 via-[#0A3D91]/10 to-sky-400/20 text-[#0A3D91] text-[10px] font-black px-3.5 py-1.5 uppercase tracking-widest mb-3 inline-block rounded-full border border-sky-200/60">
-            🎁 GREAT VALUE COMBOS 🎁
-          </span>
-          <h2 className="font-black bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] bg-clip-text text-transparent text-3xl md:text-4xl uppercase tracking-widest mb-2 font-display">Combo Packs</h2>
-          <p className="text-gray-700 text-xs font-bold uppercase">Our Special combo packages for you and your whole family</p>
-        </div>
+      {/* Combo Packs: Shown only when combo products exist, seamless infinite rotation */}
+      {(() => {
+        const comboPacksList = products.filter((p) => {
+          const name = (p.name || "").toLowerCase();
+          const cat = p.category as any;
+          const catId = typeof cat === "object" && cat !== null ? cat._id || cat.id : cat;
+          const catName =
+            typeof cat === "object" && cat !== null
+              ? String(cat.name || "").toLowerCase()
+              : String(
+                  categories.find((c) => (c._id || c.id) === catId)?.name || cat || ""
+                ).toLowerCase();
+          return (
+            name.includes("combo") ||
+            name.includes("pack") ||
+            catName.includes("combo") ||
+            catName.includes("pack")
+          );
+        });
 
-        {/* Infinite scrolling combo packs marquee from right to left */}
-        <div className="relative w-full overflow-hidden py-4">
-          <div className="flex flex-nowrap gap-4 sm:gap-6 animate-marquee hover:[animation-play-state:paused] w-max select-none">
-            {(() => {
-              const comboPacksList = products.filter(p => p.name.toLowerCase().includes('combo') || p.name.toLowerCase().includes('pack')).length > 0
-                ? products.filter(p => p.name.toLowerCase().includes('combo') || p.name.toLowerCase().includes('pack'))
-                : staticFamilyPacks;
-              const displayList = [...comboPacksList, ...comboPacksList, ...comboPacksList];
+        if (comboPacksList.length === 0) return null;
 
-              return displayList.map((item: Product, idx: number) => (
-                <div
-                  key={`combo-marquee-${item._id || item.id || idx}-${idx}`}
-                  className="w-[250px] sm:w-[280px] md:w-[320px] shrink-0"
-                >
-                  <ProductCard product={item} />
-                </div>
-              ));
-            })()}
-          </div>
-        </div>
-      </section>
+        let baseBatch: Product[] = [];
+        const minCardsPerHalf = 8;
+        while (baseBatch.length < minCardsPerHalf) {
+          baseBatch = baseBatch.concat(comboPacksList);
+        }
+        const displayList = [...baseBatch, ...baseBatch];
+
+        return (
+          <section className="py-16 bg-white border-b border-gray-100">
+            <div className="text-center mb-10 container mx-auto px-4">
+              <span className="bg-gradient-to-r from-[#041B4D]/10 via-[#0A3D91]/10 to-sky-400/20 text-[#0A3D91] text-[10px] font-black px-3.5 py-1.5 uppercase tracking-widest mb-3 inline-block rounded-full border border-sky-200/60">
+                🎁 GREAT VALUE COMBOS 🎁
+              </span>
+              <h2 className="font-black bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] bg-clip-text text-transparent text-3xl md:text-4xl uppercase tracking-widest mb-2 font-display">
+                Combo Packs
+              </h2>
+              <p className="text-gray-700 text-xs font-bold uppercase">
+                Our Special combo packages for you and your whole family
+              </p>
+            </div>
+
+            {/* Seamless infinite rotation without breaks */}
+            <div className="relative w-full overflow-hidden py-4">
+              <div
+                className="flex flex-nowrap animate-marquee hover:[animation-play-state:paused] w-max select-none"
+                style={{ animationDuration: `${Math.max(22, baseBatch.length * 3.5)}s` }}
+              >
+                {displayList.map((item: Product, idx: number) => (
+                  <div
+                    key={`combo-marquee-${item._id || item.id || idx}-${idx}`}
+                    className="w-[250px] sm:w-[280px] md:w-[320px] shrink-0 mr-4 sm:mr-6"
+                  >
+                    <ProductCard product={item} />
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        );
+      })()}
 
       {/* The Sivakasi Promise — 4 Corners Scroll Animation */}
       <section
