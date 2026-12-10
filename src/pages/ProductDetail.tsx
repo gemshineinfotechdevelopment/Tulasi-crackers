@@ -107,7 +107,6 @@ const ProductDetail = () => {
           </div>
 
           <div className="space-y-4">
-            <p className="text-sm text-[#0A3D91] font-semibold uppercase">{product.brand}</p>
             <h1 className="product-title-font text-3xl font-black text-[#041B4D]">{product.name}</h1>
 
 
@@ -138,7 +137,7 @@ const ProductDetail = () => {
               </div>
               <Button
                 onClick={handleAdd}
-                className={`flex-1 ${isOutOfStock ? 'bg-none bg-gray-400 cursor-not-allowed' : 'bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] hover:brightness-110'} text-white`}
+                className={`flex-1 ${isOutOfStock ? 'bg-none bg-gray-400 cursor-not-allowed' : 'bg-[#0A3D91] hover:bg-[#062868]'} text-white`}
                 disabled={isOutOfStock}
               >
                 <ShoppingCart className="h-4 w-4 mr-2" /> {isOutOfStock ? 'Out of Stock' : 'Add to Cart'}

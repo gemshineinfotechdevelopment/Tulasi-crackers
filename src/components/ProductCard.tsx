@@ -1,4 +1,4 @@
-import { ShoppingCart, X, Plus, Minus, CheckCircle2, Star, StarHalf } from "lucide-react";
+import { ShoppingCart, X, Plus, Minus, CheckCircle2 } from "lucide-react";
 import { Product } from "@/data/products";
 import { useCart } from "@/context/CartContext";
 import { useSiteSettings, getDiscountPrice } from "@/context/SiteSettingsContext";
@@ -80,7 +80,7 @@ const ProductCard = ({ product, categoryName, onCardClick, className, showDetail
       >
         <Minus className="h-3.5 w-3.5 sm:h-4 sm:w-4 stroke-[3]" />
       </button>
-      <span className="w-12 sm:w-14 py-1 text-center font-black text-white bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] border-b-2 border-[#041B4D] rounded-xl text-xs sm:text-sm shadow-md">
+      <span className="w-12 sm:w-14 py-1 text-center font-black text-white bg-[#0A3D91] border-b-2 border-[#041B4D] rounded-xl text-xs sm:text-sm shadow-md">
         {quantity}
       </span>
       <button
@@ -92,8 +92,6 @@ const ProductCard = ({ product, categoryName, onCardClick, className, showDetail
       </button>
     </div>
   );
-
-  const starRating = product.rating !== undefined ? product.rating : 5;
 
   return (
     <>
@@ -153,17 +151,14 @@ const ProductCard = ({ product, categoryName, onCardClick, className, showDetail
           </div>
           <div className="p-2.5 sm:p-3 flex-1 flex flex-col justify-between">
             <div>
-              <div className="flex justify-between items-center mb-1 gap-1 min-w-0">
-                <p className="text-[10px] sm:text-xs text-gray-500 font-extrabold uppercase tracking-wider truncate flex-1 min-w-0" title={product.brand || "Standard"}>
-                  {product.brand || "Standard"}
-                </p>
-                {product.isSaiYogiVerified && (
+              {product.isSaiYogiVerified && (
+                <div className="flex justify-end items-center mb-1">
                   <span className="inline-flex items-center gap-0.5 bg-emerald-50 text-emerald-700 border border-emerald-200 text-[9px] sm:text-[10px] font-black px-1.5 py-0.5 rounded-full shadow-2xs shrink-0">
                     <CheckCircle2 className="w-3 h-3 text-emerald-600 fill-emerald-100" />
                     <span>Verified</span>
                   </span>
-                )}
-              </div>
+                </div>
+              )}
 
               {/* Title with flexible min-height so 1-line and 2-line titles align cleanly */}
               <div className="min-h-[44px] flex flex-col items-center justify-center my-1 gap-1">
@@ -177,10 +172,10 @@ const ProductCard = ({ product, categoryName, onCardClick, className, showDetail
                 )}
               </div>
 
-              {/* Thulasi Verified Ribbon Badge & Dynamic Star Rating */}
-              <div className="flex flex-col items-center justify-center min-h-[48px] my-1 gap-1">
-                {product.isSaiYogiVerified ? (
-                  <div className="inline-flex items-center justify-center my-0.5 select-none shrink-0 shadow-xs rounded-md overflow-hidden border border-blue-500/20">
+              {/* Thulasi Verified Ribbon Badge */}
+              {product.isSaiYogiVerified && (
+                <div className="flex items-center justify-center my-1.5">
+                  <div className="inline-flex items-center justify-center select-none shrink-0 shadow-xs rounded-md overflow-hidden border border-blue-500/20">
                     <div className="bg-gradient-to-r from-amber-400 to-amber-500 text-white font-black text-[10px] sm:text-[11px] px-2 py-0.5 italic border-r border-amber-300 flex items-center justify-center leading-none">
                       TH
                     </div>
@@ -188,25 +183,8 @@ const ProductCard = ({ product, categoryName, onCardClick, className, showDetail
                       Thulasi Verified
                     </div>
                   </div>
-                ) : (
-                  <div className="h-[20px]" />
-                )}
-
-                {/* Star Rating based on product.rating */}
-                <div className="flex items-center justify-center gap-0.5 shrink-0">
-                  {Array.from({ length: 5 }).map((_, i) => {
-                    const isFilled = i < Math.floor(starRating);
-                    const isHalf = i === Math.floor(starRating) && starRating % 1 >= 0.3;
-                    if (isFilled) {
-                      return <Star key={i} className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-amber-400 text-amber-400 drop-shadow-2xs" />;
-                    }
-                    if (isHalf) {
-                      return <StarHalf key={i} className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-amber-400 text-amber-400 drop-shadow-2xs" />;
-                    }
-                    return <Star key={i} className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-gray-200 text-gray-200" />;
-                  })}
                 </div>
-              </div>
+              )}
             </div>
 
             <div className="pt-1 flex flex-col items-center gap-1">
@@ -232,7 +210,7 @@ const ProductCard = ({ product, categoryName, onCardClick, className, showDetail
                       "w-full h-9 sm:h-10 rounded-xl flex items-center justify-center gap-1.5 text-xs sm:text-sm font-black uppercase tracking-wider transition-all duration-150 transform active:translate-y-0.5 select-none",
                       isOutOfStock
                         ? "bg-gray-200 text-gray-400 border-b-2 border-gray-300 cursor-not-allowed"
-                        : "bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] text-white border-b-4 border-[#041B4D] hover:border-[#020E2B] shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_3px_6px_rgba(10,61,145,0.3)] hover:brightness-110 active:border-b-0 active:shadow-inner cursor-pointer"
+                        : "bg-[#0A3D91] hover:bg-[#062868] text-white border-b-4 border-[#041B4D] shadow-sm active:border-b-0 active:shadow-inner cursor-pointer"
                     )}
                   >
                     <ShoppingCart className="w-4 h-4 sm:w-4.5 sm:h-4.5 drop-shadow-xs" />
@@ -271,8 +249,6 @@ const ProductCard = ({ product, categoryName, onCardClick, className, showDetail
 
             <div className="p-6 md:p-8 flex-1 flex flex-col justify-center">
               <div className="flex items-center gap-2 mb-2 flex-wrap">
-                <span className="text-xs text-[#0A3D91] font-black uppercase tracking-widest">{product.brand}</span>
-                {(categoryName || product.category) && <span className="h-1 w-1 bg-blue-200 rounded-full" />}
                 <span className="text-xs text-gray-500 font-medium uppercase tracking-widest">{categoryName || (typeof product.category === 'object' && product.category !== null ? (product.category as any).name : product.category)}</span>
                 {product.isSaiYogiVerified && (
                   <span className="inline-flex items-center gap-1 bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-black px-2.5 py-0.5 rounded-full shadow-2xs">
@@ -290,20 +266,6 @@ const ProductCard = ({ product, categoryName, onCardClick, className, showDetail
                   </span>
                 </div>
               )}
-
-              {/* Gold Star Rating in Modal */}
-              <div className="flex items-center gap-3 mb-4 flex-wrap">
-                <div className="flex items-center gap-0.5">
-                  {Array.from({ length: 5 }).map((_, i) => {
-                    const isFilled = i < Math.floor(starRating);
-                    const isHalf = i === Math.floor(starRating) && starRating % 1 >= 0.3;
-                    if (isFilled) return <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400 drop-shadow-2xs" />;
-                    if (isHalf) return <StarHalf key={i} className="w-4 h-4 fill-amber-400 text-amber-400 drop-shadow-2xs" />;
-                    return <Star key={i} className="w-4 h-4 fill-gray-200 text-gray-200" />;
-                  })}
-                  <span className="text-xs font-bold text-amber-800 ml-1">({starRating.toFixed(1)})</span>
-                </div>
-              </div>
 
               <div className="flex items-baseline gap-2 md:gap-3 mb-4 md:mb-6">
                 <span className="text-2xl md:text-4xl font-black text-[#0A3D91]">₹{discountPrice}</span>
@@ -333,7 +295,7 @@ const ProductCard = ({ product, categoryName, onCardClick, className, showDetail
                       "w-full h-11 md:h-14 rounded-2xl text-base md:text-lg font-black uppercase tracking-wider transition-all duration-150 transform active:translate-y-1 select-none",
                       isOutOfStock
                         ? "bg-gray-200 text-gray-400 border-b-4 border-gray-300 cursor-not-allowed"
-                        : "bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] text-white border-b-4 border-[#041B4D] hover:border-[#020E2B] shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_6px_15px_rgba(10,61,145,0.4)] hover:brightness-110 active:border-b-0 active:shadow-inner cursor-pointer"
+                        : "bg-[#0A3D91] hover:bg-[#062868] text-white border-b-4 border-[#041B4D] shadow-md active:border-b-0 active:shadow-inner cursor-pointer"
                     )}
                     onClick={handleAddToCart}
                     disabled={isOutOfStock}

@@ -340,8 +340,8 @@ const AdminContent = () => {
             {/* Social Links */}
             <div className="bg-card border border-border rounded-lg p-6 space-y-4">
               <h2 className="font-display font-bold text-lg">Social Media Links</h2>
-              <div className="grid md:grid-cols-2 gap-4">
-                {["facebook", "twitter", "instagram", "youtube"].map((platform) => (
+              <div className="grid md:grid-cols-3 gap-4">
+                {["facebook", "instagram", "youtube"].map((platform) => (
                   <div key={platform} className="space-y-2">
                     <Label className="capitalize">{platform}</Label>
                     <Input
