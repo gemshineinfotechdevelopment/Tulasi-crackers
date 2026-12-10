@@ -50,19 +50,34 @@ const Index = () => {
   const { settings } = useSiteSettings();
   const [products, setProducts] = useState<Product[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
+  const [selectedCrackerType, setSelectedCrackerType] = useState<'Day Crackers' | 'Night Crackers'>('Day Crackers');
+  const [crackerTypeSlideKey, setCrackerTypeSlideKey] = useState(0);
   const [playingVideo, setPlayingVideo] = useState<string | null>(null);
   const [activePromiseCard, setActivePromiseCard] = useState<number | null>(null);
   const [promiseVisible, setPromiseVisible] = useState(false);
   const promiseRef = useRef<HTMLElement>(null);
   const videoScrollRef = useRef<HTMLDivElement>(null);
-  const dayScrollRef = useRef<HTMLDivElement>(null);
-  const nightScrollRef = useRef<HTMLDivElement>(null);
+  const crackerScrollRef = useRef<HTMLDivElement>(null);
 
-  const scrollRow = (ref: React.RefObject<HTMLDivElement>, direction: 'left' | 'right') => {
-    if (ref.current) {
+  const scrollCrackers = (direction: 'left' | 'right') => {
+    if (crackerScrollRef.current) {
       const scrollAmount = direction === 'left' ? -380 : 380;
-      ref.current.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+      crackerScrollRef.current.scrollBy({ left: scrollAmount, behavior: 'smooth' });
     }
+  };
+
+  // Auto-switch between Day Crackers & Night Crackers every 5 seconds
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setSelectedCrackerType((prev) => (prev === 'Day Crackers' ? 'Night Crackers' : 'Day Crackers'));
+      setCrackerTypeSlideKey((k) => k + 1);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const handleCrackerTypeToggle = (type: 'Day Crackers' | 'Night Crackers') => {
+    setSelectedCrackerType(type);
+    setCrackerTypeSlideKey((k) => k + 1);
   };
 
   const scrollVideos = (direction: 'left' | 'right') => {
@@ -300,105 +315,116 @@ const Index = () => {
       {/* Colorful Sky-Shot Fireworks Canvas Overlay */}
       <FestiveParticles />
 
-      {/* Separate Day Crackers & Night Crackers Sections */}
-      {[
-        {
-          type: 'Day Crackers' as const,
-          heading: '☀️ Day Crackers',
-          subtitle: 'Bright & vibrant fireworks for daytime celebrations',
-          badgeText: '☀️ DAY',
-          badgeClass: 'bg-gradient-to-r from-amber-500 to-orange-600 border-amber-300',
-          scrollRef: dayScrollRef,
-          sectionBg: 'bg-white',
-        },
-        {
-          type: 'Night Crackers' as const,
-          heading: '🌙 Night Crackers',
-          subtitle: 'Dazzling lights, rockets & aerial fireworks for night sky',
-          badgeText: '🌙 NIGHT',
-          badgeClass: 'bg-gradient-to-r from-purple-600 to-indigo-600 border-purple-300',
-          scrollRef: nightScrollRef,
-          sectionBg: 'bg-slate-50/70',
-        },
-      ].map((sectionCfg) => {
-        const filteredList = products.filter((p) => p.crackerType === sectionCfg.type);
-        const displayList =
-          filteredList.length > 0
-            ? filteredList
-            : sectionCfg.type === 'Day Crackers'
-            ? products.length > 0
-              ? products.filter((p) => !p.crackerType || p.crackerType === 'Day Crackers')
-              : staticDayCrackers
-            : staticNightCrackers;
+      {/* Day Crackers & Night Crackers Auto-Switching Section (5s interval) */}
+      <section className="py-16 bg-white border-b border-gray-100">
+        <div className="container mx-auto px-4 max-w-6xl">
+          <div className="text-center mb-8">
+            <span className="bg-gradient-to-r from-[#041B4D]/10 via-[#0A3D91]/10 to-sky-400/20 text-[#0A3D91] text-[10px] font-black px-3.5 py-1.5 uppercase tracking-widest mb-3 inline-block rounded-full border border-sky-200/60">
+              ✨ EXPLORE BY TYPE ✨
+            </span>
+            <h2 className="font-black bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] bg-clip-text text-transparent text-3xl md:text-4xl uppercase tracking-widest mb-3 font-display">
+              {selectedCrackerType === 'Day Crackers' ? '☀️ Day Crackers' : '🌙 Night Crackers'}
+            </h2>
+            <p className="text-gray-600 text-xs font-bold uppercase tracking-wider mb-6">
+              {selectedCrackerType === 'Day Crackers'
+                ? 'Bright & vibrant fireworks for daytime celebrations'
+                : 'Dazzling lights, rockets & aerial fireworks for night sky'}
+            </p>
 
-        const targetTotal = 16;
-        let repeatTimes = Math.max(2, Math.ceil(targetTotal / (displayList.length || 1)));
-        if (repeatTimes % 2 !== 0) repeatTimes += 1;
-        let repeatedList: Product[] = [];
-        for (let i = 0; i < repeatTimes; i++) {
-          repeatedList = repeatedList.concat(displayList);
-        }
-
-        return (
-          <section key={sectionCfg.type} className={`py-12 sm:py-14 ${sectionCfg.sectionBg} border-b border-gray-100 relative`}>
-            <div className="container mx-auto px-4 text-center mb-8">
-              <span className="bg-gradient-to-r from-[#041B4D]/10 via-[#0A3D91]/10 to-sky-400/20 text-[#0A3D91] text-[10px] font-black px-3 py-1 uppercase tracking-widest mb-2 inline-block rounded-full border border-sky-200/60">
-                ✨ EXPLORE COLLECTION ✨
-              </span>
-              <h2 className="font-black bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] bg-clip-text text-transparent text-2xl sm:text-3xl md:text-4xl uppercase tracking-widest font-display">
-                {sectionCfg.heading}
-              </h2>
-              <p className="text-gray-600 text-xs font-bold uppercase tracking-wider mt-1.5">
-                {sectionCfg.subtitle}
-              </p>
-            </div>
-
-            {/* Full-Width Edge-to-Edge Continuous Right-to-Left Infinite Scroller */}
-            <div className="relative w-full">
+            {/* Type Selector Tabs & Scroll Buttons */}
+            <div className="flex items-center justify-center gap-3">
               <button
-                onClick={() => scrollRow(sectionCfg.scrollRef, 'left')}
-                className="hidden sm:flex absolute left-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/95 border border-gray-200 hover:bg-[#0A3D91] hover:text-white text-[#0A3D91] items-center justify-center transition-all shadow-lg cursor-pointer"
-                aria-label={`Scroll ${sectionCfg.type} Left`}
+                onClick={() => scrollCrackers('left')}
+                className="w-10 h-10 rounded-full bg-gray-100 hover:bg-gradient-to-r hover:from-[#041B4D] hover:via-[#0A3D91] hover:to-[#0EA5E9] hover:text-white text-gray-700 flex items-center justify-center transition-all duration-300 shadow-sm cursor-pointer"
+                title="Scroll Left"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
 
-              <div
-                ref={sectionCfg.scrollRef}
-                className="w-full overflow-x-auto no-scrollbar scroll-smooth py-4 select-none"
-              >
-                <div className="flex flex-nowrap gap-4 sm:gap-6 w-max animate-continuous-rtl hover:[animation-play-state:paused] transition-all duration-500">
-                  {repeatedList.map((item, idx) => {
-                    const prodId = item._id || item.id;
-                    return (
-                      <div key={`${sectionCfg.type}-${prodId}-${idx}`} className="w-[155px] sm:w-[175px] md:w-[190px] shrink-0 relative group/card">
-                        <div className="absolute -top-2.5 right-2 z-20 pointer-events-none">
-                          <span className={`text-white text-[9px] font-black px-2 py-0.5 rounded-full shadow-md uppercase tracking-wider flex items-center gap-0.5 border ${sectionCfg.badgeClass}`}>
-                            {sectionCfg.badgeText}
-                          </span>
-                        </div>
-                        <ProductCard
-                          product={item as Product}
-                          onCardClick={() => navigate(`/catalog?category=${encodeURIComponent(sectionCfg.type)}`)}
-                          className="bg-[#FDFBF7] border-amber-200/90 hover:border-[#0A3D91]/70 hover:shadow-xl hover:shadow-blue-900/10 transition-all duration-300"
-                        />
-                      </div>
-                    );
-                  })}
-                </div>
+              <div className="inline-flex p-1.5 bg-gray-100/90 rounded-2xl border border-gray-200/80 shadow-inner gap-2">
+                <button
+                  onClick={() => handleCrackerTypeToggle('Day Crackers')}
+                  className={`px-5 py-2.5 rounded-xl font-black text-xs sm:text-sm uppercase tracking-wider transition-all duration-300 flex items-center gap-2 cursor-pointer ${
+                    selectedCrackerType === 'Day Crackers'
+                      ? 'bg-amber-500 text-white shadow-lg shadow-amber-500/30 scale-105'
+                      : 'text-gray-600 hover:text-gray-900 hover:bg-gray-200/50'
+                  }`}
+                >
+                  <span>☀️</span> Day Crackers
+                </button>
+                <button
+                  onClick={() => handleCrackerTypeToggle('Night Crackers')}
+                  className={`px-5 py-2.5 rounded-xl font-black text-xs sm:text-sm uppercase tracking-wider transition-all duration-300 flex items-center gap-2 cursor-pointer ${
+                    selectedCrackerType === 'Night Crackers'
+                      ? 'bg-purple-700 text-white shadow-lg shadow-purple-700/30 scale-105'
+                      : 'text-gray-600 hover:text-gray-900 hover:bg-gray-200/50'
+                  }`}
+                >
+                  <span>🌙</span> Night Crackers
+                </button>
               </div>
 
               <button
-                onClick={() => scrollRow(sectionCfg.scrollRef, 'right')}
-                className="hidden sm:flex absolute right-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/95 border border-gray-200 hover:bg-[#0A3D91] hover:text-white text-[#0A3D91] items-center justify-center transition-all shadow-lg cursor-pointer"
-                aria-label={`Scroll ${sectionCfg.type} Right`}
+                onClick={() => scrollCrackers('right')}
+                className="w-10 h-10 rounded-full bg-gray-100 hover:bg-gradient-to-r hover:from-[#041B4D] hover:via-[#0A3D91] hover:to-[#0EA5E9] hover:text-white text-gray-700 flex items-center justify-center transition-all duration-300 shadow-sm cursor-pointer"
+                title="Scroll Right"
               >
                 <ChevronRight className="w-5 h-5" />
               </button>
             </div>
-          </section>
-        );
-      })}
+          </div>
+        </div>
+
+        {/* Full-Width Continuous Right-to-Left Infinite Scroller Container */}
+        <div
+          ref={crackerScrollRef}
+          className="w-full overflow-x-auto no-scrollbar scroll-smooth py-4 select-none"
+        >
+          <div
+            key={`cracker-slide-${selectedCrackerType}-${crackerTypeSlideKey}`}
+            className="flex flex-nowrap gap-4 sm:gap-6 w-max animate-continuous-rtl hover:[animation-play-state:paused] transition-all duration-500"
+          >
+            {(() => {
+              const filteredList = products.filter(p => p.crackerType === selectedCrackerType);
+              const displayList = filteredList.length > 0
+                ? filteredList
+                : (selectedCrackerType === 'Day Crackers'
+                    ? (products.length > 0 ? products.filter(p => !p.crackerType || p.crackerType === 'Day Crackers') : staticDayCrackers)
+                    : staticNightCrackers);
+
+              const targetTotal = 16;
+              let repeatTimes = Math.max(2, Math.ceil(targetTotal / (displayList.length || 1)));
+              if (repeatTimes % 2 !== 0) repeatTimes += 1;
+              let repeatedList: Product[] = [];
+              for (let i = 0; i < repeatTimes; i++) {
+                repeatedList = repeatedList.concat(displayList);
+              }
+
+              return repeatedList.map((item, idx) => {
+                const prodId = item._id || item.id;
+                return (
+                  <div key={`cracker-type-${prodId}-${idx}`} className="w-[155px] sm:w-[175px] md:w-[190px] shrink-0 relative group/card">
+                    <div className="absolute -top-2.5 right-2 z-20 pointer-events-none">
+                      <span className={`text-white text-[9px] font-black px-2 py-0.5 rounded-full shadow-md uppercase tracking-wider flex items-center gap-0.5 border ${
+                        selectedCrackerType === 'Night Crackers'
+                          ? 'bg-gradient-to-r from-purple-600 to-indigo-600 border-purple-300'
+                          : 'bg-gradient-to-r from-amber-500 to-orange-600 border-amber-300'
+                      }`}>
+                        {selectedCrackerType === 'Night Crackers' ? '🌙 NIGHT' : '☀️ DAY'}
+                      </span>
+                    </div>
+                    <ProductCard
+                      product={item as Product}
+                      onCardClick={() => navigate(`/catalog?category=${encodeURIComponent(selectedCrackerType)}`)}
+                      className="bg-[#FDFBF7] border-amber-200/90 hover:border-[#0A3D91]/70 hover:shadow-xl hover:shadow-blue-900/10 transition-all duration-300"
+                    />
+                  </div>
+                );
+              });
+            })()}
+          </div>
+        </div>
+      </section>
 
       {/* Videos Section: Shown only when admin adds at least 1 valid YouTube URL */}
       {(() => {
