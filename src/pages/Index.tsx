@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "react-router-dom";
-import { Play, Pause, ChevronLeft, ChevronRight, ShoppingCart, X } from "lucide-react";
+import { Play, Pause, ChevronLeft, ChevronRight, ShoppingCart, X, Sparkles, Calendar, ArrowRight, ShieldCheck, Handshake, Award, ChevronDown } from "lucide-react";
 import UserHeader from "@/components/layout/UserHeader";
 import UserFooter from "@/components/layout/UserFooter";
 import { useCart } from "@/context/CartContext";
@@ -15,7 +15,6 @@ import { getProducts, getCategories, getBrands, Brand } from "@/lib/api";
 import { Product, Category } from "@/data/products";
 import ProductCard from "@/components/ProductCard";
 import { getUpcomingDiwaliInfo, calculateTimeLeft, UpcomingDiwaliInfo } from "@/lib/diwaliCountdown";
-import { Fireworks } from '@fireworks-js/react';
 
 // Static Data based on the design
 const staticDayCrackers: Product[] = [
@@ -134,6 +133,7 @@ const Index = () => {
   const [crackerTypeSlideKey, setCrackerTypeSlideKey] = useState(0);
   const [playingVideo, setPlayingVideo] = useState<string | null>(null);
   const [videoIndex, setVideoIndex] = useState(0);
+  const [activePromiseCard, setActivePromiseCard] = useState<number | null>(null);
   const videoScrollRef = useRef<HTMLDivElement>(null);
   const crackerScrollRef = useRef<HTMLDivElement>(null);
 
@@ -380,42 +380,6 @@ const Index = () => {
 
 
 
-      {/* Background Fireworks Canvas */}
-      <Fireworks
-        options={{
-          rocketsPoint: { min: 0, max: 100 },
-          hue: { min: 0, max: 360 },
-          // Increased sky shots frequency and intensity for double sky cracker effect
-          delay: isMobileView ? { min: 60, max: 90 } : { min: 50, max: 100 },
-
-          acceleration: 1.05,
-          friction: 0.97,
-          gravity: 1.5,
-          particles: isMobileView ? 25 : 45,
-          traceLength: 3,
-          traceSpeed: isMobileView ? 4 : 8,
-          explosion: isMobileView ? 3 : 5,
-          intensity: isMobileView ? 12 : 20, // Adjusted intensity for double cracker effect without being too crowded
-          flickering: 50,
-          lineStyle: 'round',
-          lineWidth: { explosion: { min: 1, max: 3 }, trace: { min: 1, max: 2 } },
-          brightness: { min: 50, max: 80 },
-          decay: { min: 0.015, max: 0.03 },
-          mouse: { click: false, move: false, max: 1 }
-        }}
-        style={{
-          top: 0,
-          left: 0,
-          width: '100%',
-          height: '100%',
-          position: 'fixed',
-          background: 'transparent',
-          zIndex: 40,
-          pointerEvents: 'none',
-          opacity: 0.5
-        }}
-      />
-
       {/* Day Crackers & Night Crackers Section */}
       <section className="py-16 bg-white border-b border-gray-100">
         <div className="container mx-auto px-4 max-w-6xl">
@@ -527,44 +491,22 @@ const Index = () => {
       <section className="py-16 bg-white border-b border-gray-100 relative overflow-hidden">
         <div className="container mx-auto px-4 max-w-6xl relative">
 
-          {/* Left Garland Crackers Bursting Animation */}
+          {/* Left Decorative Garland */}
           <div className="absolute -left-3 sm:left-0 md:-left-12 lg:-left-20 top-1/2 -translate-y-1/2 z-30 pointer-events-none hidden xs:flex flex-col items-center">
-            <div className="relative">
-              <img
-                src="/garland_crackers.png"
-                alt="Left Garland Crackers"
-                className="w-14 sm:w-20 md:w-28 lg:w-36 h-auto drop-shadow-2xl animate-pulse"
-              />
-              {/* Bursting sparks effect at bottom */}
-              <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 w-14 h-14 flex items-center justify-center">
-                <div className="absolute inset-0 bg-[#F4C542] rounded-full blur-md animate-ping opacity-90"></div>
-                <div className="absolute inset-1 bg-blue-600 rounded-full blur-xs animate-pulse opacity-80"></div>
-                <div className="absolute w-5 h-5 bg-white rounded-full blur-[1px] animate-cracker-burst"></div>
-                <span className="absolute w-2.5 h-2.5 bg-yellow-300 rounded-full animate-bounce -top-2 left-1 shadow-[0_0_10px_#facc15]"></span>
-                <span className="absolute w-3 h-3 bg-blue-500 rounded-full animate-ping -bottom-1 right-1 shadow-[0_0_12px_#3b82f6]"></span>
-                <span className="absolute w-2 h-2 bg-orange-400 rounded-full animate-pulse top-2 -left-2 shadow-[0_0_8px_#fb923c]"></span>
-              </div>
-            </div>
+            <img
+              src="/garland_crackers.png"
+              alt="Left Garland Decoration"
+              className="w-14 sm:w-20 md:w-28 lg:w-36 h-auto drop-shadow-2xl"
+            />
           </div>
 
-          {/* Right Garland Crackers Bursting Animation */}
+          {/* Right Decorative Garland */}
           <div className="absolute -right-3 sm:right-0 md:-right-12 lg:-right-20 top-1/2 -translate-y-1/2 z-30 pointer-events-none hidden xs:flex flex-col items-center">
-            <div className="relative">
-              <img
-                src="/garland_crackers.png"
-                alt="Right Garland Crackers"
-                className="w-14 sm:w-20 md:w-28 lg:w-36 h-auto drop-shadow-2xl scale-x-[-1] animate-pulse"
-              />
-              {/* Bursting sparks effect at bottom */}
-              <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 w-14 h-14 flex items-center justify-center">
-                <div className="absolute inset-0 bg-[#F4C542] rounded-full blur-md animate-ping opacity-90"></div>
-                <div className="absolute inset-1 bg-blue-600 rounded-full blur-xs animate-pulse opacity-80"></div>
-                <div className="absolute w-5 h-5 bg-white rounded-full blur-[1px] animate-cracker-burst"></div>
-                <span className="absolute w-2.5 h-2.5 bg-yellow-300 rounded-full animate-bounce -top-2 right-1 shadow-[0_0_10px_#facc15]"></span>
-                <span className="absolute w-3 h-3 bg-blue-500 rounded-full animate-ping -bottom-1 left-1 shadow-[0_0_12px_#3b82f6]"></span>
-                <span className="absolute w-2 h-2 bg-orange-400 rounded-full animate-pulse top-2 -right-2 shadow-[0_0_8px_#fb923c]"></span>
-              </div>
-            </div>
+            <img
+              src="/garland_crackers.png"
+              alt="Right Garland Decoration"
+              className="w-14 sm:w-20 md:w-28 lg:w-36 h-auto drop-shadow-2xl scale-x-[-1]"
+            />
           </div>
 
           <div className="text-center mb-10">
@@ -824,93 +766,248 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Premium Quality Cards Section */}
-      <section className="py-20 bg-white">
+      {/* Dynamic Diwali Celebration Countdown - Modern Split Showcase (Directly below Combo Packs) */}
+      <section className="py-14 sm:py-20 bg-white border-b border-gray-100">
         <div className="container mx-auto px-4 max-w-6xl">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {/* Banner Card 1 */}
-            <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-[#041B4D] via-[#0A3D91] to-[#38BDF8] p-8 text-white shadow-xl hover:scale-[1.02] transition-transform duration-300 flex items-center justify-between min-h-[180px]">
-              <div className="max-w-[60%] flex flex-col items-start gap-2">
-                <span className="text-[10px] font-black tracking-widest uppercase text-[#F4C542] bg-[#0A3D91]/30 px-2.5 py-1 rounded">
-                  Premium Quality
-                </span>
-                <h3 className="text-lg font-black uppercase tracking-wide leading-tight">
-                  Best Quality from Verified Manufacturers
-                </h3>
-              </div>
-              <div className="relative border-4 border-[#F4C542] rounded-full bg-white flex flex-col items-center justify-center text-center w-24 h-24 shadow-[0_0_20px_rgba(244,197,66,0.3)] shrink-0 select-none overflow-hidden p-2">
-                <img src={settings?.logo || companyLogo} alt="Thulasi Crackers" className="w-full h-full object-contain" />
-              </div>
-            </div>
+          <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-[#041B4D] via-[#0A3D91] to-[#38BDF8] p-6 sm:p-10 lg:p-12 shadow-2xl border border-sky-300/30 text-white">
+            {/* Ambient decorative glow orbs */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-24 -left-16 w-72 h-72 rounded-full bg-sky-300/20 blur-3xl"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-24 -right-16 w-80 h-80 rounded-full bg-[#F4C542]/15 blur-3xl"
+            />
 
-            {/* Banner Card 2 */}
-            <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-[#1A1A1A] via-[#2A2A2A] to-[#111111] p-8 text-white shadow-xl hover:scale-[1.02] transition-transform duration-300 flex items-center justify-between min-h-[180px]">
-              <div className="max-w-[60%] flex flex-col items-start gap-2">
-                <span className="text-[10px] font-black tracking-widest uppercase text-[#F4C542] bg-white/10 px-2.5 py-1 rounded">
-                  Trusted Partners
-                </span>
-                <h3 className="text-lg font-black uppercase tracking-wide leading-tight">
-                  We collab with Top Partners from Sivakasi
-                </h3>
-              </div>
-              <div className="relative border-4 border-[#F4C542] rounded-full bg-white flex flex-col items-center justify-center text-center w-24 h-24 shadow-[0_0_20px_rgba(244,197,66,0.3)] shrink-0 select-none overflow-hidden p-2">
-                <img src={settings?.logo || companyLogo} alt="Thulasi Crackers" className="w-full h-full object-contain" />
-              </div>
-            </div>
+            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+              {/* Left Column: Festival Info & CTAs */}
+              <div className="lg:col-span-6 space-y-4 text-center lg:text-left">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-[#F4C542]/40 text-[#F4C542] text-[10px] sm:text-xs font-black tracking-widest uppercase shadow-sm">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>Countdown to Lights</span>
+                </div>
 
-            {/* Banner Card 3 */}
-            <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-[#D4A316] to-[#A37B0C] p-8 text-[#1A1A1A] shadow-xl hover:scale-[1.02] transition-transform duration-300 flex items-center justify-between min-h-[180px]">
-              <div className="max-w-[60%] flex flex-col items-start gap-2">
-                <span className="text-[10px] font-black tracking-widest uppercase text-white bg-black/20 px-2.5 py-1 rounded">
-                  Authentic Brands
-                </span>
-                <h3 className="text-lg font-black uppercase tracking-wide leading-tight text-[#1A1A1A]">
-                  We are Selling Crackers from Authentic Brands
-                </h3>
+                <h2 className="font-display font-black text-3xl sm:text-4xl lg:text-[40px] uppercase tracking-wide leading-tight">
+                  Diwali Celebration{" "}
+                  <span className="text-[#F4C542] drop-shadow-sm">{diwaliInfo.year}</span>
+                </h2>
+
+                <p className="text-blue-100/90 text-xs sm:text-sm leading-relaxed max-w-lg mx-auto lg:mx-0 font-medium">
+                  Celebrate the festival of lights on{" "}
+                  <strong className="text-white font-extrabold">{diwaliInfo.formattedDate}</strong>.
+                  Explore our Sivakasi wholesale collections early and lock in your family combo packs
+                  before the festive rush.
+                </p>
+
+                <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+                  <Link
+                    to="/combo-packs"
+                    className="inline-flex items-center gap-2 bg-[#F4C542] hover:bg-amber-300 text-[#041B4D] font-black text-xs uppercase tracking-wider px-5 py-3 rounded-xl shadow-lg transition-transform hover:scale-105"
+                  >
+                    <span>Explore Combo Packs</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                  <Link
+                    to="/quick-enquiry"
+                    className="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 border border-white/30 text-white font-black text-xs uppercase tracking-wider px-5 py-3 rounded-xl backdrop-blur-sm transition-transform hover:scale-105"
+                  >
+                    <span>Quick Estimate</span>
+                  </Link>
+                </div>
               </div>
-              <div className="relative border-4 border-white rounded-full bg-white flex flex-col items-center justify-center text-center w-24 h-24 shadow-lg shrink-0 select-none overflow-hidden p-2">
-                <img src={settings?.logo || companyLogo} alt="Thulasi Crackers" className="w-full h-full object-contain" />
+
+              {/* Right Column: Glassmorphic Live Countdown Console */}
+              <div className="lg:col-span-6">
+                <div className="bg-[#041B4D]/45 backdrop-blur-xl border border-white/20 rounded-2xl p-4 sm:p-6 shadow-inner space-y-4">
+                  {/* Console Top Bar */}
+                  <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/15 text-[11px]">
+                    <div className="flex items-center gap-2 font-black uppercase tracking-widest text-sky-200">
+                      <span className="w-2 h-2 rounded-full bg-[#F4C542] animate-ping" />
+                      <span>Live Festival Timer</span>
+                    </div>
+                    <div className="inline-flex items-center gap-1.5 bg-white/10 border border-white/15 px-3 py-1 rounded-full text-white font-bold">
+                      <Calendar className="w-3.5 h-3.5 text-[#F4C542]" />
+                      <span>{diwaliInfo.formattedDate}</span>
+                    </div>
+                  </div>
+
+                  {/* 4 Countdown Units with Progress Bars */}
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    {[
+                      { label: "Days", val: timeLeft.days, max: 365 },
+                      { label: "Hours", val: timeLeft.hours, max: 24 },
+                      { label: "Minutes", val: timeLeft.minutes, max: 60 },
+                      { label: "Seconds", val: timeLeft.seconds, max: 60 },
+                    ].map((item, i) => {
+                      const pct = Math.min(100, Math.max(6, Math.round((item.val / item.max) * 100)));
+                      return (
+                        <div
+                          key={i}
+                          className="rounded-xl bg-gradient-to-b from-white/15 to-white/5 border border-white/20 hover:border-[#F4C542] p-3 sm:p-4 text-center shadow-lg transition-all duration-300 hover:-translate-y-1 flex flex-col items-center justify-between"
+                        >
+                          <span className="font-display font-black text-2xl sm:text-3xl text-[#F4C542] tabular-nums tracking-tight leading-none">
+                            {String(item.val).padStart(2, '0')}
+                          </span>
+                          <span className="text-[10px] font-bold text-blue-100 uppercase tracking-widest mt-2">
+                            {item.label}
+                          </span>
+                          <div className="w-full h-1 bg-white/10 rounded-full mt-2.5 overflow-hidden">
+                            <div
+                              className="h-full bg-gradient-to-r from-[#F4C542] to-[#38BDF8] rounded-full transition-all duration-500"
+                              style={{ width: `${pct}%` }}
+                            />
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Dynamic Diwali Celebration Countdown */}
-      <section className="py-20 bg-gradient-to-br from-[#041B4D] via-[#0A3D91] to-[#38BDF8] border-y border-[#F4C542]/20 relative overflow-hidden">
-        {/* Glowing sparkles background */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-white/5 via-transparent to-transparent pointer-events-none" />
+      {/* Interactive Trust Cards: Premium Quality, Trusted Partners, Authentic Brands */}
+      <section className="py-16 sm:py-20 bg-slate-50/70">
+        <div className="container mx-auto px-4 max-w-6xl">
+          <div className="text-center mb-10">
+            <span className="bg-gradient-to-r from-[#041B4D]/10 via-[#0A3D91]/10 to-sky-400/20 text-[#0A3D91] text-[10px] font-black px-3.5 py-1.5 uppercase tracking-widest mb-3 inline-block rounded-full border border-sky-200/60">
+              ✨ Why Choose Us ✨
+            </span>
+            <h2 className="font-black bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] bg-clip-text text-transparent text-2xl sm:text-3xl uppercase tracking-wider font-display">
+              Our Quality Promise
+            </h2>
+            <p className="text-gray-500 text-xs font-semibold mt-1.5">
+              Tap any card below to reveal how we ensure the best fireworks experience
+            </p>
+          </div>
 
-        <div className="text-center mb-12 relative z-10">
-          <span className="bg-[#F4C542] text-[#1A1A1A] text-[10px] font-black px-3.5 py-1.5 uppercase tracking-widest mb-3 inline-block rounded-full shadow-md">
-            💥 countdown to lights 💥
-          </span>
-          <h2 className="font-black text-white text-3xl md:text-4xl uppercase tracking-widest mb-2 font-display">
-            Diwali Celebration {diwaliInfo.year}
-          </h2>
-          <p className="text-gray-300 text-xs font-semibold uppercase tracking-wider">
-            Celebrate the festival of lights on {diwaliInfo.formattedDate}
-          </p>
-        </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
+            {[
+              {
+                title: "Premium Quality",
+                tag: "01 • Quality",
+                headline: "Best Quality from Verified Manufacturers",
+                detail:
+                  "Every batch is hand-checked for safe ignition, vivid colours, and dependable performance straight from certified Sivakasi units.",
+                ctaLabel: "Browse Catalog",
+                ctaTo: "/catalog",
+                icon: ShieldCheck,
+                gradient: "from-[#041B4D] via-[#0A3D91] to-[#38BDF8]",
+                borderClass: "border-sky-300/30",
+              },
+              {
+                title: "Trusted Partners",
+                tag: "02 • Partnership",
+                headline: "We collab with Top Partners from Sivakasi",
+                detail:
+                  "Direct collaborations with leading Sivakasi production partners eliminate middlemen and bring true wholesale savings to your family.",
+                ctaLabel: "About Our Story",
+                ctaTo: "/about-us",
+                icon: Handshake,
+                gradient: "from-[#064E3B] via-[#059669] to-[#2DD4BF]",
+                borderClass: "border-emerald-300/30",
+              },
+              {
+                title: "Authentic Brands",
+                tag: "03 • Genuine",
+                headline: "We are Selling Crackers from Authentic Brands",
+                detail:
+                  "100% original sealed packs from Standard, Ajanta, Coronation, Vadivel, Sony & Sri Kaliswari with transparent pricing.",
+                ctaLabel: "Quick Estimate",
+                ctaTo: "/quick-enquiry",
+                icon: Award,
+                gradient: "from-[#2E1065] via-[#6D28D9] to-[#A855F7]",
+                borderClass: "border-purple-300/30",
+              },
+            ].map((card, idx) => {
+              const Icon = card.icon;
+              const isOpen = activePromiseCard === idx;
 
-        <div className="flex justify-center gap-4 md:gap-8 relative z-10">
-          {[
-            { label: "Days", val: timeLeft.days },
-            { label: "Hrs", val: timeLeft.hours },
-            { label: "Min", val: timeLeft.minutes },
-            { label: "Sec", val: timeLeft.seconds },
-          ].map((item, i) => (
-            <div key={i} className="flex flex-col items-center">
-              <div className="w-20 h-20 md:w-24 md:h-24 rounded-2xl border border-white/30 bg-gradient-to-br from-white/20 via-white/10 to-[#F4C542]/10 backdrop-blur-md flex flex-col items-center justify-center mb-2 shadow-2xl transition-all duration-300 hover:scale-105 hover:border-[#F4C542] hover:shadow-[#F4C542]/20 relative overflow-hidden group">
-                <span className="font-black text-[#F4C542] text-2xl md:text-3xl tracking-tight">
-                  {String(item.val).padStart(2, '0')}
-                </span>
-                <span className="text-[9px] font-bold text-white/70 uppercase tracking-widest mt-1">
-                  {item.label}
-                </span>
-              </div>
-            </div>
-          ))}
+              return (
+                <div
+                  key={card.title}
+                  className={`relative rounded-3xl overflow-hidden bg-gradient-to-br ${card.gradient} text-white shadow-xl transition-all duration-300 border ${isOpen
+                    ? "border-[#F4C542] ring-2 ring-[#F4C542]/40 shadow-2xl scale-[1.01]"
+                    : `${card.borderClass} hover:border-white/50 hover:-translate-y-1 hover:shadow-2xl`
+                    }`}
+                >
+                  {/* Subtle decorative glow */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -top-12 -right-12 w-36 h-36 rounded-full bg-white/10 blur-2xl"
+                  />
+
+                  <button
+                    type="button"
+                    onClick={() => setActivePromiseCard(isOpen ? null : idx)}
+                    aria-expanded={isOpen}
+                    className="w-full text-left p-6 sm:p-7 flex items-center justify-between gap-4 cursor-pointer relative z-10"
+                  >
+                    <div className="flex items-center gap-4 min-w-0">
+                      <div className="w-14 h-14 rounded-2xl bg-white/15 border border-white/25 backdrop-blur-sm flex items-center justify-center shrink-0 shadow-md">
+                        <Icon className="w-7 h-7 text-[#F4C542]" />
+                      </div>
+                      <div className="min-w-0">
+                        <span className="text-[10px] font-black uppercase tracking-widest text-[#F4C542] block mb-1">
+                          {card.tag}
+                        </span>
+                        <h3 className="font-display text-xl sm:text-2xl font-black uppercase tracking-wide text-white leading-tight">
+                          {card.title}
+                        </h3>
+                        <span className="text-[11px] font-semibold text-blue-100/90 mt-1 inline-block">
+                          {isOpen ? "Click to hide" : "Click to view details"}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div
+                      className={`w-9 h-9 rounded-full bg-white/15 border border-white/25 flex items-center justify-center shrink-0 transition-transform duration-300 ${isOpen ? "rotate-180 bg-[#F4C542] text-[#041B4D] border-[#F4C542]" : "text-white"
+                        }`}
+                    >
+                      <ChevronDown className="w-4 h-4 stroke-[2.5]" />
+                    </div>
+                  </button>
+
+                  {/* Smooth Expandable Details Inside Card */}
+                  <div
+                    className={`grid transition-all duration-300 ease-in-out ${isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                      }`}
+                  >
+                    <div className="overflow-hidden">
+                      <div className="px-6 sm:px-7 pb-6 pt-2 border-t border-white/20 space-y-3 bg-[#041B4D]/35 backdrop-blur-md">
+                        <p className="font-display text-base sm:text-lg font-extrabold text-[#F4C542] leading-snug">
+                          {card.headline}
+                        </p>
+                        <p className="text-xs sm:text-[13px] text-blue-50/95 leading-relaxed font-medium">
+                          {card.detail}
+                        </p>
+                        <div className="flex items-center justify-between pt-2">
+                          <div className="w-10 h-10 rounded-full bg-white border-2 border-[#F4C542] p-1 flex items-center justify-center shadow-sm overflow-hidden">
+                            <img
+                              src={settings?.logo || companyLogo}
+                              alt="Thulasi Crackers"
+                              className="w-full h-full object-contain"
+                            />
+                          </div>
+                          <Link
+                            to={card.ctaTo}
+                            onClick={(e) => e.stopPropagation()}
+                            className="inline-flex items-center gap-1.5 bg-[#F4C542] hover:bg-amber-300 text-[#041B4D] font-black text-[11px] uppercase tracking-wider px-4 py-2 rounded-xl shadow-sm transition-colors"
+                          >
+                            <span>{card.ctaLabel}</span>
+                            <ArrowRight className="w-3.5 h-3.5" />
+                          </Link>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </section>
 
