@@ -779,3 +779,23 @@ select.bg-secondary option {
   background-size: 200% 100%;
   animation: flowLine 2.8s linear infinite;
 }
+
+@keyframes fireworksLayerFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.85;
+  }
+}
+
+.animate-fireworks-layer {
+  animation: fireworksLayerFadeIn 1.1s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fireworks-layer {
+    display: none !important;
+    animation: none !important;
+  }
+}

@@ -7,6 +7,7 @@ import { Product } from "@/data/products";
 import { useCart } from "@/context/CartContext";
 import { useSiteSettings, getDiscountPrice } from "@/context/SiteSettingsContext";
 import { useAuth } from "@/context/AuthContext";
+import { getProductImageSrc, handleProductImageError } from "@/lib/utils";
 import { 
   ShoppingCart, 
   ShoppingBag, 
@@ -460,7 +461,8 @@ const Cart: React.FC = () => {
                               className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-white border border-gray-200 p-1 flex items-center justify-center shrink-0 shadow-2xs cursor-pointer hover:border-[#0A3D91]/50 transition-all"
                             >
                               <img 
-                                src={stockVal <= 0 ? '/saiyogi-logo-1.png' : product.image} 
+                                src={getProductImageSrc(product)} 
+                                onError={handleProductImageError}
                                 alt={product.name} 
                                 className="w-full h-full object-contain"
                               />

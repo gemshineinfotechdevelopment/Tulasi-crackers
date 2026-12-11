@@ -39,6 +39,7 @@ import ScrollToTop from "@/components/ScrollToTop";
 import GlobalLoginModal from "@/components/auth/GlobalLoginModal";
 import FloatingCartTotal from "@/components/FloatingCartTotal";
 import SupremeCourtNotice from "@/components/SupremeCourtNotice";
+import FestiveParticles from "@/components/FestiveParticles";
 
 const queryClient = new QueryClient();
 
@@ -53,6 +54,7 @@ const App = () => (
                 <Toaster />
                 <Sonner />
                 <ScrollToTop />
+                <FestiveParticles />
                 <GlobalLoginModal />
                 <FloatingCartTotal />
                 <SupremeCourtNotice />

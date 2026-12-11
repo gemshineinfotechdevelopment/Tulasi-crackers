@@ -4,6 +4,11 @@ import Category from '../models/Category.js';
 import { AppError } from '../middleware/errorHandler.js';
 import { uploadToBoth, deleteFromBoth } from '../utils/upload-manager.js';
 import { uploadToCloudinary } from '../utils/cloudinary.js';
+import {
+  extractProductSeq,
+  formatProductSku,
+  resequenceProductsInCategoryAfterDelete
+} from '../utils/codeSequence.js';
 
 export const getAllProducts = async (req, res, next) => {
   try {
@@ -109,27 +114,15 @@ export const createProduct = async (req, res, next) => {
     const categoryCode = cat.categoryCode;
 
     // Auto-generate numeric sku, filling gaps if any
-    let newSkuStr = categoryCode + '1';
+    let newSkuStr = formatProductSku(categoryCode, 1);
     try {
       const allProducts = await Product.find({}, 'sku');
       const seqs = [];
-      const catNum = parseInt(categoryCode, 10);
-      const isNumericCat = !isNaN(catNum);
-      const base = isNumericCat ? (categoryCode.length === 3 ? catNum * 10 : catNum) : null;
 
       for (const p of allProducts) {
-        if (p.sku) {
-          if (isNumericCat && base !== null) {
-            const pSkuNum = parseInt(p.sku, 10);
-            if (!isNaN(pSkuNum) && pSkuNum > base && pSkuNum < base + 100) {
-              seqs.push(pSkuNum - base);
-            }
-          } else if (p.sku.startsWith(categoryCode)) {
-            const seqStr = p.sku.substring(categoryCode.length).trim();
-            if (/^\d+$/.test(seqStr)) {
-              seqs.push(parseInt(seqStr, 10));
-            }
-          }
+        const seq = extractProductSeq(p.sku, categoryCode);
+        if (seq !== null) {
+          seqs.push(seq);
         }
       }
       seqs.sort((a, b) => a - b);
@@ -144,11 +137,7 @@ export const createProduct = async (req, res, next) => {
         }
       }
 
-      if (isNumericCat && base !== null) {
-        newSkuStr = (base + expectedSeq).toString();
-      } else {
-        newSkuStr = categoryCode + expectedSeq.toString();
-      }
+      newSkuStr = formatProductSku(categoryCode, expectedSeq);
     } catch (err) {
       console.error('Error generating SKU', err);
       newSkuStr = categoryCode + Date.now().toString().substring(5);
@@ -299,6 +288,7 @@ export const deleteProduct = async (req, res, next) => {
     }
 
     await Product.findByIdAndDelete(id);
+    await resequenceProductsInCategoryAfterDelete(product.category, product.sku);
 
     res.json({ message: 'Product deleted permanently' });
   } catch (error) {

@@ -13,6 +13,7 @@ import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter, DialogDescription } from "@/components/ui/dialog";
 import { toast } from "sonner";
 import { Link } from "react-router-dom";
+import { getProductImageSrc, handleProductImageError } from "@/lib/utils";
 
 const AdminCategories = () => {
   const { token } = useAuth();
@@ -69,13 +70,20 @@ const AdminCategories = () => {
       }, {});
 
       // Map categories with calculated product counts
-      const categoriesWithCounts = safeCategories.map((c: any) => ({
-        id: c._id || c.id || c.slug,
-        name: c.name,
-        categoryCode: c.categoryCode || 'N/A',
-        productCount: productCountByCategory[c._id || c.id || c.slug] || 0,
-        image: c.image || ''
-      }));
+      const categoriesWithCounts = safeCategories
+        .map((c: any) => ({
+          id: c._id || c.id || c.slug,
+          name: c.name,
+          categoryCode: c.categoryCode || 'N/A',
+          productCount: productCountByCategory[c._id || c.id || c.slug] || 0,
+          image: c.image || ''
+        }))
+        .sort((a: Category, b: Category) => {
+          const numA = parseInt(a.categoryCode || '', 10);
+          const numB = parseInt(b.categoryCode || '', 10);
+          if (!isNaN(numA) && !isNaN(numB)) return numA - numB;
+          return String(a.categoryCode || '').localeCompare(String(b.categoryCode || ''));
+        });
 
       setCats(categoriesWithCounts);
     } catch (err) {
@@ -237,6 +245,7 @@ const AdminCategories = () => {
       }
 
       setCats((prev) => prev.filter((c) => c.id !== deleting.id));
+      await loadCategoriesWithCounts();
       toast.success('Category deleted');
     } catch (err) {
       console.error('Delete error:', err);
@@ -484,7 +493,7 @@ const AdminCategories = () => {
                                 <TableCell className="py-2.5">
                                   <div className="flex items-center gap-3">
                                     <div className="w-10 h-10 rounded border p-1 bg-white flex items-center justify-center shrink-0">
-                                      <img src={p.image || "/sky_rocket_box.png"} alt={p.name} className="max-w-full max-h-full object-contain" />
+                                      <img src={getProductImageSrc(p)} onError={handleProductImageError} alt={p.name} className="max-w-full max-h-full object-contain" />
                                     </div>
                                     <div>
                                       <p className="font-bold text-sm text-gray-900">{p.name}</p>

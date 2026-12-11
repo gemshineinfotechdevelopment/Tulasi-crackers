@@ -17,6 +17,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { createOrder, trackCustomerAction } from "@/lib/api";
+import { getProductImageSrc, handleProductImageError } from "@/lib/utils";
 import { getCookie, setCookie } from "@/lib/cookieUtils";
 import { promptAndDownloadOrderReceiptPDF, promptAndPrintOrderReceipt, downloadOrderReceiptPDF, printOrderReceipt } from "@/lib/pdf-generator";
 import {
@@ -394,11 +395,11 @@ const CartDrawer = () => {
                 items.map(({ product, quantity }) => {
                   const productId = String(product._id || product.id);
                   const dp = getDiscountPrice(product.price, product.hasDiscount, settings.discountPercent, product.netRate, product.displayNetRate);
-                  const stockVal = product.storeStockPieces !== undefined ? Number(product.storeStockPieces) : (product.stock !== undefined ? Number(product.stock) : 999);
                   return (
                     <div key={productId} className="py-3.5 flex gap-3 items-start">
                       <img
-                        src={stockVal <= 0 ? '/saiyogi-logo-1.png' : product.image}
+                        src={getProductImageSrc(product)}
+                        onError={handleProductImageError}
                         alt={product.name}
                         className="w-14 h-14 rounded-md object-contain shrink-0 border border-gray-100 p-0.5 cursor-pointer hover:border-[#0A3D91]/40 transition-colors"
                         onClick={() => setSelectedCartProduct(product)}

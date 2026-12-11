@@ -4,10 +4,20 @@ import Product from '../models/Product.js';
 import { AppError } from '../middleware/errorHandler.js';
 import { uploadToBoth, deleteFromBoth } from '../utils/upload-manager.js';
 import { uploadToCloudinary } from '../utils/cloudinary.js';
+import { resequenceCategoriesAfterDelete } from '../utils/codeSequence.js';
 
 export const getAllCategories = async (req, res, next) => {
   try {
     const categories = await Category.find({ isActive: true }).sort({ displayOrder: 1 });
+    categories.sort((a, b) => {
+      if ((a.displayOrder || 0) !== (b.displayOrder || 0)) {
+        return (a.displayOrder || 0) - (b.displayOrder || 0);
+      }
+      const codeA = parseInt(a.categoryCode || '', 10);
+      const codeB = parseInt(b.categoryCode || '', 10);
+      if (!isNaN(codeA) && !isNaN(codeB)) return codeA - codeB;
+      return String(a.categoryCode || '').localeCompare(String(b.categoryCode || ''));
+    });
     const categoriesWithCount = await Promise.all(
       categories.map(async (cat) => {
         const count = await Product.countDocuments({ category: cat._id, isActive: true });
@@ -192,6 +202,7 @@ export const deleteCategory = async (req, res, next) => {
     }
 
     await Category.findByIdAndDelete(req.params.id);
+    await resequenceCategoriesAfterDelete(category.categoryCode);
 
     res.json({ message: 'Category and all associated products deleted permanently' });
   } catch (error) {

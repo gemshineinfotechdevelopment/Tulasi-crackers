@@ -247,71 +247,66 @@ const Index = () => {
       <UserHeader />
 
       {/* Hero Section */}
-      <section className="bg-white pt-5 pb-4 md:pt-5 md:pb-[20px] select-none overflow-hidden">
-        <div className="container mx-auto px-2 sm:px-2 lg:px-3 max-w-[1600px]">
-          <div className="flex flex-col lg:flex-row w-full h-auto lg:h-[calc(100vh-200px)] lg:max-h-[650px] lg:min-h-[450px] gap-2 sm:gap-4">
-
-            {/* Main Banner / Carousel */}
-            <div className="relative w-full h-[320px] sm:h-[450px] lg:h-full overflow-hidden bg-black group rounded-2xl shadow-xl border border-gray-200/50">
-              {/* Full Width & Height Banner Image */}
-              <div
-                key={hasMultipleHeroImages ? slideKey : "static-hero-banner"}
-                className={`absolute inset-0 w-full h-full ${hasMultipleHeroImages ? "animate-slide-left" : ""}`}
-              >
-                <img
-                  src={heroImages[activeHeroSlide]}
-                  alt={`Thulasi Crackers Banner ${activeHeroSlide + 1}`}
-                  className={`w-full h-full object-cover filter brightness-105 transition-all duration-500 ${activeHeroSlide === 0 ? "object-[center_15%]" : "object-center"
-                    }`}
-                />
-              </div>
-
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/30 pointer-events-none z-10" />
-
-              {hasMultipleHeroImages && (
-                <>
-                  {/* Left Arrow Navigation */}
-                  <button
-                    onClick={() => {
-                      setCurrentSlide((prev) => (prev === 0 ? heroImages.length - 1 : prev - 1));
-                      setSlideKey((k) => k + 1);
-                    }}
-                    className="absolute left-3 md:left-6 top-1/2 -translate-y-1/2 z-30 p-2.5 md:p-3 rounded-full bg-black/50 hover:bg-gradient-to-r hover:from-[#041B4D] hover:via-[#0A3D91] hover:to-[#0EA5E9] text-white backdrop-blur-md border border-white/20 transition-all shadow-xl hover:scale-110 opacity-80 group-hover:opacity-100 cursor-pointer"
-                    aria-label="Previous Slide"
-                  >
-                    <ChevronLeft className="w-5 h-5 md:w-6 md:h-6" />
-                  </button>
-
-                  {/* Right Arrow Navigation */}
-                  <button
-                    onClick={() => {
-                      setCurrentSlide((prev) => (prev + 1) % heroImages.length);
-                      setSlideKey((k) => k + 1);
-                    }}
-                    className="absolute right-3 md:right-6 top-1/2 -translate-y-1/2 z-30 p-2.5 md:p-3 rounded-full bg-black/50 hover:bg-gradient-to-r hover:from-[#041B4D] hover:via-[#0A3D91] hover:to-[#0EA5E9] text-white backdrop-blur-md border border-white/20 transition-all shadow-xl hover:scale-110 opacity-80 group-hover:opacity-100 cursor-pointer"
-                    aria-label="Next Slide"
-                  >
-                    <ChevronRight className="w-5 h-5 md:w-6 md:h-6" />
-                  </button>
-
-                  {/* Dots Indicator */}
-                  <div className="absolute bottom-4 md:bottom-6 left-0 right-0 z-30 flex justify-center items-center gap-2.5">
-                    {heroImages.map((_, idx) => (
-                      <button
-                        key={idx}
-                        onClick={() => {
-                          setCurrentSlide(idx);
-                          setSlideKey((k) => k + 1);
-                        }}
-                        className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${activeHeroSlide === idx ? "bg-[#F4C542] w-8 shadow-lg shadow-yellow-500/50" : "bg-white/50 w-2.5 hover:bg-white"
-                          }`}
-                        aria-label={`Slide ${idx + 1}`}
-                      />
-                    ))}
-                  </div>
-                </>
-              )}
+      <section className="bg-white pt-0 pb-3 sm:pt-3 sm:pb-4 md:pb-[20px] select-none overflow-hidden">
+        <div className="w-full mx-auto px-0 sm:px-3 lg:px-4 max-w-[1600px]">
+          <div className="relative w-full overflow-hidden bg-black group rounded-none sm:rounded-2xl shadow-xl border-y sm:border border-gray-200/50">
+            {/* Full Width & Natural Aspect Ratio Display (zero side space, zero top/bottom cut) */}
+            <div
+              key={hasMultipleHeroImages ? slideKey : "static-hero-banner"}
+              className={`relative w-full ${hasMultipleHeroImages ? "animate-slide-left" : ""}`}
+            >
+              <img
+                src={heroImages[activeHeroSlide]}
+                alt={`Thulasi Crackers Banner ${activeHeroSlide + 1}`}
+                className="w-full h-auto block brightness-105 transition-all duration-500"
+              />
             </div>
+
+            <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/15 pointer-events-none z-20" />
+
+            {hasMultipleHeroImages && (
+              <>
+                {/* Left Arrow Navigation */}
+                <button
+                  onClick={() => {
+                    setCurrentSlide((prev) => (prev === 0 ? heroImages.length - 1 : prev - 1));
+                    setSlideKey((k) => k + 1);
+                  }}
+                  className="absolute left-2 sm:left-3 md:left-6 top-1/2 -translate-y-1/2 z-30 p-2 sm:p-2.5 md:p-3 rounded-full bg-black/50 hover:bg-gradient-to-r hover:from-[#041B4D] hover:via-[#0A3D91] hover:to-[#0EA5E9] text-white backdrop-blur-md border border-white/20 transition-all shadow-xl hover:scale-110 opacity-85 group-hover:opacity-100 cursor-pointer"
+                  aria-label="Previous Slide"
+                >
+                  <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6" />
+                </button>
+
+                {/* Right Arrow Navigation */}
+                <button
+                  onClick={() => {
+                    setCurrentSlide((prev) => (prev + 1) % heroImages.length);
+                    setSlideKey((k) => k + 1);
+                  }}
+                  className="absolute right-2 sm:right-3 md:right-6 top-1/2 -translate-y-1/2 z-30 p-2 sm:p-2.5 md:p-3 rounded-full bg-black/50 hover:bg-gradient-to-r hover:from-[#041B4D] hover:via-[#0A3D91] hover:to-[#0EA5E9] text-white backdrop-blur-md border border-white/20 transition-all shadow-xl hover:scale-110 opacity-85 group-hover:opacity-100 cursor-pointer"
+                  aria-label="Next Slide"
+                >
+                  <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6" />
+                </button>
+
+                {/* Dots Indicator */}
+                <div className="absolute bottom-2.5 sm:bottom-4 md:bottom-6 left-0 right-0 z-30 flex justify-center items-center gap-2 sm:gap-2.5">
+                  {heroImages.map((_, idx) => (
+                    <button
+                      key={idx}
+                      onClick={() => {
+                        setCurrentSlide(idx);
+                        setSlideKey((k) => k + 1);
+                      }}
+                      className={`h-2 sm:h-2.5 rounded-full transition-all duration-300 cursor-pointer ${activeHeroSlide === idx ? "bg-[#F4C542] w-6 sm:w-8 shadow-lg shadow-yellow-500/50" : "bg-white/50 w-2 sm:w-2.5 hover:bg-white"
+                        }`}
+                      aria-label={`Slide ${idx + 1}`}
+                    />
+                  ))}
+                </div>
+              </>
+            )}
           </div>
         </div>
       </section>
@@ -376,40 +371,40 @@ const Index = () => {
               </p>
 
               {/* Toggle Switcher Pill + Left/Right Scroll Buttons */}
-              <div className="flex items-center justify-center gap-2 sm:gap-3 mt-6">
+              <div className="flex items-center justify-center gap-1.5 sm:gap-3 mt-5 sm:mt-6 px-1">
                 <button
                   type="button"
                   onClick={() => scrollRow(crackerScrollRef, 'left')}
-                  className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white border border-gray-200 hover:bg-[#0A3D91] hover:text-white hover:border-[#0A3D91] text-gray-600 flex items-center justify-center transition-all shadow-sm cursor-pointer shrink-0"
+                  className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white border border-gray-200 hover:bg-[#0A3D91] hover:text-white hover:border-[#0A3D91] text-gray-600 flex items-center justify-center transition-all shadow-sm cursor-pointer shrink-0"
                   aria-label="Scroll Crackers Left"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
 
-                <div className="inline-flex items-center bg-gray-100/90 border border-gray-200/80 p-1.5 rounded-full shadow-inner gap-1">
+                <div className="inline-flex items-center bg-gray-100/90 border border-gray-200/80 p-1 sm:p-1.5 rounded-full shadow-inner gap-1 max-w-full">
                   <button
                     type="button"
                     onClick={() => setActiveCrackerTab('day')}
-                    className={`inline-flex items-center gap-1.5 px-4 sm:px-6 py-2 sm:py-2.5 rounded-full text-[11px] sm:text-xs font-black uppercase tracking-wider transition-all duration-300 cursor-pointer ${
+                    className={`inline-flex items-center gap-1 sm:gap-1.5 px-3 sm:px-6 py-1.5 sm:py-2.5 rounded-full text-[10px] sm:text-xs font-black uppercase tracking-wider whitespace-nowrap transition-all duration-300 cursor-pointer ${
                       isDay
                         ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-md'
                         : 'text-gray-700 hover:text-[#041B4D]'
                     }`}
                   >
-                    <Sun className={`w-3.5 h-3.5 ${isDay ? 'text-white' : 'text-amber-500'}`} />
+                    <Sun className={`w-3.5 h-3.5 shrink-0 ${isDay ? 'text-white' : 'text-amber-500'}`} />
                     <span>Day Crackers</span>
                   </button>
 
                   <button
                     type="button"
                     onClick={() => setActiveCrackerTab('night')}
-                    className={`inline-flex items-center gap-1.5 px-4 sm:px-6 py-2 sm:py-2.5 rounded-full text-[11px] sm:text-xs font-black uppercase tracking-wider transition-all duration-300 cursor-pointer ${
+                    className={`inline-flex items-center gap-1 sm:gap-1.5 px-3 sm:px-6 py-1.5 sm:py-2.5 rounded-full text-[10px] sm:text-xs font-black uppercase tracking-wider whitespace-nowrap transition-all duration-300 cursor-pointer ${
                       !isDay
                         ? 'bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-indigo-600 text-white shadow-md'
                         : 'text-gray-700 hover:text-[#041B4D]'
                     }`}
                   >
-                    <Moon className={`w-3.5 h-3.5 ${!isDay ? 'text-[#F4C542]' : 'text-[#0A3D91]'}`} />
+                    <Moon className={`w-3.5 h-3.5 shrink-0 ${!isDay ? 'text-[#F4C542]' : 'text-[#0A3D91]'}`} />
                     <span>Night Crackers</span>
                   </button>
                 </div>
@@ -417,7 +412,7 @@ const Index = () => {
                 <button
                   type="button"
                   onClick={() => scrollRow(crackerScrollRef, 'right')}
-                  className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white border border-gray-200 hover:bg-[#0A3D91] hover:text-white hover:border-[#0A3D91] text-gray-600 flex items-center justify-center transition-all shadow-sm cursor-pointer shrink-0"
+                  className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white border border-gray-200 hover:bg-[#0A3D91] hover:text-white hover:border-[#0A3D91] text-gray-600 flex items-center justify-center transition-all shadow-sm cursor-pointer shrink-0"
                   aria-label="Scroll Crackers Right"
                 >
                   <ChevronRight className="w-4 h-4" />
@@ -702,7 +697,7 @@ const Index = () => {
 
       {/* How to Order in 3 Simple Steps — Interactive Animated Flow */}
       <section
-        className="py-14 sm:py-20 bg-gradient-to-b from-[#F0F7FF] via-white to-[#F8FAFC] border-b border-blue-100/70 relative overflow-hidden"
+        className="py-10 sm:py-20 bg-gradient-to-b from-[#F0F7FF] via-white to-[#F8FAFC] border-b border-blue-100/70 relative overflow-hidden"
         onMouseLeave={() => setOrderStepPaused(false)}
       >
         {/* Soft decorative glow blobs */}
@@ -716,7 +711,7 @@ const Index = () => {
         />
 
         <div className="container mx-auto px-4 max-w-6xl relative z-10">
-          <div className="text-center mb-10 sm:mb-12">
+          <div className="text-center mb-6 sm:mb-12">
             <span className="inline-flex items-center gap-1.5 bg-white text-[#0A3D91] border border-sky-200 text-[10px] font-black px-4 py-1.5 uppercase tracking-widest mb-3 rounded-full shadow-xs">
               <Sparkles className="w-3.5 h-3.5 text-[#F4C542] animate-pulse" />
               <span>Easy Ordering Guide</span>
@@ -724,9 +719,33 @@ const Index = () => {
             <h2 className="font-display font-black bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] bg-clip-text text-transparent text-2xl sm:text-3xl md:text-4xl uppercase tracking-tight">
               Order in 3 Simple Steps
             </h2>
-            <p className="text-gray-600 text-xs sm:text-sm font-semibold mt-1.5">
+            <p className="text-gray-600 text-xs sm:text-sm font-semibold mt-1.5 max-w-md mx-auto">
               Fast, transparent &amp; hassle-free fireworks ordering straight from Sivakasi
             </p>
+          </div>
+
+          {/* Mobile Step Selector Track */}
+          <div className="flex md:hidden items-center justify-center gap-2 mb-5">
+            {["01", "02", "03"].map((label, idx) => {
+              const isCurrent = activeOrderStep === idx;
+              return (
+                <button
+                  key={label}
+                  type="button"
+                  onClick={() => {
+                    setOrderStepPaused(true);
+                    setActiveOrderStep(idx);
+                  }}
+                  className={`h-8 px-3.5 rounded-full text-[11px] font-black uppercase tracking-wider transition-all duration-300 border cursor-pointer ${
+                    isCurrent
+                      ? "bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] text-[#F4C542] border-[#041B4D] shadow-md scale-105"
+                      : "bg-white text-gray-500 border-blue-100"
+                  }`}
+                >
+                  Step {label}
+                </button>
+              );
+            })}
           </div>
 
           {/* Animated Desktop Progress Track */}
@@ -771,7 +790,7 @@ const Index = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 relative">
             {[
               {
                 step: "01",
@@ -820,10 +839,10 @@ const Index = () => {
                     setActiveOrderStep(idx);
                   }}
                   onClick={() => navigate(item.to)}
-                  className={`group relative bg-white rounded-2xl p-6 border-2 transition-all duration-500 flex flex-col justify-between cursor-pointer overflow-hidden ${
+                  className={`group relative bg-white rounded-xl sm:rounded-2xl p-5 sm:p-6 border-2 transition-all duration-500 flex flex-col justify-between cursor-pointer overflow-hidden ${
                     isActive
-                      ? `${item.ringColor} shadow-2xl -translate-y-2`
-                      : "border-blue-100/80 shadow-sm hover:shadow-xl hover:-translate-y-1.5 hover:border-sky-300"
+                      ? `${item.ringColor} shadow-xl md:shadow-2xl md:-translate-y-2`
+                      : "border-blue-100/80 shadow-sm hover:shadow-xl md:hover:-translate-y-1.5 hover:border-sky-300"
                   }`}
                 >
                   {/* Top animated accent bar */}
@@ -834,7 +853,7 @@ const Index = () => {
                   />
 
                   <div>
-                    <div className="flex items-center justify-between mb-5 pt-1">
+                    <div className="flex items-center justify-between mb-4 sm:mb-5 pt-1">
                       <div className="relative">
                         {isActive && (
                           <span
@@ -843,15 +862,15 @@ const Index = () => {
                           />
                         )}
                         <div
-                          className={`relative w-12 h-12 rounded-xl bg-gradient-to-br ${item.accent} text-white flex items-center justify-center shadow-lg transition-transform duration-500 ${
-                            isActive ? "scale-110 animate-step-float" : "group-hover:scale-105"
+                          className={`relative w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br ${item.accent} text-white flex items-center justify-center shadow-lg transition-transform duration-500 ${
+                            isActive ? "scale-105 sm:scale-110 animate-step-float" : "group-hover:scale-105"
                           }`}
                         >
-                          <StepIcon className="w-6 h-6" />
+                          <StepIcon className="w-5 h-5 sm:w-6 sm:h-6" />
                         </div>
                       </div>
 
-                      <div className="flex flex-col items-end gap-1">
+                      <div className="flex flex-col items-end gap-0.5 sm:gap-1">
                         <span
                           className={`text-[10px] font-black uppercase tracking-widest px-2.5 py-0.5 rounded-full border ${
                             isActive ? item.badgeBg : "bg-gray-50 text-gray-500 border-gray-200"
@@ -860,7 +879,7 @@ const Index = () => {
                           Step {item.step}
                         </span>
                         <span
-                          className={`font-display font-black text-3xl transition-colors duration-300 select-none ${
+                          className={`font-display font-black text-2xl sm:text-3xl transition-colors duration-300 select-none ${
                             isActive ? "text-blue-200" : "text-slate-100 group-hover:text-blue-100"
                           }`}
                         >
@@ -869,10 +888,10 @@ const Index = () => {
                       </div>
                     </div>
 
-                    <h3 className="font-display font-black text-[#041B4D] text-lg uppercase tracking-wide mb-2 group-hover:text-[#0A3D91] transition-colors">
+                    <h3 className="font-display font-black text-[#041B4D] text-base sm:text-lg uppercase tracking-wide mb-1.5 sm:mb-2 group-hover:text-[#0A3D91] transition-colors">
                       {item.title}
                     </h3>
-                    <p className="text-gray-600 text-xs sm:text-sm leading-relaxed mb-5">
+                    <p className="text-gray-600 text-xs sm:text-sm leading-relaxed mb-4 sm:mb-5">
                       {item.desc}
                     </p>
                   </div>
@@ -911,12 +930,12 @@ const Index = () => {
             : [];
 
         return (
-          <section className="py-16 bg-white border-b border-gray-100">
-            <div className="text-center mb-10 container mx-auto px-4">
+          <section className="py-12 sm:py-16 bg-white border-b border-gray-100">
+            <div className="text-center mb-8 sm:mb-10 container mx-auto px-4">
               <span className="bg-gradient-to-r from-[#041B4D]/10 via-[#0A3D91]/10 to-sky-400/20 text-[#0A3D91] text-[10px] font-black px-3.5 py-1.5 uppercase tracking-widest mb-3 inline-block rounded-full border border-sky-200/60">
                 🎁 GREAT VALUE COMBOS 🎁
               </span>
-              <h2 className="font-black bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] bg-clip-text text-transparent text-3xl md:text-4xl uppercase tracking-widest mb-2 font-display">
+              <h2 className="font-black bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] bg-clip-text text-transparent text-2xl sm:text-3xl md:text-4xl uppercase tracking-widest mb-2 font-display">
                 Combo Packs
               </h2>
               <p className="text-gray-700 text-xs font-bold uppercase">
@@ -924,23 +943,34 @@ const Index = () => {
               </p>
             </div>
 
-            {count === 1 || count === 2 ? (
-              <div className="container mx-auto px-4 py-4 flex flex-wrap justify-center gap-4 sm:gap-6">
+            {count === 1 ? (
+              <div className="container mx-auto px-4 py-4 flex justify-center">
                 {comboPacksList.map((item: Product, idx: number) => (
                   <div
                     key={`combo-static-${item._id || item.id || idx}`}
-                    className="w-[250px] sm:w-[280px] md:w-[320px]"
+                    className="w-full max-w-[280px] sm:max-w-[300px] md:max-w-[320px]"
+                  >
+                    <ProductCard product={item} />
+                  </div>
+                ))}
+              </div>
+            ) : count === 2 ? (
+              <div className="container mx-auto px-3 sm:px-4 py-4 grid grid-cols-2 sm:flex sm:flex-wrap sm:justify-center gap-3 sm:gap-6 max-w-4xl">
+                {comboPacksList.map((item: Product, idx: number) => (
+                  <div
+                    key={`combo-static-${item._id || item.id || idx}`}
+                    className="w-full sm:w-[280px] md:w-[320px]"
                   >
                     <ProductCard product={item} />
                   </div>
                 ))}
               </div>
             ) : count === 3 ? (
-              <div className="container mx-auto px-4 py-4 flex flex-wrap justify-center gap-4 sm:gap-6">
+              <div className="container mx-auto px-3 sm:px-4 py-4 grid grid-cols-2 sm:flex sm:flex-wrap sm:justify-center gap-3 sm:gap-6 max-w-4xl">
                 {pairItems.map((item: Product, idx: number) => (
                   <div
                     key={`combo-pair-${comboPairIdx}-${idx}-${item._id || item.id || idx}`}
-                    className="w-[250px] sm:w-[280px] md:w-[320px] animate-combo-blink"
+                    className="w-full sm:w-[280px] md:w-[320px] animate-combo-blink"
                   >
                     <ProductCard product={item} />
                   </div>
@@ -959,7 +989,7 @@ const Index = () => {
                   {displayList.map((item: Product, idx: number) => (
                     <div
                       key={`combo-marquee-${item._id || item.id || idx}-${idx}`}
-                      className="w-[250px] sm:w-[280px] md:w-[320px] shrink-0 px-2 sm:px-3"
+                      className="w-[175px] sm:w-[240px] md:w-[300px] shrink-0 px-2 sm:px-3"
                     >
                       <ProductCard product={item} />
                     </div>
@@ -972,9 +1002,9 @@ const Index = () => {
       })()}
 
       {/* Dynamic Diwali Celebration Countdown - Modern Split Showcase (Directly below Combo Packs) */}
-      <section className="py-14 sm:py-20 bg-white border-b border-gray-100">
-        <div className="container mx-auto px-4 max-w-6xl">
-          <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-[#041B4D] via-[#0A3D91] to-[#38BDF8] p-6 sm:p-10 lg:p-12 shadow-2xl border border-sky-300/30 text-white">
+      <section className="py-10 sm:py-20 bg-white border-b border-gray-100">
+        <div className="container mx-auto px-3 sm:px-4 max-w-6xl">
+          <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden bg-gradient-to-br from-[#041B4D] via-[#0A3D91] to-[#38BDF8] p-5 sm:p-10 lg:p-12 shadow-2xl border border-sky-300/30 text-white">
             {/* Ambient decorative glow orbs */}
             <div
               aria-hidden="true"
@@ -985,15 +1015,15 @@ const Index = () => {
               className="pointer-events-none absolute -bottom-24 -right-16 w-80 h-80 rounded-full bg-[#F4C542]/15 blur-3xl"
             />
 
-            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-center">
               {/* Left Column: Festival Info & CTAs */}
-              <div className="lg:col-span-6 space-y-4 text-center lg:text-left">
+              <div className="lg:col-span-6 space-y-3.5 sm:space-y-4 text-center lg:text-left">
                 <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-[#F4C542]/40 text-[#F4C542] text-[10px] sm:text-xs font-black tracking-widest uppercase shadow-sm">
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>Countdown to Lights</span>
                 </div>
 
-                <h2 className="font-display font-black text-3xl sm:text-4xl lg:text-[40px] uppercase tracking-wide leading-tight">
+                <h2 className="font-display font-black text-2xl sm:text-4xl lg:text-[40px] uppercase tracking-wide leading-tight">
                   Diwali Celebration{" "}
                   <span className="text-[#F4C542] drop-shadow-sm">{diwaliInfo.year}</span>
                 </h2>
@@ -1005,17 +1035,17 @@ const Index = () => {
                   before the festive rush.
                 </p>
 
-                <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+                <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center lg:justify-start gap-2.5 sm:gap-3 pt-2">
                   <Link
                     to="/combo-packs"
-                    className="inline-flex items-center gap-2 bg-[#F4C542] hover:bg-amber-300 text-[#041B4D] font-black text-xs uppercase tracking-wider px-5 py-3 rounded-xl shadow-lg transition-transform hover:scale-105"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#F4C542] hover:bg-amber-300 text-[#041B4D] font-black text-xs uppercase tracking-wider px-5 py-3 rounded-xl shadow-lg transition-transform hover:scale-105"
                   >
                     <span>Explore Combo Packs</span>
                     <ArrowRight className="w-4 h-4" />
                   </Link>
                   <Link
                     to="/quick-enquiry"
-                    className="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 border border-white/30 text-white font-black text-xs uppercase tracking-wider px-5 py-3 rounded-xl backdrop-blur-sm transition-transform hover:scale-105"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/15 hover:bg-white/25 border border-white/30 text-white font-black text-xs uppercase tracking-wider px-5 py-3 rounded-xl backdrop-blur-sm transition-transform hover:scale-105"
                   >
                     <span>Quick Estimate</span>
                   </Link>
@@ -1026,7 +1056,7 @@ const Index = () => {
               <div className="lg:col-span-6">
                 <div className="bg-[#041B4D]/45 backdrop-blur-xl border border-white/20 rounded-2xl p-4 sm:p-6 shadow-inner space-y-4">
                   {/* Console Top Bar */}
-                  <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/15 text-[11px]">
+                  <div className="flex flex-wrap items-center justify-center sm:justify-between gap-2 pb-3 border-b border-white/15 text-[11px]">
                     <div className="flex items-center gap-2 font-black uppercase tracking-widest text-sky-200">
                       <span className="w-2 h-2 rounded-full bg-[#F4C542] animate-ping" />
                       <span>Live Festival Timer</span>
@@ -1038,7 +1068,7 @@ const Index = () => {
                   </div>
 
                   {/* 4 Countdown Units with Progress Bars */}
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
                     {[
                       { label: "Days", val: timeLeft.days, max: 365 },
                       { label: "Hours", val: timeLeft.hours, max: 24 },
@@ -1077,44 +1107,44 @@ const Index = () => {
       {/* Why Choose Thulasi Crackers — Exact 3-Column Layout + 4 Corners Scroll Animation */}
       <section
         ref={promiseRef}
-        className="py-16 sm:py-24 bg-gradient-to-b from-[#FFFDF5] via-[#FFF9EC] to-[#FFFDF5] relative overflow-hidden border-b border-amber-100/70"
+        className="py-12 sm:py-24 bg-gradient-to-b from-[#FFFDF5] via-[#FFF9EC] to-[#FFFDF5] relative overflow-hidden border-b border-amber-100/70"
       >
         <div className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10">
           {/* Header */}
-          <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-black bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] bg-clip-text text-transparent leading-tight">
+          <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-16">
+            <h2 className="font-display text-2xl sm:text-4xl lg:text-5xl font-black bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] bg-clip-text text-transparent leading-tight">
               Why Choose Thulasi Crackers?
             </h2>
-            <p className="text-sm sm:text-base text-gray-600 font-medium mt-3 leading-relaxed max-w-xl mx-auto">
+            <p className="text-xs sm:text-base text-gray-600 font-medium mt-2.5 sm:mt-3 leading-relaxed max-w-xl mx-auto">
               When you celebrate Diwali with your loved ones, you deserve genuine quality,
               tested safety, and honest factory pricing.
             </p>
           </div>
 
           {/* 3-Column Desktop Layout: Left Features | Center Crackers Visual | Right Features */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-6 lg:gap-8 items-center">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-6 lg:gap-8 items-center">
             {/* Left Column: Quality (Top-Left) & Safe to Use (Bottom-Left) */}
-            <div className="md:col-span-4 flex flex-col gap-12 md:gap-16 order-2 md:order-1">
+            <div className="md:col-span-4 grid grid-cols-2 md:flex md:flex-col gap-5 sm:gap-10 md:gap-16 order-2 md:order-1">
               {/* Quality */}
               <div
                 className={`flex flex-col items-center text-center transition-all duration-700 ease-out transform ${
                   promiseVisible
                     ? "translate-x-0 translate-y-0 opacity-100"
-                    : "-translate-x-16 -translate-y-12 opacity-0"
+                    : "-translate-x-8 md:-translate-x-16 -translate-y-6 md:-translate-y-12 opacity-0"
                 }`}
               >
-                <div className="w-16 h-16 flex items-center justify-center mb-3">
-                  <svg viewBox="0 0 48 48" className="w-14 h-14 drop-shadow-sm" fill="none">
+                <div className="w-12 h-12 sm:w-16 sm:h-16 flex items-center justify-center mb-2 sm:mb-3">
+                  <svg viewBox="0 0 48 48" className="w-11 h-11 sm:w-14 sm:h-14 drop-shadow-sm" fill="none">
                     <path d="M18 29L15 44L24 39L33 44L30 29" fill="#EF4444" />
                     <circle cx="24" cy="20" r="13" fill="#FBBF24" />
                     <circle cx="24" cy="20" r="10" fill="#F59E0B" />
                     <path d="M19.5 20L22.5 23L28.5 17" stroke="#FFFFFF" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </div>
-                <h3 className="font-black text-lg sm:text-xl text-[#0A3D91] mb-1.5">
+                <h3 className="font-black text-base sm:text-xl text-[#0A3D91] mb-1 sm:mb-1.5">
                   Quality
                 </h3>
-                <p className="text-sm sm:text-[15px] text-gray-600 font-medium leading-relaxed max-w-[290px] sm:max-w-[310px]">
+                <p className="text-xs sm:text-[15px] text-gray-600 font-medium leading-relaxed max-w-[290px] sm:max-w-[310px]">
                   Quality &amp; innovation are the key behind our success
                 </p>
               </div>
@@ -1124,20 +1154,20 @@ const Index = () => {
                 className={`flex flex-col items-center text-center transition-all duration-700 ease-out delay-150 transform ${
                   promiseVisible
                     ? "translate-x-0 translate-y-0 opacity-100"
-                    : "-translate-x-16 translate-y-12 opacity-0"
+                    : "translate-x-8 md:-translate-x-16 -translate-y-6 md:translate-y-12 opacity-0"
                 }`}
               >
-                <div className="w-16 h-16 flex items-center justify-center mb-3">
-                  <svg viewBox="0 0 48 48" className="w-14 h-14 drop-shadow-sm" fill="none">
+                <div className="w-12 h-12 sm:w-16 sm:h-16 flex items-center justify-center mb-2 sm:mb-3">
+                  <svg viewBox="0 0 48 48" className="w-11 h-11 sm:w-14 sm:h-14 drop-shadow-sm" fill="none">
                     <path d="M24 5L8 12V23C8 33.2 14.8 41.9 24 44C33.2 41.9 40 33.2 40 23V12L24 5Z" fill="#10B981" />
                     <circle cx="24" cy="24" r="9" fill="#ECFDF5" />
                     <path d="M20 24L22.8 26.8L28.2 21.4" stroke="#10B981" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </div>
-                <h3 className="font-black text-lg sm:text-xl text-[#0A3D91] mb-1.5">
+                <h3 className="font-black text-base sm:text-xl text-[#0A3D91] mb-1 sm:mb-1.5">
                   Safe to Use
                 </h3>
-                <p className="text-sm sm:text-[15px] text-gray-600 font-medium leading-relaxed max-w-[290px] sm:max-w-[310px]">
+                <p className="text-xs sm:text-[15px] text-gray-600 font-medium leading-relaxed max-w-[290px] sm:max-w-[310px]">
                   Crackers we offer are safe &amp; are made from fine quality raw materials
                 </p>
               </div>
@@ -1152,36 +1182,36 @@ const Index = () => {
               <div className="relative flex items-center justify-center">
                 <div
                   aria-hidden="true"
-                  className="absolute w-64 h-64 sm:w-72 sm:h-72 lg:w-80 lg:h-80 rounded-full bg-amber-200/35 blur-2xl"
+                  className="absolute w-52 h-52 sm:w-72 sm:h-72 lg:w-80 lg:h-80 rounded-full bg-amber-200/35 blur-2xl"
                 />
                 <img
                   src={promiseCrackersImg}
                   alt="Thulasi Crackers Collection"
-                  className="relative w-64 h-64 sm:w-72 sm:h-72 md:w-80 md:h-80 lg:w-96 lg:h-96 object-contain drop-shadow-2xl"
+                  className="relative w-52 h-52 sm:w-72 sm:h-72 md:w-80 md:h-80 lg:w-96 lg:h-96 object-contain drop-shadow-2xl"
                 />
               </div>
             </div>
 
             {/* Right Column: Genuine Price (Top-Right) & Customer Satisfaction (Bottom-Right) */}
-            <div className="md:col-span-4 flex flex-col gap-12 md:gap-16 order-3">
+            <div className="md:col-span-4 grid grid-cols-2 md:flex md:flex-col gap-5 sm:gap-10 md:gap-16 order-3">
               {/* Genuine Price */}
               <div
                 className={`flex flex-col items-center text-center transition-all duration-700 ease-out delay-100 transform ${
                   promiseVisible
                     ? "translate-x-0 translate-y-0 opacity-100"
-                    : "translate-x-16 -translate-y-12 opacity-0"
+                    : "-translate-x-8 md:translate-x-16 translate-y-6 md:-translate-y-12 opacity-0"
                 }`}
               >
-                <div className="w-16 h-16 flex items-center justify-center mb-3">
-                  <svg viewBox="0 0 48 48" className="w-14 h-14 drop-shadow-sm" fill="none">
+                <div className="w-12 h-12 sm:w-16 sm:h-16 flex items-center justify-center mb-2 sm:mb-3">
+                  <svg viewBox="0 0 48 48" className="w-11 h-11 sm:w-14 sm:h-14 drop-shadow-sm" fill="none">
                     <path d="M25.2 7H38C39.6569 7 41 8.34315 41 10V22.8C41 23.5956 40.6839 24.3587 40.1213 24.9213L24.9213 40.1213C23.7497 41.2929 21.8503 41.2929 20.6787 40.1213L7.87868 27.3213C6.70711 26.1497 6.70711 24.2503 7.87868 23.0787L23.0787 7.87868C23.6413 7.31607 24.4044 7 25.2 7Z" fill="#EC4899" />
                     <circle cx="33.5" cy="14.5" r="2.8" fill="#FFFFFF" />
                   </svg>
                 </div>
-                <h3 className="font-black text-lg sm:text-xl text-[#0A3D91] mb-1.5">
+                <h3 className="font-black text-base sm:text-xl text-[#0A3D91] mb-1 sm:mb-1.5">
                   Genuine Price
                 </h3>
-                <p className="text-sm sm:text-[15px] text-gray-600 font-medium leading-relaxed max-w-[290px] sm:max-w-[310px]">
+                <p className="text-xs sm:text-[15px] text-gray-600 font-medium leading-relaxed max-w-[290px] sm:max-w-[310px]">
                   Quality products at economic price is the main motto for us
                 </p>
               </div>
@@ -1191,11 +1221,11 @@ const Index = () => {
                 className={`flex flex-col items-center text-center transition-all duration-700 ease-out delay-200 transform ${
                   promiseVisible
                     ? "translate-x-0 translate-y-0 opacity-100"
-                    : "translate-x-16 translate-y-12 opacity-0"
+                    : "translate-x-8 md:translate-x-16 translate-y-6 md:translate-y-12 opacity-0"
                 }`}
               >
-                <div className="w-16 h-16 flex items-center justify-center mb-3">
-                  <svg viewBox="0 0 48 48" className="w-14 h-14 drop-shadow-sm" fill="none">
+                <div className="w-12 h-12 sm:w-16 sm:h-16 flex items-center justify-center mb-2 sm:mb-3">
+                  <svg viewBox="0 0 48 48" className="w-11 h-11 sm:w-14 sm:h-14 drop-shadow-sm" fill="none">
                     <path d="M24 6L26.2 10.6L31.2 11.3L27.6 14.8L28.5 19.8L24 17.4L19.5 19.8L20.4 14.8L16.8 11.3L21.8 10.6L24 6Z" fill="#FBBF24" stroke="#78350F" strokeWidth="1.2" />
                     <path d="M12 13L13.5 16.1L17 16.6L14.5 19L15.1 22.5L12 20.8L8.9 22.5L9.5 19L7 16.6L10.5 16.1L12 13Z" fill="#FBBF24" stroke="#78350F" strokeWidth="1.2" />
                     <path d="M36 13L37.5 16.1L41 16.6L38.5 19L39.1 22.5L36 20.8L32.9 22.5L33.5 19L31 16.6L34.5 16.1L36 13Z" fill="#FBBF24" stroke="#78350F" strokeWidth="1.2" />
@@ -1205,10 +1235,10 @@ const Index = () => {
                     <circle cx="26.8" cy="32.2" r="1" fill="#92400E" />
                   </svg>
                 </div>
-                <h3 className="font-black text-lg sm:text-xl text-[#0A3D91] mb-1.5">
+                <h3 className="font-black text-base sm:text-xl text-[#0A3D91] mb-1 sm:mb-1.5">
                   Customer Satisfaction
                 </h3>
-                <p className="text-sm sm:text-[15px] text-gray-600 font-medium leading-relaxed max-w-[290px] sm:max-w-[310px]">
+                <p className="text-xs sm:text-[15px] text-gray-600 font-medium leading-relaxed max-w-[290px] sm:max-w-[310px]">
                   Our quality and timely delivery has attracted customers easily
                 </p>
               </div>
@@ -1218,9 +1248,9 @@ const Index = () => {
       </section>
 
       {/* Interactive Trust Cards: Premium Quality, Trusted Partners, Authentic Brands */}
-      <section className="py-16 sm:py-20 bg-slate-50/70">
+      <section className="py-12 sm:py-20 bg-slate-50/70">
         <div className="container mx-auto px-4 max-w-6xl">
-          <div className="text-center mb-10">
+          <div className="text-center mb-8 sm:mb-10">
             <span className="bg-gradient-to-r from-[#041B4D]/10 via-[#0A3D91]/10 to-sky-400/20 text-[#0A3D91] text-[10px] font-black px-3.5 py-1.5 uppercase tracking-widest mb-3 inline-block rounded-full border border-sky-200/60">
               ✨ Why Choose Us ✨
             </span>
@@ -1232,7 +1262,7 @@ const Index = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 items-start">
             {[
               {
                 title: "Premium Quality",
@@ -1277,9 +1307,9 @@ const Index = () => {
               return (
                 <div
                   key={card.title}
-                  className={`relative rounded-3xl overflow-hidden bg-gradient-to-br ${card.gradient} text-white shadow-xl transition-all duration-300 border ${isOpen
-                    ? "border-[#F4C542] ring-2 ring-[#F4C542]/40 shadow-2xl scale-[1.01]"
-                    : `${card.borderClass} hover:border-white/50 hover:-translate-y-1 hover:shadow-2xl`
+                  className={`relative rounded-2xl sm:rounded-3xl overflow-hidden bg-gradient-to-br ${card.gradient} text-white shadow-xl transition-all duration-300 border ${isOpen
+                    ? "border-[#F4C542] ring-2 ring-[#F4C542]/40 shadow-2xl md:scale-[1.01]"
+                    : `${card.borderClass} hover:border-white/50 md:hover:-translate-y-1 hover:shadow-2xl`
                     }`}
                 >
                   {/* Subtle decorative glow */}
@@ -1292,17 +1322,17 @@ const Index = () => {
                     type="button"
                     onClick={() => setActivePromiseCard(isOpen ? null : idx)}
                     aria-expanded={isOpen}
-                    className="w-full text-left p-6 sm:p-7 flex items-center justify-between gap-4 cursor-pointer relative z-10"
+                    className="w-full text-left p-5 sm:p-7 flex items-center justify-between gap-3 sm:gap-4 cursor-pointer relative z-10"
                   >
-                    <div className="flex items-center gap-4 min-w-0">
-                      <div className="w-14 h-14 rounded-2xl bg-white/15 border border-white/25 backdrop-blur-sm flex items-center justify-center shrink-0 shadow-md">
-                        <Icon className="w-7 h-7 text-[#F4C542]" />
+                    <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+                      <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl bg-white/15 border border-white/25 backdrop-blur-sm flex items-center justify-center shrink-0 shadow-md">
+                        <Icon className="w-6 h-6 sm:w-7 sm:h-7 text-[#F4C542]" />
                       </div>
                       <div className="min-w-0">
-                        <span className="text-[10px] font-black uppercase tracking-widest text-[#F4C542] block mb-1">
+                        <span className="text-[10px] font-black uppercase tracking-widest text-[#F4C542] block mb-0.5 sm:mb-1">
                           {card.tag}
                         </span>
-                        <h3 className="font-display text-xl sm:text-2xl font-black uppercase tracking-wide text-white leading-tight">
+                        <h3 className="font-display text-lg sm:text-2xl font-black uppercase tracking-wide text-white leading-tight">
                           {card.title}
                         </h3>
                         <span className="text-[11px] font-semibold text-blue-100/90 mt-1 inline-block">
@@ -1312,7 +1342,7 @@ const Index = () => {
                     </div>
 
                     <div
-                      className={`w-9 h-9 rounded-full bg-white/15 border border-white/25 flex items-center justify-center shrink-0 transition-transform duration-300 ${isOpen ? "rotate-180 bg-[#F4C542] text-[#041B4D] border-[#F4C542]" : "text-white"
+                      className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/15 border border-white/25 flex items-center justify-center shrink-0 transition-transform duration-300 ${isOpen ? "rotate-180 bg-[#F4C542] text-[#041B4D] border-[#F4C542]" : "text-white"
                         }`}
                     >
                       <ChevronDown className="w-4 h-4 stroke-[2.5]" />
@@ -1325,15 +1355,15 @@ const Index = () => {
                       }`}
                   >
                     <div className="overflow-hidden">
-                      <div className="px-6 sm:px-7 pb-6 pt-2 border-t border-white/20 space-y-3 bg-[#041B4D]/35 backdrop-blur-md">
+                      <div className="px-5 sm:px-7 pb-5 sm:pb-6 pt-2 border-t border-white/20 space-y-3 bg-[#041B4D]/35 backdrop-blur-md">
                         <p className="font-display text-base sm:text-lg font-extrabold text-[#F4C542] leading-snug">
                           {card.headline}
                         </p>
                         <p className="text-xs sm:text-[13px] text-blue-50/95 leading-relaxed font-medium">
                           {card.detail}
                         </p>
-                        <div className="flex items-center justify-between pt-2">
-                          <div className="w-10 h-10 rounded-full bg-white border-2 border-[#F4C542] p-1 flex items-center justify-center shadow-sm overflow-hidden">
+                        <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+                          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white border-2 border-[#F4C542] p-1 flex items-center justify-center shadow-sm overflow-hidden">
                             <img
                               src={settings?.logo || companyLogo}
                               alt="Thulasi Crackers"
