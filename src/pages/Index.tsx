@@ -1093,10 +1093,10 @@ const Index = () => {
 
                 <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center lg:justify-start gap-2.5 sm:gap-3 pt-2">
                   <Link
-                    to="/combo-packs"
+                    to="/catalog"
                     className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#F4C542] hover:bg-amber-300 text-[#041B4D] font-black text-xs uppercase tracking-wider px-5 py-3 rounded-xl shadow-lg transition-transform hover:scale-105"
                   >
-                    <span>Explore Combo Packs</span>
+                    <span>Explore All Products</span>
                     <ArrowRight className="w-4 h-4" />
                   </Link>
                   <Link
@@ -1123,8 +1123,8 @@ const Index = () => {
                     </div>
                   </div>
 
-                  {/* 4 Countdown Units with Progress Bars */}
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+                  {/* 4 Countdown Units with Progress Bars — Single Centered Row on Mobile & Desktop */}
+                  <div className="grid grid-cols-4 gap-1.5 sm:gap-3 max-w-md sm:max-w-none mx-auto">
                     {[
                       { label: "Days", val: timeLeft.days, max: 365 },
                       { label: "Hours", val: timeLeft.hours, max: 24 },
@@ -1135,15 +1135,15 @@ const Index = () => {
                       return (
                         <div
                           key={i}
-                          className="rounded-xl bg-gradient-to-b from-white/15 to-white/5 border border-white/20 hover:border-[#F4C542] p-3 sm:p-4 text-center shadow-lg transition-all duration-300 hover:-translate-y-1 flex flex-col items-center justify-between"
+                          className="rounded-xl bg-gradient-to-b from-white/15 to-white/5 border border-white/20 hover:border-[#F4C542] px-1.5 py-2.5 sm:p-4 text-center shadow-lg transition-all duration-300 hover:-translate-y-1 flex flex-col items-center justify-between min-w-0"
                         >
-                          <span className="font-display font-black text-2xl sm:text-3xl text-[#F4C542] tabular-nums tracking-tight leading-none">
+                          <span className="font-display font-black text-lg sm:text-3xl text-[#F4C542] tabular-nums tracking-tight leading-none">
                             {String(item.val).padStart(2, '0')}
                           </span>
-                          <span className="text-[10px] font-bold text-blue-100 uppercase tracking-widest mt-2">
+                          <span className="text-[8px] sm:text-[10px] font-bold text-blue-100 uppercase tracking-wider sm:tracking-widest mt-1.5 sm:mt-2 truncate w-full">
                             {item.label}
                           </span>
-                          <div className="w-full h-1 bg-white/10 rounded-full mt-2.5 overflow-hidden">
+                          <div className="w-full h-1 bg-white/10 rounded-full mt-2 sm:mt-2.5 overflow-hidden">
                             <div
                               className="h-full bg-gradient-to-r from-[#F4C542] to-[#38BDF8] rounded-full transition-all duration-500"
                               style={{ width: `${pct}%` }}

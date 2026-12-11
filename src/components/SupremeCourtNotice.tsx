@@ -15,9 +15,9 @@ const SupremeCourtNotice: React.FC = () => {
       role="dialog"
       aria-modal="true"
       aria-labelledby="sc-notice-title"
-      className="fixed inset-0 z-[200] bg-black/65 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-200"
+      className="fixed inset-0 z-[200] bg-black/65 backdrop-blur-xs flex items-end justify-center p-3 sm:p-6 pb-4 sm:pb-6 animate-in fade-in duration-200"
     >
-      <div className="bg-white rounded-2xl max-w-md w-full shadow-2xl border-2 border-amber-400 overflow-hidden">
+      <div className="bg-white rounded-2xl max-w-xl w-full shadow-2xl border-2 border-amber-400 overflow-hidden animate-notice-slide-up">
         <div className="bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#38BDF8] px-6 py-4 flex items-center gap-3 text-white">
           <div className="w-10 h-10 rounded-full bg-amber-400/20 border border-amber-300/60 flex items-center justify-center shrink-0">
             <AlertTriangle className="w-5 h-5 text-[#FEF200]" />
