@@ -58,13 +58,6 @@ const Index = () => {
   const videoScrollRef = useRef<HTMLDivElement>(null);
   const crackerScrollRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const switchTimer = setInterval(() => {
-      setActiveCrackerTab((prev) => (prev === 'day' ? 'night' : 'day'));
-    }, 5000);
-    return () => clearInterval(switchTimer);
-  }, [activeCrackerTab]);
-
   const comboPacksList = useMemo(() => {
     return products.filter((p) => {
       const name = (p.name || "").toLowerCase();
@@ -322,7 +315,7 @@ const Index = () => {
 
 
 
-      {/* Day & Night Crackers — Single Auto-Switching Tabbed Section (5s Interval) */}
+      {/* Day & Night Crackers — Manual Tab Switch with Day / Midnight Night Theme */}
       {(() => {
         const isDay = activeCrackerTab === 'day';
         const targetType = isDay ? 'Day Crackers' : 'Night Crackers';
@@ -345,26 +338,75 @@ const Index = () => {
         }
 
         return (
-          <section className="py-12 sm:py-16 bg-white border-b border-gray-100 relative overflow-hidden">
+          <section
+            className={`py-12 sm:py-16 relative overflow-hidden transition-colors duration-500 ${
+              isDay
+                ? 'bg-gradient-to-br from-[#FFFDF5] via-[#FFF9E6] to-[#FEF3C7]/60 border-b border-amber-200/70 text-gray-900'
+                : 'bg-gradient-to-br from-[#041B4D] via-[#0A2568] to-[#1E1B4B] border-b border-indigo-900/70 text-white'
+            }`}
+          >
+            {/* Theme Ambient Backdrop */}
+            {isDay ? (
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-amber-300/25 blur-3xl"
+              />
+            ) : (
+              <>
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-24 left-1/4 w-80 h-80 rounded-full bg-sky-400/15 blur-3xl"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -bottom-24 right-1/4 w-80 h-80 rounded-full bg-purple-500/20 blur-3xl"
+                />
+                <span aria-hidden="true" className="pointer-events-none absolute top-10 left-[12%] w-1.5 h-1.5 rounded-full bg-[#F4C542] animate-twinkle" />
+                <span aria-hidden="true" className="pointer-events-none absolute top-16 right-[18%] w-2 h-2 rounded-full bg-sky-300 animate-twinkle" />
+                <span aria-hidden="true" className="pointer-events-none absolute bottom-12 left-[22%] w-1.5 h-1.5 rounded-full bg-white/80 animate-twinkle" />
+                <span aria-hidden="true" className="pointer-events-none absolute bottom-14 right-[10%] w-2 h-2 rounded-full bg-[#F4C542] animate-twinkle" />
+              </>
+            )}
+
             <div className="container mx-auto px-4 max-w-6xl text-center mb-6 sm:mb-8 relative z-10">
               {/* Top Pill Badge */}
-              <span className="inline-flex items-center gap-1.5 bg-sky-50 border border-sky-200/80 text-[#0A3D91] text-[10px] sm:text-xs font-black px-4 py-1.5 uppercase tracking-widest mb-3 rounded-full shadow-2xs">
-                <span>✨ EXPLORE BY TYPE ✨</span>
+              <span
+                className={`inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-black px-4 py-1.5 uppercase tracking-widest mb-3 rounded-full shadow-2xs transition-colors duration-300 ${
+                  isDay
+                    ? 'bg-amber-100 border border-amber-300/80 text-amber-900'
+                    : 'bg-white/10 border border-sky-300/30 text-[#F4C542] backdrop-blur-sm'
+                }`}
+              >
+                <span>{isDay ? '☀️ DAYTIME CELEBRATIONS ☀️' : '🌙 NIGHT SKY SPECTACLE 🌙'}</span>
               </span>
 
               {/* Dynamic Title */}
               <div className="flex items-center justify-center gap-2.5 sm:gap-3">
-                <span className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#041B4D] text-[#F4C542] flex items-center justify-center shadow-md shrink-0">
+                <span
+                  className={`w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center shadow-md shrink-0 transition-colors duration-300 ${
+                    isDay
+                      ? 'bg-gradient-to-br from-amber-500 to-orange-500 text-white'
+                      : 'bg-[#F4C542] text-[#041B4D]'
+                  }`}
+                >
                   {isDay ? <Sun className="w-4 h-4 sm:w-5 sm:h-5" /> : <Moon className="w-4 h-4 sm:w-5 sm:h-5" />}
                 </span>
                 <h2 className="font-display font-black text-2xl sm:text-3xl md:text-4xl uppercase tracking-wider">
-                  <span className="text-[#041B4D]">{isDay ? 'DAY' : 'NIGHT'}</span>{' '}
-                  <span className="text-[#0284C7]">CRACKERS</span>
+                  <span className={isDay ? 'text-[#041B4D]' : 'text-white'}>
+                    {isDay ? 'DAY' : 'NIGHT'}
+                  </span>{' '}
+                  <span className={isDay ? 'text-orange-500' : 'text-[#F4C542]'}>
+                    CRACKERS
+                  </span>
                 </h2>
               </div>
 
               {/* Dynamic Subtitle */}
-              <p className="text-gray-600 text-[11px] sm:text-xs font-bold uppercase tracking-wider mt-2 max-w-xl mx-auto">
+              <p
+                className={`text-[11px] sm:text-xs font-bold uppercase tracking-wider mt-2 max-w-xl mx-auto transition-colors duration-300 ${
+                  isDay ? 'text-amber-900/75' : 'text-blue-100/85'
+                }`}
+              >
                 {isDay
                   ? 'Bright & vibrant fireworks for daytime celebrations'
                   : 'Dazzling lights, rockets & aerial fireworks for night sky'}
@@ -375,23 +417,33 @@ const Index = () => {
                 <button
                   type="button"
                   onClick={() => scrollRow(crackerScrollRef, 'left')}
-                  className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white border border-gray-200 hover:bg-[#0A3D91] hover:text-white hover:border-[#0A3D91] text-gray-600 flex items-center justify-center transition-all shadow-sm cursor-pointer shrink-0"
+                  className={`w-8 h-8 sm:w-10 sm:h-10 rounded-full border flex items-center justify-center transition-all shadow-sm cursor-pointer shrink-0 ${
+                    isDay
+                      ? 'bg-white border-amber-200 hover:bg-orange-500 hover:text-white hover:border-orange-500 text-amber-800'
+                      : 'bg-white/15 border-white/25 hover:bg-[#F4C542] hover:text-[#041B4D] hover:border-[#F4C542] text-white backdrop-blur-md'
+                  }`}
                   aria-label="Scroll Crackers Left"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
 
-                <div className="inline-flex items-center bg-gray-100/90 border border-gray-200/80 p-1 sm:p-1.5 rounded-full shadow-inner gap-1 max-w-full">
+                <div
+                  className={`inline-flex items-center p-1 sm:p-1.5 rounded-full shadow-inner gap-1 max-w-full border transition-colors duration-300 ${
+                    isDay
+                      ? 'bg-white/90 border-amber-200/80'
+                      : 'bg-white/10 border-white/20 backdrop-blur-md'
+                  }`}
+                >
                   <button
                     type="button"
                     onClick={() => setActiveCrackerTab('day')}
                     className={`inline-flex items-center gap-1 sm:gap-1.5 px-3 sm:px-6 py-1.5 sm:py-2.5 rounded-full text-[10px] sm:text-xs font-black uppercase tracking-wider whitespace-nowrap transition-all duration-300 cursor-pointer ${
                       isDay
                         ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-md'
-                        : 'text-gray-700 hover:text-[#041B4D]'
+                        : 'text-blue-100 hover:text-white'
                     }`}
                   >
-                    <Sun className={`w-3.5 h-3.5 shrink-0 ${isDay ? 'text-white' : 'text-amber-500'}`} />
+                    <Sun className={`w-3.5 h-3.5 shrink-0 ${isDay ? 'text-white' : 'text-amber-300'}`} />
                     <span>Day Crackers</span>
                   </button>
 
@@ -400,11 +452,11 @@ const Index = () => {
                     onClick={() => setActiveCrackerTab('night')}
                     className={`inline-flex items-center gap-1 sm:gap-1.5 px-3 sm:px-6 py-1.5 sm:py-2.5 rounded-full text-[10px] sm:text-xs font-black uppercase tracking-wider whitespace-nowrap transition-all duration-300 cursor-pointer ${
                       !isDay
-                        ? 'bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-indigo-600 text-white shadow-md'
+                        ? 'bg-[#F4C542] text-[#041B4D] shadow-md'
                         : 'text-gray-700 hover:text-[#041B4D]'
                     }`}
                   >
-                    <Moon className={`w-3.5 h-3.5 shrink-0 ${!isDay ? 'text-[#F4C542]' : 'text-[#0A3D91]'}`} />
+                    <Moon className={`w-3.5 h-3.5 shrink-0 ${!isDay ? 'text-[#041B4D]' : 'text-[#0A3D91]'}`} />
                     <span>Night Crackers</span>
                   </button>
                 </div>
@@ -412,7 +464,11 @@ const Index = () => {
                 <button
                   type="button"
                   onClick={() => scrollRow(crackerScrollRef, 'right')}
-                  className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white border border-gray-200 hover:bg-[#0A3D91] hover:text-white hover:border-[#0A3D91] text-gray-600 flex items-center justify-center transition-all shadow-sm cursor-pointer shrink-0"
+                  className={`w-8 h-8 sm:w-10 sm:h-10 rounded-full border flex items-center justify-center transition-all shadow-sm cursor-pointer shrink-0 ${
+                    isDay
+                      ? 'bg-white border-amber-200 hover:bg-orange-500 hover:text-white hover:border-orange-500 text-amber-800'
+                      : 'bg-white/15 border-white/25 hover:bg-[#F4C542] hover:text-[#041B4D] hover:border-[#F4C542] text-white backdrop-blur-md'
+                  }`}
                   aria-label="Scroll Crackers Right"
                 >
                   <ChevronRight className="w-4 h-4" />
@@ -439,7 +495,7 @@ const Index = () => {
                           className={`text-white text-[9px] font-black px-2.5 py-0.5 rounded-full shadow-md uppercase tracking-wider flex items-center gap-0.5 border ${
                             isDay
                               ? 'bg-gradient-to-r from-amber-500 to-orange-500 border-amber-300'
-                              : 'bg-gradient-to-r from-[#041B4D] to-indigo-600 border-sky-300'
+                              : 'bg-gradient-to-r from-purple-600 to-indigo-600 border-purple-300'
                           }`}
                         >
                           {isDay ? '☀️ DAY' : '🌙 NIGHT'}
@@ -450,8 +506,8 @@ const Index = () => {
                         onCardClick={() => navigate(`/catalog?category=${encodeURIComponent(targetType)}`)}
                         className={
                           isDay
-                            ? 'bg-[#FDFBF7] border-amber-200 hover:border-orange-400 hover:shadow-xl hover:shadow-amber-500/15 transition-all duration-300'
-                            : 'bg-[#FDFBF7] border-indigo-200 hover:border-[#0A3D91] hover:shadow-xl hover:shadow-sky-500/15 transition-all duration-300'
+                            ? 'bg-white border-amber-200 hover:border-orange-400 hover:shadow-xl hover:shadow-amber-500/15 transition-all duration-300'
+                            : 'bg-white border-indigo-300/60 hover:border-[#F4C542] hover:shadow-2xl hover:shadow-sky-400/20 transition-all duration-300'
                         }
                       />
                     </div>
