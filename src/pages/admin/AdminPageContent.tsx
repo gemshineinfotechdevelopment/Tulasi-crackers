@@ -119,17 +119,30 @@ const AdminPageContent = () => {
 
             <Card>
               <CardHeader>
-                <CardTitle className="flex items-center justify-between">
+                <CardTitle className="flex flex-wrap items-center justify-between gap-2">
                   <span>Main Banner Images</span>
                   <span className="text-xs font-semibold px-2.5 py-1 bg-amber-100 text-amber-900 border border-amber-300 rounded-full">
-                    Recommended: 1920 × 800 px (16:7 ratio)
+                    Recommended: 1920 × 800 px (Wide 12:5)
                   </span>
                 </CardTitle>
-                <CardDescription className="space-y-1 mt-1">
-                  <div>Upload high-quality images for the main hero banner (single image stays static; multiple images auto-scroll).</div>
-                  <div className="text-xs bg-gray-100 p-2.5 rounded-md border border-gray-200 text-gray-700 font-mono mt-2">
-                    <strong className="text-[#0A3D91] font-sans">Ideal Dimensions:</strong> 1920 × 800 px (Landscape, ~16:7 aspect ratio) or 1920 × 1080 px (16:9 aspect ratio).<br />
-                    <strong>Formats:</strong> JPG, PNG, WebP | <strong>Max File Size:</strong> &lt; 500 KB per image.
+                <CardDescription className="space-y-2 mt-1">
+                  <div>
+                    Upload wide landscape images for the full-width home page banner.{" "}
+                    <span className="font-medium text-gray-700">1 image stays static; 2 or more images auto-scroll.</span>
+                  </div>
+                  <div className="text-xs bg-blue-50/70 p-3 rounded-lg border border-blue-200/80 text-gray-700 space-y-1">
+                    <div>
+                      <strong className="text-[#0A3D91]">Exact Fit Dimensions:</strong>{" "}
+                      <span className="font-mono font-semibold text-gray-900">1920 × 800 px</span> (or{" "}
+                      <span className="font-mono font-semibold text-gray-900">1600 × 670 px</span>) — Wide Landscape (~2.4:1 ratio).
+                    </div>
+                    <div>
+                      <strong className="text-[#0A3D91]">Minimum Width:</strong>{" "}
+                      <span className="font-mono">1600 px</span> 
+                    </div>
+                    <div>
+                      <strong className="text-[#0A3D91]">Formats &amp; File Size:</strong> JPG, PNG, WebP (recommended &lt; 500 KB per image).
+                    </div>
                   </div>
                 </CardDescription>
               </CardHeader>
