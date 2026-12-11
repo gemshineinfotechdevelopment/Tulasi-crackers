@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import dns from 'dns';
 import bcryptjs from 'bcryptjs';
 import logger from '../utils/logger.js';
 import Category from '../models/Category.js';
@@ -11,32 +12,34 @@ const ensureDefaultAdmin = async () => {
       new Set(
         [
           'admin@crackerhub.com',
-          'cracker@saiyogi.com',
+          'cracker@thulasi.com',
           process.env.ADMIN_EMAIL?.trim().toLowerCase()
         ].filter(Boolean)
       )
     );
 
-    const existingCount = await User.countDocuments({
-      email: { $in: adminEmails },
-      role: { $in: ['SUPER ADMIN', 'ADMIN'] }
-    });
+    const password = process.env.ADMIN_PASSWORD || 'admin123';
+    let hashedPassword = null;
+    let createdAny = false;
 
-    if (existingCount === 0) {
-      const password = process.env.ADMIN_PASSWORD || 'admin123';
-      const hashedPassword = await bcryptjs.hash(password, 10);
-      for (const email of adminEmails) {
-        const exists = await User.findOne({ email });
-        if (!exists) {
-          await User.create({
-            name: 'Super Admin',
-            email,
-            password: hashedPassword,
-            role: 'SUPER ADMIN',
-            isActive: true
-          });
+    for (const email of adminEmails) {
+      const exists = await User.findOne({ email });
+      if (!exists) {
+        if (!hashedPassword) {
+          hashedPassword = await bcryptjs.hash(password, 10);
         }
+        await User.create({
+          name: 'Super Admin',
+          email,
+          password: hashedPassword,
+          role: 'SUPER ADMIN',
+          isActive: true
+        });
+        createdAny = true;
       }
+    }
+
+    if (createdAny) {
       logger.info('Default admin user(s) ensured in database.');
     }
   } catch (err) {
@@ -126,6 +129,18 @@ const connectDB = async () => {
       return;
     } catch (error) {
       logger.error(`Error connecting to primary MONGODB_URI: ${error.message}`);
+      if (primaryUri.startsWith('mongodb+srv://') && /querySrv|ESERVFAIL|ECONNREFUSED/i.test(error.message)) {
+        try {
+          logger.info('Retrying primary MONGODB_URI with public DNS (8.8.8.8, 1.1.1.1)...');
+          dns.setServers(['8.8.8.8', '1.1.1.1']);
+          const conn = await mongoose.connect(primaryUri, { serverSelectionTimeoutMS: 8000 });
+          logger.info(`MongoDB Connected: ${conn.connection.host} / Database: ${conn.connection.name}`);
+          await autoSeedIfEmpty();
+          return;
+        } catch (dnsRetryError) {
+          logger.error(`DNS retry for primary MONGODB_URI failed: ${dnsRetryError.message}`);
+        }
+      }
     }
   }
 

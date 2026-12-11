@@ -12,7 +12,7 @@ const seedAdmin = async () => {
 
     const adminEmails = [
       'admin@crackerhub.com',
-      'cracker@saiyogi.com',
+      'cracker@thulasi.com',
       process.env.ADMIN_EMAIL
     ].filter(Boolean);
 

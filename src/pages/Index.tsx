@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "react-router-dom";
-import { Play, ChevronLeft, ChevronRight, X, ShieldCheck, Sparkles, Tag, Award, Smile, Calendar, ArrowRight, Handshake, ChevronDown, Sun, Moon } from "lucide-react";
+import { Play, ChevronLeft, ChevronRight, X, ShieldCheck, Sparkles, Tag, Award, Smile, Calendar, ArrowRight, Handshake, ChevronDown, Sun, Moon, ShoppingBag, ClipboardList, Truck } from "lucide-react";
 import companyLogo from "@/assets/saiyogi-logo-1.png";
 import UserHeader from "@/components/layout/UserHeader";
 import UserFooter from "@/components/layout/UserFooter";
@@ -8,7 +8,6 @@ import heroBanner1 from "@/assets/hero_banner_1.jpg";
 import heroBanner2 from "@/assets/hero_banner_2.jpg";
 import heroBanner3 from "@/assets/hero_banner_3.jpg";
 import heroBanner4 from "@/assets/hero_banner_4.jpg";
-import offerBanner from "@/assets/banner -1.jpeg";
 import promiseCrackersImg from "@/assets/promise-crackers.png";
 import { useState, useEffect, useRef } from "react";
 import { getProducts, getCategories } from "@/lib/api";
@@ -71,25 +70,27 @@ const Index = () => {
     }
   };
 
-  // Hero image slideshow (right-to-left slide)
+  // Hero image slideshow (static for 1 image, right-to-left slide for multiple images)
   const heroImages = settings?.heroBanners && settings.heroBanners.length > 0
     ? settings.heroBanners
     : [heroBanner1, heroBanner2, heroBanner3, heroBanner4];
+  const hasMultipleHeroImages = heroImages.length > 1;
   const [currentSlide, setCurrentSlide] = useState(0);
   const [slideKey, setSlideKey] = useState(0);
-
-  // Secondary notice slideshow
-  const noticeImages = settings?.noticeBanners && settings.noticeBanners.length > 0
-    ? settings.noticeBanners
-    : [];
-  const [currentNoticeSlide, setCurrentNoticeSlide] = useState(0);
-  const [noticeSlideKey, setNoticeSlideKey] = useState(0);
+  const activeHeroSlide = currentSlide < heroImages.length ? currentSlide : 0;
 
   // Dynamic Diwali date & Live countdown
   const [diwaliInfo, setDiwaliInfo] = useState<UpcomingDiwaliInfo>(() => getUpcomingDiwaliInfo());
   const [timeLeft, setTimeLeft] = useState(() => calculateTimeLeft(diwaliInfo.targetDate));
 
   useEffect(() => {
+    if (currentSlide >= heroImages.length) {
+      setCurrentSlide(0);
+    }
+  }, [currentSlide, heroImages.length]);
+
+  useEffect(() => {
+    if (heroImages.length <= 1) return;
     const timer = setInterval(() => {
       setCurrentSlide((cur) => {
         const next = (cur + 1) % heroImages.length;
@@ -99,18 +100,6 @@ const Index = () => {
     }, 4000);
     return () => clearInterval(timer);
   }, [heroImages.length]);
-
-  useEffect(() => {
-    if (noticeImages.length === 0) return;
-    const timer = setInterval(() => {
-      setCurrentNoticeSlide((cur) => {
-        const next = (cur + 1) % noticeImages.length;
-        setNoticeSlideKey((k) => k + 1);
-        return next;
-      });
-    }, 6000); // Changes 2 seconds slower than the main banner
-    return () => clearInterval(timer);
-  }, [noticeImages.length]);
 
   useEffect(() => {
     const updateCountdown = () => {
@@ -212,75 +201,67 @@ const Index = () => {
         <div className="container mx-auto px-2 sm:px-2 lg:px-3 max-w-[1600px]">
           <div className="flex flex-col lg:flex-row w-full h-auto lg:h-[calc(100vh-200px)] lg:max-h-[650px] lg:min-h-[450px] gap-2 sm:gap-4">
 
-            {/* Main Carousel (Left Side) */}
-            <div className={`relative w-full ${noticeImages.length > 0 ? "lg:w-2/3 xl:w-3/4" : ""} h-[320px] sm:h-[450px] lg:h-full overflow-hidden bg-black group rounded-2xl shadow-xl border border-gray-200/50`}>
+            {/* Main Banner / Carousel */}
+            <div className="relative w-full h-[320px] sm:h-[450px] lg:h-full overflow-hidden bg-black group rounded-2xl shadow-xl border border-gray-200/50">
               {/* Full Width & Height Banner Image */}
-              <div key={slideKey} className="absolute inset-0 w-full h-full animate-slide-left">
+              <div
+                key={hasMultipleHeroImages ? slideKey : "static-hero-banner"}
+                className={`absolute inset-0 w-full h-full ${hasMultipleHeroImages ? "animate-slide-left" : ""}`}
+              >
                 <img
-                  src={heroImages[currentSlide]}
-                  alt={`Thulasi Crackers Banner ${currentSlide + 1}`}
-                  className={`w-full h-full object-cover filter brightness-105 transition-all duration-500 ${currentSlide === 0 ? "object-[center_15%]" : "object-center"
+                  src={heroImages[activeHeroSlide]}
+                  alt={`Thulasi Crackers Banner ${activeHeroSlide + 1}`}
+                  className={`w-full h-full object-cover filter brightness-105 transition-all duration-500 ${activeHeroSlide === 0 ? "object-[center_15%]" : "object-center"
                     }`}
                 />
               </div>
 
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/30 pointer-events-none z-10" />
 
-              {/* Left Arrow Navigation */}
-              <button
-                onClick={() => {
-                  setCurrentSlide((prev) => (prev === 0 ? heroImages.length - 1 : prev - 1));
-                  setSlideKey((k) => k + 1);
-                }}
-                className="absolute left-3 md:left-6 top-1/2 -translate-y-1/2 z-30 p-2.5 md:p-3 rounded-full bg-black/50 hover:bg-gradient-to-r hover:from-[#041B4D] hover:via-[#0A3D91] hover:to-[#0EA5E9] text-white backdrop-blur-md border border-white/20 transition-all shadow-xl hover:scale-110 opacity-80 group-hover:opacity-100 cursor-pointer"
-                aria-label="Previous Slide"
-              >
-                <ChevronLeft className="w-5 h-5 md:w-6 md:h-6" />
-              </button>
-
-              {/* Right Arrow Navigation */}
-              <button
-                onClick={() => {
-                  setCurrentSlide((prev) => (prev + 1) % heroImages.length);
-                  setSlideKey((k) => k + 1);
-                }}
-                className="absolute right-3 md:right-6 top-1/2 -translate-y-1/2 z-30 p-2.5 md:p-3 rounded-full bg-black/50 hover:bg-gradient-to-r hover:from-[#041B4D] hover:via-[#0A3D91] hover:to-[#0EA5E9] text-white backdrop-blur-md border border-white/20 transition-all shadow-xl hover:scale-110 opacity-80 group-hover:opacity-100 cursor-pointer"
-                aria-label="Next Slide"
-              >
-                <ChevronRight className="w-5 h-5 md:w-6 md:h-6" />
-              </button>
-
-              {/* Dots Indicator */}
-              <div className="absolute bottom-4 md:bottom-6 left-0 right-0 z-30 flex justify-center items-center gap-2.5">
-                {heroImages.map((_, idx) => (
+              {hasMultipleHeroImages && (
+                <>
+                  {/* Left Arrow Navigation */}
                   <button
-                    key={idx}
                     onClick={() => {
-                      setCurrentSlide(idx);
+                      setCurrentSlide((prev) => (prev === 0 ? heroImages.length - 1 : prev - 1));
                       setSlideKey((k) => k + 1);
                     }}
-                    className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${currentSlide === idx ? "bg-[#F4C542] w-8 shadow-lg shadow-yellow-500/50" : "bg-white/50 w-2.5 hover:bg-white"
-                      }`}
-                    aria-label={`Slide ${idx + 1}`}
-                  />
-                ))}
-              </div>
+                    className="absolute left-3 md:left-6 top-1/2 -translate-y-1/2 z-30 p-2.5 md:p-3 rounded-full bg-black/50 hover:bg-gradient-to-r hover:from-[#041B4D] hover:via-[#0A3D91] hover:to-[#0EA5E9] text-white backdrop-blur-md border border-white/20 transition-all shadow-xl hover:scale-110 opacity-80 group-hover:opacity-100 cursor-pointer"
+                    aria-label="Previous Slide"
+                  >
+                    <ChevronLeft className="w-5 h-5 md:w-6 md:h-6" />
+                  </button>
+
+                  {/* Right Arrow Navigation */}
+                  <button
+                    onClick={() => {
+                      setCurrentSlide((prev) => (prev + 1) % heroImages.length);
+                      setSlideKey((k) => k + 1);
+                    }}
+                    className="absolute right-3 md:right-6 top-1/2 -translate-y-1/2 z-30 p-2.5 md:p-3 rounded-full bg-black/50 hover:bg-gradient-to-r hover:from-[#041B4D] hover:via-[#0A3D91] hover:to-[#0EA5E9] text-white backdrop-blur-md border border-white/20 transition-all shadow-xl hover:scale-110 opacity-80 group-hover:opacity-100 cursor-pointer"
+                    aria-label="Next Slide"
+                  >
+                    <ChevronRight className="w-5 h-5 md:w-6 md:h-6" />
+                  </button>
+
+                  {/* Dots Indicator */}
+                  <div className="absolute bottom-4 md:bottom-6 left-0 right-0 z-30 flex justify-center items-center gap-2.5">
+                    {heroImages.map((_, idx) => (
+                      <button
+                        key={idx}
+                        onClick={() => {
+                          setCurrentSlide(idx);
+                          setSlideKey((k) => k + 1);
+                        }}
+                        className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${activeHeroSlide === idx ? "bg-[#F4C542] w-8 shadow-lg shadow-yellow-500/50" : "bg-white/50 w-2.5 hover:bg-white"
+                          }`}
+                        aria-label={`Slide ${idx + 1}`}
+                      />
+                    ))}
+                  </div>
+                </>
+              )}
             </div>
-
-            {/* Notice Image Carousel (Right Side) */}
-            {noticeImages.length > 0 && (
-              <div className="w-full lg:w-1/3 xl:w-1/4 aspect-[2/3] sm:aspect-[3/4] lg:aspect-auto lg:h-full bg-black flex flex-col shadow-xl relative overflow-hidden z-20 rounded-2xl border border-gray-200/50 group">
-                <div key={`notice-${noticeSlideKey}`} className="absolute inset-0 w-full h-full animate-slide-left">
-                  <img
-                    src={noticeImages[currentNoticeSlide]}
-                    alt={`Notice Banner ${currentNoticeSlide + 1}`}
-                    className="w-full h-full object-contain filter brightness-105 transition-all duration-500"
-                  />
-                </div>
-
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none z-10" />
-              </div>
-            )}
           </div>
         </div>
       </section>
@@ -662,57 +643,140 @@ const Index = () => {
         );
       })()}
 
-      {/* Shop By Category */}
-      <section className="py-16 bg-white border-b border-gray-100">
-        <div className="text-center mb-10 container mx-auto px-4">
-          <h2 className="font-black bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] bg-clip-text text-transparent text-3xl sm:text-4xl uppercase tracking-tight mb-2 font-display">
-            Shop By Category
-          </h2>
-          <p className="text-gray-600 text-xs font-bold uppercase tracking-wider">
-            Explore our wide selection of premium fireworks crafted for spectacular celebrations
-          </p>
-        </div>
+      {/* Shop By Category (excludes Combo categories, which are shown under products/Combo Packs) */}
+      {(() => {
+        const sourceCategories = categories.length > 0 ? categories : premiumCategories;
+        const visibleCategories = sourceCategories.filter(
+          (cat: any) => !String(cat?.name || "").toLowerCase().includes("combo")
+        );
+        if (visibleCategories.length === 0) return null;
 
-        {/* Infinite scrolling categories marquee */}
-        <div className="relative w-full overflow-hidden py-4 mb-8">
-          <div className="flex flex-nowrap gap-3 sm:gap-6 animate-marquee hover:[animation-play-state:paused] w-max select-none">
-            {[...(categories.length > 0 ? categories : premiumCategories), ...(categories.length > 0 ? categories : premiumCategories), ...(categories.length > 0 ? categories : premiumCategories)].map((cat: any, i: number) => {
-              const categoryParam = cat.name || cat.id || cat._id || cat.categoryId || '';
+        return (
+          <section className="py-16 bg-white border-b border-gray-100">
+            <div className="text-center mb-10 container mx-auto px-4">
+              <h2 className="font-black bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] bg-clip-text text-transparent text-3xl sm:text-4xl uppercase tracking-tight mb-2 font-display">
+                Shop By Category
+              </h2>
+              <p className="text-gray-600 text-xs font-bold uppercase tracking-wider">
+                Explore our wide selection of premium fireworks crafted for spectacular celebrations
+              </p>
+            </div>
+
+            {/* Infinite scrolling categories marquee */}
+            <div className="relative w-full overflow-hidden py-4 mb-8">
+              <div className="flex flex-nowrap gap-3 sm:gap-6 animate-marquee hover:[animation-play-state:paused] w-max select-none">
+                {[...visibleCategories, ...visibleCategories, ...visibleCategories].map((cat: any, i: number) => {
+                  const categoryParam = cat.name || cat.id || cat._id || cat.categoryId || '';
+                  return (
+                    <div
+                      key={`${cat.id || cat._id || cat.name || 'cat'}-${i}`}
+                      onClick={() => navigate(`/catalog?category=${encodeURIComponent(categoryParam)}`)}
+                      className="bg-white border border-gray-200 p-2.5 sm:p-4 flex flex-col items-center text-center shadow-md rounded-xl sm:rounded-2xl w-[135px] sm:w-[170px] md:w-[200px] shrink-0 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:border-[#0A3D91]/20 group cursor-pointer"
+                    >
+                      <div className="w-full aspect-square bg-gray-50 flex items-center justify-center p-1.5 sm:p-2 mb-2 sm:mb-3 rounded-lg sm:rounded-xl overflow-hidden relative border border-gray-100/50">
+                        <img
+                          src={cat.image || "/sky_rocket_box.png"}
+                          alt={cat.name}
+                          className="max-w-full max-h-full object-contain transition-transform duration-300 group-hover:scale-110"
+                        />
+                        <span className="absolute top-1.5 left-1.5 sm:top-2 sm:left-2 bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] text-[#F4C542] font-black text-[8px] sm:text-[9px] px-1.5 sm:px-2.5 py-0.5 rounded-full shadow uppercase">
+                          SHOP
+                        </span>
+                      </div>
+                      <h3 className="font-bold text-[10px] sm:text-xs text-gray-800 uppercase text-center min-h-[26px] sm:min-h-[32px] line-clamp-2 transition-colors group-hover:text-[#0A3D91] mb-2 sm:mb-3">{cat.name}</h3>
+
+                      <div className="w-full mt-auto">
+                        <button className="w-full bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] text-white py-1 sm:py-1.5 rounded-md sm:rounded-lg text-[9px] sm:text-xs font-bold hover:bg-none hover:bg-[#F4C542] hover:text-[#1A1A1A] transition-all uppercase shadow-xs">
+                          View Products
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </section>
+        );
+      })()}
+
+      {/* How to Order in 3 Simple Steps */}
+      <section className="py-12 sm:py-16 bg-gradient-to-b from-slate-50/80 via-blue-50/40 to-white border-b border-gray-100">
+        <div className="container mx-auto px-4 max-w-6xl">
+          <div className="text-center mb-10">
+            <span className="inline-flex items-center gap-1.5 bg-blue-50 text-[#0A3D91] border border-blue-200 text-[10px] font-black px-3.5 py-1.5 uppercase tracking-widest mb-3 rounded-full shadow-2xs">
+              <Sparkles className="w-3.5 h-3.5 text-[#F4C542]" />
+              <span>Easy Ordering Guide</span>
+            </span>
+            <h2 className="font-display font-black bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] bg-clip-text text-transparent text-2xl sm:text-3xl md:text-4xl uppercase tracking-tight">
+              Order in 3 Simple Steps
+            </h2>
+            <p className="text-gray-600 text-xs sm:text-sm font-semibold mt-1.5">
+              Fast, transparent &amp; hassle-free fireworks ordering straight from Sivakasi
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
+            {[
+              {
+                step: "01",
+                title: "Browse & Pick Crackers",
+                desc: "Explore Day, Night, Sparklers, Sky Shots & Combo collections and add your favourites to the cart.",
+                icon: ShoppingBag,
+                cta: "Browse Catalog",
+                to: "/catalog",
+                accent: "from-[#041B4D] via-[#0A3D91] to-[#0EA5E9]",
+              },
+              {
+                step: "02",
+                title: "Submit Free Estimate",
+                desc: `Place your order estimate in seconds (Min. ₹${settings?.minimumPurchaseAmount ?? 500} in TN • ₹${settings?.minPurchaseOutsideTN ?? 1000} Outside TN).`,
+                icon: ClipboardList,
+                cta: "Quick Enquiry",
+                to: "/quick-enquiry",
+                accent: "from-[#0A3D91] via-[#0284C7] to-[#38BDF8]",
+              },
+              {
+                step: "03",
+                title: "Safe Packing & Dispatch",
+                desc: "Our team confirms your order quickly and dispatches securely packed boxes via trusted transport.",
+                icon: Truck,
+                cta: "Contact Support",
+                to: "/contact",
+                accent: "from-[#041B4D] via-[#1D4ED8] to-[#0EA5E9]",
+              },
+            ].map((item) => {
+              const StepIcon = item.icon;
               return (
                 <div
-                  key={`${cat.id || cat._id || cat.name || 'cat'}-${i}`}
-                  onClick={() => navigate(`/catalog?category=${encodeURIComponent(categoryParam)}`)}
-                  className="bg-white border border-gray-200 p-2.5 sm:p-4 flex flex-col items-center text-center shadow-md rounded-xl sm:rounded-2xl w-[135px] sm:w-[170px] md:w-[200px] shrink-0 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:border-[#0A3D91]/20 group cursor-pointer"
+                  key={item.step}
+                  onClick={() => navigate(item.to)}
+                  className="group relative bg-white rounded-2xl p-6 border border-blue-100 shadow-sm hover:shadow-xl hover:border-sky-300 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between cursor-pointer"
                 >
-                  <div className="w-full aspect-square bg-gray-50 flex items-center justify-center p-1.5 sm:p-2 mb-2 sm:mb-3 rounded-lg sm:rounded-xl overflow-hidden relative border border-gray-100/50">
-                    <img
-                      src={cat.image || "/sky_rocket_box.png"}
-                      alt={cat.name}
-                      className="max-w-full max-h-full object-contain transition-transform duration-300 group-hover:scale-110"
-                    />
-                    <span className="absolute top-1.5 left-1.5 sm:top-2 sm:left-2 bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] text-[#F4C542] font-black text-[8px] sm:text-[9px] px-1.5 sm:px-2.5 py-0.5 rounded-full shadow uppercase">
-                      SHOP
-                    </span>
-                  </div>
-                  <h3 className="font-bold text-[10px] sm:text-xs text-gray-800 uppercase text-center min-h-[26px] sm:min-h-[32px] line-clamp-2 transition-colors group-hover:text-[#0A3D91] mb-2 sm:mb-3">{cat.name}</h3>
+                  <div>
+                    <div className="flex items-center justify-between mb-5">
+                      <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${item.accent} text-white flex items-center justify-center shadow-md group-hover:scale-105 transition-transform`}>
+                        <StepIcon className="w-6 h-6" />
+                      </div>
+                      <span className="font-display font-black text-3xl text-blue-100 group-hover:text-sky-200 transition-colors select-none">
+                        {item.step}
+                      </span>
+                    </div>
 
-                  <div className="w-full mt-auto">
-                    <button className="w-full bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] text-white py-1 sm:py-1.5 rounded-md sm:rounded-lg text-[9px] sm:text-xs font-bold hover:bg-none hover:bg-[#F4C542] hover:text-[#1A1A1A] transition-all uppercase shadow-xs">
-                      View Products
-                    </button>
+                    <h3 className="font-display font-black text-[#041B4D] text-lg uppercase tracking-wide mb-2 group-hover:text-[#0A3D91] transition-colors">
+                      {item.title}
+                    </h3>
+                    <p className="text-gray-600 text-xs sm:text-sm leading-relaxed mb-5">
+                      {item.desc}
+                    </p>
+                  </div>
+
+                  <div className="pt-3 border-t border-gray-100 flex items-center justify-between text-xs font-extrabold uppercase tracking-wider text-[#0A3D91] group-hover:text-[#0EA5E9] transition-colors">
+                    <span>{item.cta}</span>
+                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                   </div>
                 </div>
               );
             })}
-          </div>
-        </div>
-      </section>
-
-      {/* Special Offer Banner */}
-      <section className="py-6 sm:py-10 bg-white">
-        <div className="container mx-auto px-4 max-w-7xl">
-          <div className="w-full rounded-2xl overflow-hidden shadow-lg border border-gray-200 hover:shadow-xl transition-shadow duration-300">
-            <img src={offerBanner} alt="Special Offer" className="w-full h-auto object-cover" />
           </div>
         </div>
       </section>

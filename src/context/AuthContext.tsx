@@ -184,7 +184,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       
       const cleanEmail = email.trim().toLowerCase();
       if (
-        (cleanEmail === "cracker@saiyogi.com" || cleanEmail === "admin@crackerhub.com" || cleanEmail === "admin@saiyogi.com" || cleanEmail === "admin@gmail.com" || cleanEmail.startsWith("admin")) &&
+        (cleanEmail === "cracker@thulasi.com" || cleanEmail === "admin@thulasi.com" || cleanEmail === "admin@crackerhub.com" || cleanEmail === "admin@gmail.com" || cleanEmail.startsWith("admin")) &&
         (password === "admin123" || password === "admin")
       ) {
         data = {
