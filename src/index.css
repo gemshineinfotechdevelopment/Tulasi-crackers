@@ -752,3 +752,30 @@ select.bg-secondary option {
 .animate-combo-blink {
   animation: comboBlink 0.65s ease-out both;
 }
+
+@keyframes stepFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-step-float {
+  animation: stepFloat 2.4s ease-in-out infinite;
+}
+
+@keyframes flowLine {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.animate-flow-line {
+  background-size: 200% 100%;
+  animation: flowLine 2.8s linear infinite;
+}

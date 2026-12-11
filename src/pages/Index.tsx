@@ -51,6 +51,8 @@ const Index = () => {
   const [playingVideo, setPlayingVideo] = useState<string | null>(null);
   const [activePromiseCard, setActivePromiseCard] = useState<number | null>(null);
   const [promiseVisible, setPromiseVisible] = useState(false);
+  const [activeOrderStep, setActiveOrderStep] = useState(0);
+  const [orderStepPaused, setOrderStepPaused] = useState(false);
   const promiseRef = useRef<HTMLElement>(null);
   const [activeCrackerTab, setActiveCrackerTab] = useState<'day' | 'night'>('day');
   const videoScrollRef = useRef<HTMLDivElement>(null);
@@ -95,6 +97,14 @@ const Index = () => {
     }, 2800);
     return () => clearInterval(pairTimer);
   }, [comboPacksList.length]);
+
+  useEffect(() => {
+    if (orderStepPaused) return;
+    const stepTimer = setInterval(() => {
+      setActiveOrderStep((prev) => (prev + 1) % 3);
+    }, 2600);
+    return () => clearInterval(stepTimer);
+  }, [orderStepPaused]);
 
   const scrollRow = (ref: React.RefObject<HTMLDivElement>, direction: 'left' | 'right') => {
     if (ref.current) {
@@ -690,12 +700,25 @@ const Index = () => {
         );
       })()}
 
-      {/* How to Order in 3 Simple Steps */}
-      <section className="py-12 sm:py-16 bg-gradient-to-b from-slate-50/80 via-blue-50/40 to-white border-b border-gray-100">
-        <div className="container mx-auto px-4 max-w-6xl">
-          <div className="text-center mb-10">
-            <span className="inline-flex items-center gap-1.5 bg-blue-50 text-[#0A3D91] border border-blue-200 text-[10px] font-black px-3.5 py-1.5 uppercase tracking-widest mb-3 rounded-full shadow-2xs">
-              <Sparkles className="w-3.5 h-3.5 text-[#F4C542]" />
+      {/* How to Order in 3 Simple Steps — Interactive Animated Flow */}
+      <section
+        className="py-14 sm:py-20 bg-gradient-to-b from-[#F0F7FF] via-white to-[#F8FAFC] border-b border-blue-100/70 relative overflow-hidden"
+        onMouseLeave={() => setOrderStepPaused(false)}
+      >
+        {/* Soft decorative glow blobs */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-20 -left-20 w-72 h-72 rounded-full bg-sky-300/20 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-24 -right-20 w-80 h-80 rounded-full bg-[#F4C542]/15 blur-3xl"
+        />
+
+        <div className="container mx-auto px-4 max-w-6xl relative z-10">
+          <div className="text-center mb-10 sm:mb-12">
+            <span className="inline-flex items-center gap-1.5 bg-white text-[#0A3D91] border border-sky-200 text-[10px] font-black px-4 py-1.5 uppercase tracking-widest mb-3 rounded-full shadow-xs">
+              <Sparkles className="w-3.5 h-3.5 text-[#F4C542] animate-pulse" />
               <span>Easy Ordering Guide</span>
             </span>
             <h2 className="font-display font-black bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] bg-clip-text text-transparent text-2xl sm:text-3xl md:text-4xl uppercase tracking-tight">
@@ -704,6 +727,48 @@ const Index = () => {
             <p className="text-gray-600 text-xs sm:text-sm font-semibold mt-1.5">
               Fast, transparent &amp; hassle-free fireworks ordering straight from Sivakasi
             </p>
+          </div>
+
+          {/* Animated Desktop Progress Track */}
+          <div className="hidden md:block relative max-w-4xl mx-auto mb-8 px-12">
+            <div className="h-1.5 w-full rounded-full bg-blue-100 overflow-hidden">
+              <div
+                className="h-full rounded-full bg-gradient-to-r from-[#0A3D91] via-[#0EA5E9] to-[#F4C542] animate-flow-line transition-all duration-700 ease-out"
+                style={{ width: `${((activeOrderStep + 1) / 3) * 100}%` }}
+              />
+            </div>
+            <div className="flex justify-between items-center -mt-3">
+              {[0, 1, 2].map((idx) => {
+                const isDoneOrActive = idx <= activeOrderStep;
+                const isCurrent = idx === activeOrderStep;
+                return (
+                  <button
+                    key={idx}
+                    type="button"
+                    onMouseEnter={() => {
+                      setOrderStepPaused(true);
+                      setActiveOrderStep(idx);
+                    }}
+                    onClick={() => {
+                      setOrderStepPaused(true);
+                      setActiveOrderStep(idx);
+                    }}
+                    className={`relative w-5 h-5 rounded-full border-2 transition-all duration-500 cursor-pointer flex items-center justify-center ${
+                      isCurrent
+                        ? "bg-[#F4C542] border-[#041B4D] scale-125 shadow-md shadow-amber-400/50"
+                        : isDoneOrActive
+                        ? "bg-[#0EA5E9] border-white shadow-sm"
+                        : "bg-white border-blue-200"
+                    }`}
+                    aria-label={`Highlight Step ${idx + 1}`}
+                  >
+                    {isCurrent && (
+                      <span className="absolute inset-0 rounded-full bg-[#F4C542] animate-ping opacity-50" />
+                    )}
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
@@ -716,6 +781,9 @@ const Index = () => {
                 cta: "Browse Catalog",
                 to: "/catalog",
                 accent: "from-[#041B4D] via-[#0A3D91] to-[#0EA5E9]",
+                ringColor: "border-sky-400 shadow-sky-500/20",
+                badgeBg: "bg-blue-50 text-[#0A3D91] border-blue-200",
+                ctaText: "text-[#0A3D91]",
               },
               {
                 step: "02",
@@ -724,7 +792,10 @@ const Index = () => {
                 icon: ClipboardList,
                 cta: "Quick Enquiry",
                 to: "/quick-enquiry",
-                accent: "from-[#0A3D91] via-[#0284C7] to-[#38BDF8]",
+                accent: "from-amber-500 via-orange-500 to-[#F4C542]",
+                ringColor: "border-amber-400 shadow-amber-500/20",
+                badgeBg: "bg-amber-50 text-amber-800 border-amber-200",
+                ctaText: "text-amber-700",
               },
               {
                 step: "03",
@@ -733,24 +804,69 @@ const Index = () => {
                 icon: Truck,
                 cta: "Contact Support",
                 to: "/contact",
-                accent: "from-[#041B4D] via-[#1D4ED8] to-[#0EA5E9]",
+                accent: "from-emerald-600 via-teal-500 to-cyan-500",
+                ringColor: "border-teal-400 shadow-teal-500/20",
+                badgeBg: "bg-teal-50 text-teal-800 border-teal-200",
+                ctaText: "text-teal-700",
               },
-            ].map((item) => {
+            ].map((item, idx) => {
               const StepIcon = item.icon;
+              const isActive = activeOrderStep === idx;
               return (
                 <div
                   key={item.step}
+                  onMouseEnter={() => {
+                    setOrderStepPaused(true);
+                    setActiveOrderStep(idx);
+                  }}
                   onClick={() => navigate(item.to)}
-                  className="group relative bg-white rounded-2xl p-6 border border-blue-100 shadow-sm hover:shadow-xl hover:border-sky-300 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between cursor-pointer"
+                  className={`group relative bg-white rounded-2xl p-6 border-2 transition-all duration-500 flex flex-col justify-between cursor-pointer overflow-hidden ${
+                    isActive
+                      ? `${item.ringColor} shadow-2xl -translate-y-2`
+                      : "border-blue-100/80 shadow-sm hover:shadow-xl hover:-translate-y-1.5 hover:border-sky-300"
+                  }`}
                 >
+                  {/* Top animated accent bar */}
+                  <div
+                    className={`absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r ${item.accent} transition-opacity duration-500 ${
+                      isActive ? "opacity-100 animate-flow-line" : "opacity-35 group-hover:opacity-100"
+                    }`}
+                  />
+
                   <div>
-                    <div className="flex items-center justify-between mb-5">
-                      <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${item.accent} text-white flex items-center justify-center shadow-md group-hover:scale-105 transition-transform`}>
-                        <StepIcon className="w-6 h-6" />
+                    <div className="flex items-center justify-between mb-5 pt-1">
+                      <div className="relative">
+                        {isActive && (
+                          <span
+                            aria-hidden="true"
+                            className={`absolute -inset-1.5 rounded-2xl bg-gradient-to-br ${item.accent} opacity-25 blur-sm animate-pulse`}
+                          />
+                        )}
+                        <div
+                          className={`relative w-12 h-12 rounded-xl bg-gradient-to-br ${item.accent} text-white flex items-center justify-center shadow-lg transition-transform duration-500 ${
+                            isActive ? "scale-110 animate-step-float" : "group-hover:scale-105"
+                          }`}
+                        >
+                          <StepIcon className="w-6 h-6" />
+                        </div>
                       </div>
-                      <span className="font-display font-black text-3xl text-blue-100 group-hover:text-sky-200 transition-colors select-none">
-                        {item.step}
-                      </span>
+
+                      <div className="flex flex-col items-end gap-1">
+                        <span
+                          className={`text-[10px] font-black uppercase tracking-widest px-2.5 py-0.5 rounded-full border ${
+                            isActive ? item.badgeBg : "bg-gray-50 text-gray-500 border-gray-200"
+                          }`}
+                        >
+                          Step {item.step}
+                        </span>
+                        <span
+                          className={`font-display font-black text-3xl transition-colors duration-300 select-none ${
+                            isActive ? "text-blue-200" : "text-slate-100 group-hover:text-blue-100"
+                          }`}
+                        >
+                          {item.step}
+                        </span>
+                      </div>
                     </div>
 
                     <h3 className="font-display font-black text-[#041B4D] text-lg uppercase tracking-wide mb-2 group-hover:text-[#0A3D91] transition-colors">
@@ -761,9 +877,13 @@ const Index = () => {
                     </p>
                   </div>
 
-                  <div className="pt-3 border-t border-gray-100 flex items-center justify-between text-xs font-extrabold uppercase tracking-wider text-[#0A3D91] group-hover:text-[#0EA5E9] transition-colors">
+                  <div className={`pt-3 border-t border-gray-100 flex items-center justify-between text-xs font-extrabold uppercase tracking-wider transition-colors ${isActive ? item.ctaText : "text-[#0A3D91]"}`}>
                     <span>{item.cta}</span>
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                    <span className={`w-7 h-7 rounded-full flex items-center justify-center transition-all duration-300 ${
+                      isActive ? `bg-gradient-to-r ${item.accent} text-white translate-x-0.5` : "bg-blue-50 text-[#0A3D91] group-hover:translate-x-1"
+                    }`}>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </span>
                   </div>
                 </div>
               );
