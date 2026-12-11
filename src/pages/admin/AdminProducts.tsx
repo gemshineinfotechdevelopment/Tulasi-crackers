@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Plus, Pencil, Trash2, Search, CheckCircle } from "lucide-react";
+import { Plus, Pencil, Trash2, Search } from "lucide-react";
 import AdminSidebar from "@/components/layout/AdminSidebar";
 import AdminNavbar from "@/components/layout/AdminNavbar";
 import { getProducts, getCategories, API_BASE_URL } from "@/lib/api";
@@ -23,7 +23,7 @@ const AdminProducts = () => {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [categories, setCategories] = useState<Category[]>([]);
 
-  const [form, setForm] = useState({ name: "", sku: "", price: "", wholesalePrice: "", netRate: "", stock: "", brand: "", category: "", description: "", quantity: "", rating: "5", hasDiscount: false, displayNetRate: false, isSaiYogiVerified: true, storeStockPieces: "0", godownStockCases: "0", piecesPerCase: "1", crackerType: "Day Crackers" });
+  const [form, setForm] = useState({ name: "", sku: "", price: "", wholesalePrice: "", netRate: "", stock: "", brand: "", category: "", description: "", quantity: "", rating: "5", hasDiscount: false, displayNetRate: false, storeStockPieces: "0", godownStockCases: "0", piecesPerCase: "1", crackerType: "Day Crackers" });
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [editing, setEditing] = useState<Product | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -58,7 +58,6 @@ const AdminProducts = () => {
       rating: (product.rating ?? 5).toString(),
       hasDiscount: product.hasDiscount || false,
       displayNetRate: product.displayNetRate || false,
-      isSaiYogiVerified: product.isSaiYogiVerified || false,
       netRate: (product.netRate ?? "").toString(),
       wholesalePrice: (product.wholesalePrice ?? "").toString(),
       storeStockPieces: (product.storeStockPieces ?? 0).toString(),
@@ -72,7 +71,7 @@ const AdminProducts = () => {
 
   const openCreate = () => {
     setEditing(null);
-    setForm({ name: "", sku: "", price: "", wholesalePrice: "", netRate: "", stock: "", brand: "", category: "", description: "", quantity: "", rating: "5", hasDiscount: false, displayNetRate: false, isSaiYogiVerified: true, storeStockPieces: "0", godownStockCases: "0", piecesPerCase: "1", crackerType: "Day Crackers" });
+    setForm({ name: "", sku: "", price: "", wholesalePrice: "", netRate: "", stock: "", brand: "", category: "", description: "", quantity: "", rating: "5", hasDiscount: false, displayNetRate: false, storeStockPieces: "0", godownStockCases: "0", piecesPerCase: "1", crackerType: "Day Crackers" });
     setImageFile(null);
     setDialogOpen(true);
   };
@@ -259,16 +258,7 @@ const AdminProducts = () => {
                         <Label className="text-xs font-bold uppercase text-gray-700">Star Rating (1 - 5 ⭐)</Label>
                         <Input 
                           value={form.rating} 
-                          onChange={(e) => {
-                            const val = e.target.value;
-                            const num = parseFloat(val);
-                            const hasRating = val.trim() !== "" && !isNaN(num) && num > 0;
-                            setForm({ 
-                              ...form, 
-                              rating: val,
-                              isSaiYogiVerified: hasRating ? true : form.isSaiYogiVerified
-                            });
-                          }} 
+                          onChange={(e) => setForm({ ...form, rating: e.target.value })} 
                           type="number" 
                           min="1" 
                           max="5" 
@@ -322,25 +312,6 @@ const AdminProducts = () => {
                           Display Net Rate on Shop
                         </Label>
                       </div>
-                    </div>
-
-                    {/* Dedicated Full-Width Verified by Thulasi Option */}
-                    <div className="p-3 bg-emerald-50 border-2 border-emerald-200 rounded-xl flex items-center justify-between shadow-xs my-1">
-                      <div className="flex items-center gap-2.5">
-                        <Checkbox 
-                          id="isSaiYogiVerified" 
-                          checked={form.isSaiYogiVerified} 
-                          onCheckedChange={(checked) => setForm({ ...form, isSaiYogiVerified: !!checked })} 
-                          className="w-5 h-5 border-emerald-600 data-[state=checked]:bg-emerald-600 data-[state=checked]:text-white"
-                        />
-                        <Label htmlFor="isSaiYogiVerified" className="cursor-pointer font-extrabold text-emerald-900 text-sm flex items-center gap-1.5 select-none">
-                          <CheckCircle className="w-5 h-5 text-emerald-600 fill-emerald-100 shrink-0" />
-                          <span>Verified by Thulasi</span>
-                        </Label>
-                      </div>
-                      <span className="text-[11px] font-bold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-full border border-emerald-300">
-                        Shows Verified Tag on User Side
-                      </span>
                     </div>
                     <div>
                       <Label className="text-xs font-bold uppercase text-gray-700">Category</Label>
@@ -462,7 +433,6 @@ const AdminProducts = () => {
                       fd.append('netRate', form.netRate || "");
                       fd.append('hasDiscount', String(form.hasDiscount));
                       fd.append('displayNetRate', String(form.displayNetRate));
-                      fd.append('isSaiYogiVerified', String(form.isSaiYogiVerified));
                       fd.append('storeStockPieces', form.storeStockPieces);
                       fd.append('godownStockCases', form.godownStockCases);
                       fd.append('piecesPerCase', form.piecesPerCase);
@@ -494,7 +464,7 @@ const AdminProducts = () => {
                         }
 
                         setDialogOpen(false);
-                        setForm({ name: '', sku: '', price: '', wholesalePrice: '', netRate: '', stock: '', brand: '', category: '', description: '', quantity: '', rating: '5', hasDiscount: false, displayNetRate: false, isSaiYogiVerified: true, storeStockPieces: '0', godownStockCases: '0', piecesPerCase: '1', crackerType: 'Day Crackers' });
+                        setForm({ name: '', sku: '', price: '', wholesalePrice: '', netRate: '', stock: '', brand: '', category: '', description: '', quantity: '', rating: '5', hasDiscount: false, displayNetRate: false, storeStockPieces: '0', godownStockCases: '0', piecesPerCase: '1', crackerType: 'Day Crackers' });
                         setImageFile(null);
                         setEditing(null);
                         toast.success(editing ? 'Product updated!' : 'Product added!');
@@ -552,7 +522,6 @@ const AdminProducts = () => {
                     <th className="font-extrabold text-xs text-gray-700 uppercase p-4 text-right">Price</th>
                     <th className="font-extrabold text-xs text-gray-700 uppercase p-4 text-right">Net Rate</th>
                     <th className="font-extrabold text-xs text-gray-700 uppercase p-4 text-center hidden md:table-cell">Discount</th>
-                    <th className="font-extrabold text-xs text-gray-700 uppercase p-4 text-center hidden md:table-cell">Verified</th>
                     <th className="font-extrabold text-xs text-gray-700 uppercase p-4 text-right hidden md:table-cell">Stock</th>
                     <th className="font-extrabold text-xs text-gray-700 uppercase p-4 text-right">Actions</th>
                   </tr>
@@ -639,48 +608,6 @@ const AdminProducts = () => {
                             }
                           }}
                         />
-                      </td>
-                      <td className="p-3 text-center hidden md:table-cell">
-                        <div className="flex items-center justify-center gap-1.5">
-                          <Checkbox
-                            checked={!!p.isSaiYogiVerified}
-                            onCheckedChange={async (checked) => {
-                              try {
-                                const newStatus = !!checked;
-                                // Optimistic update
-                                setProductList((prev) =>
-                                  prev.map((prod) =>
-                                    prod.id === p.id ? { ...prod, isSaiYogiVerified: newStatus } : prod
-                                  )
-                                );
-
-                                const headers: Record<string, string> = {
-                                  'Content-Type': 'application/json'
-                                };
-                                if (token) headers['Authorization'] = `Bearer ${token}`;
-
-                                const res = await fetch(`${API_BASE_URL}/api/products/${p.id}`, {
-                                  method: 'PUT',
-                                  headers,
-                                  body: JSON.stringify({ isSaiYogiVerified: newStatus }),
-                                  credentials: 'include'
-                                });
-
-                                if (!res.ok) throw new Error('Update failed');
-                                toast.success(`Verified by Thulasi ${newStatus ? 'enabled' : 'disabled'}`);
-                              } catch (err) {
-                                console.error('Update error:', err);
-                                toast.error('Failed to update verified status');
-                                // Revert on error
-                                setProductList((prev) =>
-                                  prev.map((prod) =>
-                                    prod.id === p.id ? { ...prod, isSaiYogiVerified: !checked } : prod
-                                  )
-                                );
-                              }
-                            }}
-                          />
-                        </div>
                       </td>
                       <td className="p-3 text-right hidden md:table-cell">
                         <span className={(p.storeStockPieces || 0) < 30 ? "text-accent font-bold" : ""}>{p.storeStockPieces || 0}</span>

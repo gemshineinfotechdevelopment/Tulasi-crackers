@@ -1,4 +1,4 @@
-import { ShoppingCart, X, Plus, Minus, CheckCircle2 } from "lucide-react";
+import { ShoppingCart, X, Plus, Minus } from "lucide-react";
 import { Product } from "@/data/products";
 import { useCart } from "@/context/CartContext";
 import { useSiteSettings, getDiscountPrice } from "@/context/SiteSettingsContext";
@@ -151,15 +151,6 @@ const ProductCard = ({ product, categoryName, onCardClick, className, showDetail
           </div>
           <div className="p-2.5 sm:p-3 flex-1 flex flex-col justify-between">
             <div>
-              {product.isSaiYogiVerified && (
-                <div className="flex justify-end items-center mb-1">
-                  <span className="inline-flex items-center gap-0.5 bg-emerald-50 text-emerald-700 border border-emerald-200 text-[9px] sm:text-[10px] font-black px-1.5 py-0.5 rounded-full shadow-2xs shrink-0">
-                    <CheckCircle2 className="w-3 h-3 text-emerald-600 fill-emerald-100" />
-                    <span>Verified</span>
-                  </span>
-                </div>
-              )}
-
               {/* Title with flexible min-height so 1-line and 2-line titles align cleanly */}
               <div className="min-h-[44px] flex flex-col items-center justify-center my-1 gap-1">
                 <h3 className="product-title-font font-black text-base sm:text-lg text-black leading-tight tracking-tight line-clamp-2 text-center">
@@ -171,20 +162,6 @@ const ProductCard = ({ product, categoryName, onCardClick, className, showDetail
                   </span>
                 )}
               </div>
-
-              {/* Thulasi Verified Ribbon Badge */}
-              {product.isSaiYogiVerified && (
-                <div className="flex items-center justify-center my-1.5">
-                  <div className="inline-flex items-center justify-center select-none shrink-0 shadow-xs rounded-md overflow-hidden border border-blue-500/20">
-                    <div className="bg-gradient-to-r from-amber-400 to-amber-500 text-white font-black text-[10px] sm:text-[11px] px-2 py-0.5 italic border-r border-amber-300 flex items-center justify-center leading-none">
-                      TH
-                    </div>
-                    <div className="bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] text-white font-black text-[10px] sm:text-[11px] px-2.5 py-0.5 italic tracking-wide font-serif leading-none whitespace-nowrap flex items-center justify-center">
-                      Thulasi Verified
-                    </div>
-                  </div>
-                </div>
-              )}
             </div>
 
             <div className="pt-1 flex flex-col items-center gap-1">
@@ -250,12 +227,6 @@ const ProductCard = ({ product, categoryName, onCardClick, className, showDetail
             <div className="p-6 md:p-8 flex-1 flex flex-col justify-center">
               <div className="flex items-center gap-2 mb-2 flex-wrap">
                 <span className="text-xs text-gray-500 font-medium uppercase tracking-widest">{categoryName || (typeof product.category === 'object' && product.category !== null ? (product.category as any).name : product.category)}</span>
-                {product.isSaiYogiVerified && (
-                  <span className="inline-flex items-center gap-1 bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-black px-2.5 py-0.5 rounded-full shadow-2xs">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 fill-emerald-100" />
-                    <span>Thulasi Verified</span>
-                  </span>
-                )}
               </div>
 
               <h2 className="product-title-font text-2xl md:text-3xl font-black text-[#041B4D] mb-1 leading-tight">{product.name}</h2>
