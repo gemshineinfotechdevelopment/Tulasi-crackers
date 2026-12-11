@@ -1,4 +1,3 @@
-import companyLogo from "@/assets/saiyogi-logo-1.png";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { LayoutDashboard, Package, FolderTree, ShoppingBag, Users, Settings, ArrowLeft, LogOut, Menu, BarChart3, FileText, Image } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -64,8 +63,8 @@ const AdminSidebar: React.FC<AdminSidebarProps> = () => {
         <div className={cn("flex items-center", isCollapsed ? "justify-center" : "justify-between")}>
           {!isCollapsed && (
             <Link to="/admin" className="flex items-center gap-2 overflow-hidden">
-              <img src={companyLogo} alt="Logo" className="h-8 object-contain shrink-0" />
-              <span className="font-display text-lg font-bold text-sidebar-primary whitespace-nowrap">Admin Panel</span>
+              <span className="font-display text-lg font-black text-white whitespace-nowrap tracking-tight">Thulasi</span>
+              <span className="font-display text-sm font-bold text-sidebar-primary whitespace-nowrap">Admin</span>
             </Link>
           )}
           <Button variant="ghost" size="icon" onClick={() => setIsCollapsed(!isCollapsed)} className="shrink-0 h-8 w-8 text-white hover:bg-sidebar-accent hover:text-sidebar-foreground">

@@ -19,7 +19,7 @@ export function formatDate(dateStr: string | undefined | null) {
 
 import type { SyntheticEvent } from "react";
 
-export const COMPANY_LOGO_SRC = "/saiyogi-logo-1.png";
+export const COMPANY_LOGO_SRC = "/thulasi-logo.png";
 
 /**
  * Returns company logo when a product is out of stock or has no uploaded image.
