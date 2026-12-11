@@ -3,7 +3,7 @@
  * Uses HTML canvas to create a PDF-like document
  */
 
-import saiyogiLogo from "@/assets/saiyogi-logo-1.png";
+import thulasiLogo from "@/assets/thulasi-logo.png";
 
 export interface OrderItem {
   productName: string;
@@ -466,7 +466,7 @@ function generateReceiptHTML(order: OrderData, copies: number = 1): string {
                     <div style="font-size: 11px; font-weight: bold; color: #64748b; margin-top: 6px; text-transform: uppercase; letter-spacing: 0.5px;">Proforma Estimate</div>
                   </td>
                   <td valign="top" align="right">
-                    <img src="${saiyogiLogo}" style="height: 160px; width: auto; max-width: 350px; object-fit: contain;" />
+                    <img src="${thulasiLogo}" style="height: 160px; width: auto; max-width: 350px; object-fit: contain;" />
                   </td>
                 </tr>
               </table>
@@ -504,7 +504,7 @@ function generateReceiptHTML(order: OrderData, copies: number = 1): string {
       return `
         <div class="page" style="position: relative;">
           <div class="watermark">
-            <img src="${saiyogiLogo}" />
+            <img src="${thulasiLogo}" />
           </div>
           <div class="page-content">
             ${headerHTML}

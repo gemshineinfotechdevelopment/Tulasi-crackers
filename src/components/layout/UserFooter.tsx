@@ -1,4 +1,3 @@
-import companyLogo from "@/assets/saiyogi-logo-1.png";
 import { Link } from "react-router-dom";
 import { useSiteSettings } from "@/context/SiteSettingsContext";
 import { Facebook, Instagram, Youtube, ShieldCheck, Tag, Truck, CreditCard, HeadphonesIcon } from "lucide-react";
@@ -43,7 +42,9 @@ const UserFooter = () => {
           {/* About Section */}
           <div>
             <div className="flex flex-col items-start mb-4">
-              <img src={companyLogo} alt="Thulasi Logo" className="h-24 w-auto object-contain" />
+              <span className="font-display font-black text-3xl tracking-tight bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] bg-clip-text text-transparent leading-none">
+                Thulasi
+              </span>
             </div>
             <p className="text-xs text-gray-600 leading-relaxed mb-6">
               {settings.siteDescription || "Premium crackers and fireworks store based in Sivakasi. We offer the best quality crackers at wholesale prices for all your celebrations."}

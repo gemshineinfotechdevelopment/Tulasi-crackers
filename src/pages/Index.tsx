@@ -1,6 +1,6 @@
 import { Link, useNavigate } from "react-router-dom";
 import { Play, ChevronLeft, ChevronRight, X, ShieldCheck, Sparkles, Tag, Award, Smile, Calendar, ArrowRight, Handshake, ChevronDown, Sun, Moon, ShoppingBag, ClipboardList, Truck } from "lucide-react";
-import companyLogo from "@/assets/saiyogi-logo-1.png";
+import thulasiLogo from "@/assets/thulasi-logo.png";
 import UserHeader from "@/components/layout/UserHeader";
 import UserFooter from "@/components/layout/UserFooter";
 import { useSiteSettings } from "@/context/SiteSettingsContext";
@@ -1215,7 +1215,7 @@ const Index = () => {
                         <div className="flex items-center justify-between pt-2">
                           <div className="w-10 h-10 rounded-full bg-white border-2 border-[#F4C542] p-1 flex items-center justify-center shadow-sm overflow-hidden">
                             <img
-                              src={settings?.logo || companyLogo}
+                              src={settings?.logo || thulasiLogo}
                               alt="Thulasi Crackers"
                               className="w-full h-full object-contain"
                             />

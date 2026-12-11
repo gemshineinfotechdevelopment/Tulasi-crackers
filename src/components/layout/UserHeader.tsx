@@ -1,4 +1,3 @@
-import companyLogo from "@/assets/saiyogi-logo-1.png";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import { ShoppingCart, Menu, X, User } from "lucide-react";
 import { useCart } from "@/context/CartContext";
@@ -67,9 +66,11 @@ const UserHeader: React.FC<UserHeaderProps> = ({ isHidden = false }) => {
       <header className={`fixed top-0 left-0 right-0 z-50 bg-white shadow-md border-b border-gray-100 transition-transform duration-300 w-full ${isHidden ? "-translate-y-full" : "translate-y-0"}`}>
         {/* Main Header & Navbar Row */}
         <div className="container mx-auto px-4 py-2 flex items-center justify-between gap-4">
-          {/* Logo */}
+          {/* Brand Name */}
           <Link to="/" className="flex items-center shrink-0">
-            <img src={companyLogo} alt="Thulasi Crackers" className="h-14 md:h-16 scale-110 md:scale-125 origin-left object-contain transition-all duration-200" />
+            <span className="font-display font-black text-2xl md:text-3xl tracking-tight bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] bg-clip-text text-transparent leading-none">
+              Thulasi
+            </span>
           </Link>
 
           {/* Navigation Bar (Desktop) */}
@@ -168,7 +169,9 @@ const UserHeader: React.FC<UserHeaderProps> = ({ isHidden = false }) => {
             }`}
         >
           <div className="p-4 border-b border-gray-100 flex justify-between items-center bg-gray-50">
-            <img src={companyLogo} alt="Thulasi" className="h-14 object-contain" />
+            <span className="font-display font-black text-2xl tracking-tight bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] bg-clip-text text-transparent leading-none">
+              Thulasi
+            </span>
             <button onClick={() => setMenuOpen(false)} className="p-2 text-gray-500 hover:text-black hover:bg-gray-200 rounded-full transition-colors">
               <X className="h-5 w-5" />
             </button>

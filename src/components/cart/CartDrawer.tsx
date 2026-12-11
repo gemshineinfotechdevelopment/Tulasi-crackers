@@ -395,6 +395,7 @@ const CartDrawer = () => {
                 items.map(({ product, quantity }) => {
                   const productId = String(product._id || product.id);
                   const dp = getDiscountPrice(product.price, product.hasDiscount, settings.discountPercent, product.netRate, product.displayNetRate);
+                  const stockVal = product.storeStockPieces !== undefined ? Number(product.storeStockPieces) : (product.stock !== undefined ? Number(product.stock) : 999);
                   return (
                     <div key={productId} className="py-3.5 flex gap-3 items-start">
                       <img

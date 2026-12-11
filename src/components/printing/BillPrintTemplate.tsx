@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import companyLogo from "@/assets/saiyogi-logo-1.png";
+import thulasiLogo from "@/assets/thulasi-logo.png";
 import { Settings } from "@/context/SettingsContext";
 
 interface BillItem {
@@ -183,7 +183,7 @@ export const BillPrintTemplate: React.FC<BillPrintTemplateProps> = ({ data, sett
 
                             {/* Watermark in background */}
                             <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none z-0 overflow-hidden opacity-[0.05]">
-                                <img src={settings?.logo || companyLogo} alt="Watermark Logo" className="w-[180px] h-[180px] object-contain mb-4 grayscale" />
+                                <img src={settings?.logo || thulasiLogo} alt="Watermark Logo" className="w-[180px] h-[180px] object-contain mb-4 grayscale" />
                                 <div className="font-bold text-center tracking-wider text-5xl">
                                     {settings?.shopName || "THULASI CRACKERS"}
                                 </div>
@@ -193,7 +193,7 @@ export const BillPrintTemplate: React.FC<BillPrintTemplateProps> = ({ data, sett
                             <div className="flex justify-between items-start border-b-2 border-black p-3 bg-white relative z-10">
                                 {/* Left Logo */}
                                 <div className="w-[120px] flex justify-center items-center">
-                                    <img src={settings?.logo || companyLogo} alt="Logo" className="w-[85px] h-[85px] object-contain" />
+                                    <img src={settings?.logo || thulasiLogo} alt="Logo" className="w-[85px] h-[85px] object-contain" />
                                 </div>
 
                                 {/* Center Text */}
