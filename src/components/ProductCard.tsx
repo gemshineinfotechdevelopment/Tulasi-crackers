@@ -5,7 +5,7 @@ import { useSiteSettings, getDiscountPrice } from "@/context/SiteSettingsContext
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { useState, useMemo } from "react";
-import { cn } from "@/lib/utils";
+import { cn, getProductImageSrc, handleProductImageError } from "@/lib/utils";
 import { DiscountTag } from "@/components/ui/DiscountTag";
 
 const ProductCard = ({ product, categoryName, onCardClick, className, showDetailOnly, onDetailClose }: { product: Product; categoryName?: string; onCardClick?: () => void; className?: string; showDetailOnly?: boolean; onDetailClose?: () => void }) => {
@@ -113,13 +113,11 @@ const ProductCard = ({ product, categoryName, onCardClick, className, showDetail
 
           <div className="relative aspect-square overflow-hidden bg-[#FDFBF7] p-2 md:p-2.5 border-b border-amber-100/70">
             <img
-              src={isOutOfStock ? '/saiyogi-logo-1.png' : (product.image || 'https://via.placeholder.com/300?text=No+Image')}
+              src={getProductImageSrc(product)}
               alt={product.name}
-              className="w-full h-full object-contain p-0.5 group-hover:scale-105 transition-transform duration-500 ease-out mix-blend-multiply"
+              className="w-full h-full object-contain p-0.5 group-hover:scale-110 transition-transform duration-500 ease-out mix-blend-multiply"
               loading="lazy"
-              onError={(e) => {
-                (e.target as HTMLImageElement).src = 'https://via.placeholder.com/300?text=No+Image';
-              }}
+              onError={handleProductImageError}
             />
             <div className="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
               <span className="bg-white text-gray-900 text-xs font-bold px-3 py-1.5 rounded-full shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 uppercase tracking-widest">
@@ -218,8 +216,9 @@ const ProductCard = ({ product, categoryName, onCardClick, className, showDetail
 
             <div className="w-full md:w-1/2 aspect-square md:aspect-auto bg-[#FDFBF7] p-4 md:p-8 flex items-center justify-center">
               <img
-                src={isOutOfStock ? '/saiyogi-logo-1.png' : (product.image || 'https://via.placeholder.com/300?text=No+Image')}
+                src={getProductImageSrc(product)}
                 alt={product.name}
+                onError={handleProductImageError}
                 className="w-full h-full object-contain max-h-[350px] md:max-h-[400px] mix-blend-multiply"
               />
             </div>

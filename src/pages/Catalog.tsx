@@ -9,7 +9,7 @@ import UserHeader from "@/components/layout/UserHeader";
 import UserFooter from "@/components/layout/UserFooter";
 import QuickEnquiryFilters from "@/components/QuickEnquiryFilters";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { cn, getProductImageSrc, handleProductImageError } from "@/lib/utils";
 import { Search, X, Filter } from "lucide-react";
 
 const Catalog = () => {
@@ -289,11 +289,10 @@ const Catalog = () => {
                   const catId = typeof cat === 'object' && cat !== null ? (cat._id || cat.id) : cat;
                   const catFallbackName = typeof cat === 'object' && cat !== null ? cat.name : cat;
                   const categoryName = categories.find(c => (c._id || c.id) === catId)?.name || catFallbackName;
-                  const stockVal = p.storeStockPieces !== undefined ? p.storeStockPieces : (p.stock !== undefined ? p.stock : 0);
-                  const displayImg = stockVal <= 0 ? '/saiyogi-logo-1.png' : (p.image || '/saiyogi-logo-1.png');
+                  const displayImg = getProductImageSrc(p);
                   return (
                     <div key={p._id || p.id} className="flex items-center gap-3 p-2 hover:bg-blue-50 rounded-lg cursor-pointer transition-colors" onClick={() => setIsQuickSearchOpen(false)}>
-                      <img src={displayImg} alt={p.name} className="h-10 w-10 object-cover rounded" />
+                      <img src={displayImg} onError={handleProductImageError} alt={p.name} className="h-10 w-10 object-contain rounded" />
                       <div>
                         <div className="font-semibold text-[#041B4D]">{p.name}</div>
                         <div className="text-xs text-[#0A3D91]">{categoryName}</div>

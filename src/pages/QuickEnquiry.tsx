@@ -10,6 +10,7 @@ import { toast } from "sonner";
 import { Plus, Minus, ShoppingCart, Sparkles, ShoppingBag, Search, LogIn, CheckCircle2, Star, StarHalf } from "lucide-react";
 import QuickEnquiryFilters from "@/components/QuickEnquiryFilters";
 import ProductCard from "@/components/ProductCard";
+import { getProductImageSrc, handleProductImageError } from "@/lib/utils";
 
 const QuickEnquiry = () => {
   const navigate = useNavigate();
@@ -254,13 +255,13 @@ const QuickEnquiry = () => {
                         const bgColor = isEven ? 'bg-[#FDFBF7]' : 'bg-[#FEFCF9]';
                         const stockVal = item.storeStockPieces !== undefined ? Number(item.storeStockPieces) : (item.stock !== undefined ? Number(item.stock) : 0);
                         const isOutOfStock = stockVal <= 0;
-                        const displayImg = isOutOfStock ? '/saiyogi-logo-1.png' : (item.image || '/saiyogi-logo-1.png');
+                        const displayImg = getProductImageSrc(item);
 
                         const mobileView = (
                           <div className="md:hidden py-1.5 px-2 flex items-center justify-between gap-1.5 bg-white border-b border-gray-100 font-sans">
                             {/* 1. Thumbnail Image */}
                             <div className="w-9 h-9 sm:w-10 sm:h-10 bg-gray-50 border border-gray-200/80 rounded-lg overflow-hidden flex items-center justify-center shrink-0 cursor-pointer relative" onClick={() => setActiveProduct(item)}>
-                              <img src={displayImg} alt={item.name} className="max-w-full max-h-full object-contain p-0.5 mix-blend-multiply" />
+                              <img src={displayImg} onError={handleProductImageError} alt={item.name} className="max-w-full max-h-full object-contain p-0.5 mix-blend-multiply" />
                             </div>
 
                             {/* 2. Middle Info: Title + (Code & Content Pill) */}
@@ -322,7 +323,7 @@ const QuickEnquiry = () => {
                           <div className={`hidden md:grid md:grid-cols-12 gap-4 ${bgColor} border-b border-amber-100/80 last:border-0 p-4 items-center hover:bg-[#F7F5F0] transition-colors`}>
                             <div className="col-span-4 flex items-center gap-4">
                               <div className="w-12 h-12 bg-[#FDFBF7] border border-amber-200/60 rounded-lg overflow-hidden flex items-center justify-center shrink-0 cursor-pointer relative" onClick={() => setActiveProduct(item)}>
-                                <img src={displayImg} alt={item.name} className="max-w-full max-h-full object-contain p-1 mix-blend-multiply" />
+                                <img src={displayImg} onError={handleProductImageError} alt={item.name} className="max-w-full max-h-full object-contain p-1 mix-blend-multiply" />
                               </div>
                               <h3 className="font-black text-black text-base uppercase leading-tight">{item.name}</h3>
                             </div>

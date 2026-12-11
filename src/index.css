@@ -752,3 +752,23 @@ select.bg-secondary option {
 .animate-combo-blink {
   animation: comboBlink 0.65s ease-out both;
 }
+
+@keyframes fireworksLayerFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.85;
+  }
+}
+
+.animate-fireworks-layer {
+  animation: fireworksLayerFadeIn 1.1s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fireworks-layer {
+    display: none !important;
+    animation: none !important;
+  }
+}

@@ -13,6 +13,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { toast } from "sonner";
 import { Link } from "react-router-dom";
 import { Card, CardContent } from "@/components/ui/card";
+import { getProductImageSrc, handleProductImageError } from "@/lib/utils";
 
 const AdminProducts = () => {
   const [currentPage, setCurrentPage] = useState(1);
@@ -180,6 +181,15 @@ const AdminProducts = () => {
       }
 
       setProductList((prev) => prev.filter((p) => p.id !== id && (p as any)._id !== id));
+      const refreshedProducts = await getProducts().catch(() => null);
+      if (Array.isArray(refreshedProducts)) {
+        setProductList(
+          refreshedProducts.map((p: any) => ({
+            ...p,
+            id: p._id || p.id,
+          }))
+        );
+      }
       toast.success("Product deleted");
     } catch (err) {
       console.error('Delete error:', err);
@@ -539,7 +549,7 @@ const AdminProducts = () => {
                         <td className="p-4 font-mono text-xs text-gray-500 whitespace-nowrap">{p.sku || p.code || 'N/A'}</td>
                         <td className="p-4 whitespace-nowrap">
                           <div className="flex items-center gap-4 pr-6">
-                            <img src={p.image || '/placeholder.svg'} alt={p.name || 'Product'} className="w-12 h-12 rounded-lg object-cover border border-gray-200 shrink-0 shadow-sm" />
+                            <img src={getProductImageSrc(p)} onError={handleProductImageError} alt={p.name || 'Product'} className="w-12 h-12 rounded-lg object-contain bg-white p-0.5 border border-gray-200 shrink-0 shadow-sm" />
                             <div>
                               <p className="font-bold text-gray-900 text-base tracking-tight">{p.name}</p>
                               {p.quantity && (
