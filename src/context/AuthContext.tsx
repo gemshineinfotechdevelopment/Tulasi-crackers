@@ -146,13 +146,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const login = async (email: string, password: string) => {
-    const rawBase = isLocalhost ? "" : ((import.meta.env.VITE_API_URL as string) || "http://localhost:5000");
+    const rawBase = isLocalhost ? "" : ((import.meta.env.VITE_API_URL as string) || "http://localhost:5036");
     const primaryBase = rawBase.trim().replace(/\/+$/, "");
     const urlsToTry = isLocalhost
       ? [
           `${primaryBase}/api/auth/login`,
-          "http://127.0.0.1:5000/api/auth/login",
-          "http://localhost:5000/api/auth/login",
+          "http://127.0.0.1:5036/api/auth/login",
+          "http://localhost:5036/api/auth/login",
         ].filter((v, i, a) => a.indexOf(v) === i && v.trim() !== "")
       : [`${primaryBase}/api/auth/login`].filter((v) => v.trim() !== "");
 

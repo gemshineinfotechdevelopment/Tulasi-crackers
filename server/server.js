@@ -18,9 +18,12 @@ import { errorHandler } from './middleware/errorHandler.js';
 import logger from './utils/logger.js';
 import { assignRequestId, requestLogger } from './middleware/requestLogger.js';
 
-dotenv.config();
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+dotenv.config({ path: path.join(__dirname, '.env') });
 
 const app = express();
+app.set('trust proxy', 1);
 
 // Disable ETag caching for API routes so changes show immediately
 app.disable('etag');
@@ -34,12 +37,14 @@ app.use('/api', (req, res, next) => {
 
 // ===== CORS MUST BE FIRST =====
 const allowedOrigins = [
+  'https://thulasicrackers.gemshine.tech',
+  'http://thulasicrackers.gemshine.tech',
   'https://saiyogicrackers.com',
   'https://www.saiyogicrackers.com',
   'http://localhost:5173',
   'http://localhost:5174',
   'http://localhost:3000',
-  'http://localhost:5000',
+  'http://localhost:5036',
   'http://localhost:8080',
   'http://localhost:8081',
 ];
@@ -97,10 +102,6 @@ app.use(express.urlencoded({ limit: '50mb', extended: true }));
 // Integrate request logger
 app.use(assignRequestId);
 app.use(requestLogger);
-
-// ===== THEN static =====
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
 
 import fs from 'fs';
 
@@ -164,7 +165,7 @@ app.use(errorHandler);
 import { exec } from 'child_process';
 import os from 'os';
 
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 5036;
 
 const execCmd = (cmd) => new Promise((resolve, reject) => {
   exec(cmd, { windowsHide: true }, (err, stdout, stderr) => {
