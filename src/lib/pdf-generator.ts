@@ -1,9 +1,7 @@
 /**
- * Generate and download order receipt as PDF
- * Uses HTML canvas to create a PDF-like document
+ * Generate and download / print order invoice PDF in GST Tax Invoice format
+ * Uses html2canvas + jsPDF for A4 portrait rendering
  */
-
-import thulasiLogo from "@/assets/thulasi-logo.png";
 
 export interface OrderItem {
   productName: string;
@@ -18,34 +16,72 @@ export interface OrderItem {
 export interface OrderData {
   orderNumber: string;
   customerName: string;
-  customerEmail: string;
+  customerEmail?: string;
   customerPhone: string;
+  customerTaxId?: string;
+  preferredTransport?: string;
   deliveryAddress: string;
   state?: string;
   district?: string;
   items: OrderItem[];
-  subtotal: number;
+  subtotal?: number;
   discountPercent?: number;
-  total: number;
+  total?: number;
   packingCharge?: number;
+  gstAmount?: number;
+  gstPercent?: number;
+  applyGst?: boolean;
   date: string;
   siteName?: string;
   companyName?: string;
+  shopTagline?: string;
   siteAddress?: string;
   sitePhone?: string;
   siteEmail?: string;
   siteWebsite?: string;
   gstNumber?: string;
+  hsnCode?: string;
+  dispatchFrom?: string;
+  authorizedSignatory?: string;
+}
+
+function escapeHtml(value: string): string {
+  return String(value || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function formatInvoiceDate(dateStr: string): string {
+  if (!dateStr) {
+    const now = new Date();
+    const dd = String(now.getDate()).padStart(2, '0');
+    const mm = String(now.getMonth() + 1).padStart(2, '0');
+    return `${dd}-${mm}-${now.getFullYear()}`;
+  }
+  // Normalize dd/mm/yyyy or yyyy-mm-dd -> dd-mm-yyyy
+  const datePart = String(dateStr).split(' ')[0].split('T')[0];
+  if (/^\d{4}-\d{1,2}-\d{1,2}$/.test(datePart)) {
+    const [y, m, d] = datePart.split('-');
+    return `${d.padStart(2, '0')}-${m.padStart(2, '0')}-${y}`;
+  }
+  if (/^\d{1,2}[/-]\d{1,2}[/-]\d{2,4}$/.test(datePart)) {
+    const parts = datePart.split(/[/-]/);
+    return `${parts[0].padStart(2, '0')}-${parts[1].padStart(2, '0')}-${parts[2]}`;
+  }
+  return datePart;
 }
 
 export function downloadOrderReceiptPDF(orderData: OrderData, copies: number = 1) {
   const html = generateReceiptHTML(orderData, copies);
 
-  const tempDiv = document.createElement("div");
+  const tempDiv = document.createElement('div');
   tempDiv.innerHTML = html;
-  tempDiv.style.position = "absolute";
-  tempDiv.style.left = "-9999px";
-  tempDiv.style.width = "210mm";
+  tempDiv.style.position = 'absolute';
+  tempDiv.style.left = '-9999px';
+  tempDiv.style.width = '210mm';
   document.body.appendChild(tempDiv);
 
   const cleanup = () => {
@@ -55,60 +91,63 @@ export function downloadOrderReceiptPDF(orderData: OrderData, copies: number = 1
   };
 
   try {
-    import("html2canvas").then((html2canvas) => {
-      html2canvas
-        .default(tempDiv, {
-          allowTaint: true,
-          useCORS: true,
-          scale: 1.5,
-          backgroundColor: "#ffffff",
-        })
-        .then((canvas) => {
-          import("jspdf").then((jsPDF) => {
-            const pdf = new jsPDF.jsPDF({
-              orientation: "portrait",
-              unit: "mm",
-              format: "a4",
-              compress: true,
-            });
+    import('html2canvas')
+      .then((html2canvas) => {
+        html2canvas
+          .default(tempDiv, {
+            allowTaint: true,
+            useCORS: true,
+            scale: 1.75,
+            backgroundColor: '#ffffff',
+          })
+          .then((canvas) => {
+            import('jspdf')
+              .then((jsPDF) => {
+                const pdf = new jsPDF.jsPDF({
+                  orientation: 'portrait',
+                  unit: 'mm',
+                  format: 'a4',
+                  compress: true,
+                });
 
-            const imgData = canvas.toDataURL("image/jpeg", 0.8);
-            const pdfWidth = pdf.internal.pageSize.getWidth();
-            const pdfHeight = pdf.internal.pageSize.getHeight();
-            
-            // The HTML already has 10mm padding in .page, so no extra jsPDF margin needed.
-            const imgWidth = pdfWidth;
-            const imgHeight = (canvas.height * imgWidth) / canvas.width;
-            const pageHeight = pdfHeight;
+                const imgData = canvas.toDataURL('image/jpeg', 0.9);
+                const pdfWidth = pdf.internal.pageSize.getWidth();
+                const pdfHeight = pdf.internal.pageSize.getHeight();
+                const imgWidth = pdfWidth;
+                const imgHeight = (canvas.height * imgWidth) / canvas.width;
+                const pageHeight = pdfHeight;
 
-            let heightLeft = imgHeight;
-            let position = 0;
+                let heightLeft = imgHeight;
+                let position = 0;
 
-            pdf.addImage(imgData, "JPEG", 0, position, imgWidth, imgHeight, undefined, 'MEDIUM');
-            heightLeft -= pageHeight;
+                pdf.addImage(imgData, 'JPEG', 0, position, imgWidth, imgHeight, undefined, 'MEDIUM');
+                heightLeft -= pageHeight;
 
-            while (heightLeft > 0.5) { // 0.5 buffer to prevent tiny floating pixel page
-              position -= pageHeight;
-              pdf.addPage();
-              pdf.addImage(imgData, "JPEG", 0, position, imgWidth, imgHeight, undefined, 'MEDIUM');
-              heightLeft -= pageHeight;
-            }
+                while (heightLeft > 0.5) {
+                  position -= pageHeight;
+                  pdf.addPage();
+                  pdf.addImage(imgData, 'JPEG', 0, position, imgWidth, imgHeight, undefined, 'MEDIUM');
+                  heightLeft -= pageHeight;
+                }
 
-            const currentYear = new Date().getFullYear();
-            pdf.save(`Estimate_${orderData.orderNumber || currentYear}.pdf`);
-            cleanup();
-          }).catch(() => {
+                const currentYear = new Date().getFullYear();
+                pdf.save(`Invoice_${orderData.orderNumber || currentYear}.pdf`);
+                cleanup();
+              })
+              .catch(() => {
+                printOrderReceipt(orderData);
+                cleanup();
+              });
+          })
+          .catch(() => {
             printOrderReceipt(orderData);
             cleanup();
           });
-        }).catch(() => {
-          printOrderReceipt(orderData);
-          cleanup();
-        });
-    }).catch(() => {
-      printOrderReceipt(orderData);
-      cleanup();
-    });
+      })
+      .catch(() => {
+        printOrderReceipt(orderData);
+        cleanup();
+      });
   } catch {
     printOrderReceipt(orderData);
     cleanup();
@@ -131,7 +170,7 @@ export function printOrderReceipt(orderData: OrderData, copies: number = 1) {
     iframeDoc.open();
     iframeDoc.write(html);
     iframeDoc.close();
-    
+
     setTimeout(() => {
       iframe.contentWindow?.focus();
       iframe.contentWindow?.print();
@@ -140,7 +179,7 @@ export function printOrderReceipt(orderData: OrderData, copies: number = 1) {
           document.body.removeChild(iframe);
         }
       }, 1000);
-    }, 800);
+    }, 600);
   }
 }
 
@@ -153,10 +192,14 @@ export function promptAndDownloadOrderReceiptPDF(orderData: OrderData) {
 }
 
 function numberToWords(n: number): string {
-  const ones = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine',
-    'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'];
+  const ones = [
+    '', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine',
+    'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen',
+  ];
   const tens = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
-  if (n === 0) return 'Zero';
+  const rounded = Math.round(n);
+  if (rounded === 0) return 'Zero Only';
+
   const convert = (num: number): string => {
     if (num < 20) return ones[num];
     if (num < 100) return tens[Math.floor(num / 10)] + (num % 10 ? ' ' + ones[num % 10] : '');
@@ -165,494 +208,486 @@ function numberToWords(n: number): string {
     if (num < 10000000) return convert(Math.floor(num / 100000)) + ' Lakh' + (num % 100000 ? ' ' + convert(num % 100000) : '');
     return convert(Math.floor(num / 10000000)) + ' Crore' + (num % 10000000 ? ' ' + convert(num % 10000000) : '');
   };
-  const rupees = Math.floor(n);
-  const paise = Math.round((n - rupees) * 100);
-  let result = convert(rupees) + ' Rupees';
-  if (paise > 0) result += ' and ' + convert(paise) + ' Paise';
-  return result + ' Only';
+
+  return `${convert(rounded)} Only`;
 }
 
 function generateReceiptHTML(order: OrderData, copies: number = 1): string {
-  const allItems = order.items;
+  const allItems = order.items || [];
   const discountPct = order.discountPercent || 0;
 
-  const formatAmt = (num: number) => Number(num).toLocaleString('en-IN', {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2
-  });
+  const formatFixed = (num: number) => Number(num || 0).toFixed(2);
 
-  const discountItems = allItems.filter(item => {
-    const isNetRate = (item.displayNetRate === true || String(item.displayNetRate) === 'true') &&
+  let computedSubTotal = 0;
+  const rowsHTML: string[] = [];
+
+  allItems.forEach((item, idx) => {
+    const isNetRate =
+      (item.displayNetRate === true || String(item.displayNetRate) === 'true') &&
       item.netRate !== undefined &&
       item.netRate > 0;
-    return !isNetRate;
-  });
 
-  const netRateItems = allItems.filter(item => {
-    const isNetRate = (item.displayNetRate === true || String(item.displayNetRate) === 'true') &&
-      item.netRate !== undefined &&
-      item.netRate > 0;
-    return isNetRate;
-  });
+    let rate = isNetRate ? Number(item.netRate) : Number(item.price || 0);
+    const origPrice = item.originalPrice !== undefined ? Number(item.originalPrice) : rate;
 
-  const allRows: { type: 'header' | 'item', content: string }[] = [];
-  let sNo = 1;
-
-  if (discountItems.length > 0) {
-    if (netRateItems.length > 0) {
-      allRows.push({
-        type: 'header',
-        content: `
-        <tr style="background:#f9f9f9;">
-          <td colspan="8" style="padding:4px; border-left:1px solid #000; border-right:1px solid #000; text-align:center; font-weight:bold; background:#fef2f2; color:#900000;">Retail Products</td>
-        </tr>
-        `
-      });
+    if (!isNetRate && origPrice === rate && discountPct > 0 && item.hasDiscount !== false) {
+      rate = Math.round(origPrice * (1 - discountPct / 100));
     }
 
-    discountItems.forEach(item => {
-      let originalPrice = item.originalPrice !== undefined ? item.originalPrice : (item.price || 0);
-      let discountedPrice = item.price || 0;
+    const qty = Number(item.quantity || 1);
+    const amount = rate * qty;
+    computedSubTotal += amount;
 
-      if (originalPrice === discountedPrice && discountPct > 0 && item.hasDiscount !== false) {
-        discountedPrice = Math.round(originalPrice * (1 - discountPct / 100));
-      }
-
-      const qty = item.quantity;
-      const mrpTotal = originalPrice * qty;
-      
-      const lineTotal = discountedPrice * qty;
-      const lessAmt = mrpTotal - lineTotal;
-      
-      // Calculate effective discount percentage to show
-      let effectiveDiscPct = '0';
-      if (mrpTotal > 0 && lessAmt > 0) {
-          effectiveDiscPct = String(Math.round((lessAmt / mrpTotal) * 100));
-      } else if (discountPct > 0 && item.hasDiscount !== false) {
-          effectiveDiscPct = String(discountPct);
-      }
-
-      allRows.push({
-        type: 'item',
-        content: `
-        <tr style="background:transparent;">
-          <td style="padding:7px 4px; border-left:1px solid #000; border-right:1px solid #000; border-bottom:1px solid #e2e8f0; text-align:center;">${sNo++}</td>
-          <td style="padding:7px 4px; border-left:1px solid #000; border-right:1px solid #000; border-bottom:1px solid #e2e8f0; text-align:center; font-weight: 500;">${item.productName.toUpperCase()}</td>
-          <td style="padding:7px 4px; border-left:1px solid #000; border-right:1px solid #000; border-bottom:1px solid #e2e8f0; text-align:center; font-weight:bold;">${qty} Box</td>
-          <td style="padding:7px 4px; border-left:1px solid #000; border-right:1px solid #000; border-bottom:1px solid #e2e8f0; text-align:center;">${formatAmt(originalPrice)}</td>
-          <td style="padding:7px 4px; border-left:1px solid #000; border-right:1px solid #000; border-bottom:1px solid #e2e8f0; text-align:center;">${formatAmt(mrpTotal)}</td>
-          <td style="padding:7px 4px; border-left:1px solid #000; border-right:1px solid #000; border-bottom:1px solid #e2e8f0; text-align:center;">${effectiveDiscPct}%</td>
-          <td style="padding:7px 4px; border-left:1px solid #000; border-right:1px solid #000; border-bottom:1px solid #e2e8f0; text-align:center;">${formatAmt(lessAmt)}</td>
-          <td style="padding:7px 4px; border-left:1px solid #000; border-right:1px solid #000; border-bottom:1px solid #e2e8f0; text-align:center; font-weight:bold;">${formatAmt(lineTotal)}</td>
-        </tr>
-        `
-      });
-    });
-  }
-
-  if (netRateItems.length > 0) {
-    allRows.push({
-      type: 'header',
-      content: `
-      <tr style="background:#f9f9f9;">
-        <td colspan="8" style="padding:4px 4px; border-left:1px solid #000; border-right:1px solid #000; text-align:center; font-weight:bold; background:#fef2f2; color:#900000;">Net-Rate Products</td>
+    rowsHTML.push(`
+      <tr>
+        <td class="col-sno">${idx + 1}</td>
+        <td class="col-name">${escapeHtml(item.productName)}</td>
+        <td class="col-qty">${qty}</td>
+        <td class="col-rate">${formatFixed(rate)}</td>
+        <td class="col-amt">${formatFixed(amount)}</td>
       </tr>
-      `
-    });
-    netRateItems.forEach(item => {
-      const qty = item.quantity;
-      const netPrice = item.netRate || item.price;
-      const mrpTotal = netPrice * qty;
-      const lineTotal = netPrice * qty;
-
-      allRows.push({
-        type: 'item',
-        content: `
-        <tr style="background:transparent;">
-          <td style="padding:7px 4px; border-left:1px solid #000; border-right:1px solid #000; border-bottom:1px solid #e2e8f0; text-align:center;">${sNo++}</td>
-          <td style="padding:7px 4px; border-left:1px solid #000; border-right:1px solid #000; border-bottom:1px solid #e2e8f0; text-align:center; font-weight: 500;">${item.productName.toUpperCase()}</td>
-          <td style="padding:7px 4px; border-left:1px solid #000; border-right:1px solid #000; border-bottom:1px solid #e2e8f0; text-align:center; font-weight:bold;">${qty} Box</td>
-          <td style="padding:7px 4px; border-left:1px solid #000; border-right:1px solid #000; border-bottom:1px solid #e2e8f0; text-align:center;">${formatAmt(netPrice)}</td>
-          <td style="padding:7px 4px; border-left:1px solid #000; border-right:1px solid #000; border-bottom:1px solid #e2e8f0; text-align:center;">${formatAmt(mrpTotal)}</td>
-          <td style="padding:7px 4px; border-left:1px solid #000; border-right:1px solid #000; border-bottom:1px solid #e2e8f0; text-align:center; color:#94a3b8;">-</td>
-          <td style="padding:7px 4px; border-left:1px solid #000; border-right:1px solid #000; border-bottom:1px solid #e2e8f0; text-align:center; color:#94a3b8;">-</td>
-          <td style="padding:7px 4px; border-left:1px solid #000; border-right:1px solid #000; border-bottom:1px solid #e2e8f0; text-align:center; font-weight:bold;">${formatAmt(lineTotal)}</td>
-        </tr>
-        `
-      });
-    });
-  }
-
-  const MAX_ROWS_FIRST_AND_LAST = 14;  // Page 1 AND Last Page (Must be small to fit both header and footer)
-  const MAX_ROWS_FIRST_PAGE = 22;     // Page 1, NOT Last Page
-  const MAX_ROWS_OTHER_PAGE = 22;     // Middle pages (no header, no footer)
-  const MAX_ROWS_LAST_PAGE = 22;      // Last Page, NOT Page 1 (no header, yes footer)
-
-  const pages: { rows: any[], isLastPage: boolean, isFirstPage: boolean }[] = [];
-  let currentRowIndex = 0;
-  let isFirstPage = true;
-
-  while (currentRowIndex < allRows.length) {
-    const rowsRemaining = allRows.length - currentRowIndex;
-    
-    if (isFirstPage) {
-      if (rowsRemaining <= MAX_ROWS_FIRST_AND_LAST) {
-        pages.push({
-          rows: allRows.slice(currentRowIndex),
-          isLastPage: true,
-          isFirstPage: true
-        });
-        break;
-      } else {
-        const rowsForThisPage = Math.min(rowsRemaining, MAX_ROWS_FIRST_PAGE);
-        pages.push({
-          rows: allRows.slice(currentRowIndex, currentRowIndex + rowsForThisPage),
-          isLastPage: false,
-          isFirstPage: true
-        });
-        currentRowIndex += rowsForThisPage;
-      }
-    } else {
-      if (rowsRemaining <= MAX_ROWS_LAST_PAGE) {
-        pages.push({
-          rows: allRows.slice(currentRowIndex),
-          isLastPage: true,
-          isFirstPage: false
-        });
-        break;
-      } else {
-        const rowsForThisPage = Math.min(rowsRemaining, MAX_ROWS_OTHER_PAGE);
-        pages.push({
-          rows: allRows.slice(currentRowIndex, currentRowIndex + rowsForThisPage),
-          isLastPage: false,
-          isFirstPage: false
-        });
-        currentRowIndex += rowsForThisPage;
-      }
-    }
-    isFirstPage = false;
-  }
-  
-  if (pages.length === 0) {
-    pages.push({ rows: [], isLastPage: true, isFirstPage: true });
-  } else if (!pages[pages.length - 1].isLastPage) {
-    pages.push({ rows: [], isLastPage: true, isFirstPage: false });
-  }
-
-  let grossRetailValue = 0;
-  let totalDiscountAmount = 0;
-  let totalNetRateAmount = 0;
-
-  allItems.forEach(item => {
-    const isNetRate = (item.displayNetRate === true || String(item.displayNetRate) === 'true') && item.netRate !== undefined && item.netRate > 0;
-    const qty = item.quantity;
-    
-    if (!isNetRate) {
-      let origPrice = item.originalPrice !== undefined ? item.originalPrice : (item.price || 0);
-      let discountedPrice = item.price || 0;
-
-      if (origPrice === discountedPrice && discountPct > 0 && item.hasDiscount !== false) {
-        discountedPrice = Math.round(origPrice * (1 - discountPct / 100));
-      }
-
-      const itemMrpTotal = origPrice * qty;
-      const lineTotal = discountedPrice * qty;
-      
-      grossRetailValue += itemMrpTotal;
-      totalDiscountAmount += (itemMrpTotal - lineTotal);
-    } else {
-      totalNetRateAmount += (item.netRate! * qty);
-    }
+    `);
   });
 
-  const netAmount1 = grossRetailValue - totalDiscountAmount;
-  const netAmount2 = netAmount1 + totalNetRateAmount;
-  const packingCharge = order.packingCharge ?? (netAmount2 <= 3999 ? 120 : Math.round(netAmount2 * 0.03));
-  const packingPct = netAmount2 > 0 ? (netAmount2 <= 3999 ? "Flat" : Math.round((packingCharge / netAmount2) * 100).toString()) : "3";
-  const exactTotal = netAmount2 + packingCharge;
-  const grandTotal = Math.round(exactTotal);
-  const roundOffAmount = grandTotal - exactTotal;
-  const inWords = numberToWords(grandTotal);
-  
-  if (pages.length === 0) {
-    pages.push({ rows: [], isLastPage: true, isFirstPage: true });
+  const subTotal = order.subtotal !== undefined && order.subtotal > 0 ? Number(order.subtotal) : computedSubTotal;
+  const packingCharge = Number(order.packingCharge || 0);
+
+  const gstPct = Number(order.gstPercent ?? 18);
+  let gstAmount = 0;
+  if (order.gstAmount !== undefined && order.gstAmount > 0) {
+    gstAmount = Number(order.gstAmount);
+  } else if (order.applyGst) {
+    gstAmount = Math.round(subTotal * (gstPct / 100) * 100) / 100;
   }
 
-  const shopName = (order.companyName?.trim() || order.siteName?.trim()) ? (order.companyName || order.siteName) : 'NARENDIRAA ENTERPRISES';
-  const shopPhone = (order.sitePhone && order.sitePhone.trim()) ? order.sitePhone : '+91 95859 75756';
-  const shopAddress = (order.siteAddress && order.siteAddress.trim()) ? order.siteAddress : 'Sattur, Virudhunagar District, Tamil Nadu';
-  const shopEmail = (order.siteEmail && order.siteEmail.trim()) ? order.siteEmail : 'contact@narendiraa-enterprises.com';
-  const shopWebsite = (order.siteWebsite && order.siteWebsite.trim()) ? order.siteWebsite : 'www.narendiraa-enterprises.com';
-  const shopGst = order.gstNumber || '';
+  const exactTotal = subTotal + packingCharge + gstAmount;
+  const grandTotal = order.total && order.total > 0 && Math.abs(order.total - exactTotal) < 2
+    ? Math.round(order.total)
+    : Math.round(exactTotal);
+  const roundOff = Number((grandTotal - exactTotal).toFixed(2));
+  const inWords = numberToWords(grandTotal);
 
-  const finalHTML = pages.map((page, index) => {
-      const pageNum = index + 1;
-      const totalPages = pages.length;
+  const MAX_FIRST_AND_LAST = 22;
+  const MAX_MULTI = 30;
+  const pages: { rows: string[]; isFirst: boolean; isLast: boolean }[] = [];
 
-      const footerHTML = page.isLastPage ? `
-        <div class="footer-section">
-          <div style="flex: 1; border-right: 1px solid #000; display: flex; flex-direction: column; background: #ffffff;">
-            <div style="padding: 10px; border-bottom: 1px solid #e2e8f0; min-height: 50px;">
-              <span style="font-size: 11px; font-weight:bold; color:#900000; text-transform:uppercase;">Delivery Address:</span>
-              <div style="font-size: 11px; margin-top: 5px; padding-left: 10px; color: #334155;">${order.deliveryAddress}</div>
+  if (rowsHTML.length <= MAX_FIRST_AND_LAST) {
+    pages.push({ rows: rowsHTML, isFirst: true, isLast: true });
+  } else {
+    let cursor = 0;
+    let first = true;
+    while (cursor < rowsHTML.length) {
+      const remaining = rowsHTML.length - cursor;
+      const limit = first ? MAX_MULTI : MAX_MULTI;
+      if (remaining <= MAX_FIRST_AND_LAST) {
+        pages.push({ rows: rowsHTML.slice(cursor), isFirst: first, isLast: true });
+        break;
+      }
+      pages.push({ rows: rowsHTML.slice(cursor, cursor + limit), isFirst: first, isLast: false });
+      cursor += limit;
+      first = false;
+    }
+    if (!pages[pages.length - 1].isLast) {
+      pages.push({ rows: [], isFirst: false, isLast: true });
+    }
+  }
+
+  const shopName = escapeHtml(
+    (order.companyName?.trim() || order.siteName?.trim() || 'THULASI CRACKERS').toUpperCase()
+  );
+  const shopTagline = escapeHtml(
+    order.shopTagline?.trim() || 'Fireworks Whole Sale & Retail & Gift Boxes'
+  );
+  const shopAddress = escapeHtml(
+    (order.siteAddress?.trim() || 'Sattur, Virudhunagar District, Tamil Nadu').toUpperCase()
+  );
+  const shopGst = escapeHtml((order.gstNumber || '').trim().toUpperCase());
+  const hsnCode = escapeHtml((order.hsnCode || '3604').trim());
+  const dispatchFrom = escapeHtml((order.dispatchFrom || 'SIVAKASI').trim().toUpperCase());
+  const despatchTo = escapeHtml(
+    (order.district || order.state || order.deliveryAddress?.split(',').pop() || '').trim().toUpperCase()
+  );
+  const authorizedSignatory = escapeHtml(order.authorizedSignatory?.trim() || 'Authorized Signature');
+  const formattedDate = escapeHtml(formatInvoiceDate(order.date));
+
+  const pinSvg = `<svg width="11" height="11" viewBox="0 0 24 24" fill="#334155" style="display: block;"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>`;
+
+  const singleInvoicePagesHTML = pages
+    .map((page) => {
+      const headerSection = page.isFirst
+        ? `
+          <div class="shop-header">
+            <div class="shop-title">${shopName}</div>
+            <div class="shop-tagline">${shopTagline}</div>
+            <table class="address-table">
+              <tr>
+                <td class="pin-cell">${pinSvg}</td>
+                <td class="addr-cell">${shopAddress}</td>
+              </tr>
+            </table>
+            ${shopGst ? `<div class="shop-gstin">GSTIN : ${shopGst}</div>` : ''}
+          </div>
+
+          <div class="party-row">
+            <table class="party-left">
+              <tr>
+                <td class="lbl">Name</td>
+                <td class="sep">:</td>
+                <td class="val">${escapeHtml(order.customerName.toUpperCase())}</td>
+              </tr>
+              <tr>
+                <td class="lbl" valign="top">Address</td>
+                <td class="sep" valign="top">:</td>
+                <td class="val">${escapeHtml(order.deliveryAddress.toUpperCase())}</td>
+              </tr>
+              <tr>
+                <td class="lbl">GSTIN</td>
+                <td class="sep">:</td>
+                <td class="val">${escapeHtml((order.customerTaxId || '').toUpperCase())}</td>
+              </tr>
+              <tr>
+                <td class="lbl">Contact</td>
+                <td class="sep">:</td>
+                <td class="val">${escapeHtml(order.customerPhone || '')}</td>
+              </tr>
+            </table>
+            <div class="party-right">
+              <div><strong>Invoice No : ${escapeHtml(order.orderNumber)}</strong></div>
+              <div><strong>Date : ${formattedDate}</strong></div>
             </div>
-            <div style="padding: 10px; border-bottom: 1px solid #e2e8f0; font-size: 11px; font-style: italic; color:#475569;">
-              <strong>Amount in Words:</strong> ${inWords}
+          </div>
+        `
+        : '';
+
+      const footerSection = page.isLast
+        ? `
+          <div class="summary-split">
+            <div class="summary-hsn">
+              HSN CODE : ${hsnCode}
             </div>
-            <div style="padding: 15px 10px 5px 10px; display: flex; justify-content: space-between; font-size: 11px; align-items: flex-end; flex-grow: 1;">
-              <div style="padding-bottom: 15px; color:#64748b;">Terms & Conditions apply.</div>
-              <div style="text-align: center; margin-right: 20px;">
-                <div style="font-weight: bold; font-size: 12px; color: #900000;">For ${shopName.toUpperCase()}</div>
-                <div style="font-size: 10px; margin-top: 40px; color:#334155; border-top: 1px dashed #94a3b8; padding-top: 4px;">Authorized Signatory</div>
+            <div class="summary-totals">
+              <div class="t-row">
+                <span>Sub Total :</span>
+                <span>${formatFixed(subTotal)}</span>
+              </div>
+              ${
+                packingCharge > 0
+                  ? `<div class="t-row"><span>Packing :</span><span>${formatFixed(packingCharge)}</span></div>`
+                  : ''
+              }
+              <div class="t-row">
+                <span>IGST ${gstPct} % :</span>
+                <span>${formatFixed(gstAmount)}</span>
+              </div>
+              <div class="t-row">
+                <span>Round off :</span>
+                <span>${formatFixed(roundOff)}</span>
+              </div>
+              <div class="t-row t-grand">
+                <span>Grant total :</span>
+                <span>${formatFixed(grandTotal)}</span>
               </div>
             </div>
           </div>
-          
-          <div style="width: 320px; display: flex; flex-direction: column; background: #ffffff;">
-            <div class="totals-row" style="padding-top: 10px;">
-              <span style="width: 50%; color:#475569;">Retail Amount</span>
-              <span style="width: 5%; text-align: center;">:</span>
-              <span style="width: 45%; text-align: right; font-weight:500;">${formatAmt(grossRetailValue)}</span>
+
+          <div class="words-row">
+            ${escapeHtml(inWords)}
+          </div>
+
+          <div class="bottom-row">
+            <div class="transport-box">
+              <div>Transport:${order.preferredTransport ? ' ' + escapeHtml(order.preferredTransport.toUpperCase()) : ''}</div>
+              <div>Despatch from: ${dispatchFrom}</div>
+              <div>Despatch to: ${despatchTo}</div>
             </div>
-            <div class="totals-row">
-              <span style="width: 50%; color:#475569;">Discount <span style="display:inline-block; float:right; background:#f1f5f9; padding:0 4px; border-radius:3px;">${discountPct || (grossRetailValue > 0 && totalDiscountAmount > 0 ? Math.round((totalDiscountAmount / grossRetailValue) * 100) : 0)}%</span></span>
-              <span style="width: 5%; text-align: center;">:</span>
-              <span style="width: 45%; text-align: right; font-weight:500;">${formatAmt(totalDiscountAmount)}</span>
-            </div>
-            <div class="totals-row" style="font-weight: bold; background:#f8fafc; padding:6px 15px; margin-top:4px;">
-              <span style="width: 50%; color:#0f172a;">Net Retail Amount</span>
-              <span style="width: 5%; text-align: center;">:</span>
-              <span style="width: 45%; text-align: right; color:#900000;">${formatAmt(netAmount1)}</span>
-            </div>
-            ${totalNetRateAmount > 0 ? `
-            <div class="totals-row" style="margin-top:4px;">
-              <span style="width: 50%; color:#475569;">Net-Rate Total</span>
-              <span style="width: 5%; text-align: center;">:</span>
-              <span style="width: 45%; text-align: right; font-weight:500;">${formatAmt(totalNetRateAmount)}</span>
-            </div>
-            ` : ''}
-            <div class="totals-row" style="font-weight: bold;">
-              <span style="width: 50%;">Subtotal</span>
-              <span style="width: 5%; text-align: center;">:</span>
-              <span style="width: 45%; text-align: right;">${formatAmt(netAmount2)}</span>
-            </div>
-            <div class="totals-row">
-              <span style="width: 50%; color:#475569;">Packing <span style="display:inline-block; float:right; background:#f1f5f9; padding:0 4px; border-radius:3px;">${packingPct === "Flat" ? "Flat" : packingPct + "%"}</span></span>
-              <span style="width: 5%; text-align: center;">:</span>
-              <span style="width: 45%; text-align: right; font-weight:500;">${formatAmt(packingCharge)}</span>
-            </div>
-            ${roundOffAmount !== 0 ? `
-            <div class="totals-row">
-              <span style="width: 50%; color:#475569;">Round Off</span>
-              <span style="width: 5%; text-align: center;">:</span>
-              <span style="width: 45%; text-align: right; font-weight:500;">${roundOffAmount > 0 ? '+' : ''}${formatAmt(roundOffAmount)}</span>
-            </div>` : ''}
-            
-            <div class="totals-row" style="font-weight: 900; font-size: 16px; background: transparent; color: #000000; padding: 10px 15px; margin-top: auto; border-top: 1px solid #000000;">
-              <span style="width: 50%; text-transform: uppercase; letter-spacing: 0.5px;">GRAND TOTAL</span>
-              <span style="width: 5%; text-align: center;">:</span>
-              <span style="width: 45%; text-align: right; font-size: 18px;">₹ ${formatAmt(grandTotal)}</span>
+            <div class="sig-box">
+              <div class="sig-label">${authorizedSignatory}</div>
             </div>
           </div>
-        </div>
-      ` : '';
-
-      const headerHTML = page.isFirstPage ? `
-            <div class="header">
-              <table width="100%" border="0" cellpadding="0" cellspacing="0">
-                <tr>
-                  <td valign="bottom" align="left">
-                    <div style="font-size: 38px; font-weight: 900; color: #900000; letter-spacing: 2px; text-transform: uppercase; line-height: 1;">ESTIMATE</div>
-                    <div style="font-size: 11px; font-weight: bold; color: #64748b; margin-top: 6px; text-transform: uppercase; letter-spacing: 0.5px;">Proforma Estimate</div>
-                  </td>
-                  <td valign="top" align="right">
-                    <img src="${thulasiLogo}" style="height: 160px; width: auto; max-width: 350px; object-fit: contain;" />
-                  </td>
-                </tr>
-              </table>
-            </div>
-
-            <div class="info-section">
-              <div style="flex: 1.2; text-align: left;">
-                <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; background-color: #f8fafc; font-size: 11px; line-height: 1.6;">
-                  <div style="font-weight: 900; border-bottom: 2px solid #900000; padding-bottom: 4px; margin-bottom: 8px; text-transform: uppercase; color: #900000; letter-spacing: 0.5px; font-size: 12px;">Billed To</div>
-                  <table width="100%" cellpadding="2" cellspacing="0" style="font-size: 11px; color: #334155;">
-                    <tr><td width="100"><strong>Customer Name</strong></td><td><strong>:</strong> <span style="font-size:12px;font-weight:bold;color:#0f172a;">${order.customerName}</span></td></tr>
-                    <tr><td><strong>Estimate No.</strong></td><td><strong>:</strong> ${order.orderNumber}</td></tr>
-                    <tr><td><strong>Date</strong></td><td><strong>:</strong> ${order.date}</td></tr>
-                    <tr><td><strong>Phone</strong></td><td><strong>:</strong> ${order.customerPhone}</td></tr>
-                    <tr><td><strong>Email</strong></td><td><strong>:</strong> ${order.customerEmail}</td></tr>
-                    <tr><td valign="top"><strong>Address</strong></td><td><strong>:</strong> ${order.deliveryAddress}</td></tr>
-                    <tr><td><strong>Location</strong></td><td><strong>:</strong> ${order.district ? order.district + ', ' : ''}${order.state || ''}</td></tr>
-                  </table>
-                </div>
-              </div>
-              <div style="flex: 1; display: flex; justify-content: flex-end; align-items: flex-start;">
-                <div style="text-align: left; font-size: 11px; line-height: 1.6; color: #334155; padding-left: 20px; border-left: 1px solid #e2e8f0;">
-                  <div class="brand-title">${shopName}</div>
-                  <div style="font-size: 10px; font-weight: bold; color: #64748b; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px;">Wholesale & Retail Firecrackers</div>
-                  <div style="font-weight: 500;">${shopAddress}</div>
-                  <div style="margin-top: 6px;"><strong>Phone:</strong> ${shopPhone}</div>
-                  <div><strong>Email:</strong> ${shopEmail}</div>
-                  <div><strong>Website:</strong> ${shopWebsite}</div>
-                  ${shopGst ? `<div style="margin-top: 4px; padding: 3px 6px; background: #fef2f2; border: 1px solid #fca5a5; display: inline-block; color: #900000; font-weight: bold; border-radius: 4px;">GSTIN: ${shopGst}</div>` : ''}
-                </div>
-              </div>
-            </div>
-      ` : ``;
+        `
+        : '';
 
       return `
-        <div class="page" style="position: relative;">
-          <div class="watermark">
-            <img src="${thulasiLogo}" />
-          </div>
-          <div class="page-content">
-            ${headerHTML}
-
-            <div style="position: relative;">
-              <table class="main-table">
+        <div class="page">
+          <div class="invoice-frame">
+            ${headerSection}
+            <div class="table-wrap">
+              <div class="col-guides">
+                <div class="g-sno"></div>
+                <div class="g-name"></div>
+                <div class="g-qty"></div>
+                <div class="g-rate"></div>
+                <div class="g-amt"></div>
+              </div>
+              <table class="items-table">
                 <thead>
                   <tr>
-                    <th style="width: 4%;">S No.</th>
-                    <th style="width: 38%;">Product Name</th>
-                    <th style="width: 8%;">Qty</th>
-                    <th style="width: 10%;">Price</th>
-                    <th style="width: 10%;">Total</th>
-                    <th style="width: 8%;">Disc%</th>
-                    <th style="width: 10%;">Less</th>
-                    <th style="width: 12%;">Total</th>
+                    <th class="col-sno" style="text-align:center;">S.No</th>
+                    <th class="col-name" style="text-align:center;">Particulars</th>
+                    <th class="col-qty" style="text-align:center;">Qty</th>
+                    <th class="col-rate" style="text-align:center;">Rate</th>
+                    <th class="col-amt" style="text-align:center;">Amount</th>
                   </tr>
                 </thead>
                 <tbody>
-                  ${page.rows.map(r => r.content).join('')}
+                  ${page.rows.join('')}
                 </tbody>
               </table>
             </div>
-            
-            ${footerHTML}
+            ${footerSection}
           </div>
         </div>
       `;
-    }).join('');
+    })
+    .join('');
 
-  let finalMultiCopyHTML = '';
-  
-  for(let c=0; c<copies; c++) {
-    finalMultiCopyHTML += finalHTML;
+  let allCopiesHTML = '';
+  for (let c = 0; c < copies; c++) {
+    allCopiesHTML += singleInvoicePagesHTML;
   }
 
-  return `
-<!DOCTYPE html>
+  return `<!DOCTYPE html>
 <html>
 <head>
-<meta charset="UTF-8"/>
+<meta charset="UTF-8" />
 <style>
 @page {
   size: A4;
   margin: 0;
 }
+* {
+  box-sizing: border-box;
+}
 body {
-  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  background: #fff;
-  color: #1e293b;
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
+  background: #ffffff;
+  color: #111827;
+  font-family: Arial, Helvetica, sans-serif;
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
 }
 .page {
-  position: relative;
   width: 210mm;
   height: 297mm;
-  max-height: 297mm;
-  padding: 10mm;
+  padding: 12mm 11mm;
   margin: 0 auto;
-  background: white;
-  box-sizing: border-box;
-  overflow: hidden;
+  background: #ffffff;
   page-break-after: always;
   display: flex;
   flex-direction: column;
-  position: relative;
 }
-.page-content {
-  border: 1px solid #000000;
+.invoice-frame {
+  border: 1.4px solid #1e293b;
   flex: 1;
   display: flex;
   flex-direction: column;
-  position: relative;
-  z-index: 1;
+  width: 100%;
   overflow: hidden;
 }
-.watermark {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, calc(-50% + 60px));
-  opacity: 0.15;
-  z-index: 0;
-  pointer-events: none;
+.shop-header {
+  text-align: center;
+  padding: 10px 14px 8px 14px;
+  border-bottom: 1.4px solid #1e293b;
 }
-.watermark img {
-  width: 450px;
-  height: auto;
-  object-fit: contain;
+.shop-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 22px;
+  font-weight: 800;
+  color: #111827;
+  letter-spacing: 0.8px;
 }
-.header {
-  padding: 15px 15px 5px 15px;
+.shop-tagline {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #1f2937;
+  margin-top: 3px;
 }
-.info-section {
-  display: flex;
-  gap: 20px;
-  padding: 0 15px;
-  margin-bottom: 5px;
-}
-table.main-table {
-  width: 100%;
+.address-table {
+  margin: 4px auto 0 auto;
   border-collapse: collapse;
-  font-size: 11px;
+  max-width: 86%;
 }
-.main-table th {
-  border-bottom: 1px solid #000000;
-  border-top: 1px solid #000000;
-  padding: 8px 6px;
-  font-weight: bold;
-  background-color: #f1f5f9;
-  color: #000000;
-  text-transform: uppercase;
+.address-table td.pin-cell {
+  vertical-align: top;
+  padding: 2px 5px 0 0;
+  width: 16px;
+}
+.address-table td.addr-cell {
+  vertical-align: top;
   text-align: center;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #1f2937;
+  line-height: 1.38;
 }
-.main-table td {
-  padding: 6px 6px;
-  color: #000000;
-  text-align: center;
+.shop-gstin {
+  font-size: 12px;
+  font-weight: 800;
+  color: #111827;
+  margin-top: 4px;
+  letter-spacing: 0.4px;
 }
-.footer-section {
-  margin-top: auto;
-  display: flex;
-  border-top: 1px solid #000000;
-  background: #ffffff;
-}
-.totals-row {
+.party-row {
   display: flex;
   justify-content: space-between;
-  padding: 4px 15px;
-  font-size: 11px;
+  align-items: flex-start;
+  padding: 8px 10px;
+  border-bottom: 1.4px solid #1e293b;
+  font-size: 11.5px;
+  line-height: 1.45;
 }
-.brand-title {
-  font-size: 22px;
-  font-weight: 900;
-  color: #900000;
-  margin-bottom: 2px;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+.party-left {
+  width: 66%;
+  border-collapse: collapse;
+  font-size: 11.5px;
+}
+.party-left td {
+  padding: 1px 2px;
+}
+.party-left td.lbl {
+  width: 78px;
+  font-weight: 600;
+}
+.party-left td.sep {
+  width: 12px;
+  font-weight: 600;
+}
+.party-left td.val {
+  font-weight: 700;
+}
+.party-right {
+  width: 32%;
+  text-align: left;
+  font-size: 12px;
+  line-height: 1.6;
+  padding-top: 1px;
+}
+.table-wrap {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.col-guides {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  pointer-events: none;
+  z-index: 0;
+}
+.col-guides > div {
+  height: 100%;
+  border-right: 1px solid #1e293b;
+}
+.col-guides > div:last-child {
+  border-right: none;
+}
+.g-sno, .col-sno { width: 8%; }
+.g-name, .col-name { width: 51%; }
+.g-qty, .col-qty { width: 10%; }
+.g-rate, .col-rate { width: 15%; }
+.g-amt, .col-amt { width: 16%; }
+
+table.items-table {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 11.5px;
+}
+.items-table thead th {
+  border-bottom: 1.2px solid #1e293b;
+  border-right: 1px solid #1e293b;
+  background: #f8fafc;
+  padding: 6px 4px;
+  font-weight: 700;
+  color: #111827;
+  text-align: center;
+  vertical-align: middle;
+}
+.items-table thead th:last-child {
+  border-right: none;
+}
+.items-table tbody td {
+  padding: 6px 8px;
+  color: #111827;
+  vertical-align: top;
+}
+.items-table tbody td.col-sno { text-align: right; font-weight: 600; }
+.items-table tbody td.col-name { text-align: left; font-weight: 500; }
+.items-table tbody td.col-qty { text-align: right; font-weight: 600; }
+.items-table tbody td.col-rate { text-align: right; }
+.items-table tbody td.col-amt { text-align: right; font-weight: 600; }
+
+.summary-split {
+  display: flex;
+  border-top: 1.4px solid #1e293b;
+  border-bottom: 1.4px solid #1e293b;
+  font-size: 12px;
+}
+.summary-hsn {
+  width: 66%;
+  border-right: 1px solid #1e293b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 12.5px;
+  letter-spacing: 0.4px;
+  padding: 12px;
+}
+.summary-totals {
+  width: 34%;
+  padding: 7px 10px 8px 10px;
+}
+.t-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 2px 0;
+  font-weight: 600;
+}
+.t-grand {
+  margin-top: 10px;
+  padding-top: 4px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #000000;
+}
+.words-row {
+  padding: 6px 10px;
+  border-bottom: 1.4px solid #1e293b;
+  font-size: 12px;
+  font-weight: 700;
+}
+.bottom-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 8px 10px 10px 10px;
+  min-height: 60px;
+  font-size: 11px;
+  line-height: 1.45;
+}
+.transport-box {
+  font-weight: 600;
+}
+.sig-box {
+  text-align: center;
+  min-width: 145px;
+  padding-top: 28px;
+}
+.sig-label {
+  font-weight: 800;
+  font-size: 11.5px;
+  color: #111827;
 }
 </style>
 </head>
 <body>
-  ${finalMultiCopyHTML}
+${allCopiesHTML}
 </body>
-</html>
-`;
+</html>`;
 }

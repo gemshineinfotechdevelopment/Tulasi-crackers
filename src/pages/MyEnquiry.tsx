@@ -113,12 +113,15 @@ const MyEnquiry: React.FC = () => {
       customerPhone: formatString(enquiry.customerPhone, userPhone || ""),
       customerEmail: formatString(enquiry.customerEmail, ""),
       deliveryAddress: formatAddress(enquiry.deliveryAddress),
+      customerTaxId: enquiry.customerTaxId || "",
+      preferredTransport: enquiry.preferredTransport || "",
       state: enquiry.state || "",
       district: enquiry.district || "",
       date: enquiry.date,
       subtotal: enquiry.subtotal || enquiry.total,
       discountPercent: enquiry.discountPercent !== undefined ? enquiry.discountPercent : settings.discountPercent,
       packingCharge: enquiry.packingCharge,
+      gstAmount: enquiry.gstAmount,
       total: enquiry.total,
       items: Array.isArray(enquiry.items) ? enquiry.items.map((item: any) => ({
         productName: formatString(item.productName, "Product"),
@@ -131,10 +134,16 @@ const MyEnquiry: React.FC = () => {
       })) : [],
       siteName: settings.siteName,
       companyName: settings.billing?.companyName || settings.siteName,
-      siteAddress: settings.contact?.address || "Sattur, Virudhunagar District, Tamil Nadu",
+      shopTagline: settings.billing?.tagline || "",
+      siteAddress: settings.billing?.address || settings.contact?.address || "Sattur, Virudhunagar District, Tamil Nadu",
       sitePhone: settings.contact?.phone || "+91 95859 75756",
       siteEmail: settings.contact?.email || "contact@thulasicrackers.com",
       gstNumber: settings.billing?.gstNumber || "",
+      hsnCode: settings.billing?.hsnCode || "3604",
+      gstPercent: settings.billing?.gstPercent ?? 18,
+      applyGst: Boolean(settings.billing?.applyGst),
+      dispatchFrom: settings.billing?.dispatchFrom || "SIVAKASI",
+      authorizedSignatory: settings.billing?.authorizedSignatory || "Authorized Signature",
     };
 
     toast.info("Generating estimate PDF...");

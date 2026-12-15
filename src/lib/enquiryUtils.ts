@@ -7,11 +7,14 @@ export interface EnquiryItem {
   subtotal?: number;
   discountPercent?: number;
   packingCharge?: number;
+  gstAmount?: number;
   total: number;
   status: "Pending" | "Confirmed" | "Completed" | "Cancelled" | "Shipped" | "Approved" | (string & {});
   customerName: string;
   customerPhone: string;
   customerEmail: string;
+  customerTaxId?: string;
+  preferredTransport?: string;
   deliveryAddress: string;
   state?: string;
   district?: string;

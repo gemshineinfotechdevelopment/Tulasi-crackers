@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Jost:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&family=Quicksand:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Jost:wght@300;400;500;600;700&family=Kaushan+Script&family=Outfit:wght@300;400;500;600;700;800;900&family=Quicksand:wght@300;400;500;600;700&display=swap');
 
 @import "tailwindcss/base";
 @import "tailwindcss/components";
@@ -798,6 +798,44 @@ select.bg-secondary option {
     display: none !important;
     animation: none !important;
   }
+  .scroll-reveal,
+  .scroll-reveal.is-revealed {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+.scroll-reveal {
+  opacity: 0;
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.scroll-reveal-fade-up {
+  transform: translateY(36px) scale(0.98);
+}
+
+.scroll-reveal-zoom-up {
+  transform: translateY(28px) scale(0.94);
+}
+
+.scroll-reveal-slide-left {
+  transform: translateX(-28px);
+}
+
+.scroll-reveal-slide-right {
+  transform: translateX(28px);
+}
+
+.scroll-reveal.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.font-brush {
+  font-family: 'Kaushan Script', cursive;
 }
 
 @keyframes slideUpFromBottom {

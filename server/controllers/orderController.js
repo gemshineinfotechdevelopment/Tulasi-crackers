@@ -32,7 +32,7 @@ export const getOrderById = async (req, res, next) => {
 
 export const createOrder = async (req, res, next) => {
   try {
-    const { items, customerName, customerEmail, customerPhone, preferredTransport, alternatePhoneNumber, deliveryAddress, state, district, shippingAddress, paymentMethod } = req.body;
+    const { items, customerName, customerEmail, customerPhone, preferredTransport, customerTaxId, alternatePhoneNumber, deliveryAddress, state, district, shippingAddress, paymentMethod } = req.body;
 
     if (!customerName || !customerPhone || !deliveryAddress) {
       throw new AppError('Missing required fields: name, phone, and delivery address', 400);
@@ -127,7 +127,9 @@ export const createOrder = async (req, res, next) => {
 
       const packingCharge = packingChargeEnabled ? (subtotal <= 3999 ? 120 : Math.round(subtotal * 0.03)) : 0;
       const delivery = 0;
-      const gst = 0;
+      const applyGst = Boolean(settings?.billing?.applyGst);
+      const gstPercent = Number(settings?.billing?.gstPercent ?? 18);
+      const gst = applyGst ? Math.round(subtotal * (gstPercent / 100) * 100) / 100 : 0;
       const estimatedTotal = subtotal + packingCharge + delivery + gst;
       const total = Math.round(estimatedTotal);
       const roundOff = total - estimatedTotal;
@@ -153,6 +155,7 @@ export const createOrder = async (req, res, next) => {
         customerEmail,
         customerPhone,
         preferredTransport: preferredTransport || '',
+        customerTaxId: customerTaxId || '',
         alternatePhoneNumber,
         customer: existingCustomer ? existingCustomer._id : null,
         deliveryAddress: {

@@ -77,6 +77,11 @@ const settingsSchema = new mongoose.Schema(
     },
     billing: {
       companyName: String,
+      tagline: {
+        type: String,
+        default: 'Fireworks Whole Sale & Retail & Gift Boxes'
+      },
+      address: String,
       phone: String,
       email: String,
       whatsapp: String,
@@ -84,6 +89,24 @@ const settingsSchema = new mongoose.Schema(
       applyGst: {
         type: Boolean,
         default: false
+      },
+      gstPercent: {
+        type: Number,
+        default: 18,
+        min: 0,
+        max: 100
+      },
+      hsnCode: {
+        type: String,
+        default: '3604'
+      },
+      dispatchFrom: {
+        type: String,
+        default: 'SIVAKASI'
+      },
+      authorizedSignatory: {
+        type: String,
+        default: 'Authorized Signature'
       }
     },
     youtubeVideos: [{

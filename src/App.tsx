@@ -15,8 +15,8 @@ import Cart from "./pages/Cart";
 import CartDrawer from "./components/cart/CartDrawer";
 import SafetyTips from "./pages/SafetyTips";
 import Contact from "./pages/Contact";
-import QuickEnquiry from "./pages/QuickEnquiry";
-import ProductList from "./pages/ProductList";
+// import QuickEnquiry from "./pages/QuickEnquiry";
+// import ProductList from "./pages/ProductList";
 import AboutUs from "./pages/AboutUs";
 import MyEnquiry from "./pages/MyEnquiry";
 import MyAccount from "./pages/MyAccount";
@@ -30,7 +30,6 @@ import AdminCustomers from "./pages/admin/AdminCustomers";
 import AdminReports from "./pages/admin/AdminReports";
 import AdminContent from "./pages/admin/AdminContent";
 import AdminPriceList from "./pages/admin/AdminPriceList";
-import AdminPageContent from "./pages/admin/AdminPageContent";
 
 import NotFound from "./pages/NotFound";
 
@@ -40,6 +39,7 @@ import GlobalLoginModal from "@/components/auth/GlobalLoginModal";
 import FloatingCartTotal from "@/components/FloatingCartTotal";
 import SupremeCourtNotice from "@/components/SupremeCourtNotice";
 import FestiveParticles from "@/components/FestiveParticles";
+import PriceListModal from "@/components/PriceListModal";
 
 const queryClient = new QueryClient();
 
@@ -58,6 +58,7 @@ const App = () => (
                 <GlobalLoginModal />
                 <FloatingCartTotal />
                 <SupremeCourtNotice />
+                <PriceListModal />
                 <Routes>
                   <Route path="/" element={<Index />} />
                   <Route path="/combo-packs" element={<ComboPacks />} />
@@ -69,9 +70,10 @@ const App = () => (
                   <Route path="/product/:id" element={<ProductDetail />} />
                   <Route path="/safety-tips" element={<SafetyTips />} />
                   <Route path="/contact" element={<Contact />} />
-                  <Route path="/quick-enquiry" element={<QuickEnquiry />} />
-                  <Route path="/price-list" element={<ProductList />} />
-                  <Route path="/quick-enquery" element={<Navigate to="/quick-enquiry" replace />} />
+                  {/* Commented out Quick Enquiry & standalone Price List routes (Price List opens as a modal via button click) */}
+                  {/* <Route path="/quick-enquiry" element={<QuickEnquiry />} /> */}
+                  {/* <Route path="/price-list" element={<ProductList />} /> */}
+                  {/* <Route path="/quick-enquery" element={<Navigate to="/quick-enquiry" replace />} /> */}
                   <Route path="/about" element={<AboutUs />} />
                   <Route path="/about-us" element={<AboutUs />} />
                   <Route path="/terms" element={<Terms />} />
@@ -139,14 +141,6 @@ const App = () => (
                     element={
                       <ProtectedRoute>
                         <AdminReports />
-                      </ProtectedRoute>
-                    }
-                  />
-                  <Route
-                    path="/admin/page-content"
-                    element={
-                      <ProtectedRoute>
-                        <AdminPageContent />
                       </ProtectedRoute>
                     }
                   />

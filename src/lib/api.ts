@@ -327,6 +327,7 @@ export async function createOrder(orderData: {
   customerPhone: string;
   alternatePhoneNumber?: string;
   preferredTransport?: string;
+  customerTaxId?: string;
   deliveryAddress: string;
   state: string;
   district: string;
@@ -415,11 +416,17 @@ export interface SiteSettings {
   news?: string;
   billing?: {
     companyName?: string;
+    tagline?: string;
+    address?: string;
     phone?: string;
     email?: string;
     whatsapp?: string;
     gstNumber?: string;
     applyGst?: boolean;
+    gstPercent?: number;
+    hsnCode?: string;
+    dispatchFrom?: string;
+    authorizedSignatory?: string;
   };
   enablePackingCharge?: boolean;
   youtubeVideos?: { title: string; url: string }[];

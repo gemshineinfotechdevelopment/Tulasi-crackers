@@ -95,6 +95,7 @@ const Cart: React.FC = () => {
     pincode: "",
     deliveryAddress: "",
     preferredTransport: "",
+    customerTaxId: "",
   });
 
   // Auto sync user name & phone from auth context / storage
@@ -157,7 +158,11 @@ const Cart: React.FC = () => {
   const packingCharge = settings.enablePackingCharge !== false 
     ? (totalPrice <= 3999 ? 120 : Math.round(totalPrice * 0.03)) 
     : 0;
-  const estimatedTotal = totalPrice + packingCharge;
+  const gstPercent = Number(settings.billing?.gstPercent ?? 18);
+  const gstAmount = settings.billing?.applyGst
+    ? Math.round(totalPrice * (gstPercent / 100) * 100) / 100
+    : 0;
+  const estimatedTotal = totalPrice + packingCharge + gstAmount;
 
   const tnMinPurchase = Number(settings.minimumPurchaseAmount ?? 3000);
   const otherMinPurchase = Number(settings.minPurchaseOutsideTN ?? 5000);
@@ -210,6 +215,7 @@ const Cart: React.FC = () => {
         customerName: formData.name,
         customerPhone: formData.phoneNumber,
         preferredTransport: formData.preferredTransport,
+        customerTaxId: formData.customerTaxId,
         deliveryAddress: fullDeliveryAddress,
         state: formData.state,
         district: formData.district,
@@ -236,6 +242,7 @@ const Cart: React.FC = () => {
           customerName: formData.name,
           customerEmail: formData.email,
           customerPhone: formData.phoneNumber,
+          customerTaxId: formData.customerTaxId,
           preferredTransport: formData.preferredTransport,
           deliveryAddress: fullDeliveryAddress,
           state: formData.state,
@@ -244,14 +251,21 @@ const Cart: React.FC = () => {
           subtotal: response.order.subtotal,
           discountPercent: settings.discountPercent,
           packingCharge: response.order.packingCharge,
+          gstAmount: response.order.gst ?? gstAmount,
+          gstPercent: settings.billing?.gstPercent ?? 18,
+          applyGst: Boolean(settings.billing?.applyGst),
           total: response.order.total,
           date: new Date().toLocaleDateString('en-IN'),
           siteName: settings.siteName,
           companyName: settings.billing?.companyName || settings.siteName,
-          siteAddress: settings.contact?.address || '',
+          shopTagline: settings.billing?.tagline || '',
+          siteAddress: settings.billing?.address || settings.contact?.address || '',
           sitePhone: settings.contact?.phone || '',
           siteEmail: settings.contact?.email || '',
           gstNumber: settings.billing?.gstNumber || '',
+          hsnCode: settings.billing?.hsnCode || '3604',
+          dispatchFrom: settings.billing?.dispatchFrom || 'SIVAKASI',
+          authorizedSignatory: settings.billing?.authorizedSignatory || 'Authorized Signature',
         };
         setSavedOrderData(orderData);
 
@@ -283,11 +297,14 @@ const Cart: React.FC = () => {
             subtotal: response.order.subtotal,
             discountPercent: settings.discountPercent,
             packingCharge: response.order.packingCharge,
+            gstAmount: response.order.gst ?? gstAmount,
             total: response.order.total || response.order.subtotal || 0,
             status: "Pending",
             customerName: formData.name,
             customerPhone: formData.phoneNumber,
             customerEmail: formData.email,
+            customerTaxId: formData.customerTaxId,
+            preferredTransport: formData.preferredTransport,
             deliveryAddress: fullDeliveryAddress,
             state: formData.state,
             district: formData.district,
@@ -311,7 +328,7 @@ const Cart: React.FC = () => {
       }
 
       clearCart();
-      setFormData({ email: "", name: "", phoneNumber: "", state: "", district: "", pincode: "", deliveryAddress: "", preferredTransport: "" });
+      setFormData({ email: "", name: "", phoneNumber: "", state: "", district: "", pincode: "", deliveryAddress: "", preferredTransport: "", customerTaxId: "" });
       setIsPhoneVerified(false);
       
       // Open Terms & Conditions modal right after placing order
@@ -884,6 +901,18 @@ const Cart: React.FC = () => {
                               className="border-gray-300 bg-white focus:border-[#0A3D91] h-10 text-xs font-semibold" 
                             />
                           </div>
+
+                          <div>
+                            <Label htmlFor="customerTaxId" className="text-gray-900 font-bold text-xs mb-1 block">GSTIN / Aadhar No. (Optional)</Label>
+                            <Input 
+                              id="customerTaxId" 
+                              name="customerTaxId" 
+                              value={formData.customerTaxId} 
+                              onChange={handleInputChange} 
+                              placeholder="e.g. AADHAR 2456... or GSTIN" 
+                              className="border-gray-300 bg-white focus:border-[#0A3D91] h-10 text-xs font-semibold" 
+                            />
+                          </div>
                         </div>
 
                         {/* Place Order Button or Minimum Purchase Warning Banner */}
@@ -987,6 +1016,12 @@ const Cart: React.FC = () => {
                         <div className="flex justify-between items-center text-gray-600 font-semibold">
                           <span>Packing Charge</span>
                           <span className="font-black text-gray-900">₹{packingCharge.toLocaleString('en-IN')}.00</span>
+                        </div>
+                      )}
+                      {gstAmount > 0 && (
+                        <div className="flex justify-between items-center text-gray-600 font-semibold">
+                          <span>IGST ({gstPercent}%)</span>
+                          <span className="font-black text-gray-900">₹{gstAmount.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
                         </div>
                       )}
                       <div className="flex justify-between items-center border-t border-gray-100 pt-2.5 text-sm font-black text-gray-900">

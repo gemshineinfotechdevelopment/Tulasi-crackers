@@ -36,15 +36,15 @@ const UserHeader: React.FC<UserHeaderProps> = ({ isHidden = false }) => {
   const getLinkClass = (path: string) => {
     const active = isActive(path);
     return active
-      ? "text-[#0A3D91] border-b-2 border-[#0A3D91] pb-1 transition-colors font-extrabold"
-      : "text-gray-700 hover:text-[#0A3D91] pb-1 transition-colors font-bold";
+      ? "bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] text-white px-3.5 py-1.5 rounded-full shadow-sm transition-all duration-200 font-extrabold"
+      : "text-gray-700 hover:text-[#0A3D91] hover:bg-blue-50/80 px-3 py-1.5 rounded-full transition-all duration-200 font-bold";
   };
 
   const getMobileLinkClass = (path: string) => {
     const active = isActive(path);
     return active
-      ? "text-[#0A3D91] font-extrabold border-l-4 border-[#0A3D91] pl-2"
-      : "text-gray-700 hover:text-[#0A3D91] font-bold";
+      ? "bg-gradient-to-r from-blue-50 to-sky-50 text-[#0A3D91] font-extrabold border-l-4 border-[#0A3D91] px-3.5 py-2.5 rounded-r-xl shadow-2xs"
+      : "text-gray-700 hover:text-[#0A3D91] hover:bg-slate-50 px-3.5 py-2.5 rounded-xl font-bold transition-colors";
   };
 
   const isHomePage = location.pathname === "/";
@@ -63,7 +63,7 @@ const UserHeader: React.FC<UserHeaderProps> = ({ isHidden = false }) => {
 
   return (
     <>
-      <header className={`fixed top-0 left-0 right-0 z-50 bg-white shadow-md border-b border-gray-100 transition-transform duration-300 w-full ${isHidden ? "-translate-y-full" : "translate-y-0"}`}>
+      <header className={`fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md shadow-md border-b border-blue-100/80 transition-transform duration-300 w-full ${isHidden ? "-translate-y-full" : "translate-y-0"}`}>
         {/* Main Header & Navbar Row */}
         <div className="container mx-auto px-4 py-2 flex items-center justify-between gap-4">
           {/* Brand Name */}
@@ -74,20 +74,25 @@ const UserHeader: React.FC<UserHeaderProps> = ({ isHidden = false }) => {
           </Link>
 
           {/* Navigation Bar (Desktop) */}
-          <nav className="hidden md:flex items-center gap-5 lg:gap-7 text-[15px] font-medium tracking-wide">
+          <nav className="hidden md:flex items-center gap-1.5 lg:gap-2.5 text-[14px] lg:text-[15px] font-medium tracking-wide">
             <Link to="/" className={getLinkClass('/')}>
               Home
             </Link>
             <Link to="/catalog" className={getLinkClass('/catalog')}>
               All Products
             </Link>
-            <Link to="/quick-enquiry" className={getLinkClass('/quick-enquiry') + " relative flex items-center gap-1"}>
-              Quick Enquiry
-              <span className="bg-[#DDAA55] text-white text-[8px] px-1 py-0.5 rounded animate-pulse absolute -right-6 -top-2 font-bold uppercase">NEW</span>
-            </Link>
-            <Link to="/price-list" className={getLinkClass('/price-list')}>
+            {/* Commented out Quick Enquiry & Price List navbar items */}
+            {/* <Link to="/quick-enquiry" className={getLinkClass('/quick-enquiry') + " relative inline-flex items-center gap-1.5"}>
+              <span>Quick Enquiry</span>
+              <span className="bg-[#F4C542] text-[#041B4D] text-[8px] px-1.5 py-0.5 rounded-full animate-pulse font-black uppercase leading-none shadow-2xs">NEW</span>
+            </Link> */}
+            {/* <button
+              type="button"
+              onClick={openPriceListModal}
+              className="text-gray-700 hover:text-[#0A3D91] hover:bg-blue-50/80 px-3 py-1.5 rounded-full transition-all duration-200 font-bold cursor-pointer"
+            >
               Price List
-            </Link>
+            </button> */}
             <Link to="/about-us" className={getLinkClass('/about-us')}>
               About Us
             </Link>
@@ -168,21 +173,41 @@ const UserHeader: React.FC<UserHeaderProps> = ({ isHidden = false }) => {
           className={`absolute top-0 left-0 h-full w-[85vw] max-w-[320px] bg-white shadow-2xl flex flex-col transition-transform duration-300 ease-in-out ${menuOpen ? "translate-x-0" : "-translate-x-full"
             }`}
         >
-          <div className="p-4 border-b border-gray-100 flex justify-between items-center bg-gray-50">
-            <span className="font-display font-black text-2xl tracking-tight bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] bg-clip-text text-transparent leading-none">
-              Thulasi
-            </span>
-            <button onClick={() => setMenuOpen(false)} className="p-2 text-gray-500 hover:text-black hover:bg-gray-200 rounded-full transition-colors">
+          <div className="p-4 bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] border-b border-sky-300/30 flex justify-between items-center text-white">
+            <div>
+              <span className="font-display font-black text-2xl tracking-tight text-white leading-none block">
+                Thulasi
+              </span>
+              <span className="text-[9px] font-bold uppercase tracking-widest text-[#F4C542]">
+                Crackers • Sivakasi
+              </span>
+            </div>
+            <button
+              onClick={() => setMenuOpen(false)}
+              className="p-2 text-white/90 hover:text-white hover:bg-white/15 rounded-full transition-colors cursor-pointer"
+              aria-label="Close menu"
+            >
               <X className="h-5 w-5" />
             </button>
           </div>
-          <nav className="flex flex-col gap-6 p-6 text-sm uppercase font-bold overflow-y-auto">
+          <nav className="flex flex-col gap-2 p-4 text-sm uppercase font-bold overflow-y-auto">
             <Link to="/" onClick={() => setMenuOpen(false)} className={getMobileLinkClass('/')}>HOME</Link>
             <Link to="/catalog" onClick={() => setMenuOpen(false)} className={getMobileLinkClass('/catalog')}>ALL PRODUCTS</Link>
-            <Link to="/quick-enquiry" onClick={() => setMenuOpen(false)} className={getMobileLinkClass('/quick-enquiry') + " flex items-center gap-2"}>
-              QUICK ENQUIRY <span className="bg-[#DDAA55] text-white text-[8px] px-1 py-0.5 rounded">NEW</span>
-            </Link>
-            <Link to="/price-list" onClick={() => setMenuOpen(false)} className={getMobileLinkClass('/price-list')}>Price List</Link>
+            {/* Commented out Quick Enquiry & Price List mobile links */}
+            {/* <Link to="/quick-enquiry" onClick={() => setMenuOpen(false)} className={getMobileLinkClass('/quick-enquiry') + " flex items-center justify-between"}>
+              <span>QUICK ENQUIRY</span>
+              <span className="bg-[#F4C542] text-[#041B4D] text-[9px] font-black px-2 py-0.5 rounded-full">NEW</span>
+            </Link> */}
+            {/* <button
+              type="button"
+              onClick={() => {
+                setMenuOpen(false);
+                openPriceListModal();
+              }}
+              className="text-left text-gray-700 hover:text-[#0A3D91] hover:bg-slate-50 px-3.5 py-2.5 rounded-xl font-bold transition-colors uppercase cursor-pointer"
+            >
+              Price List
+            </button> */}
             <Link to="/about-us" onClick={() => setMenuOpen(false)} className={getMobileLinkClass('/about-us')}>ABOUT US</Link>
             <Link to="/safety-tips" onClick={() => setMenuOpen(false)} className={getMobileLinkClass('/safety-tips')}>SAFETY TIPS</Link>
             <Link to="/contact" onClick={() => setMenuOpen(false)} className={getMobileLinkClass('/contact')}>CONTACT US</Link>
@@ -191,7 +216,7 @@ const UserHeader: React.FC<UserHeaderProps> = ({ isHidden = false }) => {
       </div>
 
       {/* Responsive layout spacer so fixed header doesn't cover top of page content */}
-      <div className={isHomePage ? "w-full shrink-0 h-[108px] md:h-[118px]" : "w-full shrink-0 h-[72px] md:h-[80px]"} />
+      <div className={isHomePage ? "w-full shrink-0 h-[92px] md:h-[100px]" : "w-full shrink-0 h-[68px] md:h-[74px]"} />
     </>
   );
 };

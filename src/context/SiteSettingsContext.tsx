@@ -33,11 +33,17 @@ export interface SiteSettings {
   news?: string;
   billing?: {
     companyName?: string;
+    tagline?: string;
+    address?: string;
     phone?: string;
     email?: string;
     whatsapp?: string;
     gstNumber?: string;
     applyGst?: boolean;
+    gstPercent?: number;
+    hsnCode?: string;
+    dispatchFrom?: string;
+    authorizedSignatory?: string;
   };
   enablePackingCharge?: boolean;
   youtubeVideos?: { title: string; url: string }[];
@@ -80,12 +86,18 @@ const defaultSettings: SiteSettings = {
   },
   news: "Welcome to Thulasi Crackers! Get the best deals on festival crackers here.",
   billing: {
-    companyName: "",
+    companyName: "Thulasi Crackers",
+    tagline: "Fireworks Whole Sale & Retail & Gift Boxes",
+    address: "Sattur, Virudhunagar District, Tamil Nadu",
     phone: "",
     email: "",
     whatsapp: "",
     gstNumber: "",
-    applyGst: false
+    applyGst: false,
+    gstPercent: 18,
+    hsnCode: "3604",
+    dispatchFrom: "SIVAKASI",
+    authorizedSignatory: "Authorized Signature",
   },
   enablePackingCharge: true,
   youtubeVideos: [],

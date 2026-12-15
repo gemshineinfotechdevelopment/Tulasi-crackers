@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { useSiteSettings } from "@/context/SiteSettingsContext";
 import { Facebook, Instagram, Youtube, ShieldCheck, Tag, Truck, CreditCard, HeadphonesIcon } from "lucide-react";
+import { openPriceListModal } from "@/components/PriceListModal";
 
 const UserFooter = () => {
   const { settings } = useSiteSettings();
@@ -55,8 +56,8 @@ const UserFooter = () => {
                 const rawUrl = settings.socialLinks?.[platform as keyof typeof settings.socialLinks];
                 const formattedUrl = rawUrl && rawUrl.trim()
                   ? (rawUrl.trim().startsWith('http://') || rawUrl.trim().startsWith('https://')
-                      ? rawUrl.trim()
-                      : `https://${rawUrl.trim()}`)
+                    ? rawUrl.trim()
+                    : `https://${rawUrl.trim()}`)
                   : '';
 
                 if (formattedUrl) {
@@ -93,6 +94,16 @@ const UserFooter = () => {
               <Link to="/" className="hover:text-[#0A3D91] transition-colors duration-200">
                 Home
               </Link>
+              <Link to="/catalog" className="hover:text-[#0A3D91] transition-colors duration-200">
+                All Products
+              </Link>
+              <button
+                type="button"
+                onClick={openPriceListModal}
+                className="text-left hover:text-[#0A3D91] transition-colors duration-200 cursor-pointer"
+              >
+                Price List
+              </button>
               <Link to="/about-us" className="hover:text-[#0A3D91] transition-colors duration-200">
                 About Us
               </Link>
@@ -159,10 +170,10 @@ const UserFooter = () => {
       </div>
 
       {/* Floating WhatsApp - Right Bottom */}
-      <a 
-        href={`https://wa.me/${(settings.contact?.phone || "+919488073004").replace(/[^0-9]/g, "")}`} 
-        target="_blank" 
-        rel="noopener noreferrer" 
+      <a
+        href={`https://wa.me/${(settings.contact?.phone || "+919488073004").replace(/[^0-9]/g, "")}`}
+        target="_blank"
+        rel="noopener noreferrer"
         className="fixed bottom-20 right-4 sm:bottom-8 sm:right-6 bg-[#25D366] text-white p-3.5 sm:px-4 sm:py-3.5 rounded-full shadow-[0_0_20px_rgba(37,211,102,0.6)] hover:shadow-[0_0_30px_rgba(37,211,102,0.9)] hover:scale-110 active:scale-95 transition-all duration-300 z-50 flex items-center gap-2 group"
       >
         <svg className="w-7 h-7 sm:w-6 sm:h-6 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">

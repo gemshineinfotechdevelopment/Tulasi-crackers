@@ -125,6 +125,8 @@ const MyAccount: React.FC = () => {
       customerName: formatString(enquiry.customerName, "Customer"),
       customerPhone: formatString(enquiry.customerPhone, userPhone || ""),
       customerEmail: formatString(enquiry.customerEmail, ""),
+      customerTaxId: enquiry.customerTaxId || "",
+      preferredTransport: enquiry.preferredTransport || "",
       deliveryAddress: formatAddress(enquiry.deliveryAddress),
       state: enquiry.state || "",
       district: enquiry.district || "",
@@ -132,6 +134,7 @@ const MyAccount: React.FC = () => {
       subtotal: enquiry.subtotal || enquiry.total,
       discountPercent: enquiry.discountPercent !== undefined ? enquiry.discountPercent : settings.discountPercent,
       packingCharge: enquiry.packingCharge,
+      gstAmount: enquiry.gstAmount,
       total: enquiry.total,
       items: Array.isArray(enquiry.items) ? enquiry.items.map((item: any) => ({
         productName: formatString(item.productName, "Product"),
@@ -144,10 +147,16 @@ const MyAccount: React.FC = () => {
       })) : [],
       siteName: settings.siteName,
       companyName: settings.billing?.companyName || settings.siteName,
-      siteAddress: settings.contact?.address || "Sattur, Virudhunagar District, Tamil Nadu",
+      shopTagline: settings.billing?.tagline || "",
+      siteAddress: settings.billing?.address || settings.contact?.address || "Sattur, Virudhunagar District, Tamil Nadu",
       sitePhone: settings.contact?.phone || "+91 95859 75756",
       siteEmail: settings.contact?.email || "contact@thulasicrackers.com",
       gstNumber: settings.billing?.gstNumber || "",
+      hsnCode: settings.billing?.hsnCode || "3604",
+      gstPercent: settings.billing?.gstPercent ?? 18,
+      applyGst: Boolean(settings.billing?.applyGst),
+      dispatchFrom: settings.billing?.dispatchFrom || "SIVAKASI",
+      authorizedSignatory: settings.billing?.authorizedSignatory || "Authorized Signature",
     };
 
     toast.info("Generating estimate PDF...");

@@ -300,7 +300,7 @@ const Contact: React.FC = () => {
                 Ready to build your custom crackers estimate?
               </h4>
               <p className="text-xs text-blue-100 mt-0.5 font-medium">
-                Use Quick Enquiry for fast tabular selection or check our Transport Terms before ordering.
+                Explore all crackers in our catalog or check our Transport Terms before ordering.
               </p>
             </div>
             <div className="flex items-center gap-3 shrink-0 w-full sm:w-auto">
@@ -311,10 +311,10 @@ const Contact: React.FC = () => {
                 Transport Terms
               </Link>
               <Link
-                to="/quick-enquiry"
+                to="/catalog"
                 className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#F4C542] hover:bg-amber-300 text-[#041B4D] text-xs font-black uppercase tracking-wider transition-colors shadow-sm"
               >
-                <span>Quick Enquiry</span>
+                <span>Browse Products</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>

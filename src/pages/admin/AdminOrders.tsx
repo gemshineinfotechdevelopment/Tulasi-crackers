@@ -42,16 +42,25 @@ const AdminOrders = () => {
       displayNetRate: i.displayNetRate !== undefined ? i.displayNetRate : i.product?.displayNetRate
     })),
     subtotal: order.subtotal,
-    packingCharge: order.packingCharge || (order.subtotal <= 3999 ? 120 : Math.round(order.subtotal * 0.03)),
-    total: order.total || (order.subtotal + (order.packingCharge || (order.subtotal <= 3999 ? 120 : Math.round(order.subtotal * 0.03)))),
+    packingCharge: order.packingCharge ?? 0,
+    gstAmount: order.gst ?? 0,
+    gstPercent: settings.billing?.gstPercent ?? 18,
+    applyGst: Boolean(settings.billing?.applyGst),
+    total: order.total || (order.subtotal + (order.packingCharge || 0) + (order.gst || 0)),
     date: new Date(order.createdAt || Date.now()).toLocaleDateString('en-IN'),
     discountPercent: settings.discountPercent,
+    preferredTransport: order.preferredTransport || '',
+    customerTaxId: order.customerTaxId || '',
     siteName: settings.siteName,
     companyName: settings.billing?.companyName || settings.siteName,
-    siteAddress: settings.contact?.address || '',
+    shopTagline: settings.billing?.tagline || '',
+    siteAddress: settings.billing?.address || settings.contact?.address || '',
     sitePhone: settings.contact?.phone || '',
     siteEmail: settings.contact?.email || '',
     gstNumber: settings.billing?.gstNumber || '',
+    hsnCode: settings.billing?.hsnCode || '3604',
+    dispatchFrom: settings.billing?.dispatchFrom || 'SIVAKASI',
+    authorizedSignatory: settings.billing?.authorizedSignatory || 'Authorized Signature',
   });
 
   const handleDownloadPDF = (order: any) => {

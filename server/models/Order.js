@@ -26,6 +26,10 @@ const orderSchema = new mongoose.Schema(
       type: String,
       default: ''
     },
+    customerTaxId: {
+      type: String,
+      default: ''
+    },
     alternatePhoneNumber: {
       type: String
     },

@@ -98,10 +98,10 @@ const pickRandom = <T,>(arr: readonly T[]): T =>
 const FestiveParticles: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const location = useLocation();
-  const isAdminRoute = location.pathname.startsWith("/admin");
+  const isHomePage = location.pathname === "/";
 
   useEffect(() => {
-    if (isAdminRoute) return;
+    if (!isHomePage) return;
 
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -551,9 +551,9 @@ const FestiveParticles: React.FC = () => {
       document.removeEventListener("visibilitychange", handleVisibility);
       motionQuery?.removeEventListener?.("change", handleMotionChange);
     };
-  }, [isAdminRoute]);
+  }, [isHomePage]);
 
-  if (isAdminRoute) return null;
+  if (!isHomePage) return null;
 
   return (
     <canvas

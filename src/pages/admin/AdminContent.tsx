@@ -72,6 +72,7 @@ const AdminContent = () => {
         contact: form.contact,
         socialLinks: form.socialLinks,
         news: form.news,
+        billing: form.billing,
         enablePackingCharge: form.enablePackingCharge,
         youtubeVideos: form.youtubeVideos,
       });
@@ -99,9 +100,9 @@ const AdminContent = () => {
           <div className="mb-8 flex items-center justify-between">
             <div>
               <h1 className="font-display text-2xl font-bold flex items-center gap-2">
-                <Settings className="h-6 w-6 text-primary" /> Content & Settings
+                <Settings className="h-6 w-6 text-primary" /> Settings & Shop Details
               </h1>
-              <p className="text-sm text-muted-foreground">Manage company information and global settings</p>
+              <p className="text-sm text-muted-foreground">Manage shop invoice details, contact info, pricing & website settings</p>
             </div>
             {!isEditing && (
               <Button onClick={() => setIsEditing(true)} className="gap-2">
@@ -201,6 +202,104 @@ const AdminContent = () => {
                   onChange={(e) => setForm({ ...form, contact: { ...form.contact!, address: e.target.value.slice(0, 300) } })}
                   disabled={!isEditing}
                 />
+              </div>
+            </div>
+
+            {/* Shop & Bill Invoice Settings */}
+            <div className="bg-card border border-border rounded-lg p-6 space-y-4">
+              <div>
+                <h2 className="font-display font-bold text-lg">Shop & Invoice Bill Details</h2>
+                <p className="text-xs text-muted-foreground">These details appear directly on customer order bills / tax invoices.</p>
+              </div>
+              <div className="grid md:grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label>Shop / Trade Name (on Bill)</Label>
+                  <Input
+                    placeholder="e.g. THULASI CRACKERS"
+                    value={form.billing?.companyName || ""}
+                    onChange={(e) => setForm({ ...form, billing: { ...form.billing, companyName: e.target.value } })}
+                    disabled={!isEditing}
+                    className={`bg-white text-gray-900 border-gray-300 ${!isEditing ? "bg-gray-100 cursor-not-allowed opacity-90" : "focus:bg-white"}`}
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label>Shop Subtitle / Tagline</Label>
+                  <Input
+                    placeholder="e.g. Fireworks Whole Sale & Retail & Gift Boxes"
+                    value={form.billing?.tagline ?? "Fireworks Whole Sale & Retail & Gift Boxes"}
+                    onChange={(e) => setForm({ ...form, billing: { ...form.billing, tagline: e.target.value } })}
+                    disabled={!isEditing}
+                    className={`bg-white text-gray-900 border-gray-300 ${!isEditing ? "bg-gray-100 cursor-not-allowed opacity-90" : "focus:bg-white"}`}
+                  />
+                </div>
+                <div className="space-y-2 md:col-span-2">
+                  <Label>Shop Bill Address</Label>
+                  <textarea
+                    className={`w-full rounded-lg border border-gray-300 bg-white text-gray-900 p-2.5 text-sm min-h-[64px] focus:outline-none focus:ring-2 focus:ring-blue-600 ${!isEditing ? "bg-gray-100 cursor-not-allowed opacity-90" : ""}`}
+                    placeholder="Full shop address displayed at top of bill (falls back to Contact Address if empty)"
+                    value={form.billing?.address || ""}
+                    onChange={(e) => setForm({ ...form, billing: { ...form.billing, address: e.target.value } })}
+                    disabled={!isEditing}
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label>Shop GSTIN</Label>
+                  <Input
+                    placeholder="e.g. 33BGUPM7062H1ZZ"
+                    value={form.billing?.gstNumber || ""}
+                    onChange={(e) => setForm({ ...form, billing: { ...form.billing, gstNumber: e.target.value.toUpperCase() } })}
+                    disabled={!isEditing}
+                    className={`bg-white text-gray-900 border-gray-300 ${!isEditing ? "bg-gray-100 cursor-not-allowed opacity-90" : "focus:bg-white"}`}
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label>HSN Code</Label>
+                  <Input
+                    placeholder="e.g. 3604"
+                    value={form.billing?.hsnCode ?? "3604"}
+                    onChange={(e) => setForm({ ...form, billing: { ...form.billing, hsnCode: e.target.value } })}
+                    disabled={!isEditing}
+                    className={`bg-white text-gray-900 border-gray-300 ${!isEditing ? "bg-gray-100 cursor-not-allowed opacity-90" : "focus:bg-white"}`}
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label>Despatch From (Place)</Label>
+                  <Input
+                    placeholder="e.g. SIVAKASI or THIRUTHANGAL"
+                    value={form.billing?.dispatchFrom ?? "SIVAKASI"}
+                    onChange={(e) => setForm({ ...form, billing: { ...form.billing, dispatchFrom: e.target.value } })}
+                    disabled={!isEditing}
+                    className={`bg-white text-gray-900 border-gray-300 ${!isEditing ? "bg-gray-100 cursor-not-allowed opacity-90" : "focus:bg-white"}`}
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label>IGST / GST Percentage (%)</Label>
+                  <Input
+                    type="number"
+                    min={0}
+                    max={100}
+                    value={form.billing?.gstPercent ?? 18}
+                    onChange={(e) => setForm({ ...form, billing: { ...form.billing, gstPercent: Number(e.target.value) } })}
+                    disabled={!isEditing}
+                    className={`bg-white text-gray-900 border-gray-300 ${!isEditing ? "bg-gray-100 cursor-not-allowed opacity-90" : "focus:bg-white"}`}
+                  />
+                </div>
+                <div className="flex items-center justify-between pt-5">
+                  <div>
+                    <Label>Apply IGST on Website Orders</Label>
+                    <p className="text-[11px] text-muted-foreground">Add GST % to bill subtotal at checkout</p>
+                  </div>
+                  <label className="relative inline-flex items-center cursor-pointer">
+                    <input
+                      type="checkbox"
+                      className="sr-only peer"
+                      checked={form.billing?.applyGst ?? false}
+                      onChange={(e) => setForm({ ...form, billing: { ...form.billing, applyGst: e.target.checked } })}
+                      disabled={!isEditing}
+                    />
+                    <div className="w-11 h-6 bg-muted peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                  </label>
+                </div>
               </div>
             </div>
 

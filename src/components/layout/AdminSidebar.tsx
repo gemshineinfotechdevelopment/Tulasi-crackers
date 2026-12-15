@@ -1,5 +1,5 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { LayoutDashboard, Package, FolderTree, ShoppingBag, Users, Settings, ArrowLeft, LogOut, Menu, BarChart3, FileText, Image } from "lucide-react";
+import { LayoutDashboard, Package, FolderTree, ShoppingBag, Users, Settings, ArrowLeft, LogOut, Menu, BarChart3, FileText } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/context/AuthContext";
@@ -12,8 +12,7 @@ const navItems = [
   { label: "Orders", icon: ShoppingBag, href: "/admin/orders" },
   { label: "Customers", icon: Users, href: "/admin/customers" },
   { label: "Reports", icon: BarChart3, href: "/admin/reports" },
-  { label: "Page Content", icon: Image, href: "/admin/page-content" },
-  { label: "Content", icon: Settings, href: "/admin/content" },
+  { label: "Settings", icon: Settings, href: "/admin/content" },
   { label: "Price List", icon: FileText, href: "/admin/price-list" },
 ];
 
