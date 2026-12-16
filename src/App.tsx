@@ -8,7 +8,7 @@ import { SiteSettingsProvider } from "@/context/SiteSettingsContext";
 import { AuthProvider } from "@/context/AuthContext";
 import ProtectedRoute from "@/components/ProtectedRoute";
 import Index from "./pages/Index";
-import ComboPacks from "./pages/ComboPacks";
+// import ComboPacks from "./pages/ComboPacks";
 import Catalog from "./pages/Catalog";
 import ProductDetail from "./pages/ProductDetail";
 import Cart from "./pages/Cart";
@@ -40,6 +40,7 @@ import FloatingCartTotal from "@/components/FloatingCartTotal";
 import SupremeCourtNotice from "@/components/SupremeCourtNotice";
 import FestiveParticles from "@/components/FestiveParticles";
 import PriceListModal from "@/components/PriceListModal";
+import { ScrollProgressBar, BackToTopButton } from "@/components/motion/MotionPrimitives";
 
 const queryClient = new QueryClient();
 
@@ -53,15 +54,17 @@ const App = () => (
               <SettingsProvider>
                 <Toaster />
                 <Sonner />
+                <ScrollProgressBar />
                 <ScrollToTop />
                 <FestiveParticles />
+                <BackToTopButton />
                 <GlobalLoginModal />
                 <FloatingCartTotal />
                 <SupremeCourtNotice />
                 <PriceListModal />
                 <Routes>
                   <Route path="/" element={<Index />} />
-                  <Route path="/combo-packs" element={<ComboPacks />} />
+                  {/* <Route path="/combo-packs" element={<ComboPacks />} /> */}
                   <Route path="/my-enquiry" element={<MyEnquiry />} />
                   <Route path="/my-account" element={<MyAccount />} />
                   <Route path="/catalog" element={<Catalog />} />

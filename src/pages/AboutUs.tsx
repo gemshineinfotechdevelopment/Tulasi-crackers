@@ -7,6 +7,7 @@ import aboutStoryHands from '@/assets/about-story-hands.jpg';
 import aboutStoryCones from '@/assets/about-story-cones.jpg';
 import aboutCtaSky from '@/assets/about-cta-sky.jpg';
 import { ShieldCheck, Wallet, Users, Truck } from 'lucide-react';
+import { GsapReveal } from '@/components/motion/MotionPrimitives';
 
 const GoldenBurstSvg: React.FC<{ className?: string }> = ({ className = '' }) => (
   <svg
@@ -190,7 +191,7 @@ export const AboutUs: React.FC = () => {
         <FireworkLineArtSvg className="hidden md:block pointer-events-none absolute top-4 left-2 w-40 h-40 text-sky-400" />
         <FireworkLineArtSvg className="hidden md:block pointer-events-none absolute bottom-4 right-2 w-44 h-44 text-sky-400" />
 
-        <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 lg:px-10">
+        <GsapReveal className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left Copy */}
             <div className="lg:col-span-5 space-y-5">
@@ -275,11 +276,11 @@ export const AboutUs: React.FC = () => {
               </div>
             </div>
           </div>
-        </div>
+        </GsapReveal>
       </section>
 
       {/* 3. Why Choose Us? 5-Pillar Strip */}
-      <section className="max-w-6xl mx-auto w-full px-5 sm:px-8 lg:px-10 pb-8 sm:pb-10">
+      <GsapReveal className="max-w-6xl mx-auto w-full px-5 sm:px-8 lg:px-10 pb-8 sm:pb-10">
         <div className="relative overflow-hidden rounded-2xl bg-gradient-to-b from-[#EAF4FF] via-[#EFF7FF] to-[#F5FAFF] border border-[#DCEBFF] shadow-sm px-5 sm:px-8 py-9 sm:py-11">
           {/* Corner line-art firework sketches */}
           <FireworkLineArtSvg className="pointer-events-none absolute -top-6 -left-6 w-44 h-44 text-[#7CB5F8]" />
@@ -316,10 +317,10 @@ export const AboutUs: React.FC = () => {
             ))}
           </div>
         </div>
-      </section>
+      </GsapReveal>
 
       {/* 4. Bottom Celebration Twilight Banner */}
-      <section className="max-w-6xl mx-auto w-full px-5 sm:px-8 lg:px-10 pb-12 sm:pb-16">
+      <GsapReveal className="max-w-6xl mx-auto w-full px-5 sm:px-8 lg:px-10 pb-12 sm:pb-16">
         <div className="relative overflow-hidden rounded-2xl shadow-lg bg-[#0D1E54] py-8 sm:py-10 px-5 sm:px-10 text-center">
           <img
             src={aboutCtaSky}
@@ -347,7 +348,7 @@ export const AboutUs: React.FC = () => {
             </p>
           </div>
         </div>
-      </section>
+      </GsapReveal>
 
       {/* Commented out: Why Customers Trust Cracker Hub section
       <section className="py-12 md:py-16 max-w-6xl mx-auto px-4 w-full">

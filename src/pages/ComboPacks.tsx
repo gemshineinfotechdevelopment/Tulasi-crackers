@@ -1,233 +1,239 @@
 import { Link } from "react-router-dom";
-import { useState, useEffect } from "react";
-import { ChevronDown, ShieldCheck, Package, Truck, Headphones, ShoppingBag } from "lucide-react";
+import { useState, useEffect, useMemo } from "react";
+import { ShieldCheck, Package, Truck, Headphones, ShoppingBag, Search, ArrowRight, Sparkles } from "lucide-react";
 import UserHeader from "@/components/layout/UserHeader";
 import UserFooter from "@/components/layout/UserFooter";
 import { getProducts } from "@/lib/api";
 import { Product } from "@/data/products";
 import ProductCard from "@/components/ProductCard";
 import { useCart } from "@/context/CartContext";
+import { useSiteSettings, getDiscountPrice } from "@/context/SiteSettingsContext";
+import { GsapReveal, GsapStaggerGrid } from "@/components/motion/MotionPrimitives";
 
 const ComboPacks = () => {
-  const [email, setEmail] = useState("");
   const [products, setProducts] = useState<Product[]>([]);
-  const { items, totalItems, totalPrice, setIsCartOpen } = useCart();
+  const [loading, setLoading] = useState(true);
+  const [priceRange, setPriceRange] = useState<"all" | "under1500" | "1500to3000" | "above3000">("all");
+  const [searchTerm, setSearchTerm] = useState("");
+  const { totalItems, totalPrice, setIsCartOpen } = useCart();
+  const { settings } = useSiteSettings();
 
   useEffect(() => {
-    getProducts().then((prods) => {
-      setProducts(Array.isArray(prods) ? prods : []);
-    });
+    getProducts()
+      .then((prods) => setProducts(Array.isArray(prods) ? prods : []))
+      .finally(() => setLoading(false));
   }, []);
 
-  const comboPacks = products.filter(p => p.name.toLowerCase().includes('combo') || p.name.toLowerCase().includes('pack'));
+  const comboPacks = useMemo(() => {
+    return products.filter((p) => {
+      const catName =
+        typeof p.category === "object" && p.category !== null
+          ? (p.category as { name?: string }).name || ""
+          : String(p.category || "");
+      return (
+        p.name?.toLowerCase().includes("combo") ||
+        p.name?.toLowerCase().includes("pack") ||
+        catName.toLowerCase().includes("combo")
+      );
+    });
+  }, [products]);
 
-  const handleSubscribe = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (email) {
-      alert("Thank you for subscribing!");
-      setEmail("");
-    }
-  };
+  const filteredCombos = useMemo(() => {
+    return comboPacks.filter((item) => {
+      const effectivePrice = getDiscountPrice(
+        item.price,
+        item.hasDiscount,
+        settings.discountPercent,
+        item.netRate,
+        item.displayNetRate
+      );
+      if (priceRange === "under1500" && effectivePrice >= 1500) return false;
+      if (priceRange === "1500to3000" && (effectivePrice < 1500 || effectivePrice > 3000)) return false;
+      if (priceRange === "above3000" && effectivePrice <= 3000) return false;
+      if (searchTerm.trim() && !item.name.toLowerCase().includes(searchTerm.trim().toLowerCase())) {
+        return false;
+      }
+      return true;
+    });
+  }, [comboPacks, priceRange, searchTerm, settings.discountPercent]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-white font-sans text-gray-900 antialiased">
-      {/* Header Component */}
+    <div className="min-h-screen flex flex-col bg-[#FAF9F6] text-[#0F172A]">
       <UserHeader />
 
-      {/* Hero Section */}
-      <section className="relative w-full h-[340px] md:h-[480px] bg-black overflow-hidden flex items-center justify-center">
-        {/* Background Fireworks Banner */}
-        <div className="absolute inset-0 z-0">
-          <img
-            src="/celebration_hero.png"
-            alt="Celebration Combos"
-            className="w-full h-full object-cover opacity-65"
-          />
-          {/* Subtle 3-Panel Overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/50" />
-          <div className="absolute inset-0 grid grid-cols-3 divide-x divide-white/10 pointer-events-none opacity-30">
-            <div></div>
-            <div></div>
-            <div></div>
-          </div>
-        </div>
+      {/* Editorial Combo Hero */}
+      <section className="relative overflow-hidden bg-[#03122F] text-white py-14 sm:py-20">
+        <img
+          src="/celebration_hero.png"
+          alt="Celebration Combos"
+          className="absolute inset-0 w-full h-full object-cover opacity-35"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-[#03122F]/95 via-[#03122F]/80 to-[#041B4D]/85"
+        />
 
-        {/* Hero Content Container */}
-        <div className="relative z-10 container mx-auto px-4 max-w-4xl text-center flex flex-col items-center justify-center">
-          {/* Sivakasi's Finest Heritage Pill */}
-          <div className="inline-flex items-center px-4 py-1 rounded-full border border-[#E6C655] bg-black/40 text-[#E6C655] text-[11px] font-bold tracking-widest uppercase mb-4 shadow-sm">
-            SIVAKASI'S FINEST HERITAGE
+        <GsapReveal className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 max-w-4xl text-center space-y-4">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-amber-300/35 text-amber-300 text-[11px] font-bold uppercase tracking-[0.2em]">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>Sivakasi Curated Assortments</span>
           </div>
 
-          {/* Title */}
-          <h1 className="text-4xl md:text-6xl font-black text-white tracking-tight mb-4 drop-shadow-md">
-            Celebration Combos
+          <h1 className="font-editorial text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight">
+            Celebration Combo Packs
           </h1>
 
-          {/* Subtitle */}
-          <p className="text-xs md:text-sm text-gray-200 max-w-2xl leading-relaxed opacity-95">
-            Curated bundles of Joy, Brilliance, and Safety for every family occasion.
-            <br className="hidden sm:inline" /> Experience the traditional festive spirit of Sivakasi delivered to your doorstep.
+          <p className="text-sm sm:text-base text-slate-200 max-w-2xl mx-auto leading-relaxed">
+            Balanced family packs combining sparklers, flower pots, chakkars, and sky aerials—packed
+            safely in Sivakasi for effortless festive shopping.
           </p>
-        </div>
+        </GsapReveal>
       </section>
 
-      {/* Features Bar */}
-      <section className="bg-white border-b border-gray-200 py-3.5 shadow-2xs">
-        <div className="container mx-auto px-4 max-w-7xl">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-left">
-            {/* Feature 1 */}
-            <div className="flex items-center gap-3 p-2">
-              <div className="w-9 h-9 rounded-full border border-gray-200 flex items-center justify-center text-[#0A3D91] bg-blue-50/40 shrink-0">
-                <ShieldCheck className="w-4.5 h-4.5" />
-              </div>
-              <div className="flex flex-col">
-                <span className="font-extrabold text-xs text-gray-900 leading-tight">Quality Tested</span>
-                <span className="text-[10px] text-gray-500">Sivakasi Standard</span>
-              </div>
-            </div>
-
-            {/* Feature 2 */}
-            <div className="flex items-center gap-3 p-2">
-              <div className="w-9 h-9 rounded-full border border-gray-200 flex items-center justify-center text-[#0A3D91] bg-blue-50/40 shrink-0">
-                <Package className="w-4.5 h-4.5" />
-              </div>
-              <div className="flex flex-col">
-                <span className="font-extrabold text-xs text-gray-900 leading-tight">Secure Packing</span>
-                <span className="text-[10px] text-gray-500">Damage proof Box</span>
-              </div>
-            </div>
-
-            {/* Feature 3 */}
-            <div className="flex items-center gap-3 p-2">
-              <div className="w-9 h-9 rounded-full border border-gray-200 flex items-center justify-center text-[#0A3D91] bg-blue-50/40 shrink-0">
-                <Truck className="w-4.5 h-4.5" />
-              </div>
-              <div className="flex flex-col">
-                <span className="font-extrabold text-xs text-gray-900 leading-tight">Track Order</span>
-                <span className="text-[10px] text-gray-500">Real time Updates</span>
-              </div>
-            </div>
-
-            {/* Feature 4 */}
-            <div className="flex items-center gap-3 p-2">
-              <div className="w-9 h-9 rounded-full border border-gray-200 flex items-center justify-center text-[#0A3D91] bg-blue-50/40 shrink-0">
-                <Headphones className="w-4.5 h-4.5" />
-              </div>
-              <div className="flex flex-col">
-                <span className="font-extrabold text-xs text-gray-900 leading-tight">Direct Inquiry</span>
-                <span className="text-[10px] text-gray-500">24/7 Support</span>
-              </div>
-            </div>
+      {/* Verified Highlights Bar */}
+      <section className="bg-white border-b border-slate-200 py-4">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            {[
+              { icon: ShieldCheck, title: "Sivakasi Standard", sub: "Quality checked stock" },
+              { icon: Package, title: "Damage-Proof Boxes", sub: "Moisture sealed packing" },
+              { icon: Truck, title: "Tracked Despatch", sub: "Licensed transport network" },
+              { icon: Headphones, title: "Direct Support", sub: "Phone & WhatsApp help" },
+            ].map((feat) => {
+              const Icon = feat.icon;
+              return (
+                <div key={feat.title} className="flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-xl bg-blue-50 text-[#0A3D91] flex items-center justify-center shrink-0">
+                    <Icon className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <p className="font-bold text-xs text-[#03122F]">{feat.title}</p>
+                    <p className="text-[11px] text-slate-500">{feat.sub}</p>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* Main Content Area */}
-      <main className="flex-1 container mx-auto px-4 py-8 max-w-7xl">
-        {/* Floating Current Estimate Floating Bar */}
-        <div className="flex justify-end mb-6">
-          <div className="inline-flex items-center gap-3 bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] text-white px-4 py-2 rounded-full shadow-lg border border-sky-400/30">
-            <div className="relative flex items-center justify-center">
-              <ShoppingBag className="w-5 h-5 text-amber-400" />
-              <span className="absolute -top-1 -right-1.5 bg-green-600 text-white text-[9px] w-3.5 h-3.5 rounded-full flex items-center justify-center font-extrabold">
-                {totalItems}
+      {/* Main Content */}
+      <main className="flex-1 container mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        {/* Controls Row */}
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-8 bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
+          <div className="flex flex-wrap items-center gap-2">
+            {[
+              { id: "all" as const, label: "All Combos" },
+              { id: "under1500" as const, label: "Under ₹1,500" },
+              { id: "1500to3000" as const, label: "₹1,500 – ₹3,000" },
+              { id: "above3000" as const, label: "Above ₹3,000" },
+            ].map((pill) => (
+              <button
+                key={pill.id}
+                type="button"
+                onClick={() => setPriceRange(pill.id)}
+                className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer border ${
+                  priceRange === pill.id
+                    ? "bg-[#03122F] text-white border-[#03122F]"
+                    : "bg-[#FAF9F6] text-slate-600 border-slate-200 hover:border-[#0A3D91]/40"
+                }`}
+              >
+                {pill.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="flex items-center gap-2.5">
+            <div className="relative flex-1 sm:w-56">
+              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                placeholder="Search combos..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="w-full h-9 pl-9 pr-3 rounded-xl border border-slate-200 bg-[#FAF9F6] text-xs outline-none focus:border-[#0A3D91]"
+              />
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setIsCartOpen(true)}
+              className="h-9 px-4 rounded-xl bg-[#03122F] hover:bg-[#0A3D91] text-white flex items-center gap-2 text-xs font-bold cursor-pointer shrink-0 transition-colors"
+            >
+              <ShoppingBag className="w-3.5 h-3.5 text-[#F4C542]" />
+              <span>
+                {totalItems} • ₹{Math.round(totalPrice).toLocaleString("en-IN")}
               </span>
-            </div>
-            <div className="flex flex-col text-left text-xs">
-              <span className="text-[9px] text-blue-200 tracking-wider font-semibold uppercase">CURRENT ESTIMATE</span>
-              <span className="font-extrabold text-sm text-white leading-tight">₹{totalPrice.toLocaleString()}</span>
-            </div>
-            <button className="bg-[#EAB308] hover:bg-yellow-400 text-black text-xs font-extrabold px-3.5 py-1.5 rounded-full transition-colors ml-2 shadow-xs cursor-pointer" onClick={() => setIsCartOpen(true)}>
-              Checkout Now
             </button>
           </div>
         </div>
 
-        {/* Section Header: Best Value Combo Packs & Filter */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-          <div>
-            <h2 className="text-xl md:text-2xl font-black text-gray-900 tracking-tight">
-              Best Value Combo Packs
+        {/* Combo Grid */}
+        {loading ? (
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+            {Array.from({ length: 4 }).map((_, i) => (
+              <div key={i} className="h-72 rounded-2xl bg-white border border-slate-200 animate-pulse" />
+            ))}
+          </div>
+        ) : filteredCombos.length > 0 ? (
+          <GsapStaggerGrid className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5 mb-14">
+            {filteredCombos.map((pack) => (
+              <ProductCard key={pack._id || pack.id || pack.name} product={pack} />
+            ))}
+          </GsapStaggerGrid>
+        ) : (
+          <div className="text-center py-16 bg-white rounded-3xl border border-dashed border-slate-300 mb-14 px-4">
+            <h2 className="font-editorial text-2xl font-bold text-[#03122F]">
+              No combo packs match this filter
             </h2>
-            <p className="text-xs text-gray-500 mt-0.5">
-              The most popular collections for Deepavali 2024
+            <p className="text-sm text-slate-500 mt-1.5 mb-5">
+              Try resetting your filter or browse our full individual crackers catalog.
             </p>
-          </div>
-
-          <div className="flex items-center">
-            <button className="flex items-center gap-2 border border-gray-300 bg-white text-gray-700 text-xs px-3.5 py-1.5 rounded shadow-2xs hover:bg-gray-50 font-medium">
-              <span>Filter By Price</span>
-              <ChevronDown className="w-3.5 h-3.5 text-gray-500" />
-            </button>
-          </div>
-        </div>
-
-        {/* Product Cards Grid (4 columns) */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 mb-10">
-          {comboPacks.map((pack) => (
-            <ProductCard key={pack.id || pack._id} product={pack} />
-          ))}
-        </div>
-
-        {/* Load More Combos Button */}
-        <div className="flex justify-center mb-10">
-          <button className="border border-[#0A3D91] text-[#0A3D91] hover:bg-blue-50 font-bold text-xs px-8 py-2.5 rounded shadow-2xs transition-colors">
-            Load More Combos
-          </button>
-        </div>
-      </main>
-
-      {/* Large Events & Early Bird Offers Banner */}
-      <section className="bg-gradient-to-br from-[#041B4D] via-[#0A3D91] to-[#38BDF8] text-white py-12 px-4 border-t border-sky-400/30">
-        <div className="container mx-auto max-w-7xl">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-            {/* Left: Plan for Large Events */}
-            <div className="flex flex-col items-start pr-0 lg:pr-8">
-              <h2 className="text-2xl md:text-3xl font-black text-white tracking-tight mb-3">
-                Plan for Large Events?
-              </h2>
-              <p className="text-xs md:text-sm text-gray-300 leading-relaxed mb-6 max-w-lg">
-                We offer special pricing for weddings, corporate events, and large public displays. Our experts can help curate the perfect display for your venue.
-              </p>
-              <Link to="/contact">
-                <button className="bg-[#F5D061] hover:bg-yellow-400 text-black font-extrabold text-xs px-5 py-2.5 rounded shadow-sm transition-colors cursor-pointer">
-                  Inquire for Bulk Orders
-                </button>
+            <div className="flex justify-center gap-3">
+              <button
+                type="button"
+                onClick={() => {
+                  setPriceRange("all");
+                  setSearchTerm("");
+                }}
+                className="px-5 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-800 cursor-pointer"
+              >
+                Show All Combos
+              </button>
+              <Link
+                to="/catalog"
+                className="px-5 py-2.5 rounded-full bg-[#03122F] text-white text-xs font-bold hover:bg-[#0A3D91]"
+              >
+                Browse All Products
               </Link>
             </div>
-
-            {/* Right: Get Early Bird Offers */}
-            <div className="bg-gradient-to-br from-[#041B4D]/60 via-[#0A3D91]/50 to-sky-400/20 backdrop-blur-sm border border-white/20 rounded-xl p-6 md:p-8 shadow-inner">
-              <h3 className="text-lg md:text-xl font-extrabold text-white mb-2">
-                Get Early Bird Offers
-              </h3>
-              <p className="text-xs text-gray-300 mb-5 leading-relaxed">
-                Sign up for our newsletter to receive exclusive festival discounts and safety guides.
-              </p>
-
-              <form onSubmit={handleSubscribe} className="flex items-center w-full">
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Enter your email"
-                  required
-                  className="flex-1 px-4 py-2.5 text-xs text-gray-900 bg-white rounded-l outline-none placeholder-gray-400 font-medium"
-                />
-                <button
-                  type="submit"
-                  className="bg-[#F0E1BD] hover:bg-white text-gray-900 text-xs font-black px-5 py-2.5 rounded-r transition-colors shrink-0 cursor-pointer"
-                >
-                  Join
-                </button>
-              </form>
-            </div>
           </div>
-        </div>
-      </section>
+        )}
 
-      {/* Footer Component */}
+        {/* Custom Bulk / Event Enquiry Strip */}
+        <GsapReveal className="rounded-3xl bg-[#03122F] text-white p-7 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="space-y-2 text-center md:text-left">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-300">
+              Weddings • Corporate Gifting • Bulk Orders
+            </p>
+            <h2 className="font-editorial text-2xl sm:text-3xl font-bold">
+              Planning a Custom Event Pack?
+            </h2>
+            <p className="text-sm text-slate-300 max-w-xl">
+              Speak directly with our Sivakasi team to curate tailored fireworks gift boxes for
+              events and family gatherings.
+            </p>
+          </div>
+          <Link
+            to="/contact"
+            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#F4C542] hover:bg-amber-300 text-[#03122F] font-bold text-xs uppercase tracking-wider shrink-0 transition-colors"
+          >
+            <span>Request Custom Quote</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </GsapReveal>
+      </main>
+
       <UserFooter />
     </div>
   );

@@ -1,222 +1,251 @@
 import { Link, useNavigate, useLocation } from "react-router-dom";
-import { ShoppingCart, Menu, X, User } from "lucide-react";
+import { ShoppingCart, Menu, X, User, ArrowRight } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { useSiteSettings } from "@/context/SiteSettingsContext";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useAuth } from "@/context/AuthContext";
+import { motion, AnimatePresence } from "framer-motion";
 
 interface UserHeaderProps {
   isHidden?: boolean;
 }
 
+const navLinks = [
+  { label: "Home", path: "/" },
+  { label: "All Products", path: "/catalog" },
+  // { label: "Combo Packs", path: "/combo-packs" },
+  { label: "About Us", path: "/about-us" },
+  { label: "Safety Tips", path: "/safety-tips" },
+  { label: "Contact Us", path: "/contact" },
+];
+
 const UserHeader: React.FC<UserHeaderProps> = ({ isHidden = false }) => {
   const { totalItems, setIsCartOpen } = useCart();
   const { settings } = useSiteSettings();
-  const { isUserLoggedIn, userPhone, userName, openLoginModal, logoutUser } = useAuth();
+  const { isUserLoggedIn, userPhone, userName, openLoginModal } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
 
+  const isHomePage = location.pathname === "/";
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   const isActive = (path: string) => {
     const currentPath = location.pathname;
-    const currentSearch = location.search;
-
-    if (path === '/') {
-      return currentPath === '/';
-    }
-    if (path === '/about-us') {
-      return currentPath === '/about-us' || currentPath === '/about';
-    }
-    if (path === '/catalog') {
-      return currentPath === '/catalog' || currentPath.startsWith('/product/');
-    }
+    if (path === "/") return currentPath === "/";
+    if (path === "/about-us") return currentPath === "/about-us" || currentPath === "/about";
+    if (path === "/catalog") return currentPath === "/catalog" || currentPath.startsWith("/product/");
     return currentPath === path;
   };
-
-  const getLinkClass = (path: string) => {
-    const active = isActive(path);
-    return active
-      ? "bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] text-white px-3.5 py-1.5 rounded-full shadow-sm transition-all duration-200 font-extrabold"
-      : "text-gray-700 hover:text-[#0A3D91] hover:bg-blue-50/80 px-3 py-1.5 rounded-full transition-all duration-200 font-bold";
-  };
-
-  const getMobileLinkClass = (path: string) => {
-    const active = isActive(path);
-    return active
-      ? "bg-gradient-to-r from-blue-50 to-sky-50 text-[#0A3D91] font-extrabold border-l-4 border-[#0A3D91] px-3.5 py-2.5 rounded-r-xl shadow-2xs"
-      : "text-gray-700 hover:text-[#0A3D91] hover:bg-slate-50 px-3.5 py-2.5 rounded-xl font-bold transition-colors";
-  };
-
-  const isHomePage = location.pathname === "/";
 
   const handleUserClick = () => {
     if (isUserLoggedIn) {
       openLoginModal();
+    } else if (totalItems > 0) {
+      navigate("/cart");
     } else {
-      if (totalItems > 0) {
-        navigate("/cart");
-      } else {
-        openLoginModal();
-      }
+      openLoginModal();
     }
   };
 
+  // Solid midnight navy header on all pages so bright hero sky imagery stays unobscured without dark top shadows
+  const showTransparent = false;
+
   return (
     <>
-      <header className={`fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md shadow-md border-b border-blue-100/80 transition-transform duration-300 w-full ${isHidden ? "-translate-y-full" : "translate-y-0"}`}>
-        {/* Main Header & Navbar Row */}
-        <div className="container mx-auto px-4 py-2 flex items-center justify-between gap-4">
-          {/* Brand Name */}
-          <Link to="/" className="flex items-center shrink-0">
-            <span className="font-display font-black text-2xl md:text-3xl tracking-tight bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] bg-clip-text text-transparent leading-none">
-              Thulasi
-            </span>
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 w-full ${
+          isHidden ? "-translate-y-full" : "translate-y-0"
+        } ${
+          showTransparent
+            ? "bg-transparent border-b border-white/10 text-white"
+            : "bg-[#03122F]/95 backdrop-blur-xl shadow-[0_8px_30px_rgba(3,18,47,0.28)] border-b border-white/10 text-white"
+        }`}
+      >
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+          {/* Brand */}
+          <Link to="/" className="flex items-center gap-2.5 shrink-0 group">
+            {settings?.logo && (
+              <img
+                src={settings.logo}
+                alt={settings.siteName || "Thulasi Crackers"}
+                className="h-8 w-8 object-contain rounded-lg transition-transform duration-300 group-hover:scale-105"
+              />
+            )}
+            <div className="flex flex-col">
+              <span className="font-editorial font-bold text-xl sm:text-2xl tracking-tight leading-none text-white">
+                {settings?.siteName || "Thulasi Crackers"}
+              </span>
+              <span className="text-[9px] font-semibold uppercase tracking-[0.22em] text-amber-300/90 mt-0.5">
+                Sivakasi
+              </span>
+            </div>
           </Link>
 
-          {/* Navigation Bar (Desktop) */}
-          <nav className="hidden md:flex items-center gap-1.5 lg:gap-2.5 text-[14px] lg:text-[15px] font-medium tracking-wide">
-            <Link to="/" className={getLinkClass('/')}>
-              Home
-            </Link>
-            <Link to="/catalog" className={getLinkClass('/catalog')}>
-              All Products
-            </Link>
-            {/* Commented out Quick Enquiry & Price List navbar items */}
-            {/* <Link to="/quick-enquiry" className={getLinkClass('/quick-enquiry') + " relative inline-flex items-center gap-1.5"}>
-              <span>Quick Enquiry</span>
-              <span className="bg-[#F4C542] text-[#041B4D] text-[8px] px-1.5 py-0.5 rounded-full animate-pulse font-black uppercase leading-none shadow-2xs">NEW</span>
-            </Link> */}
-            {/* <button
-              type="button"
-              onClick={openPriceListModal}
-              className="text-gray-700 hover:text-[#0A3D91] hover:bg-blue-50/80 px-3 py-1.5 rounded-full transition-all duration-200 font-bold cursor-pointer"
-            >
-              Price List
-            </button> */}
-            <Link to="/about-us" className={getLinkClass('/about-us')}>
-              About Us
-            </Link>
-            <Link to="/safety-tips" className={getLinkClass('/safety-tips')}>
-              Safety Tips
-            </Link>
-            <Link to="/contact" className={getLinkClass('/contact')}>
-              Contact Us
-            </Link>
+          {/* Desktop Navigation */}
+          <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
+            {navLinks.map((item) => {
+              const active = isActive(item.path);
+              return (
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  className={`relative px-3.5 py-2 text-[13px] font-medium tracking-wide transition-colors duration-200 group ${
+                    active ? "text-amber-300" : "text-white/85 hover:text-white"
+                  }`}
+                >
+                  <span>{item.label}</span>
+                  {active ? (
+                    <motion.span
+                      layoutId="desktop-nav-underline"
+                      transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                      className="absolute left-3.5 right-3.5 bottom-1 h-[2px] rounded-full bg-amber-300"
+                    />
+                  ) : (
+                    <span className="absolute left-3.5 right-3.5 bottom-1 h-[1.5px] rounded-full origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 bg-white/70" />
+                  )}
+                </Link>
+              );
+            })}
           </nav>
 
-          {/* Right Corner Buttons: Login & Cart Logo Button */}
-          <div className="flex items-center gap-3 shrink-0">
-            {/* User Symbol Button / Phone Badge */}
+          {/* Right Controls */}
+          <div className="flex items-center gap-2.5 shrink-0">
             <button
+              type="button"
               onClick={handleUserClick}
-              className={`p-2 sm:p-2.5 rounded-xl border transition-all flex items-center gap-1.5 shadow-md hover:scale-105 active:scale-95 cursor-pointer ${isUserLoggedIn
-                ? "bg-gradient-to-r from-blue-50 to-sky-50 border-[#0A3D91] text-[#0A3D91] font-bold"
-                : "bg-gray-50 border-gray-200 text-gray-700 hover:text-[#0A3D91] hover:border-[#0A3D91]"
-                }`}
-              title={isUserLoggedIn ? `User Account (${userName && userName !== "Customer" ? userName : (userPhone ? `+91 ${userPhone}` : "")})` : "Login"}
+              className="h-9 px-3 rounded-full border border-white/20 bg-white/10 hover:bg-white/20 text-white transition-all duration-200 flex items-center gap-2 cursor-pointer"
+              title={
+                isUserLoggedIn
+                  ? `Account (${userName && userName !== "Customer" ? userName : userPhone || "Member"})`
+                  : "Login / Account"
+              }
             >
-              <User className="h-5 w-5" />
+              <User className="h-4 w-4 shrink-0" />
               {isUserLoggedIn && (
-                <span className="hidden lg:inline text-xs font-black tracking-tight">
-                  {userName && userName !== "Customer" ? userName : (userPhone ? `+91 ${userPhone}` : "Account")}
+                <span className="hidden xl:inline text-xs font-semibold tracking-tight max-w-[90px] truncate">
+                  {userName && userName !== "Customer" ? userName : userPhone ? `+91 ${userPhone}` : "Account"}
                 </span>
               )}
             </button>
 
-            {/* Cart Logo Button */}
             <button
+              type="button"
               onClick={() => setIsCartOpen(true)}
-              className="relative p-2.5 bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] hover:brightness-110 text-white rounded-xl transition-all flex items-center justify-center shadow-md hover:scale-105 active:scale-95 cursor-pointer"
-              title="View Cart"
+              className="relative h-9 px-3.5 rounded-full bg-[#F4C542] hover:bg-amber-300 text-[#03122F] shadow-sm transition-all duration-200 flex items-center gap-2 cursor-pointer"
+              title="Open Cart"
             >
-              <ShoppingCart className="h-5 w-5 text-white" />
+              <ShoppingCart className="h-4 w-4" />
+              <span className="hidden sm:inline text-xs font-bold tracking-wide">Cart</span>
               {totalItems > 0 && (
-                <span className="absolute -top-1.5 -right-1.5 bg-[#F4C542] text-[#1A1A1A] text-[10px] font-black h-5 w-5 rounded-full flex items-center justify-center border-2 border-white shadow-sm">
+                <span className="bg-[#03122F] text-white text-[10px] font-extrabold min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center">
                   {totalItems}
                 </span>
               )}
             </button>
 
-            {/* Mobile Menu Toggle */}
-            <button className="md:hidden p-2 text-gray-700" onClick={() => setMenuOpen(!menuOpen)}>
-              {menuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            <button
+              type="button"
+              onClick={() => setMenuOpen(true)}
+              className="lg:hidden h-9 w-9 rounded-full flex items-center justify-center border border-white/20 text-white hover:bg-white/10 transition-colors"
+              aria-label="Open menu"
+            >
+              <Menu className="h-5 w-5" />
             </button>
           </div>
         </div>
-
-        {/* Marquee Banner between Header and Content (Home Page Only) */}
-        {isHomePage && (
-          <div className="relative overflow-hidden bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#38BDF8] text-white py-2 border-y border-sky-400/30 select-none z-[110]">
-            <div className="animate-top-marquee font-bold text-[10px] md:text-xs uppercase tracking-widest py-1">
-              <div className="flex gap-16 whitespace-nowrap">
-                <span>{settings?.news || "✨ Welcome to Thulasi Crackers - Sivakasi's Premium Fireworks at Wholesale Price! ✨ 💥 Special Diwali Offer: Up to 50% discount on all Family Packs! 💥 🚚 Direct delivery from Sivakasi to your doorstep! 🚚 📞 WhatsApp us now to place your inquiry and custom orders! 📞"}</span>
-              </div>
-              <div className="flex gap-16 whitespace-nowrap">
-                <span>{settings?.news || "✨ Welcome to Thulasi Crackers - Sivakasi's Premium Fireworks at Wholesale Price! ✨ 💥 Special Diwali Offer: Up to 50% discount on all Family Packs! 💥 🚚 Direct delivery from Sivakasi to your doorstep! 🚚 📞 WhatsApp us now to place your inquiry and custom orders! 📞"}</span>
-              </div>
-            </div>
-          </div>
-        )}
       </header>
 
-      {/* Mobile Menu Drawer (Placed outside header so it doesn't get affected by header scroll-hide translate-y) */}
-      <div className={`md:hidden fixed inset-0 z-[100] ${menuOpen ? "pointer-events-auto" : "pointer-events-none"}`}>
-        {/* Backdrop overlay */}
-        <div
-          className={`absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity duration-300 ${menuOpen ? "opacity-100" : "opacity-0"
-            }`}
-          onClick={() => setMenuOpen(false)}
-        />
-
-        {/* Drawer content */}
-        <div
-          className={`absolute top-0 left-0 h-full w-[85vw] max-w-[320px] bg-white shadow-2xl flex flex-col transition-transform duration-300 ease-in-out ${menuOpen ? "translate-x-0" : "-translate-x-full"
-            }`}
-        >
-          <div className="p-4 bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] border-b border-sky-300/30 flex justify-between items-center text-white">
-            <div>
-              <span className="font-display font-black text-2xl tracking-tight text-white leading-none block">
-                Thulasi
-              </span>
-              <span className="text-[9px] font-bold uppercase tracking-widest text-[#F4C542]">
-                Crackers • Sivakasi
-              </span>
-            </div>
-            <button
+      {/* Mobile Drawer */}
+      <AnimatePresence>
+        {menuOpen && (
+          <div className="fixed inset-0 z-[70] lg:hidden">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="absolute inset-0 bg-[#03122F]/75 backdrop-blur-sm"
               onClick={() => setMenuOpen(false)}
-              className="p-2 text-white/90 hover:text-white hover:bg-white/15 rounded-full transition-colors cursor-pointer"
-              aria-label="Close menu"
-            >
-              <X className="h-5 w-5" />
-            </button>
-          </div>
-          <nav className="flex flex-col gap-2 p-4 text-sm uppercase font-bold overflow-y-auto">
-            <Link to="/" onClick={() => setMenuOpen(false)} className={getMobileLinkClass('/')}>HOME</Link>
-            <Link to="/catalog" onClick={() => setMenuOpen(false)} className={getMobileLinkClass('/catalog')}>ALL PRODUCTS</Link>
-            {/* Commented out Quick Enquiry & Price List mobile links */}
-            {/* <Link to="/quick-enquiry" onClick={() => setMenuOpen(false)} className={getMobileLinkClass('/quick-enquiry') + " flex items-center justify-between"}>
-              <span>QUICK ENQUIRY</span>
-              <span className="bg-[#F4C542] text-[#041B4D] text-[9px] font-black px-2 py-0.5 rounded-full">NEW</span>
-            </Link> */}
-            {/* <button
-              type="button"
-              onClick={() => {
-                setMenuOpen(false);
-                openPriceListModal();
-              }}
-              className="text-left text-gray-700 hover:text-[#0A3D91] hover:bg-slate-50 px-3.5 py-2.5 rounded-xl font-bold transition-colors uppercase cursor-pointer"
-            >
-              Price List
-            </button> */}
-            <Link to="/about-us" onClick={() => setMenuOpen(false)} className={getMobileLinkClass('/about-us')}>ABOUT US</Link>
-            <Link to="/safety-tips" onClick={() => setMenuOpen(false)} className={getMobileLinkClass('/safety-tips')}>SAFETY TIPS</Link>
-            <Link to="/contact" onClick={() => setMenuOpen(false)} className={getMobileLinkClass('/contact')}>CONTACT US</Link>
-          </nav>
-        </div>
-      </div>
+            />
 
-      {/* Responsive layout spacer so fixed header doesn't cover top of page content */}
-      <div className={isHomePage ? "w-full shrink-0 h-[92px] md:h-[100px]" : "w-full shrink-0 h-[68px] md:h-[74px]"} />
+            <motion.aside
+              initial={{ x: "-100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "-100%" }}
+              transition={{ type: "spring", stiffness: 320, damping: 32 }}
+              className="relative h-full w-[82vw] max-w-[320px] bg-[#03122F] text-white shadow-2xl flex flex-col border-r border-white/10"
+            >
+              <div className="p-5 flex items-center justify-between border-b border-white/10">
+                <div>
+                  <span className="font-editorial font-bold text-xl tracking-tight text-white">
+                    {settings?.siteName || "Thulasi Crackers"}
+                  </span>
+                  <p className="text-[10px] uppercase tracking-[0.2em] text-amber-300 mt-0.5">
+                    Sivakasi
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setMenuOpen(false)}
+                  className="p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
+                  aria-label="Close menu"
+                >
+                  <X className="h-5 w-5" />
+                </button>
+              </div>
+
+              <nav className="flex-1 p-4 space-y-1.5 overflow-y-auto">
+                {navLinks.map((item) => {
+                  const active = isActive(item.path);
+                  return (
+                    <Link
+                      key={item.path}
+                      to={item.path}
+                      onClick={() => setMenuOpen(false)}
+                      className={`flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold transition-all ${
+                        active
+                          ? "bg-white text-[#03122F]"
+                          : "text-slate-200 hover:bg-white/10 hover:text-white"
+                      }`}
+                    >
+                      <span>{item.label}</span>
+                      <ArrowRight className={`w-4 h-4 ${active ? "text-[#0A3D91]" : "text-white/40"}`} />
+                    </Link>
+                  );
+                })}
+              </nav>
+
+              <div className="p-5 border-t border-white/10 bg-black/20 text-xs flex gap-2">
+                <Link
+                  to="/my-account"
+                  onClick={() => setMenuOpen(false)}
+                  className="flex-1 text-center py-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-white font-semibold transition-colors"
+                >
+                  My Account
+                </Link>
+                <Link
+                  to="/cart"
+                  onClick={() => setMenuOpen(false)}
+                  className="flex-1 text-center py-2.5 rounded-lg bg-[#F4C542] text-[#03122F] font-bold transition-colors"
+                >
+                  Cart ({totalItems})
+                </Link>
+              </div>
+            </motion.aside>
+          </div>
+        )}
+      </AnimatePresence>
+
+      {/* Consistent 64px header spacer across all routes so the full hero banner stays unobscured */}
+      <div className="w-full shrink-0 h-16" />
     </>
   );
 };

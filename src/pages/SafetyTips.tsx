@@ -1,7 +1,9 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
+import gsap from "gsap";
 import UserHeader from "@/components/layout/UserHeader";
 import UserFooter from "@/components/layout/UserFooter";
+import { animatePageHero, setupSectionScrollAnimations } from "@/components/motion/MotionPrimitives";
 import {
   ShieldCheck,
   AlertTriangle,
@@ -162,16 +164,40 @@ const protocolSteps = [
 
 const SafetyTips: React.FC = () => {
   const [filter, setFilter] = useState<"all" | "dos" | "donts" | "protocol">("all");
+  const essentialsRef = useRef<HTMLElement>(null);
+  const heroRef = useRef<HTMLElement>(null);
+  const tabContentRef = useRef<HTMLDivElement>(null);
+
+  // Calm hero entrance & upper safety essentials reveal once on mount
+  useEffect(() => {
+    const heroEl = heroRef.current;
+    const essentialsEl = essentialsRef.current;
+    const ctx = gsap.context(() => {
+      if (heroEl) animatePageHero(heroEl);
+      if (essentialsEl) setupSectionScrollAnimations(essentialsEl);
+    });
+    return () => ctx.revert();
+  }, []);
+
+  // Re-initialize ScrollTrigger only for the tabbed safety lists when filter changes
+  useEffect(() => {
+    const tabEl = tabContentRef.current;
+    if (!tabEl) return;
+    const ctx = gsap.context(() => {
+      setupSectionScrollAnimations(tabEl);
+    }, tabContentRef);
+    return () => ctx.revert();
+  }, [filter]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 font-sans text-gray-800">
+    <div className="min-h-screen flex flex-col bg-[#FAF9F6] text-[#0F172A]">
       <UserHeader />
 
-      {/* Gradient Blue Hero Banner */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#041B4D] via-[#0A3D91] to-[#38BDF8] text-white py-14 sm:py-20 px-4 border-b border-[#F4C542]/25">
+      {/* Midnight Editorial Hero Banner */}
+      <section ref={heroRef} className="relative overflow-hidden bg-[#03122F] text-white py-14 sm:py-20 px-4 border-b border-white/10">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-sky-300/20 blur-3xl"
+          className="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-[#0EA5E9]/15 blur-3xl"
         />
         <div
           aria-hidden="true"
@@ -179,16 +205,16 @@ const SafetyTips: React.FC = () => {
         />
 
         <div className="container mx-auto max-w-6xl relative z-10 text-center space-y-5">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-[#F4C542]/40 text-[#F4C542] text-[11px] font-black tracking-widest uppercase shadow-sm">
+          <div data-hero-eyebrow className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-amber-300/35 text-amber-300 text-[11px] font-bold tracking-[0.2em] uppercase">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Thulasi Crackers Safety First Initiative</span>
           </div>
 
-          <h1 className="font-display text-3xl sm:text-5xl font-black uppercase tracking-wide leading-tight">
-            Celebrate Brightly, <span className="text-[#F4C542]">Celebrate Safely</span>
+          <h1 data-hero-title className="font-editorial text-3xl sm:text-5xl font-bold tracking-tight leading-tight">
+            Celebrate Brightly, <span className="text-[#F4C542] italic">Celebrate Safely</span>
           </h1>
 
-          <p className="text-blue-100/90 text-xs sm:text-base max-w-2xl mx-auto leading-relaxed font-medium">
+          <p data-hero-desc className="text-blue-100/90 text-xs sm:text-base max-w-2xl mx-auto leading-relaxed font-medium">
             Every joyful Diwali starts with smart preparation. Follow these verified safety rules,
             safety essentials kit, and emergency tips to keep your family and neighborhood protected.
           </p>
@@ -203,6 +229,7 @@ const SafetyTips: React.FC = () => {
             ].map((stat, idx) => (
               <div
                 key={idx}
+                data-hero-action
                 className="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl py-3 px-4 text-center"
               >
                 <div className="font-display text-xl sm:text-2xl font-black text-[#F4C542]">
@@ -219,12 +246,12 @@ const SafetyTips: React.FC = () => {
 
       <main className="container mx-auto px-4 py-10 sm:py-14 max-w-6xl flex-1 space-y-12">
         {/* Safety Essentials Kit */}
-        <section className="space-y-5">
-          <div className="text-center">
-            <span className="text-[10px] font-black uppercase tracking-widest text-[#0A3D91] bg-gradient-to-r from-blue-50 to-sky-50 border border-blue-100 px-3 py-1 rounded-full">
+        <section ref={essentialsRef} className="space-y-5">
+          <div data-anim-heading className="text-center">
+            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#0A3D91] bg-blue-50 border border-blue-100 px-3.5 py-1 rounded-full">
               Must-Have Before You Celebrate
             </span>
-            <h2 className="font-display text-2xl sm:text-3xl font-black bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] bg-clip-text text-transparent uppercase tracking-wide mt-2">
+            <h2 className="font-editorial text-2xl sm:text-3xl font-bold text-[#03122F] mt-3">
               Safety Essentials Kit
             </h2>
             <p className="text-xs sm:text-sm text-gray-500 font-semibold mt-1">
@@ -238,12 +265,16 @@ const SafetyTips: React.FC = () => {
               return (
                 <div
                   key={kit.title}
-                  className="bg-white border border-gray-200 rounded-2xl p-6 text-center shadow-2xs hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col items-center"
+                  data-anim-card
+                  className="group bg-white border border-gray-200 rounded-2xl p-6 text-center shadow-2xs md:hover:shadow-lg md:hover:-translate-y-1 transition-all duration-300 flex flex-col items-center"
                 >
                   <span className="text-[10px] font-black uppercase tracking-wider text-[#0A3D91] bg-gradient-to-r from-blue-50 to-sky-50 px-2.5 py-0.5 rounded-full mb-3 border border-blue-100">
                     {kit.badge}
                   </span>
-                  <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#041B4D] via-[#0A3D91] to-[#38BDF8] text-[#F4C542] flex items-center justify-center shadow-md mb-4">
+                  <div
+                    data-anim-icon
+                    className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#041B4D] via-[#0A3D91] to-[#38BDF8] text-[#F4C542] flex items-center justify-center shadow-md mb-4 transition-transform duration-300 md:group-hover:scale-105"
+                  >
                     <Icon className="w-7 h-7" />
                   </div>
                   <h3 className="font-extrabold text-sm text-gray-900 uppercase tracking-wide mb-1.5">
@@ -281,6 +312,8 @@ const SafetyTips: React.FC = () => {
           ))}
         </div>
 
+        {/* Dynamic Filterable Safety Content */}
+        <div ref={tabContentRef} className="space-y-12">
         {/* Do's & Don'ts Sections */}
         {(filter === "all" || filter === "dos" || filter === "donts") && (
           <div
@@ -291,7 +324,7 @@ const SafetyTips: React.FC = () => {
             {/* Golden Do's */}
             {(filter === "all" || filter === "dos") && (
               <section className="space-y-4">
-                <div className="flex items-center justify-between bg-emerald-600 text-white px-5 py-3.5 rounded-2xl shadow-sm">
+                <div data-anim-heading className="flex items-center justify-between bg-emerald-600 text-white px-5 py-3.5 rounded-2xl shadow-sm">
                   <div className="flex items-center gap-2.5">
                     <ShieldCheck className="w-5 h-5" />
                     <h2 className="font-display text-base sm:text-lg font-black uppercase tracking-wider">
@@ -309,9 +342,10 @@ const SafetyTips: React.FC = () => {
                     return (
                       <div
                         key={item.num}
-                        className="bg-white border border-emerald-100 hover:border-emerald-300 rounded-2xl p-4 sm:p-5 shadow-2xs hover:shadow-md transition-all flex items-start gap-4"
+                        data-anim-step
+                        className="group bg-white border border-emerald-100 md:hover:border-emerald-300 rounded-2xl p-4 sm:p-5 shadow-2xs md:hover:shadow-md md:hover:-translate-y-0.5 transition-all duration-300 flex items-start gap-4"
                       >
-                        <div className="w-11 h-11 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center shrink-0">
+                        <div className="w-11 h-11 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center shrink-0 transition-transform duration-300 md:group-hover:scale-105">
                           <Icon className="w-5 h-5" />
                         </div>
                         <div className="flex-1 min-w-0">
@@ -338,7 +372,7 @@ const SafetyTips: React.FC = () => {
             {/* Critical Don'ts */}
             {(filter === "all" || filter === "donts") && (
               <section className="space-y-4">
-                <div className="flex items-center justify-between bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] text-white px-5 py-3.5 rounded-2xl shadow-sm">
+                <div data-anim-heading className="flex items-center justify-between bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] text-white px-5 py-3.5 rounded-2xl shadow-sm">
                   <div className="flex items-center gap-2.5">
                     <AlertTriangle className="w-5 h-5 text-[#F4C542]" />
                     <h2 className="font-display text-base sm:text-lg font-black uppercase tracking-wider">
@@ -356,9 +390,10 @@ const SafetyTips: React.FC = () => {
                     return (
                       <div
                         key={item.num}
-                        className="bg-white border border-amber-200/80 hover:border-amber-400 rounded-2xl p-4 sm:p-5 shadow-2xs hover:shadow-md transition-all flex items-start gap-4"
+                        data-anim-step
+                        className="group bg-white border border-amber-200/80 md:hover:border-amber-400 rounded-2xl p-4 sm:p-5 shadow-2xs md:hover:shadow-md md:hover:-translate-y-0.5 transition-all duration-300 flex items-start gap-4"
                       >
-                        <div className="w-11 h-11 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 flex items-center justify-center shrink-0">
+                        <div className="w-11 h-11 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 flex items-center justify-center shrink-0 transition-transform duration-300 md:group-hover:scale-105">
                           <Icon className="w-5 h-5" />
                         </div>
                         <div className="flex-1 min-w-0">
@@ -389,7 +424,7 @@ const SafetyTips: React.FC = () => {
           <div className="space-y-10">
             {/* 3-Phase Protocol */}
             <section className="space-y-5">
-              <div className="text-center">
+              <div data-anim-heading className="text-center">
                 <span className="text-[10px] font-black uppercase tracking-widest text-[#0A3D91] bg-gradient-to-r from-blue-50 to-sky-50 border border-blue-100 px-3 py-1 rounded-full">
                   Step-by-Step Guide
                 </span>
@@ -402,7 +437,8 @@ const SafetyTips: React.FC = () => {
                 {protocolSteps.map((step) => (
                   <div
                     key={step.phase}
-                    className="bg-white border border-gray-200 rounded-3xl p-6 shadow-2xs hover:shadow-lg hover:border-blue-200 transition-all flex flex-col"
+                    data-anim-step
+                    className="bg-white border border-gray-200 rounded-3xl p-6 shadow-2xs md:hover:shadow-lg md:hover:-translate-y-1 md:hover:border-blue-200 transition-all duration-300 flex flex-col"
                   >
                     <span className="inline-block w-fit text-[10px] font-black uppercase tracking-widest bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] text-[#F4C542] px-3 py-1 rounded-full mb-3">
                       {step.phase}
@@ -424,7 +460,7 @@ const SafetyTips: React.FC = () => {
             </section>
 
             {/* Burn First-Aid & Emergency Strip */}
-            <section className="bg-gradient-to-br from-[#041B4D] via-[#0A3D91] to-[#38BDF8] text-white rounded-3xl p-6 sm:p-8 shadow-xl border border-[#F4C542]/25">
+            <section data-anim-panel className="bg-gradient-to-br from-[#041B4D] via-[#0A3D91] to-[#38BDF8] text-white rounded-3xl p-6 sm:p-8 shadow-xl border border-[#F4C542]/25">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
                 <div className="lg:col-span-7 space-y-2.5">
                   <div className="inline-flex items-center gap-2 text-[#F4C542] text-xs font-black uppercase tracking-widest">
@@ -477,6 +513,7 @@ const SafetyTips: React.FC = () => {
             </section>
           </div>
         )}
+        </div>
       </main>
 
       <UserFooter />

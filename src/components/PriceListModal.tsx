@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Download, FileText, FileX, Loader2, Sparkles, ArrowRight } from "lucide-react";
+import { Download, FileText, FileX, Loader2, Sparkles, ArrowRight, Eye, ExternalLink } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -21,11 +21,15 @@ export const openPriceListModal = () => {
 const PriceListModal: React.FC = () => {
   const [open, setOpen] = useState(false);
   const [downloading, setDownloading] = useState(false);
+  const [showPreview, setShowPreview] = useState(false);
   const { settings, isLoading } = useSiteSettings();
   const navigate = useNavigate();
 
   useEffect(() => {
-    const handleOpen = () => setOpen(true);
+    const handleOpen = () => {
+      setShowPreview(false);
+      setOpen(true);
+    };
     window.addEventListener(OPEN_PRICE_LIST_EVENT, handleOpen);
     return () => window.removeEventListener(OPEN_PRICE_LIST_EVENT, handleOpen);
   }, []);
@@ -72,7 +76,11 @@ const PriceListModal: React.FC = () => {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogContent className="sm:max-w-lg rounded-3xl p-0 overflow-hidden border border-sky-200/60 shadow-2xl bg-white">
+      <DialogContent
+        className={`${
+          showPreview && settings.priceListPdf ? "sm:max-w-3xl" : "sm:max-w-lg"
+        } rounded-3xl p-0 overflow-hidden border border-sky-200/60 shadow-2xl bg-white transition-all duration-200`}
+      >
         {/* Top Gradient Header */}
         <div className="bg-gradient-to-br from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] p-6 text-white relative overflow-hidden">
           <div
@@ -96,20 +104,53 @@ const PriceListModal: React.FC = () => {
         {/* Body */}
         <div className="p-6 space-y-5">
           {!isLoading && settings.priceListPdf ? (
-            <div className="bg-gradient-to-b from-slate-50 to-blue-50/50 border border-blue-100 rounded-2xl p-5 flex flex-col items-center text-center gap-4">
-              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] text-[#F4C542] flex items-center justify-center shadow-lg">
-                <FileText className="w-8 h-8" />
-              </div>
-              <div>
-                <h3 className="font-display font-black text-lg text-[#041B4D]">
-                  Ready for Instant Download
-                </h3>
-                <p className="text-xs text-gray-500 font-semibold mt-0.5">
-                  PDF Format • Updated {new Date().getFullYear()} Factory Rates
-                </p>
-              </div>
+            <div className="bg-gradient-to-b from-slate-50 to-blue-50/50 border border-blue-100 rounded-2xl p-4 sm:p-5 flex flex-col items-center text-center gap-4">
+              {showPreview ? (
+                <div className="w-full space-y-2.5">
+                  <div className="flex items-center justify-between text-xs font-semibold text-slate-600 px-1">
+                    <span>Price List Preview</span>
+                    <a
+                      href={settings.priceListPdf}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-[#0A3D91] hover:underline font-bold"
+                    >
+                      <span>Open in New Tab</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
+                  <iframe
+                    src={settings.priceListPdf}
+                    title={`${settings.siteName || "Thulasi Crackers"} Price List PDF`}
+                    className="w-full h-[55vh] rounded-xl border border-blue-100 bg-white"
+                  />
+                </div>
+              ) : (
+                <>
+                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] text-[#F4C542] flex items-center justify-center shadow-lg">
+                    <FileText className="w-8 h-8" />
+                  </div>
+                  <div>
+                    <h3 className="font-display font-black text-lg text-[#041B4D]">
+                      Ready to View &amp; Download
+                    </h3>
+                    <p className="text-xs text-gray-500 font-semibold mt-0.5">
+                      PDF Format • Updated {new Date().getFullYear()} Factory Rates
+                    </p>
+                  </div>
+                </>
+              )}
 
               <div className="flex flex-col sm:flex-row gap-2.5 w-full pt-1">
+                <Button
+                  type="button"
+                  onClick={() => setShowPreview((prev) => !prev)}
+                  variant="outline"
+                  className="flex-1 border-blue-300 bg-white text-[#0A3D91] hover:bg-blue-50 font-black text-xs uppercase tracking-wider h-11 rounded-xl cursor-pointer"
+                >
+                  <Eye className="mr-2 h-4 w-4" />
+                  {showPreview ? "Hide Preview" : "View Price List"}
+                </Button>
                 <Button
                   onClick={handleDownload}
                   disabled={downloading}
@@ -127,19 +168,19 @@ const PriceListModal: React.FC = () => {
                     </>
                   )}
                 </Button>
-                <Button
-                  type="button"
-                  variant="outline"
-                  onClick={() => {
-                    setOpen(false);
-                    navigate("/catalog");
-                  }}
-                  className="border-blue-200 text-[#0A3D91] hover:bg-blue-50 font-bold text-xs uppercase tracking-wider h-11 rounded-xl cursor-pointer"
-                >
-                  <span>Browse Products</span>
-                  <ArrowRight className="ml-1.5 h-4 w-4" />
-                </Button>
               </div>
+              <Button
+                type="button"
+                variant="ghost"
+                onClick={() => {
+                  setOpen(false);
+                  navigate("/catalog");
+                }}
+                className="text-[#0A3D91] hover:bg-blue-50/70 font-bold text-xs uppercase tracking-wider h-9 px-4 rounded-xl cursor-pointer"
+              >
+                <span>Browse Products in Catalog</span>
+                <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
+              </Button>
             </div>
           ) : !isLoading && !settings.priceListPdf ? (
             <div className="bg-slate-50 border border-gray-200 rounded-2xl p-6 text-center space-y-3">

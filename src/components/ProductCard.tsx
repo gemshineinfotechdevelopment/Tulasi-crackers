@@ -1,4 +1,4 @@
-import { ShoppingCart, X, Plus, Minus } from "lucide-react";
+import { ShoppingCart, X, Plus, Minus, Eye } from "lucide-react";
 import { Product } from "@/data/products";
 import { useCart } from "@/context/CartContext";
 import { useSiteSettings, getDiscountPrice } from "@/context/SiteSettingsContext";
@@ -6,30 +6,83 @@ import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { useState, useMemo } from "react";
 import { cn, getProductImageSrc, handleProductImageError } from "@/lib/utils";
-import { DiscountTag } from "@/components/ui/DiscountTag";
+import { motion, AnimatePresence } from "framer-motion";
+import { Link } from "react-router-dom";
 
-const ProductCard = ({ product, categoryName, onCardClick, className, showDetailOnly, onDetailClose }: { product: Product; categoryName?: string; onCardClick?: () => void; className?: string; showDetailOnly?: boolean; onDetailClose?: () => void }) => {
+interface ProductCardProps {
+  product: Product;
+  categoryName?: string;
+  onCardClick?: () => void;
+  className?: string;
+  showDetailOnly?: boolean;
+  onDetailClose?: () => void;
+}
+
+const ProductCard = ({
+  product,
+  categoryName,
+  onCardClick,
+  className,
+  showDetailOnly,
+  onDetailClose,
+}: ProductCardProps) => {
   const [showDetails, setShowDetails] = useState(!!showDetailOnly);
 
   const handleCloseDetails = () => {
     setShowDetails(false);
     if (onDetailClose) onDetailClose();
   };
+
   const { items, addToCart, updateQuantity, removeFromCart } = useCart();
   const { settings } = useSiteSettings();
 
-  const productId = String(product._id || product.id || '');
-  const cartItem = useMemo(() => items.find(i => i && i.product && String(i.product._id || i.product.id || '') === productId), [items, productId]);
+  const productId = String(product._id || product.id || "");
+  const cartItem = useMemo(
+    () => items.find((i) => i && i.product && String(i.product._id || i.product.id || "") === productId),
+    [items, productId]
+  );
   const quantity = cartItem?.quantity || 0;
 
-  const discountPrice = getDiscountPrice(product.price, product.hasDiscount, settings.discountPercent, product.netRate, product.displayNetRate);
+  // Reuse existing price/discount logic; derive accurate Discount % = ((Original - Selling) / Original) * 100
   const isNetRate = !!product.netRate && product.netRate > 0 && !!product.displayNetRate;
-  const discount = (product.hasDiscount && !isNetRate) ? settings.discountPercent : 0;
+  const sellingPrice = getDiscountPrice(
+    product.price,
+    product.hasDiscount,
+    settings.discountPercent,
+    product.netRate,
+    product.displayNetRate
+  );
+  const originalPrice =
+    product.originalPrice && product.originalPrice > sellingPrice
+      ? product.originalPrice
+      : product.oldPrice && product.oldPrice > sellingPrice
+        ? product.oldPrice
+        : product.price;
 
-  const stockVal = product.storeStockPieces !== undefined ? Number(product.storeStockPieces) : (product.stock !== undefined ? Number(product.stock) : 0);
+  const hasValidDiscount = !isNetRate && originalPrice > sellingPrice && originalPrice > 0;
+  const discountPercent = hasValidDiscount
+    ? Math.round(((originalPrice - sellingPrice) / originalPrice) * 100)
+    : 0;
+  const showDiscountBadge = discountPercent > 0;
+
+  const stockVal =
+    product.storeStockPieces !== undefined
+      ? Number(product.storeStockPieces)
+      : product.stock !== undefined
+        ? Number(product.stock)
+        : 0;
   const isOutOfStock = stockVal <= 0;
+  const selectedAmount = quantity * sellingPrice;
 
-  const selectedAmount = quantity * discountPrice;
+  const resolvedCategory =
+    categoryName ||
+    (typeof product.category === "object" && product.category !== null
+      ? (product.category as { name?: string }).name
+      : product.category);
+
+  // Transition to alternate product image cleanly only if product data provides one
+  const extraImages = (product as Product & { images?: string[] }).images;
+  const alternateImage = Array.isArray(extraImages) && extraImages.length > 1 ? extraImages[1] : null;
 
   const handleAddToCart = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -39,7 +92,7 @@ const ProductCard = ({ product, categoryName, onCardClick, className, showDetail
       return;
     }
     addToCart(product);
-    toast.success(`${product.name} added to cart!`);
+    toast.success(`${product.name} added to cart`);
   };
 
   const handleIncrement = (e: React.MouseEvent) => {
@@ -55,7 +108,7 @@ const ProductCard = ({ product, categoryName, onCardClick, className, showDetail
     }
     if (quantity === 0) {
       addToCart(product, 1);
-      toast.success(`${product.name} added to cart!`);
+      toast.success(`${product.name} added to cart`);
     } else {
       updateQuantity(productId, quantity + 1);
     }
@@ -71,24 +124,31 @@ const ProductCard = ({ product, categoryName, onCardClick, className, showDetail
     }
   };
 
-  const QuantitySelector = ({ className }: { className?: string }) => (
-    <div className={cn("flex items-center justify-center gap-1.5 w-full", className)} onClick={e => e.stopPropagation()}>
+  const QuantitySelector = ({ selectorClass }: { selectorClass?: string }) => (
+    <div
+      className={cn("flex items-center justify-center gap-1.5 w-full", selectorClass)}
+      onClick={(e) => e.stopPropagation()}
+    >
       <button
+        type="button"
         onClick={handleDecrement}
         disabled={quantity <= 0}
-        className="h-7 w-7 sm:h-8 sm:w-8 flex items-center justify-center rounded-xl bg-gradient-to-b from-white to-gray-100 border border-gray-300 border-b-4 border-b-gray-400 text-[#0A3D91] hover:bg-blue-50 active:border-b-0 active:translate-y-0.5 transition-all font-black shadow-xs disabled:opacity-40 cursor-pointer"
+        aria-label="Decrease quantity"
+        className="h-8 w-8 sm:h-9 sm:w-9 flex items-center justify-center rounded-xl bg-white border border-slate-200 text-[#041B4D] md:hover:border-[#0A3D91] md:hover:bg-blue-50 active:scale-95 transition-all font-bold shadow-xs disabled:opacity-40 cursor-pointer"
       >
-        <Minus className="h-3.5 w-3.5 sm:h-4 sm:w-4 stroke-[3]" />
+        <Minus className="h-3.5 w-3.5 stroke-[2.5]" />
       </button>
-      <span className="w-12 sm:w-14 py-1 text-center font-black text-white bg-[#0A3D91] border-b-2 border-[#041B4D] rounded-xl text-xs sm:text-sm shadow-md">
+      <span className="flex-1 max-w-[60px] h-8 sm:h-9 flex items-center justify-center font-bold text-white bg-[#041B4D] rounded-xl text-xs sm:text-sm shadow-xs tabular-nums">
         {quantity}
       </span>
       <button
+        type="button"
         onClick={handleIncrement}
-        className="h-7 w-7 sm:h-8 sm:w-8 flex items-center justify-center rounded-xl bg-gradient-to-b from-white to-gray-100 border border-gray-300 border-b-4 border-b-gray-400 text-[#0A3D91] hover:bg-blue-50 active:border-b-0 active:translate-y-0.5 transition-all font-black shadow-xs disabled:opacity-40 cursor-pointer"
         disabled={isOutOfStock || quantity >= stockVal}
+        aria-label="Increase quantity"
+        className="h-8 w-8 sm:h-9 sm:w-9 flex items-center justify-center rounded-xl bg-white border border-slate-200 text-[#041B4D] md:hover:border-[#0A3D91] md:hover:bg-blue-50 active:scale-95 transition-all font-bold shadow-xs disabled:opacity-40 cursor-pointer"
       >
-        <Plus className="h-3.5 w-3.5 sm:h-4 sm:w-4 stroke-[3]" />
+        <Plus className="h-3.5 w-3.5 stroke-[2.5]" />
       </button>
     </div>
   );
@@ -96,199 +156,273 @@ const ProductCard = ({ product, categoryName, onCardClick, className, showDetail
   return (
     <>
       {!showDetailOnly && (
-      <div className="group h-full">
-        <div
-          className={cn("rounded-2xl overflow-hidden bg-[#FDFBF7] border border-[#FED7AA] hover:border-amber-400 transition-all duration-300 hover:shadow-lg flex flex-col h-full relative cursor-pointer", className)}
-          onClick={() => onCardClick ? onCardClick() : setShowDetails(true)}
-        >
-
-          {/* Top Right Selected Amount Badge */}
-          {quantity > 0 && (
-            <div className="absolute top-1.5 right-1.5 sm:top-2 sm:right-2 z-20">
-              <span className="bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] text-white text-xs sm:text-sm font-bold px-2 py-0.5 rounded-md shadow-md">
-                ₹ {selectedAmount}
-              </span>
-            </div>
-          )}
-
-          <div className="relative aspect-square overflow-hidden bg-[#FDFBF7] p-2 md:p-2.5 border-b border-amber-100/70">
-            <img
-              src={getProductImageSrc(product)}
-              alt={product.name}
-              className="w-full h-full object-contain p-0.5 group-hover:scale-110 transition-transform duration-500 ease-out mix-blend-multiply"
-              loading="lazy"
-              onError={handleProductImageError}
-            />
-            <div className="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-              <span className="bg-white text-gray-900 text-xs font-bold px-3 py-1.5 rounded-full shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 uppercase tracking-widest">
-                Quick View
-              </span>
-            </div>
-
-            {discount > 0 && !isNetRate && (
-              <div className="absolute top-1 left-1 sm:top-1.5 sm:left-1.5 z-10">
-                <DiscountTag discount={discount} className="w-11 sm:w-13 h-auto" />
-              </div>
-            )}
-
-            {isNetRate && (
-              <span className="absolute top-1.5 left-1.5 sm:top-2 sm:left-2 bg-indigo-600 text-white text-xs sm:text-xs font-black px-2 py-0.5 rounded-full shadow-lg z-10 animate-pulse tracking-wide">
-                NET RATE
-              </span>
-            )}
-
-            {isOutOfStock ? (
-              <span className="absolute inset-0 flex items-center justify-center bg-white/60 backdrop-blur-[2px] z-10">
-                <span className="bg-gray-900 text-white text-xs font-bold px-3 py-1 rounded-full shadow-2xl">Sold Out</span>
-              </span>
-            ) : stockVal < 20 && (
-              <span className="absolute bottom-1.5 left-1.5 sm:bottom-2 sm:left-2 bg-amber-400 text-amber-950 text-xs sm:text-[10px] font-bold px-2 py-0.5 rounded shadow-sm z-10">
-                Only {stockVal} left
-              </span>
-            )}
-          </div>
-          <div className="p-2.5 sm:p-3 flex-1 flex flex-col justify-between">
-            <div>
-              {/* Title with flexible min-height so 1-line and 2-line titles align cleanly */}
-              <div className="min-h-[44px] flex flex-col items-center justify-center my-1 gap-1">
-                <h3 className="product-title-font font-black text-base sm:text-lg text-black leading-tight tracking-tight line-clamp-2 text-center">
-                  {product.name}
-                </h3>
-                {product.quantity && (
-                  <span className="bg-gradient-to-r from-blue-50 to-sky-50 text-[#0A3D91] border border-blue-200/80 text-[10px] sm:text-xs font-black px-2.5 py-0.5 rounded-md shadow-2xs">
-                    {product.quantity}
-                  </span>
-                )}
-              </div>
-            </div>
-
-            <div className="pt-1 flex flex-col items-center gap-1">
-              <div className="flex items-baseline justify-center gap-1.5 flex-wrap min-h-[24px]">
-                <span className="font-display font-black text-gray-900 text-lg sm:text-xl leading-none">₹{discountPrice}</span>
-                {product.hasDiscount && !isNetRate && (
-                  <span className="text-xs text-gray-400 line-through font-bold">₹{product.price}</span>
-                )}
-                {isNetRate && (
-                  <span className="text-[10px] sm:text-[9px] text-indigo-500 font-bold uppercase tracking-tighter">Fixed Price</span>
-                )}
-              </div>
-            </div>
-
-              <div className="flex justify-center w-full pt-1" onClick={e => e.stopPropagation()}>
-                {quantity > 0 ? (
-                  <QuantitySelector />
-                ) : (
-                  <button
-                    onClick={handleAddToCart}
-                    disabled={isOutOfStock}
-                    className={cn(
-                      "w-full h-9 sm:h-10 rounded-xl flex items-center justify-center gap-1.5 text-xs sm:text-sm font-black uppercase tracking-wider transition-all duration-150 transform active:translate-y-0.5 select-none",
-                      isOutOfStock
-                        ? "bg-gray-200 text-gray-400 border-b-2 border-gray-300 cursor-not-allowed"
-                        : "bg-[#0A3D91] hover:bg-[#062868] text-white border-b-4 border-[#041B4D] shadow-sm active:border-b-0 active:shadow-inner cursor-pointer"
-                    )}
-                  >
-                    <ShoppingCart className="w-4 h-4 sm:w-4.5 sm:h-4.5 drop-shadow-xs" />
-                    <span>{isOutOfStock ? "Sold Out" : "Add to Cart"}</span>
-                  </button>
-                )}
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {showDetails && (
-        <div
-          className="fixed inset-0 z-[100] bg-black/60 backdrop-blur-md overflow-y-auto p-4 flex items-center justify-center animate-in fade-in duration-300"
-          onClick={handleCloseDetails}
-        >
+        <div className="group h-full" data-stagger-item data-catalog-card>
           <div
-            className="relative bg-[#FDFBF7] max-w-lg md:max-w-2xl w-full rounded-3xl overflow-hidden shadow-2xl flex flex-col md:flex-row animate-in zoom-in-95 duration-500 my-auto"
-            onClick={(e) => e.stopPropagation()}
+            className={cn(
+              "rounded-2xl overflow-hidden bg-white border border-slate-200/85 md:hover:border-[#0A3D91]/40 transition-all duration-300 ease-out md:hover:-translate-y-1 md:hover:shadow-[0_16px_36px_rgba(3,18,47,0.1)] flex flex-col h-full relative cursor-pointer",
+              className
+            )}
+            onClick={() => (onCardClick ? onCardClick() : setShowDetails(true))}
           >
-            <button
-              onClick={handleCloseDetails}
-              className="absolute top-4 right-4 z-10 bg-white/20 backdrop-blur-md border border-white/30 rounded-full p-2 hover:bg-white transition-colors shadow-lg"
-            >
-              <X className="h-5 w-5 text-[#041B4D]" />
-            </button>
+            {/* Top-Right Selected Cart Subtotal Pill */}
+            {quantity > 0 && (
+              <div className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 z-20">
+                <span className="bg-[#03122F] text-[#F4C542] text-[10px] sm:text-[11px] font-bold px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full shadow-md border border-white/15 tabular-nums">
+                  ₹{selectedAmount.toLocaleString("en-IN")}
+                </span>
+              </div>
+            )}
 
-            <div className="w-full md:w-1/2 aspect-square md:aspect-auto bg-[#FDFBF7] p-4 md:p-8 flex items-center justify-center">
+            {/* Consistent Square Product Image Container */}
+            <div className="relative aspect-square overflow-hidden bg-[#FAF9F6] p-3 sm:p-4 border-b border-slate-100">
               <img
                 src={getProductImageSrc(product)}
                 alt={product.name}
+                width={400}
+                height={400}
+                className={cn(
+                  "w-full h-full object-contain transition-all duration-300 ease-out md:group-hover:scale-105 mix-blend-multiply",
+                  alternateImage && "md:group-hover:opacity-0"
+                )}
+                loading="lazy"
                 onError={handleProductImageError}
-                className="w-full h-full object-contain max-h-[350px] md:max-h-[400px] mix-blend-multiply"
               />
+
+              {alternateImage && (
+                <img
+                  src={alternateImage}
+                  alt={`${product.name} alternate view`}
+                  width={400}
+                  height={400}
+                  loading="lazy"
+                  className="hidden md:block absolute inset-0 w-full h-full object-contain p-3 sm:p-4 opacity-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-300 ease-out mix-blend-multiply pointer-events-none"
+                />
+              )}
+
+              {/* Subtle Desktop Quick View Hint */}
+              <div className="hidden md:flex absolute inset-0 bg-[#03122F]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 items-center justify-center pointer-events-none">
+                <span className="inline-flex items-center gap-1.5 bg-white/95 backdrop-blur-sm text-[#03122F] text-[11px] font-bold px-3.5 py-1.5 rounded-full shadow-md translate-y-2 group-hover:translate-y-0 transition-transform duration-300 uppercase tracking-wider">
+                  <Eye className="w-3.5 h-3.5 text-[#0A3D91]" />
+                  View Details
+                </span>
+              </div>
+
+              {/* TOP-LEFT Discount Badge (Exact 12px offset on desktop, compact pill on mobile, NO bounce/flash) */}
+              {showDiscountBadge && (
+                <span
+                  data-discount-badge
+                  className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 z-10 inline-flex items-center px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md bg-gradient-to-r from-[#EA580C] to-[#DC2626] text-white text-[10px] sm:text-[11px] font-bold tracking-wide shadow-[0_2px_8px_rgba(220,38,38,0.28)] ring-1 ring-white/25 select-none pointer-events-none"
+                >
+                  {discountPercent}% OFF
+                </span>
+              )}
+
+              {isNetRate && (
+                <span className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 z-10 bg-[#0A3D91] text-white text-[10px] font-bold px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md shadow-xs uppercase tracking-wider select-none pointer-events-none">
+                  Net Rate
+                </span>
+              )}
+
+              {isOutOfStock ? (
+                <span className="absolute inset-0 flex items-center justify-center bg-white/75 backdrop-blur-[2px] z-10">
+                  <span className="bg-slate-900 text-white text-xs font-bold px-3.5 py-1 rounded-full shadow-md uppercase tracking-wider">
+                    Sold Out
+                  </span>
+                </span>
+              ) : (
+                stockVal < 20 && (
+                  <span className="absolute bottom-2 left-2.5 sm:left-3 bg-amber-100 text-amber-900 border border-amber-200 text-[10px] font-semibold px-2 py-0.5 rounded-full z-10">
+                    Only {stockVal} left
+                  </span>
+                )
+              )}
             </div>
 
-            <div className="p-6 md:p-8 flex-1 flex flex-col justify-center">
-              <div className="flex items-center gap-2 mb-2 flex-wrap">
-                <span className="text-xs text-gray-500 font-medium uppercase tracking-widest">{categoryName || (typeof product.category === 'object' && product.category !== null ? (product.category as any).name : product.category)}</span>
-              </div>
-
-              <h2 className="product-title-font text-2xl md:text-3xl font-black text-[#041B4D] mb-1 leading-tight">{product.name}</h2>
-              {product.quantity && (
-                <div className="mb-3">
-                  <span className="inline-block bg-gradient-to-r from-blue-50 to-sky-50 text-[#0A3D91] border border-blue-200/80 text-xs font-black px-2.5 py-0.5 rounded-md shadow-2xs">
+            {/* Structured Product Details */}
+            <div className="p-3 sm:p-4 flex-1 flex flex-col justify-between gap-2.5">
+              <div className="space-y-1 text-center">
+                {resolvedCategory && (
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400 truncate">
+                    {resolvedCategory}
+                  </p>
+                )}
+                <h3 className="product-title-font font-bold text-sm sm:text-[15px] text-[#0F172A] leading-snug line-clamp-2 min-h-[2.5rem] flex items-center justify-center transition-transform duration-300 md:group-hover:-translate-y-0.5">
+                  {product.name}
+                </h3>
+                {product.quantity && (
+                  <span className="inline-block bg-slate-100 text-slate-700 border border-slate-200/80 text-[10px] font-semibold px-2 py-0.5 rounded-md">
                     {product.quantity}
                   </span>
-                </div>
-              )}
-
-              <div className="flex items-baseline gap-2 md:gap-3 mb-4 md:mb-6">
-                <span className="text-2xl md:text-4xl font-black text-[#0A3D91]">₹{discountPrice}</span>
-                {product.hasDiscount && !isNetRate && (
-                  <span className="text-base md:text-xl text-gray-300 line-through font-medium">₹{product.price}</span>
-                )}
-                {isNetRate && (
-                  <span className="text-xs md:text-sm text-indigo-500 font-black uppercase tracking-widest px-2.5 py-0.5 bg-indigo-50 rounded-lg border border-indigo-100">Net Rate Only</span>
                 )}
               </div>
 
-              {product.description && (
-                <p className="text-sm md:text-base text-gray-700 mb-6 leading-relaxed">
-                  {product.description}
-                </p>
-              )}
+              <div className="space-y-2.5">
+                {/* Original & Selling Price (Static for clear legibility) */}
+                <div className="flex items-baseline justify-center gap-2 flex-wrap min-h-[24px]">
+                  <span className="font-bold text-[#03122F] text-lg sm:text-xl leading-none tabular-nums">
+                    ₹{sellingPrice.toLocaleString("en-IN")}
+                  </span>
+                  {hasValidDiscount && (
+                    <span className="text-xs text-slate-400 line-through font-medium tabular-nums">
+                      ₹{originalPrice.toLocaleString("en-IN")}
+                    </span>
+                  )}
+                  {isNetRate && (
+                    <span className="text-[10px] text-indigo-600 font-semibold uppercase tracking-wider">
+                      Fixed
+                    </span>
+                  )}
+                </div>
 
-              <div className="space-y-4">
-                {quantity > 0 ? (
-                  <div className="flex items-center gap-4">
-                    <QuantitySelector className="p-1 gap-4" />
-                    <span className="text-sm font-bold text-[#0A3D91]">Added to Cart</span>
-                  </div>
-                ) : (
-                  <Button
-                    className={cn(
-                      "w-full h-11 md:h-14 rounded-2xl text-base md:text-lg font-black uppercase tracking-wider transition-all duration-150 transform active:translate-y-1 select-none",
-                      isOutOfStock
-                        ? "bg-gray-200 text-gray-400 border-b-4 border-gray-300 cursor-not-allowed"
-                        : "bg-[#0A3D91] hover:bg-[#062868] text-white border-b-4 border-[#041B4D] shadow-md active:border-b-0 active:shadow-inner cursor-pointer"
-                    )}
-                    onClick={handleAddToCart}
-                    disabled={isOutOfStock}
-                  >
-                    {isOutOfStock ? (
-                      <span className="flex items-center gap-1.5"><X className="h-5 w-5" /> Out of Stock</span>
-                    ) : (
-                      <span className="flex items-center gap-2"><ShoppingCart className="h-5 w-5 drop-shadow-xs" /> Add to Cart</span>
-                    )}
-                  </Button>
-                )}
-
-                <p className="text-[10px] md:text-xs text-gray-400 text-center font-medium italic">
-                  Fast delivery within 2-3 business days
-                </p>
+                <div className="w-full" onClick={(e) => e.stopPropagation()}>
+                  {quantity > 0 ? (
+                    <QuantitySelector />
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={handleAddToCart}
+                      disabled={isOutOfStock}
+                      className={cn(
+                        "cta-light-sweep w-full h-9 sm:h-10 rounded-xl flex items-center justify-center gap-1.5 text-xs font-bold uppercase tracking-wider transition-all duration-300 active:scale-[0.98] select-none",
+                        isOutOfStock
+                          ? "bg-slate-100 text-slate-400 cursor-not-allowed border border-slate-200"
+                          : "bg-[#03122F] md:group-hover:bg-[#0A3D91] md:group-hover:shadow-md text-white shadow-xs cursor-pointer"
+                      )}
+                    >
+                      <ShoppingCart className="w-3.5 h-3.5" />
+                      <span>{isOutOfStock ? "Sold Out" : "Add to Cart"}</span>
+                    </button>
+                  )}
+                </div>
               </div>
             </div>
           </div>
         </div>
       )}
+
+      {/* Quick View Modal */}
+      <AnimatePresence>
+        {showDetails && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-[100] bg-[#03122F]/70 backdrop-blur-md overflow-y-auto p-4 flex items-center justify-center"
+            onClick={handleCloseDetails}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 12 }}
+              transition={{ duration: 0.25, ease: "easeOut" }}
+              className="relative bg-white max-w-lg md:max-w-2xl w-full rounded-3xl overflow-hidden shadow-2xl border border-slate-200 flex flex-col md:flex-row my-auto"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                type="button"
+                onClick={handleCloseDetails}
+                aria-label="Close modal"
+                className="absolute top-4 right-4 z-10 bg-white border border-slate-200 rounded-full p-2 hover:bg-slate-100 transition-colors shadow-sm cursor-pointer"
+              >
+                <X className="h-4 w-4 text-slate-700" />
+              </button>
+
+              <div className="relative w-full md:w-1/2 aspect-square md:aspect-auto bg-[#FAF9F6] p-6 md:p-8 flex items-center justify-center border-b md:border-b-0 md:border-r border-slate-100">
+                {showDiscountBadge && (
+                  <span className="absolute top-3 left-3 z-10 inline-flex items-center px-2.5 py-1 rounded-md bg-gradient-to-r from-[#EA580C] to-[#DC2626] text-white text-xs font-bold shadow-sm">
+                    {discountPercent}% OFF
+                  </span>
+                )}
+                <img
+                  src={getProductImageSrc(product)}
+                  alt={product.name}
+                  width={400}
+                  height={400}
+                  onError={handleProductImageError}
+                  className="w-full h-full object-contain max-h-[320px] md:max-h-[380px] mix-blend-multiply"
+                />
+              </div>
+
+              <div className="p-6 md:p-8 flex-1 flex flex-col justify-center">
+                {resolvedCategory && (
+                  <span className="text-[11px] text-[#0A3D91] font-bold uppercase tracking-[0.18em] mb-1.5">
+                    {resolvedCategory}
+                  </span>
+                )}
+
+                <h2 className="product-title-font text-2xl font-bold text-[#03122F] mb-2 leading-tight">
+                  {product.name}
+                </h2>
+
+                {product.quantity && (
+                  <div className="mb-3">
+                    <span className="inline-block bg-slate-100 text-slate-700 border border-slate-200 text-xs font-semibold px-2.5 py-0.5 rounded-md">
+                      Pack: {product.quantity}
+                    </span>
+                  </div>
+                )}
+
+                <div className="flex items-baseline gap-3 mb-5">
+                  <span className="text-3xl font-extrabold text-[#03122F] tabular-nums">
+                    ₹{sellingPrice.toLocaleString("en-IN")}
+                  </span>
+                  {hasValidDiscount && (
+                    <span className="text-lg text-slate-400 line-through font-medium tabular-nums">
+                      ₹{originalPrice.toLocaleString("en-IN")}
+                    </span>
+                  )}
+                </div>
+
+                {product.description && (
+                  <p className="text-sm text-slate-600 mb-6 leading-relaxed">{product.description}</p>
+                )}
+
+                <div className="space-y-3">
+                  {quantity > 0 ? (
+                    <div className="flex items-center gap-4">
+                      <QuantitySelector selectorClass="max-w-[180px]" />
+                      <span className="text-xs font-bold text-emerald-700">In Cart</span>
+                    </div>
+                  ) : (
+                    <Button
+                      className={cn(
+                        "cta-light-sweep w-full h-12 rounded-xl text-sm font-bold uppercase tracking-wider transition-colors",
+                        isOutOfStock
+                          ? "bg-slate-200 text-slate-500 cursor-not-allowed"
+                          : "bg-[#03122F] hover:bg-[#0A3D91] text-white shadow-md"
+                      )}
+                      onClick={handleAddToCart}
+                      disabled={isOutOfStock}
+                    >
+                      {isOutOfStock ? "Out of Stock" : "Add to Cart"}
+                    </Button>
+                  )}
+
+                  <div className="flex items-center justify-between text-xs text-slate-500 pt-1">
+                    <span>
+                      {isOutOfStock
+                        ? "Currently unavailable"
+                        : `${stockVal} units available in Sivakasi stock`}
+                    </span>
+                    {productId && (
+                      <Link
+                        to={`/product/${productId}`}
+                        onClick={handleCloseDetails}
+                        className="font-semibold text-[#0A3D91] hover:underline"
+                      >
+                        Full Details
+                      </Link>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 };
 
 export default ProductCard;
-

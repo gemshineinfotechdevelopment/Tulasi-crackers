@@ -221,14 +221,21 @@ const CartDrawer = () => {
           subtotal: response.order.subtotal,
           discountPercent: settings.discountPercent,
           packingCharge: response.order.packingCharge,
+          gstAmount: response.order.gst ?? gstAmount,
+          gstPercent: settings.billing?.gstPercent ?? 18,
+          applyGst: Boolean(settings.billing?.applyGst),
           total: response.order.total,
           date: new Date().toLocaleDateString('en-IN'),
           siteName: settings.siteName,
           companyName: settings.billing?.companyName || settings.siteName,
-          siteAddress: settings.contact?.address || '',
+          shopTagline: settings.billing?.tagline || '',
+          siteAddress: settings.billing?.address || settings.contact?.address || '',
           sitePhone: settings.contact?.phone || '',
           siteEmail: settings.contact?.email || '',
           gstNumber: settings.billing?.gstNumber || '',
+          hsnCode: settings.billing?.hsnCode || '3604',
+          dispatchFrom: settings.billing?.dispatchFrom || 'SIVAKASI',
+          authorizedSignatory: settings.billing?.authorizedSignatory || 'Authorized Signature',
         };
         setSavedOrderData(orderData);
 
@@ -260,6 +267,7 @@ const CartDrawer = () => {
             subtotal: response.order.subtotal,
             discountPercent: settings.discountPercent,
             packingCharge: response.order.packingCharge,
+            gstAmount: response.order.gst ?? gstAmount,
             total: response.order.total || response.order.subtotal || 0,
             status: "Pending",
             customerName: formData.name,
@@ -323,7 +331,9 @@ const CartDrawer = () => {
   };
 
   const packingCharge = settings.enablePackingCharge !== false ? (totalPrice <= 3999 ? 120 : Math.round(totalPrice * 0.03)) : 0;
-  const estimatedTotal = totalPrice + packingCharge;
+  const gstPercent = Number(settings.billing?.gstPercent ?? 18);
+  const gstAmount = settings.billing?.applyGst ? Math.round(totalPrice * (gstPercent / 100) * 100) / 100 : 0;
+  const estimatedTotal = totalPrice + packingCharge + gstAmount;
   const tnMinPurchase = Number(settings.minimumPurchaseAmount ?? 3000);
   const otherMinPurchase = Number(settings.minPurchaseOutsideTN ?? 5000);
   const activeMinPurchase = formData.state === "Tamil Nadu" ? tnMinPurchase : (formData.state ? otherMinPurchase : tnMinPurchase);
@@ -335,7 +345,7 @@ const CartDrawer = () => {
       setIsCartOpen(open);
       if (!open) setViewMode("cart");
     }}>
-      <SheetContent className="w-[70vw] sm:w-full sm:max-w-md overflow-y-auto p-0 bg-white border-l-0 sm:border-l flex flex-col font-sans">
+      <SheetContent className="w-[92vw] sm:w-full sm:max-w-md overflow-y-auto p-0 bg-white border-l-0 sm:border-l flex flex-col font-sans">
         
         {/* Drawer Header */}
         <SheetHeader className="p-4 border-b border-gray-200 sticky top-0 bg-white z-10 flex flex-row items-center justify-between shadow-sm">
@@ -754,6 +764,12 @@ const CartDrawer = () => {
                 <span>Packing Charge</span>
                 <span className="text-gray-900 font-bold">₹{packingCharge.toLocaleString('en-IN')}</span>
               </div>
+              {gstAmount > 0 && (
+                <div className="flex justify-between text-xs text-gray-600 font-medium">
+                  <span>IGST ({gstPercent}%)</span>
+                  <span className="text-gray-900 font-bold">₹{gstAmount.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                </div>
+              )}
               {Math.round(estimatedTotal) - estimatedTotal !== 0 && (
                 <div className="flex justify-between text-xs text-gray-600 font-medium">
                   <span>Round Off</span>

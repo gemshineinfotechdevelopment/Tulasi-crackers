@@ -28,6 +28,8 @@ const Terms: React.FC<TermsProps> = ({ defaultTab = "transport" }) => {
   useEffect(() => {
     if (location.pathname.includes("privacy")) {
       setActiveTab("privacy");
+    } else if (location.search.includes("tab=general")) {
+      setActiveTab("general");
     } else if (location.hash === "#transport" || defaultTab === "transport") {
       setActiveTab("transport");
     }
