@@ -52,13 +52,25 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const storedName = getCookie("saiyogi_user_name") || localStorage.getItem("user_name");
 
     if (storedPhone) {
-      setUserPhone(storedPhone);
+      const cleanStoredPhone = storedPhone.replace(/\D/g, "").slice(-10);
+      setUserPhone(cleanStoredPhone || storedPhone);
       setUserName(storedName || null);
-      setCookie("saiyogi_user_phone", storedPhone, 30);
-      localStorage.setItem("user_phone", storedPhone);
+      setCookie("saiyogi_user_phone", cleanStoredPhone || storedPhone, 30);
+      localStorage.setItem("user_phone", cleanStoredPhone || storedPhone);
       if (storedName) {
         setCookie("saiyogi_user_name", storedName, 30);
         localStorage.setItem("user_name", storedName);
+      }
+      if (cleanStoredPhone.length === 10 && !localStorage.getItem("customer_token")) {
+        customerPhoneLoginAPI(cleanStoredPhone, storedName || undefined)
+          .then((authRes) => {
+            if (authRes?.token) {
+              localStorage.setItem("customer_token", authRes.token);
+              if (authRes.user?.id) localStorage.setItem("customer_id", authRes.user.id);
+              if (!storedToken) setToken(authRes.token);
+            }
+          })
+          .catch(() => {});
       }
     }
 

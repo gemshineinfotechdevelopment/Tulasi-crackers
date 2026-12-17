@@ -37,7 +37,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "sonner";
-import { createOrder, trackCustomerAction } from "@/lib/api";
+import { createOrder, trackCustomerAction, customerPhoneLoginAPI } from "@/lib/api";
 import { getCookie, setCookie } from "@/lib/cookieUtils";
 import { downloadOrderReceiptPDF, printOrderReceipt } from "@/lib/pdf-generator";
 
@@ -324,6 +324,16 @@ const Cart: React.FC = () => {
           setCookie(cookieKey, JSON.stringify(updatedEnquiries), 365);
           setCookie("saiyogi_all_enquiries", JSON.stringify(updatedEnquiries), 365);
           setCookie("saiyogi_last_phone", cleanPhone, 365);
+          if (cleanPhone.length === 10 && !localStorage.getItem("customer_token")) {
+            customerPhoneLoginAPI(cleanPhone, formData.name)
+              .then((authRes) => {
+                if (authRes?.token) {
+                  localStorage.setItem("customer_token", authRes.token);
+                  if (authRes.user?.id) localStorage.setItem("customer_id", authRes.user.id);
+                }
+              })
+              .catch(() => {});
+          }
         } catch (_) {}
       }
 
@@ -355,28 +365,28 @@ const Cart: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col font-sans">
+    <div className="min-h-screen bg-[#F7EFE3] flex flex-col font-sans text-[#35251F]">
       <UserHeader />
 
       {/* Breadcrumb Navigation Bar */}
-      <div className="bg-white border-b border-gray-200 py-3.5 px-4 shadow-xs">
+      <div className="bg-[#F7EFE3] border-b border-[#D8BD91]/60 py-3.5 px-4 shadow-xs">
         <div className="container mx-auto max-w-5xl flex items-center justify-between">
-          <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-gray-500">
-            <Link to="/" className="flex items-center gap-1 hover:text-[#0A3D91] transition-colors">
+          <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#35251F]/70">
+            <Link to="/" className="flex items-center gap-1 hover:text-[#641626] transition-colors">
               <Home className="w-3.5 h-3.5" />
               <span>Home</span>
             </Link>
-            <ChevronRight className="w-3.5 h-3.5 text-gray-400" />
+            <ChevronRight className="w-3.5 h-3.5 text-[#35251F]/40" />
             <span
               onClick={handleBackToCart}
-              className={`cursor-pointer hover:text-[#0A3D91] ${currentStep === "cart" ? "text-[#0A3D91] font-extrabold" : ""}`}
+              className={`cursor-pointer hover:text-[#641626] ${currentStep === "cart" ? "text-[#641626] font-extrabold" : ""}`}
             >
               Cart
             </span>
             {currentStep === "checkout" && (
               <>
-                <ChevronRight className="w-3.5 h-3.5 text-gray-400" />
-                <span className="text-[#0A3D91] font-extrabold">Checkout</span>
+                <ChevronRight className="w-3.5 h-3.5 text-[#35251F]/40" />
+                <span className="text-[#641626] font-extrabold">Checkout</span>
               </>
             )}
           </div>
@@ -389,7 +399,7 @@ const Cart: React.FC = () => {
                 navigate(-1);
               }
             }} 
-            className="flex items-center gap-1 text-xs font-bold text-gray-600 hover:text-[#0A3D91] transition-colors"
+            className="flex items-center gap-1 text-xs font-bold text-[#35251F]/75 hover:text-[#641626] transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">{currentStep === "checkout" ? "Back to Cart" : "Back"}</span>
@@ -401,19 +411,19 @@ const Cart: React.FC = () => {
       <main className="flex-1 container mx-auto px-4 py-8 max-w-5xl">
         {items.length === 0 ? (
           /* Empty Cart State */
-          <div className="bg-white rounded-3xl border border-gray-200/80 shadow-md p-8 sm:p-12 text-center max-w-lg mx-auto my-8">
-            <div className="w-20 h-20 bg-blue-50 border border-blue-100 rounded-full flex items-center justify-center mx-auto mb-5 text-[#0A3D91] shadow-inner">
+          <div className="bg-white rounded-3xl border border-[#D8BD91]/70 shadow-md p-8 sm:p-12 text-center max-w-lg mx-auto my-8">
+            <div className="w-20 h-20 bg-[#F7EFE3] border border-[#D8BD91] rounded-full flex items-center justify-center mx-auto mb-5 text-[#641626] shadow-inner">
               <ShoppingCart className="w-10 h-10" />
             </div>
-            <h1 className="text-2xl font-black text-gray-900 mb-2 uppercase tracking-wide">
+            <h1 className="text-2xl font-black text-[#450D19] mb-2 uppercase tracking-wide">
               Your Cart is Empty
             </h1>
-            <p className="text-gray-600 text-xs sm:text-sm mb-6 max-w-sm mx-auto leading-relaxed">
+            <p className="text-[#35251F]/75 text-xs sm:text-sm mb-6 max-w-sm mx-auto leading-relaxed">
               Looks like you haven't added any crackers or combo packs yet. Explore our wholesale catalog to get started!
             </p>
             <Button
               onClick={() => navigate("/catalog")}
-              className="bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] hover:brightness-110 text-white font-extrabold px-8 py-6 rounded-xl uppercase text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2 mx-auto"
+              className="bg-[#641626] hover:bg-[#450D19] text-[#F7EFE3] font-extrabold px-8 py-6 rounded-xl uppercase text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2 mx-auto"
             >
               <span>Explore Products</span>
               <ArrowRight className="w-4 h-4" />
@@ -424,19 +434,19 @@ const Cart: React.FC = () => {
             {/* Added Products Section: Shown when viewing Cart; hidden when navigating directly via Proceed to Checkout */}
             {currentStep === "cart" && (
               <div className="max-w-5xl mx-auto space-y-6">
-                <div className="bg-white rounded-2xl border border-gray-200/80 shadow-sm p-5 sm:p-8 space-y-6">
+                <div className="bg-white rounded-2xl border border-[#D8BD91]/70 shadow-sm p-5 sm:p-8 space-y-6">
                   
                   {/* Cart Table Header */}
-                  <div className="flex items-center justify-between border-b border-gray-100 pb-4">
+                  <div className="flex items-center justify-between border-b border-[#D8BD91]/40 pb-4">
                     <div className="flex items-center gap-2.5">
-                      <div className="p-2 bg-blue-50 rounded-xl text-[#0A3D91] border border-blue-100">
+                      <div className="p-2 bg-[#F7EFE3] rounded-xl text-[#641626] border border-[#D8BD91]">
                         <ShoppingBag className="w-5 h-5" />
                       </div>
                       <div>
-                        <h2 className="font-black text-gray-900 text-base sm:text-lg uppercase tracking-wide">
+                        <h2 className="font-black text-[#450D19] text-base sm:text-lg uppercase tracking-wide">
                           SHOPPING CART ITEMS ({totalItems})
                         </h2>
-                        <p className="text-xs text-gray-500 font-medium hidden sm:block">
+                        <p className="text-xs text-[#35251F]/70 font-medium hidden sm:block">
                           Review items &amp; quantities in your cart below.
                         </p>
                       </div>
@@ -444,7 +454,7 @@ const Cart: React.FC = () => {
 
                     <button
                       onClick={clearCart}
-                      className="text-xs font-bold text-[#0A3D91] hover:text-[#041B4D] hover:underline transition-colors flex items-center gap-1 bg-blue-50 px-3 py-1.5 rounded-lg border border-blue-100"
+                      className="text-xs font-bold text-[#641626] hover:text-[#450D19] hover:underline transition-colors flex items-center gap-1 bg-[#F7EFE3] px-3 py-1.5 rounded-lg border border-[#D8BD91]"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                       <span>Clear Cart</span>
@@ -475,7 +485,7 @@ const Cart: React.FC = () => {
                           <div className="flex items-center gap-3.5 min-w-0 flex-1">
                             <div 
                               onClick={() => setSelectedProduct(product)}
-                              className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-white border border-gray-200 p-1 flex items-center justify-center shrink-0 shadow-2xs cursor-pointer hover:border-[#0A3D91]/50 transition-all"
+                              className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-white border border-[#D8BD91]/60 p-1 flex items-center justify-center shrink-0 shadow-2xs cursor-pointer hover:border-[#641626] transition-all"
                             >
                               <img 
                                 src={getProductImageSrc(product)} 
@@ -487,11 +497,11 @@ const Cart: React.FC = () => {
                             <div className="min-w-0">
                               <h3 
                                 onClick={() => setSelectedProduct(product)}
-                                className="font-extrabold text-gray-900 text-xs sm:text-sm truncate hover:text-[#0A3D91] cursor-pointer"
+                                className="font-extrabold text-[#35251F] text-xs sm:text-sm truncate hover:text-[#641626] cursor-pointer"
                               >
                                 {product.name}
                               </h3>
-                              <div className="text-xs sm:text-sm font-bold text-[#0A3D91] mt-0.5">
+                              <div className="text-xs sm:text-sm font-bold text-[#641626] mt-0.5">
                                 ₹{dp.toLocaleString('en-IN')}.00
                               </div>
                             </div>
@@ -499,33 +509,33 @@ const Cart: React.FC = () => {
 
                           {/* Quantity Controls & Line Total */}
                           <div className="flex items-center gap-3 sm:gap-6 shrink-0">
-                            <div className="flex items-center border border-gray-300 rounded-lg overflow-hidden bg-white shadow-2xs">
+                            <div className="flex items-center border border-[#D8BD91] rounded-lg overflow-hidden bg-[#F7EFE3] shadow-2xs">
                               <button
                                 onClick={() => updateQuantity(productId, quantity - 1)}
-                                className="px-2.5 py-1.5 hover:bg-gray-100 disabled:opacity-30 text-gray-700 transition-colors"
+                                className="px-2.5 py-1.5 hover:bg-[#D8BD91]/25 disabled:opacity-30 text-[#641626] transition-colors"
                                 disabled={quantity <= 1}
                               >
                                 <Minus className="h-3.5 w-3.5" />
                               </button>
-                              <span className="px-3 text-xs sm:text-sm font-black text-gray-900">
+                              <span className="px-3 text-xs sm:text-sm font-black text-[#450D19]">
                                 {quantity}
                               </span>
                               <button
                                 onClick={() => updateQuantity(productId, Math.min(stockVal, quantity + 1))}
-                                className="px-2.5 py-1.5 hover:bg-gray-100 disabled:opacity-30 text-gray-700 transition-colors"
+                                className="px-2.5 py-1.5 hover:bg-[#D8BD91]/25 disabled:opacity-30 text-[#641626] transition-colors"
                                 disabled={quantity >= stockVal}
                               >
                                 <Plus className="h-3.5 w-3.5" />
                               </button>
                             </div>
 
-                            <span className="font-black text-gray-900 text-xs sm:text-base min-w-[70px] sm:min-w-[90px] text-right">
+                            <span className="font-black text-[#450D19] text-xs sm:text-base min-w-[70px] sm:min-w-[90px] text-right">
                               ₹{(dp * quantity).toLocaleString('en-IN')}
                             </span>
 
                             <button
                               onClick={() => removeFromCart(productId)}
-                              className="text-gray-400 hover:text-[#0A3D91] transition-colors p-1.5 rounded-lg hover:bg-blue-50"
+                              className="text-[#35251F]/40 hover:text-[#641626] transition-colors p-1.5 rounded-lg hover:bg-[#F7EFE3]"
                               title="Remove item"
                             >
                               <Trash2 className="h-4 w-4" />
@@ -537,41 +547,41 @@ const Cart: React.FC = () => {
                   </div>
 
                   {/* Price Breakdown */}
-                  <div className="space-y-3 border-t border-gray-100 pt-4 text-xs sm:text-sm bg-gray-50/70 p-4 sm:p-5 rounded-2xl">
-                    <div className="flex justify-between items-center font-semibold text-gray-700">
+                  <div className="space-y-3 border-t border-[#D8BD91]/40 pt-4 text-xs sm:text-sm bg-[#F7EFE3]/70 p-4 sm:p-5 rounded-2xl border border-[#D8BD91]/50">
+                    <div className="flex justify-between items-center font-semibold text-[#35251F]/80">
                       <span>Subtotal ({totalItems} Items)</span>
-                      <span className="font-extrabold text-gray-900">
+                      <span className="font-extrabold text-[#450D19]">
                         ₹{totalPrice.toLocaleString('en-IN')}.00
                       </span>
                     </div>
 
                     {packingCharge > 0 && (
-                      <div className="flex justify-between items-center font-semibold text-gray-700">
+                      <div className="flex justify-between items-center font-semibold text-[#35251F]/80">
                         <span>Packing Charge</span>
-                        <span className="font-extrabold text-gray-900">
+                        <span className="font-extrabold text-[#450D19]">
                           ₹{packingCharge.toLocaleString('en-IN')}.00
                         </span>
                       </div>
                     )}
 
-                    <div className="flex justify-between items-center pt-3 border-t border-gray-200/80 font-black text-gray-900 text-sm sm:text-lg">
-                      <span className="uppercase text-gray-900">ESTIMATED TOTAL</span>
-                      <span className="text-[#0A3D91] text-xl sm:text-2xl font-black">
+                    <div className="flex justify-between items-center pt-3 border-t border-[#D8BD91]/50 font-black text-[#450D19] text-sm sm:text-lg">
+                      <span className="uppercase text-[#450D19]">ESTIMATED TOTAL</span>
+                      <span className="text-[#641626] text-xl sm:text-2xl font-black">
                         ₹{Math.round(estimatedTotal).toLocaleString('en-IN')}.00
                       </span>
                     </div>
                   </div>
 
                   {/* Minimum Purchase Requirement Banner */}
-                  <div className="bg-blue-50/90 border border-blue-200/90 rounded-2xl p-4 text-xs space-y-1.5">
-                    <div className="flex items-center gap-1.5 font-black uppercase text-[#0A3D91] text-xs tracking-wider">
-                      <AlertTriangle className="w-4 h-4 text-[#0A3D91] shrink-0" />
+                  <div className="bg-[#F7EFE3] border border-[#D8BD91] rounded-2xl p-4 text-xs space-y-1.5">
+                    <div className="flex items-center gap-1.5 font-black uppercase text-[#641626] text-xs tracking-wider">
+                      <AlertTriangle className="w-4 h-4 text-[#641626] shrink-0" />
                       <span>MINIMUM SUBTOTAL REQUIREMENT</span>
                     </div>
-                    <div className="flex justify-between items-center text-gray-700 font-semibold pt-0.5 text-xs sm:text-sm">
-                      <span>Tamil Nadu: <strong className="text-gray-900 font-black">₹{tnMinPurchase.toLocaleString('en-IN')}</strong></span>
-                      <span className="text-blue-300">|</span>
-                      <span>Other States: <strong className="text-gray-900 font-black">₹{otherMinPurchase.toLocaleString('en-IN')}</strong></span>
+                    <div className="flex justify-between items-center text-[#35251F]/80 font-semibold pt-0.5 text-xs sm:text-sm">
+                      <span>Tamil Nadu: <strong className="text-[#450D19] font-black">₹{tnMinPurchase.toLocaleString('en-IN')}</strong></span>
+                      <span className="text-[#D8BD91]">|</span>
+                      <span>Other States: <strong className="text-[#450D19] font-black">₹{otherMinPurchase.toLocaleString('en-IN')}</strong></span>
                     </div>
                   </div>
                 </div>
@@ -582,17 +592,17 @@ const Cart: React.FC = () => {
             {(currentStep === "cart" || currentStep === "checkout") && (
               <div className="space-y-6">
                 {currentStep === "checkout" && (
-                  <div className="flex items-center justify-between bg-white p-4 rounded-2xl border border-gray-200/80 shadow-xs">
+                  <div className="flex items-center justify-between bg-white p-4 rounded-2xl border border-[#D8BD91]/70 shadow-xs">
                     <button
                       onClick={handleBackToCart}
-                      className="flex items-center gap-2 text-xs sm:text-sm font-extrabold text-[#0A3D91] hover:text-[#062868] transition-colors cursor-pointer bg-blue-50 hover:bg-blue-100 px-4 py-2 rounded-xl border border-blue-100"
+                      className="flex items-center gap-2 text-xs sm:text-sm font-extrabold text-[#641626] hover:text-[#450D19] transition-colors cursor-pointer bg-[#F7EFE3] hover:bg-[#D8BD91]/30 px-4 py-2 rounded-xl border border-[#D8BD91]"
                     >
                       <ArrowLeft className="w-4 h-4" />
                       <span>View Cart ({totalItems} items)</span>
                     </button>
                     <div className="text-right">
-                      <div className="text-[11px] text-gray-500 font-semibold uppercase">Estimated Total</div>
-                      <div className="text-[#0A3D91] text-base sm:text-xl font-black">₹{Math.round(estimatedTotal).toLocaleString('en-IN')}.00</div>
+                      <div className="text-[11px] text-[#35251F]/65 font-semibold uppercase">Estimated Total</div>
+                      <div className="text-[#641626] text-base sm:text-xl font-black">₹{Math.round(estimatedTotal).toLocaleString('en-IN')}.00</div>
                     </div>
                   </div>
                 )}
@@ -602,16 +612,16 @@ const Cart: React.FC = () => {
                   <div className="lg:col-span-7 space-y-6">
                     
                     {/* SECTION 1: CUSTOMER DETAILS & VERIFICATION */}
-                    <div className="bg-white rounded-2xl border border-gray-200/80 shadow-sm p-5 sm:p-6 space-y-5">
-                      <div className="flex items-center gap-3 border-b border-gray-100 pb-4">
-                        <div className="w-9 h-9 rounded-xl bg-blue-50 text-[#0A3D91] border border-blue-100 flex items-center justify-center font-bold">
+                    <div className="bg-white rounded-2xl border border-[#D8BD91]/70 shadow-sm p-5 sm:p-6 space-y-5">
+                      <div className="flex items-center gap-3 border-b border-[#D8BD91]/40 pb-4">
+                        <div className="w-9 h-9 rounded-xl bg-[#F7EFE3] text-[#641626] border border-[#D8BD91] flex items-center justify-center font-bold">
                           <User className="w-5 h-5" />
                         </div>
                         <div>
-                          <h2 className="font-black text-gray-900 text-base sm:text-lg uppercase tracking-wide">
+                          <h2 className="font-black text-[#450D19] text-base sm:text-lg uppercase tracking-wide">
                             Customer Details &amp; Verification
                           </h2>
-                          <p className="text-xs text-gray-500 font-medium">
+                          <p className="text-xs text-[#35251F]/70 font-medium">
                             Enter your name, email and mobile number for enquiry tracking.
                           </p>
                         </div>
@@ -619,18 +629,18 @@ const Cart: React.FC = () => {
 
                       {!isUserLoggedIn && !isPhoneVerified ? (
                         /* Verification Block for Unauthenticated Users */
-                        <div className="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4 sm:p-5 space-y-4">
+                        <div className="bg-[#F7EFE3]/80 border border-[#D8BD91] rounded-2xl p-4 sm:p-5 space-y-4">
                           {otpStep === "number" ? (
                             <div className="space-y-4">
                               <div className="flex items-center gap-3">
-                                <div className="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 shrink-0">
+                                <div className="w-10 h-10 rounded-full bg-white border border-[#D8BD91] flex items-center justify-center text-[#641626] shrink-0">
                                   <Smartphone className="w-5 h-5" />
                                 </div>
                                 <div>
-                                  <h3 className="font-extrabold text-gray-900 text-sm uppercase tracking-wide">
+                                  <h3 className="font-extrabold text-[#450D19] text-sm uppercase tracking-wide">
                                     WhatsApp Mobile Verification
                                   </h3>
-                                  <p className="text-xs text-gray-600 leading-relaxed">
+                                  <p className="text-xs text-[#35251F]/80 leading-relaxed">
                                     Enter your WhatsApp number to verify your identity and auto-login.
                                   </p>
                                 </div>
@@ -638,7 +648,7 @@ const Cart: React.FC = () => {
 
                               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div>
-                                  <Label htmlFor="checkoutFullName" className="text-gray-900 font-semibold text-xs mb-1 block">
+                                  <Label htmlFor="checkoutFullName" className="text-[#450D19] font-semibold text-xs mb-1 block">
                                     Full Name *
                                   </Label>
                                   <Input
@@ -647,16 +657,16 @@ const Cart: React.FC = () => {
                                     value={formData.name}
                                     onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
                                     placeholder="Enter your full name"
-                                    className="border-gray-300 bg-white h-10 text-xs font-semibold"
+                                    className="border-[#D8BD91] bg-white h-10 text-xs font-semibold"
                                   />
                                 </div>
 
                                 <div>
-                                  <Label htmlFor="verifyPhoneInput" className="text-gray-900 font-semibold text-xs mb-1 block">
+                                  <Label htmlFor="verifyPhoneInput" className="text-[#450D19] font-semibold text-xs mb-1 block">
                                     WhatsApp Mobile Number *
                                   </Label>
                                   <div className="flex gap-2">
-                                    <div className="flex items-center px-3 bg-gray-100 border border-gray-300 rounded-md text-xs font-black text-gray-700">
+                                    <div className="flex items-center px-3 bg-[#F7EFE3] border border-[#D8BD91] rounded-md text-xs font-black text-[#450D19]">
                                       +91
                                     </div>
                                     <Input 
@@ -665,7 +675,7 @@ const Cart: React.FC = () => {
                                       value={verifyPhone} 
                                       onChange={(e) => setVerifyPhone(e.target.value.replace(/\D/g, "").slice(0, 10))}
                                       placeholder="10-digit mobile number" 
-                                      className="border-gray-300 bg-white h-10 text-xs font-bold" 
+                                      className="border-[#D8BD91] bg-white h-10 text-xs font-bold" 
                                       maxLength={10}
                                     />
                                   </div>
@@ -675,7 +685,7 @@ const Cart: React.FC = () => {
                               <Button 
                                 onClick={handleSendWhatsAppCode}
                                 disabled={verifyPhone.length !== 10 || isSendingOtp}
-                                className="w-full bg-[#00a859] hover:bg-[#008f4c] text-white font-bold tracking-wider py-5 rounded-xl uppercase text-xs shadow-md disabled:opacity-50"
+                                className="w-full bg-[#641626] hover:bg-[#450D19] text-[#F7EFE3] font-bold tracking-wider py-5 rounded-xl uppercase text-xs shadow-md disabled:opacity-50"
                               >
                                 {isSendingOtp ? "Generating Code..." : "SEND VERIFICATION CODE"}
                               </Button>
@@ -683,26 +693,26 @@ const Cart: React.FC = () => {
                           ) : (
                             <div className="space-y-4">
                               <div className="flex items-center gap-3">
-                                <div className="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 shrink-0">
+                                <div className="w-10 h-10 rounded-full bg-white border border-[#D8BD91] flex items-center justify-center text-[#641626] shrink-0">
                                   <ShieldCheck className="w-5 h-5" />
                                 </div>
                                 <div>
-                                  <h3 className="font-extrabold text-gray-900 text-sm uppercase tracking-wide">
+                                  <h3 className="font-extrabold text-[#450D19] text-sm uppercase tracking-wide">
                                     Enter Verification Code
                                   </h3>
-                                  <p className="text-xs text-gray-600">
-                                    Verification code sent to <strong className="text-gray-900 font-black">+91 {verifyPhone}</strong>
+                                  <p className="text-xs text-[#35251F]/80">
+                                    Verification code sent to <strong className="text-[#450D19] font-black">+91 {verifyPhone}</strong>
                                   </p>
                                 </div>
                               </div>
 
-                              <div className="bg-emerald-100/90 border border-emerald-300/60 px-4 py-2 rounded-xl text-emerald-950 text-xs font-black tracking-widest text-center">
+                              <div className="bg-[#D8BD91]/30 border border-[#D8BD91] px-4 py-2 rounded-xl text-[#450D19] text-xs font-black tracking-widest text-center">
                                 DEMO CODE: {generatedOtp || "1234"}
                               </div>
 
                               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div>
-                                  <Label htmlFor="userOtpInput" className="text-gray-900 font-semibold text-xs mb-1 block">
+                                  <Label htmlFor="userOtpInput" className="text-[#450D19] font-semibold text-xs mb-1 block">
                                     Verification Code *
                                   </Label>
                                   <Input 
@@ -711,13 +721,13 @@ const Cart: React.FC = () => {
                                     value={userOtp} 
                                     onChange={(e) => setUserOtp(e.target.value.replace(/\D/g, "").slice(0, 6))}
                                     placeholder="e.g. 1234" 
-                                    className="border-gray-300 bg-white h-10 text-center font-black tracking-widest text-base" 
+                                    className="border-[#D8BD91] bg-white h-10 text-center font-black tracking-widest text-base" 
                                     maxLength={6}
                                   />
                                 </div>
 
                                 <div>
-                                  <Label htmlFor="userOtpName" className="text-gray-900 font-semibold text-xs mb-1 block">
+                                  <Label htmlFor="userOtpName" className="text-[#450D19] font-semibold text-xs mb-1 block">
                                     Full Name *
                                   </Label>
                                   <Input
@@ -726,7 +736,7 @@ const Cart: React.FC = () => {
                                     value={formData.name}
                                     onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
                                     placeholder="Enter your full name"
-                                    className="border-gray-300 bg-white h-10 text-xs font-semibold"
+                                    className="border-[#D8BD91] bg-white h-10 text-xs font-semibold"
                                   />
                                 </div>
                               </div>
@@ -735,14 +745,14 @@ const Cart: React.FC = () => {
                                 <button 
                                   type="button" 
                                   onClick={() => setOtpStep("number")} 
-                                  className="text-[#0A3D91] font-bold hover:underline"
+                                  className="text-[#641626] font-bold hover:underline"
                                 >
                                   ← Change Phone Number
                                 </button>
                                 <button 
                                   type="button" 
                                   onClick={handleSendWhatsAppCode} 
-                                  className="text-emerald-700 font-bold hover:underline"
+                                  className="text-[#641626] font-bold hover:underline"
                                 >
                                   Resend Code
                                 </button>
@@ -751,7 +761,7 @@ const Cart: React.FC = () => {
                               <Button 
                                 onClick={handleVerifyOtp}
                                 disabled={!userOtp}
-                                className="w-full bg-[#00a859] hover:bg-[#008f4c] text-white font-bold tracking-wider py-5 rounded-xl uppercase text-xs shadow-md disabled:opacity-50"
+                                className="w-full bg-[#641626] hover:bg-[#450D19] text-[#F7EFE3] font-bold tracking-wider py-5 rounded-xl uppercase text-xs shadow-md disabled:opacity-50"
                               >
                                 VERIFY CODE &amp; CONTINUE
                               </Button>
@@ -763,22 +773,22 @@ const Cart: React.FC = () => {
                         <div className="space-y-4">
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
-                              <Label htmlFor="name" className="text-gray-900 font-bold text-xs mb-1 block">Full Name *</Label>
+                              <Label htmlFor="name" className="text-[#450D19] font-bold text-xs mb-1 block">Full Name *</Label>
                               <Input 
                                 id="name" 
                                 name="name" 
                                 value={formData.name} 
                                 onChange={handleInputChange} 
                                 placeholder="Your Full Name" 
-                                className="border-gray-300 bg-white focus:border-[#0A3D91] h-10 text-xs font-semibold" 
+                                className="border-[#D8BD91] bg-white focus:border-[#641626] h-10 text-xs font-semibold" 
                               />
                             </div>
 
                             <div>
                               <div className="flex items-center justify-between mb-1">
-                                <Label htmlFor="phoneNumber" className="text-gray-900 font-bold text-xs block">Phone Number *</Label>
-                                <span className="text-[10px] bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
-                                  <CheckCircle2 className="w-3 h-3 text-emerald-600" /> {isUserLoggedIn ? "Logged In" : "Verified"}
+                                <Label htmlFor="phoneNumber" className="text-[#450D19] font-bold text-xs block">Phone Number *</Label>
+                                <span className="text-[10px] bg-[#D8BD91]/35 text-[#450D19] border border-[#D8BD91] font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
+                                  <CheckCircle2 className="w-3 h-3 text-[#641626]" /> {isUserLoggedIn ? "Logged In" : "Verified"}
                                 </span>
                               </div>
                               <Input 
@@ -787,14 +797,14 @@ const Cart: React.FC = () => {
                                 value={formData.phoneNumber} 
                                 onChange={handleInputChange} 
                                 placeholder="10-digit mobile number" 
-                                className="border-gray-300 bg-gray-50 h-10 text-xs font-bold text-gray-700" 
+                                className="border-[#D8BD91] bg-[#F7EFE3]/70 h-10 text-xs font-bold text-[#35251F]" 
                                 disabled 
                               />
                             </div>
                           </div>
 
                           <div>
-                            <Label htmlFor="email" className="text-gray-900 font-bold text-xs mb-1 block">Email Address *</Label>
+                            <Label htmlFor="email" className="text-[#450D19] font-bold text-xs mb-1 block">Email Address *</Label>
                             <Input 
                               id="email" 
                               name="email" 
@@ -802,7 +812,7 @@ const Cart: React.FC = () => {
                               value={formData.email} 
                               onChange={handleInputChange} 
                               placeholder="yourname@example.com" 
-                              className="border-gray-300 bg-white focus:border-[#0A3D91] h-10 text-xs font-semibold" 
+                              className="border-[#D8BD91] bg-white focus:border-[#641626] h-10 text-xs font-semibold" 
                             />
                           </div>
                         </div>
@@ -810,16 +820,16 @@ const Cart: React.FC = () => {
                     </div>
 
                     {/* SECTION 2: DELIVERY ADDRESS DETAILS */}
-                    <div className="bg-white rounded-2xl border border-gray-200/80 shadow-sm p-5 sm:p-6 space-y-5">
-                      <div className="flex items-center gap-3 border-b border-gray-100 pb-4">
-                        <div className="w-9 h-9 rounded-xl bg-blue-50 text-[#0A3D91] border border-blue-100 flex items-center justify-center font-bold">
+                    <div className="bg-white rounded-2xl border border-[#D8BD91]/70 shadow-sm p-5 sm:p-6 space-y-5">
+                      <div className="flex items-center gap-3 border-b border-[#D8BD91]/40 pb-4">
+                        <div className="w-9 h-9 rounded-xl bg-[#F7EFE3] text-[#641626] border border-[#D8BD91] flex items-center justify-center font-bold">
                           <MapPin className="w-5 h-5" />
                         </div>
                         <div>
-                          <h2 className="font-black text-gray-900 text-base sm:text-lg uppercase tracking-wide">
+                          <h2 className="font-black text-[#450D19] text-base sm:text-lg uppercase tracking-wide">
                             Delivery Address Details
                           </h2>
-                          <p className="text-xs text-gray-500 font-medium">
+                          <p className="text-xs text-[#35251F]/70 font-medium">
                             Provide full address details for Sivakasi transport estimation.
                           </p>
                         </div>
@@ -828,12 +838,12 @@ const Cart: React.FC = () => {
                       <div className="space-y-4">
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                           <div>
-                            <Label htmlFor="state" className="text-gray-900 font-bold text-xs mb-1 block">State *</Label>
+                            <Label htmlFor="state" className="text-[#450D19] font-bold text-xs mb-1 block">State *</Label>
                             <Select 
                               value={formData.state} 
                               onValueChange={(value) => setFormData(prev => ({ ...prev, state: value, district: "" }))}
                             >
-                              <SelectTrigger className="border-gray-300 bg-white h-10 text-xs font-semibold">
+                              <SelectTrigger className="border-[#D8BD91] bg-white h-10 text-xs font-semibold">
                                 <SelectValue placeholder="Select State" />
                               </SelectTrigger>
                               <SelectContent>
@@ -845,13 +855,13 @@ const Cart: React.FC = () => {
                           </div>
 
                           <div>
-                            <Label htmlFor="district" className="text-gray-900 font-bold text-xs mb-1 block">District *</Label>
+                            <Label htmlFor="district" className="text-[#450D19] font-bold text-xs mb-1 block">District *</Label>
                             <Select 
                               value={formData.district} 
                               onValueChange={(value) => setFormData(prev => ({ ...prev, district: value }))} 
                               disabled={!formData.state}
                             >
-                              <SelectTrigger className="border-gray-300 bg-white h-10 text-xs font-semibold">
+                              <SelectTrigger className="border-[#D8BD91] bg-white h-10 text-xs font-semibold">
                                 <SelectValue placeholder="Select District" />
                               </SelectTrigger>
                               <SelectContent>
@@ -864,53 +874,53 @@ const Cart: React.FC = () => {
                         </div>
 
                         <div>
-                          <Label htmlFor="deliveryAddress" className="text-gray-900 font-bold text-xs mb-1 block">Street / Door No / Area *</Label>
+                          <Label htmlFor="deliveryAddress" className="text-[#450D19] font-bold text-xs mb-1 block">Street / Door No / Area *</Label>
                           <Textarea 
                             id="deliveryAddress" 
                             name="deliveryAddress" 
                             value={formData.deliveryAddress} 
                             onChange={handleInputChange} 
                             placeholder="House/Door No, Street Name, Area" 
-                            className="border-gray-300 bg-white focus:border-[#0A3D91] text-xs font-medium" 
+                            className="border-[#D8BD91] bg-white focus:border-[#641626] text-xs font-medium" 
                             rows={3} 
                           />
                         </div>
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                           <div>
-                            <Label htmlFor="pincode" className="text-gray-900 font-bold text-xs mb-1 block">Pincode *</Label>
+                            <Label htmlFor="pincode" className="text-[#450D19] font-bold text-xs mb-1 block">Pincode *</Label>
                             <Input 
                               id="pincode" 
                               name="pincode" 
                               value={formData.pincode} 
                               onChange={handleInputChange} 
                               placeholder="6-digit Pincode" 
-                              className="border-gray-300 bg-white focus:border-[#0A3D91] h-10 text-xs font-semibold" 
+                              className="border-[#D8BD91] bg-white focus:border-[#641626] h-10 text-xs font-semibold" 
                               maxLength={6} 
                             />
                           </div>
 
                           <div>
-                            <Label htmlFor="preferredTransport" className="text-gray-900 font-bold text-xs mb-1 block">Preferred Transport (Optional)</Label>
+                            <Label htmlFor="preferredTransport" className="text-[#450D19] font-bold text-xs mb-1 block">Preferred Transport (Optional)</Label>
                             <Input 
                               id="preferredTransport" 
                               name="preferredTransport" 
                               value={formData.preferredTransport} 
                               onChange={handleInputChange} 
                               placeholder="e.g. VRL Logistics, Krishnan Transport" 
-                              className="border-gray-300 bg-white focus:border-[#0A3D91] h-10 text-xs font-semibold" 
+                              className="border-[#D8BD91] bg-white focus:border-[#641626] h-10 text-xs font-semibold" 
                             />
                           </div>
 
                           <div>
-                            <Label htmlFor="customerTaxId" className="text-gray-900 font-bold text-xs mb-1 block">GSTIN / Aadhar No. (Optional)</Label>
+                            <Label htmlFor="customerTaxId" className="text-[#450D19] font-bold text-xs mb-1 block">GSTIN / Aadhar No. (Optional)</Label>
                             <Input 
                               id="customerTaxId" 
                               name="customerTaxId" 
                               value={formData.customerTaxId} 
                               onChange={handleInputChange} 
                               placeholder="e.g. AADHAR 2456... or GSTIN" 
-                              className="border-gray-300 bg-white focus:border-[#0A3D91] h-10 text-xs font-semibold" 
+                              className="border-[#D8BD91] bg-white focus:border-[#641626] h-10 text-xs font-semibold" 
                             />
                           </div>
                         </div>
@@ -918,45 +928,45 @@ const Cart: React.FC = () => {
                         {/* Place Order Button or Minimum Purchase Warning Banner */}
                         {!formData.state ? (
                           <div className="space-y-3 mt-2">
-                            <div className="bg-blue-50/90 border border-blue-200 rounded-xl p-3 text-xs text-[#041B4D] font-semibold flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div className="bg-[#F7EFE3] border border-[#D8BD91] rounded-xl p-3 text-xs text-[#450D19] font-semibold flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                               <span>Select your delivery State above to verify minimum order amount:</span>
-                              <span className="font-black text-[#0A3D91] whitespace-nowrap">
+                              <span className="font-black text-[#641626] whitespace-nowrap">
                                 TN: ₹{tnMinPurchase.toLocaleString('en-IN')} | Other States: ₹{otherMinPurchase.toLocaleString('en-IN')}
                               </span>
                             </div>
                             <Button
                               onClick={handlePlaceOrder}
                               disabled={isPlacingOrder}
-                              className="w-full bg-[#0A3D91] hover:bg-[#062868] text-white font-extrabold py-6 rounded-xl uppercase text-xs tracking-wider shadow-md transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                              className="w-full bg-[#641626] hover:bg-[#450D19] text-[#F7EFE3] font-extrabold py-6 rounded-xl uppercase text-xs tracking-wider shadow-md transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                             >
                               {isPlacingOrder ? "PLACING ENQUIRY..." : "PLACE ENQUIRY ORDER"}
                             </Button>
                           </div>
                         ) : !canPlaceOrder ? (
                           <div className="space-y-3 mt-3">
-                            <div className="bg-red-50 border-2 border-red-300 rounded-2xl p-4 sm:p-5 space-y-3 text-center shadow-xs">
-                              <div className="flex items-center justify-center gap-2 text-red-700 font-black text-xs sm:text-sm uppercase tracking-wide">
-                                <AlertTriangle className="w-5 h-5 text-red-600 shrink-0" />
+                            <div className="bg-[#641626]/10 border-2 border-[#641626]/50 rounded-2xl p-4 sm:p-5 space-y-3 text-center shadow-xs">
+                              <div className="flex items-center justify-center gap-2 text-[#641626] font-black text-xs sm:text-sm uppercase tracking-wide">
+                                <AlertTriangle className="w-5 h-5 text-[#641626] shrink-0" />
                                 <span>Minimum Purchase Limit Required</span>
                               </div>
 
-                              <p className="text-xs text-red-900 font-semibold leading-relaxed max-w-md mx-auto">
-                                For delivery to <strong className="text-red-950 font-black">{formData.state}</strong> ({isTamilNaduSelected ? "Inside Tamil Nadu" : "Outside Tamil Nadu"}), the minimum order subtotal requirement is <strong className="text-red-700 font-black">₹{dialogMinPurchase.toLocaleString('en-IN')}</strong>.
+                              <p className="text-xs text-[#450D19] font-semibold leading-relaxed max-w-md mx-auto">
+                                For delivery to <strong className="text-[#450D19] font-black">{formData.state}</strong> ({isTamilNaduSelected ? "Inside Tamil Nadu" : "Outside Tamil Nadu"}), the minimum order subtotal requirement is <strong className="text-[#641626] font-black">₹{dialogMinPurchase.toLocaleString('en-IN')}</strong>.
                               </p>
 
-                              <div className="bg-white border border-red-200 rounded-xl p-2.5 max-w-xs mx-auto shadow-2xs text-xs font-bold text-gray-800 flex justify-between items-center px-4">
-                                <span>Current: <b className="text-gray-900">₹{totalPrice.toLocaleString('en-IN')}</b></span>
-                                <span className="text-red-300">|</span>
-                                <span>Shortfall: <b className="text-red-600 text-sm">₹{(dialogMinPurchase - totalPrice).toLocaleString('en-IN')}</b></span>
+                              <div className="bg-white border border-[#D8BD91] rounded-xl p-2.5 max-w-xs mx-auto shadow-2xs text-xs font-bold text-[#35251F] flex justify-between items-center px-4">
+                                <span>Current: <b className="text-[#450D19]">₹{totalPrice.toLocaleString('en-IN')}</b></span>
+                                <span className="text-[#D8BD91]">|</span>
+                                <span>Shortfall: <b className="text-[#641626] text-sm">₹{(dialogMinPurchase - totalPrice).toLocaleString('en-IN')}</b></span>
                               </div>
 
-                              <p className="text-xs font-extrabold text-red-700 uppercase tracking-wide">
+                              <p className="text-xs font-extrabold text-[#641626] uppercase tracking-wide">
                                 Please add ₹{(dialogMinPurchase - totalPrice).toLocaleString('en-IN')} more worth of products to place enquiry order!
                               </p>
 
                               <Button
                                 onClick={() => navigate("/catalog")}
-                                className="w-full bg-red-600 hover:bg-red-700 text-white font-extrabold py-5 rounded-xl uppercase text-xs tracking-wider shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer mt-1"
+                                className="w-full bg-[#641626] hover:bg-[#450D19] text-[#F7EFE3] font-extrabold py-5 rounded-xl uppercase text-xs tracking-wider shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer mt-1"
                               >
                                 <ShoppingCart className="w-4 h-4" />
                                 <span>Add More Products to Cart</span>
@@ -967,7 +977,7 @@ const Cart: React.FC = () => {
                             <Button
                               onClick={handlePlaceOrder}
                               disabled
-                              className="w-full bg-gray-300 text-gray-500 font-extrabold py-6 rounded-xl uppercase text-xs tracking-wider cursor-not-allowed"
+                              className="w-full bg-[#D8BD91]/40 text-[#35251F]/50 font-extrabold py-6 rounded-xl uppercase text-xs tracking-wider cursor-not-allowed"
                             >
                               PLACE ENQUIRY ORDER (Min ₹{dialogMinPurchase.toLocaleString('en-IN')} Required)
                             </Button>
@@ -976,13 +986,13 @@ const Cart: React.FC = () => {
                           <Button
                             onClick={handlePlaceOrder}
                             disabled={isPlacingOrder}
-                            className="w-full bg-[#0A3D91] hover:bg-[#062868] text-white font-extrabold py-6 rounded-xl uppercase text-xs tracking-wider shadow-md transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed mt-2"
+                            className="w-full bg-[#641626] hover:bg-[#450D19] text-[#F7EFE3] font-extrabold py-6 rounded-xl uppercase text-xs tracking-wider shadow-md transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed mt-2"
                           >
                             {isPlacingOrder ? "PLACING ENQUIRY..." : "PLACE ENQUIRY ORDER"}
                           </Button>
                         )}
 
-                        <div className="bg-amber-50 border border-amber-200 text-amber-900 rounded-xl p-2.5 text-xs font-bold text-center mt-3 flex items-center justify-center gap-1.5 shadow-2xs">
+                        <div className="bg-[#F7EFE3] border border-[#D8BD91] text-[#450D19] rounded-xl p-2.5 text-xs font-bold text-center mt-3 flex items-center justify-center gap-1.5 shadow-2xs">
                           <span>⚠️</span>
                           <span>Please don't refresh the page after placing your order!</span>
                         </div>
@@ -991,16 +1001,16 @@ const Cart: React.FC = () => {
                   </div>
 
                   {/* RIGHT COLUMN: ENQUIRY TOTALS SUMMARY SIDEBAR */}
-                  <div className="lg:col-span-5 bg-white rounded-2xl border border-gray-200/80 shadow-sm p-5 sm:p-6 space-y-4 sticky top-20">
-                    <div className="flex items-center justify-between border-b border-gray-100 pb-3">
-                      <h3 className="font-black text-gray-900 text-sm uppercase tracking-wide flex items-center gap-2">
-                        <ShoppingBag className="w-4 h-4 text-[#0A3D91]" />
+                  <div className="lg:col-span-5 bg-white rounded-2xl border border-[#D8BD91]/70 shadow-sm p-5 sm:p-6 space-y-4 sticky top-20">
+                    <div className="flex items-center justify-between border-b border-[#D8BD91]/40 pb-3">
+                      <h3 className="font-black text-[#450D19] text-sm uppercase tracking-wide flex items-center gap-2">
+                        <ShoppingBag className="w-4 h-4 text-[#641626]" />
                         <span>Order Summary ({totalItems})</span>
                       </h3>
                       {currentStep === "checkout" && (
                         <button
                           onClick={handleBackToCart}
-                          className="text-xs font-bold text-[#0A3D91] hover:underline"
+                          className="text-xs font-bold text-[#641626] hover:underline"
                         >
                           View Cart
                         </button>
@@ -1008,37 +1018,37 @@ const Cart: React.FC = () => {
                     </div>
 
                     <div className="space-y-2.5 text-xs">
-                      <div className="flex justify-between items-center text-gray-600 font-semibold">
+                      <div className="flex justify-between items-center text-[#35251F]/75 font-semibold">
                         <span>Items Subtotal ({totalItems} Items)</span>
-                        <span className="font-black text-gray-900">₹{totalPrice.toLocaleString('en-IN')}.00</span>
+                        <span className="font-black text-[#450D19]">₹{totalPrice.toLocaleString('en-IN')}.00</span>
                       </div>
                       {packingCharge > 0 && (
-                        <div className="flex justify-between items-center text-gray-600 font-semibold">
+                        <div className="flex justify-between items-center text-[#35251F]/75 font-semibold">
                           <span>Packing Charge</span>
-                          <span className="font-black text-gray-900">₹{packingCharge.toLocaleString('en-IN')}.00</span>
+                          <span className="font-black text-[#450D19]">₹{packingCharge.toLocaleString('en-IN')}.00</span>
                         </div>
                       )}
                       {gstAmount > 0 && (
-                        <div className="flex justify-between items-center text-gray-600 font-semibold">
+                        <div className="flex justify-between items-center text-[#35251F]/75 font-semibold">
                           <span>IGST ({gstPercent}%)</span>
-                          <span className="font-black text-gray-900">₹{gstAmount.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                          <span className="font-black text-[#450D19]">₹{gstAmount.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
                         </div>
                       )}
-                      <div className="flex justify-between items-center border-t border-gray-100 pt-2.5 text-sm font-black text-gray-900">
+                      <div className="flex justify-between items-center border-t border-[#D8BD91]/40 pt-2.5 text-sm font-black text-[#450D19]">
                         <span>Estimated Total</span>
-                        <span className="text-[#0A3D91] text-lg font-black">₹{Math.round(estimatedTotal).toLocaleString('en-IN')}.00</span>
+                        <span className="text-[#641626] text-lg font-black">₹{Math.round(estimatedTotal).toLocaleString('en-IN')}.00</span>
                       </div>
                     </div>
 
-                    <div className="bg-blue-50/70 border border-blue-100 rounded-xl p-3 text-[11px] text-gray-700 space-y-1">
-                      <div className="font-black text-[#0A3D91] uppercase tracking-wider">Minimum Subtotal Limits</div>
+                    <div className="bg-[#F7EFE3] border border-[#D8BD91] rounded-xl p-3 text-[11px] text-[#35251F] space-y-1">
+                      <div className="font-black text-[#641626] uppercase tracking-wider">Minimum Subtotal Limits</div>
                       <div className="flex justify-between">
                         <span>Inside Tamil Nadu:</span>
-                        <strong className="text-gray-900">₹{tnMinPurchase.toLocaleString('en-IN')}</strong>
+                        <strong className="text-[#450D19]">₹{tnMinPurchase.toLocaleString('en-IN')}</strong>
                       </div>
                       <div className="flex justify-between">
                         <span>Outside Tamil Nadu:</span>
-                        <strong className="text-gray-900">₹{otherMinPurchase.toLocaleString('en-IN')}</strong>
+                        <strong className="text-[#450D19]">₹{otherMinPurchase.toLocaleString('en-IN')}</strong>
                       </div>
                     </div>
 
@@ -1046,7 +1056,7 @@ const Cart: React.FC = () => {
                       <Button
                         variant="outline"
                         onClick={handleBackToCart}
-                        className="w-full border-gray-300 text-gray-700 hover:bg-gray-50 font-bold text-xs py-3 rounded-xl uppercase tracking-wider mt-2"
+                        className="w-full border-[#D8BD91] bg-[#F7EFE3] text-[#641626] hover:bg-[#D8BD91]/25 font-bold text-xs py-3 rounded-xl uppercase tracking-wider mt-2"
                       >
                         ← View / Modify Cart Items
                       </Button>
@@ -1062,33 +1072,33 @@ const Cart: React.FC = () => {
       {/* Terms & Conditions Modal */}
       {showTermsModal && (
         <Dialog open={showTermsModal} onOpenChange={() => {}}>
-          <DialogContent className="sm:max-w-lg p-6 bg-white rounded-2xl">
-            <DialogHeader className="border-b border-gray-100 pb-3">
-              <DialogTitle className="text-lg font-bold text-gray-900 flex items-center gap-2">
-                <FileText className="w-5 h-5 text-[#0A3D91]" />
+          <DialogContent className="sm:max-w-lg p-6 bg-[#F7EFE3] border border-[#D8BD91] rounded-2xl">
+            <DialogHeader className="border-b border-[#D8BD91]/60 pb-3">
+              <DialogTitle className="text-lg font-bold text-[#450D19] flex items-center gap-2">
+                <FileText className="w-5 h-5 text-[#641626]" />
                 <span>Terms &amp; Conditions</span>
               </DialogTitle>
-              <DialogDescription className="text-xs text-gray-500">
+              <DialogDescription className="text-xs text-[#35251F]/70">
                 Please review our ordering terms before completing your wholesale enquiry.
               </DialogDescription>
             </DialogHeader>
 
-            <div className="space-y-3 py-2 text-xs text-gray-600 leading-relaxed max-h-60 overflow-y-auto">
+            <div className="space-y-3 py-2 text-xs text-[#35251F]/80 leading-relaxed max-h-60 overflow-y-auto">
               <p>1. <strong>Enquiry Basis:</strong> This order is an estimation request for wholesale fireworks purchase in compliance with legal guidelines.</p>
               <p>2. <strong>Delivery &amp; Transport:</strong> Goods will be dispatched via customer's preferred lorry transport service from Sivakasi, Tamil Nadu.</p>
               <p>3. <strong>Minimum Purchase:</strong> Orders must meet minimum subtotal requirements (TN: ₹{tnMinPurchase.toLocaleString('en-IN')} / Other States: ₹{otherMinPurchase.toLocaleString('en-IN')}).</p>
               <p>4. <strong>Support:</strong> For any changes or clarifications, please contact our support desk at +91 95859 75756.</p>
             </div>
 
-            <div className="bg-amber-50 border border-amber-200/90 text-amber-900 rounded-xl p-3 text-xs font-extrabold flex items-center justify-center gap-2 mt-2">
-              <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
+            <div className="bg-white border border-[#D8BD91] text-[#450D19] rounded-xl p-3 text-xs font-extrabold flex items-center justify-center gap-2 mt-2">
+              <AlertTriangle className="w-4 h-4 text-[#641626] shrink-0" />
               <span>⚠️ Don't refresh the page while your order estimate PDF is generating!</span>
             </div>
 
-            <div className="flex justify-end gap-3 pt-4 border-t border-gray-100">
+            <div className="flex justify-end gap-3 pt-4 border-t border-[#D8BD91]/60">
               <Button
                 onClick={handleConfirmAndSubmitTerms}
-                className="bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] hover:brightness-110 text-white font-extrabold px-6 py-2 rounded-xl text-xs uppercase"
+                className="bg-[#641626] hover:bg-[#450D19] text-[#F7EFE3] font-extrabold px-6 py-2 rounded-xl text-xs uppercase"
               >
                 Accept &amp; Download Estimate
               </Button>
@@ -1100,26 +1110,26 @@ const Cart: React.FC = () => {
       {/* Success Modal */}
       {showSuccessModal && (
         <Dialog open={showSuccessModal} onOpenChange={() => setShowSuccessModal(false)}>
-          <DialogContent className="sm:max-w-md p-6 bg-white rounded-2xl text-center space-y-4">
-            <div className="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto shadow-inner">
+          <DialogContent className="sm:max-w-md p-6 bg-[#F7EFE3] border border-[#D8BD91] rounded-2xl text-center space-y-4">
+            <div className="w-14 h-14 bg-white border border-[#D8BD91] text-[#641626] rounded-full flex items-center justify-center mx-auto shadow-inner">
               <CheckCircle2 className="w-8 h-8" />
             </div>
 
             <div>
-              <h3 className="text-xl font-black text-gray-900 uppercase">
+              <h3 className="text-xl font-black text-[#450D19] uppercase">
                 Enquiry Order Submitted!
               </h3>
-              <p className="text-xs text-gray-500 mt-1">
+              <p className="text-xs text-[#35251F]/70 mt-1">
                 Your enquiry estimate PDF has been generated and saved.
               </p>
               {completedOrderNumber && (
-                <div className="mt-3 bg-emerald-50 border border-emerald-200 text-emerald-900 font-extrabold text-sm py-1.5 px-4 rounded-xl inline-block">
+                <div className="mt-3 bg-white border border-[#D8BD91] text-[#641626] font-extrabold text-sm py-1.5 px-4 rounded-xl inline-block">
                   Enquiry #{completedOrderNumber}
                 </div>
               )}
 
-              <div className="bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold px-3 py-2 rounded-xl flex items-center justify-center gap-1.5 mt-3">
-                <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
+              <div className="bg-white border border-[#D8BD91] text-[#450D19] text-xs font-bold px-3 py-2 rounded-xl flex items-center justify-center gap-1.5 mt-3">
+                <AlertTriangle className="w-4 h-4 text-[#641626] shrink-0" />
                 <span>⚠️ Please don't refresh the page until your estimate download is complete.</span>
               </div>
             </div>
@@ -1130,7 +1140,7 @@ const Cart: React.FC = () => {
                   setShowSuccessModal(false);
                   navigate("/my-enquiry");
                 }}
-                className="bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] hover:brightness-110 text-white font-bold text-xs uppercase px-5 py-2.5 rounded-xl"
+                className="bg-[#641626] hover:bg-[#450D19] text-[#F7EFE3] font-bold text-xs uppercase px-5 py-2.5 rounded-xl"
               >
                 View My Enquiries
               </Button>
@@ -1150,15 +1160,15 @@ const Cart: React.FC = () => {
 
       {/* Full-screen Loading Overlay for Order Placement */}
       {isPlacingOrder && (
-        <div className="fixed inset-0 bg-black/60 backdrop-blur-xs z-[100] flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl p-6 sm:p-8 max-w-sm w-full text-center space-y-4 shadow-2xl border border-blue-100 font-sans">
-            <div className="w-16 h-16 bg-blue-50 text-[#0A3D91] rounded-full flex items-center justify-center mx-auto border border-blue-200 shadow-inner">
+        <div className="fixed inset-0 bg-[#450D19]/65 backdrop-blur-xs z-[100] flex items-center justify-center p-4">
+          <div className="bg-[#F7EFE3] rounded-3xl p-6 sm:p-8 max-w-sm w-full text-center space-y-4 shadow-2xl border border-[#D8BD91] font-sans">
+            <div className="w-16 h-16 bg-white text-[#641626] rounded-full flex items-center justify-center mx-auto border border-[#D8BD91] shadow-inner">
               <Loader2 className="w-9 h-9 animate-spin" />
             </div>
             <div>
-              <h3 className="text-lg font-black text-gray-900 uppercase tracking-tight">Processing Order...</h3>
-              <div className="text-xs font-black text-[#0A3D91] bg-blue-50 border border-blue-200/80 p-3 rounded-xl mt-3 flex items-center justify-center gap-1.5 shadow-2xs">
-                <AlertTriangle className="w-4 h-4 text-[#0A3D91] shrink-0" />
+              <h3 className="text-lg font-black text-[#450D19] uppercase tracking-tight">Processing Order...</h3>
+              <div className="text-xs font-black text-[#641626] bg-white border border-[#D8BD91] p-3 rounded-xl mt-3 flex items-center justify-center gap-1.5 shadow-2xs">
+                <AlertTriangle className="w-4 h-4 text-[#641626] shrink-0" />
                 <span>Please don't refresh or close the page!</span>
               </div>
             </div>

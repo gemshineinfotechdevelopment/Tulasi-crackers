@@ -18,19 +18,19 @@ const GoldenBurstSvg: React.FC<{ className?: string }> = ({ className = '' }) =>
   >
     <path
       d="M5 24C10 17 15 11 21 5"
-      stroke="#F5B731"
+      stroke="#D8BD91"
       strokeWidth="3"
       strokeLinecap="round"
     />
     <path
       d="M11 27C18 22 24 18 31 15"
-      stroke="#F5B731"
+      stroke="#D8BD91"
       strokeWidth="3"
       strokeLinecap="round"
     />
     <path
       d="M15 30C21 29 27 28 33 28"
-      stroke="#F5B731"
+      stroke="#D8BD91"
       strokeWidth="2.8"
       strokeLinecap="round"
     />
@@ -99,32 +99,32 @@ const whyChooseItems = [
   {
     title: 'Premium Quality',
     desc: 'Safe & reliable\nfireworks.',
-    bgCircle: 'bg-[#DAEBFD]',
-    renderIcon: () => <ShieldCheck className="w-7 h-7 text-[#1B376C]" strokeWidth={1.9} />,
+    bgCircle: 'bg-[#F7EFE3] border border-[#D8BD91]/70',
+    renderIcon: () => <ShieldCheck className="w-7 h-7 text-[#641626]" strokeWidth={1.9} />,
   },
   {
     title: 'Wide Variety',
     desc: 'All types of crackers\nfor every occasion.',
-    bgCircle: 'bg-[#FBEEC8]',
-    renderIcon: () => <StarburstIcon className="w-7 h-7 text-[#1B376C]" />,
+    bgCircle: 'bg-[#D8BD91]/25 border border-[#D8BD91]/80',
+    renderIcon: () => <StarburstIcon className="w-7 h-7 text-[#641626]" />,
   },
   {
     title: 'Best Prices',
     desc: 'Great value\nfor your celebrations.',
-    bgCircle: 'bg-[#FBE2E2]',
-    renderIcon: () => <Wallet className="w-7 h-7 text-[#1B376C]" strokeWidth={1.85} />,
+    bgCircle: 'bg-[#641626]/10 border border-[#D8BD91]/70',
+    renderIcon: () => <Wallet className="w-7 h-7 text-[#641626]" strokeWidth={1.85} />,
   },
   {
     title: 'Customer Satisfaction',
     desc: 'Your happiness\nis our priority.',
-    bgCircle: 'bg-[#DCF4E4]',
-    renderIcon: () => <Users className="w-7 h-7 text-[#1B376C]" strokeWidth={1.85} />,
+    bgCircle: 'bg-[#F7EFE3] border border-[#D8BD91]/70',
+    renderIcon: () => <Users className="w-7 h-7 text-[#641626]" strokeWidth={1.85} />,
   },
   {
     title: 'On-Time Delivery',
     desc: 'Reach you\nwith care.',
-    bgCircle: 'bg-[#E9E2FC]',
-    renderIcon: () => <Truck className="w-7 h-7 text-[#1B376C]" strokeWidth={1.85} />,
+    bgCircle: 'bg-[#D8BD91]/25 border border-[#D8BD91]/80',
+    renderIcon: () => <Truck className="w-7 h-7 text-[#641626]" strokeWidth={1.85} />,
   },
 ];
 
@@ -133,11 +133,11 @@ export const AboutUs: React.FC = () => {
   const siteName = settings.siteName || 'Thulasi Crackers';
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7F9FC] text-slate-900">
+    <div className="min-h-screen flex flex-col bg-[#F7EFE3] text-[#35251F]">
       <UserHeader />
 
       {/* 1. Workshop Hero Banner */}
-      <section className="relative w-full overflow-hidden min-h-[240px] sm:min-h-[310px] lg:min-h-[350px] flex items-center bg-[#1E1008]">
+      <section className="relative w-full overflow-hidden min-h-[240px] sm:min-h-[310px] lg:min-h-[350px] flex items-center bg-[#450D19]">
         <img
           src={aboutWorkshopHero}
           alt="Thulasi Crackers Sivakasi Workshop"
@@ -146,7 +146,7 @@ export const AboutUs: React.FC = () => {
         {/* Soft vignette over left-center for legible crisp white text */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#1A0D06]/75 via-[#1A0D06]/45 to-transparent"
+          className="absolute inset-0 bg-gradient-to-r from-[#450D19]/80 via-[#641626]/50 to-transparent"
         />
 
         <div className="relative z-10 max-w-6xl mx-auto w-full px-5 sm:px-8 lg:px-10 py-10 sm:py-14">
@@ -176,7 +176,7 @@ export const AboutUs: React.FC = () => {
             >
               <path
                 d="M3 10C48 3 115 2 176 5"
-                stroke="#F5B731"
+                stroke="#D8BD91"
                 strokeWidth="3.5"
                 strokeLinecap="round"
               />
@@ -188,22 +188,22 @@ export const AboutUs: React.FC = () => {
       {/* 2. Our Story Section with Tilted Photo Collage */}
       <section className="relative overflow-hidden py-12 sm:py-16">
         {/* Faint decorative starburst background line art */}
-        <FireworkLineArtSvg className="hidden md:block pointer-events-none absolute top-4 left-2 w-40 h-40 text-sky-400" />
-        <FireworkLineArtSvg className="hidden md:block pointer-events-none absolute bottom-4 right-2 w-44 h-44 text-sky-400" />
+        <FireworkLineArtSvg className="hidden md:block pointer-events-none absolute top-4 left-2 w-40 h-40 text-[#D8BD91]" />
+        <FireworkLineArtSvg className="hidden md:block pointer-events-none absolute bottom-4 right-2 w-44 h-44 text-[#D8BD91]" />
 
         <GsapReveal className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left Copy */}
             <div className="lg:col-span-5 space-y-5">
               <div className="flex items-center gap-3.5">
-                <span className="inline-block w-7 h-[3px] rounded-full bg-[#F5A623]" />
-                <h2 className="text-3xl sm:text-[34px] font-serif font-bold text-[#0B2C5F] tracking-tight">
+                <span className="inline-block w-7 h-[3px] rounded-full bg-[#D8BD91]" />
+                <h2 className="text-3xl sm:text-[34px] font-serif font-bold text-[#641626] tracking-tight">
                   Our Story
                 </h2>
               </div>
 
               <div
-                className="space-y-4 text-[15.5px] sm:text-[16.5px] text-[#243754] leading-[1.75] tracking-[0.01em] pl-0 sm:pl-10"
+                className="space-y-4 text-[15.5px] sm:text-[16.5px] text-[#35251F] leading-[1.75] tracking-[0.01em] pl-0 sm:pl-10"
                 style={{ fontFamily: "'Jost', sans-serif" }}
               >
                 <p style={{ fontFamily: "'Jost', sans-serif" }}>
@@ -224,13 +224,13 @@ export const AboutUs: React.FC = () => {
             <div className="lg:col-span-7 relative">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -inset-4 rounded-full bg-sky-100/60 blur-2xl"
+                className="pointer-events-none absolute -inset-4 rounded-full bg-[#D8BD91]/35 blur-2xl"
               />
 
               <div className="relative grid grid-cols-12 gap-3 sm:gap-4 items-center">
                 {/* Main Left Close-Up Photo */}
                 <div className="col-span-7 relative">
-                  <div className="relative rounded-2xl bg-white p-1.5 shadow-xl border border-slate-100 -rotate-1 hover:rotate-0 transition-transform duration-300">
+                  <div className="relative rounded-2xl bg-white p-1.5 shadow-xl border border-[#D8BD91]/50 -rotate-1 hover:rotate-0 transition-transform duration-300">
                     <div className="overflow-hidden rounded-xl aspect-[4/3]">
                       <img
                         src={aboutStoryHands}
@@ -246,10 +246,10 @@ export const AboutUs: React.FC = () => {
                 {/* Right Stacked Pair */}
                 <div className="col-span-5 flex flex-col gap-3 sm:gap-4">
                   {/* Top-Right Night Sky Fireworks with Tape */}
-                  <div className="relative rounded-2xl bg-white p-1.5 shadow-lg border border-slate-100 rotate-2 hover:rotate-0 transition-transform duration-300">
+                  <div className="relative rounded-2xl bg-white p-1.5 shadow-lg border border-[#D8BD91]/50 rotate-2 hover:rotate-0 transition-transform duration-300">
                     <span
                       aria-hidden="true"
-                      className="absolute -top-2 left-1/2 -translate-x-1/2 w-10 h-3.5 bg-amber-100/80 border border-amber-200/60 rotate-[-3deg] shadow-sm rounded-[2px] z-10"
+                      className="absolute -top-2 left-1/2 -translate-x-1/2 w-10 h-3.5 bg-[#D8BD91]/70 border border-[#D8BD91] rotate-[-3deg] shadow-sm rounded-[2px] z-10"
                     />
                     <div className="overflow-hidden rounded-xl aspect-[4/3]">
                       <img
@@ -261,7 +261,7 @@ export const AboutUs: React.FC = () => {
                   </div>
 
                   {/* Bottom-Right Colorful Flower Pots & Sparklers */}
-                  <div className="relative rounded-2xl bg-white p-1.5 shadow-lg border border-slate-100 -rotate-1 hover:rotate-0 transition-transform duration-300">
+                  <div className="relative rounded-2xl bg-white p-1.5 shadow-lg border border-[#D8BD91]/50 -rotate-1 hover:rotate-0 transition-transform duration-300">
                     <div className="overflow-hidden rounded-xl aspect-[4/3]">
                       <img
                         src={aboutStoryCones}
@@ -281,22 +281,22 @@ export const AboutUs: React.FC = () => {
 
       {/* 3. Why Choose Us? 5-Pillar Strip */}
       <GsapReveal className="max-w-6xl mx-auto w-full px-5 sm:px-8 lg:px-10 pb-8 sm:pb-10">
-        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-b from-[#EAF4FF] via-[#EFF7FF] to-[#F5FAFF] border border-[#DCEBFF] shadow-sm px-5 sm:px-8 py-9 sm:py-11">
+        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-b from-white via-[#F7EFE3]/70 to-white border border-[#D8BD91]/70 shadow-sm px-5 sm:px-8 py-9 sm:py-11">
           {/* Corner line-art firework sketches */}
-          <FireworkLineArtSvg className="pointer-events-none absolute -top-6 -left-6 w-44 h-44 text-[#7CB5F8]" />
-          <FireworkLineArtSvg className="pointer-events-none absolute -top-4 -right-6 w-44 h-44 text-[#7CB5F8]" />
+          <FireworkLineArtSvg className="pointer-events-none absolute -top-6 -left-6 w-44 h-44 text-[#D8BD91]" />
+          <FireworkLineArtSvg className="pointer-events-none absolute -top-4 -right-6 w-44 h-44 text-[#D8BD91]" />
 
           {/* Section Title */}
           <div className="relative z-10 flex items-center justify-center gap-3.5 mb-8 sm:mb-10">
-            <span className="inline-block w-7 h-[2.5px] rounded-full bg-[#F5A623]" />
-            <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#0B2C5F] text-center">
+            <span className="inline-block w-7 h-[2.5px] rounded-full bg-[#D8BD91]" />
+            <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#641626] text-center">
               Why Choose Us?
             </h2>
-            <span className="inline-block w-7 h-[2.5px] rounded-full bg-[#F5A623]" />
+            <span className="inline-block w-7 h-[2.5px] rounded-full bg-[#D8BD91]" />
           </div>
 
           {/* 5 Pastel Feature Columns with Dividers */}
-          <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-7 lg:gap-0 lg:divide-x lg:divide-[#D3E5FA]">
+          <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-7 lg:gap-0 lg:divide-x lg:divide-[#D8BD91]/50">
             {whyChooseItems.map((item) => (
               <div
                 key={item.title}
@@ -307,10 +307,10 @@ export const AboutUs: React.FC = () => {
                 >
                   {item.renderIcon()}
                 </div>
-                <h3 className="text-[15px] font-bold text-[#0B2C5F] leading-snug">
+                <h3 className="text-[15px] font-bold text-[#641626] leading-snug">
                   {item.title}
                 </h3>
-                <p className="mt-1 text-xs sm:text-[13px] text-[#3B4C66] whitespace-pre-line leading-relaxed">
+                <p className="mt-1 text-xs sm:text-[13px] text-[#35251F]/75 whitespace-pre-line leading-relaxed">
                   {item.desc}
                 </p>
               </div>
@@ -321,7 +321,7 @@ export const AboutUs: React.FC = () => {
 
       {/* 4. Bottom Celebration Twilight Banner */}
       <GsapReveal className="max-w-6xl mx-auto w-full px-5 sm:px-8 lg:px-10 pb-12 sm:pb-16">
-        <div className="relative overflow-hidden rounded-2xl shadow-lg bg-[#0D1E54] py-8 sm:py-10 px-5 sm:px-10 text-center">
+        <div className="relative overflow-hidden rounded-2xl shadow-lg bg-[#450D19] py-8 sm:py-10 px-5 sm:px-10 text-center">
           <img
             src={aboutCtaSky}
             alt="Festive sky silhouette with fireworks"
@@ -329,7 +329,7 @@ export const AboutUs: React.FC = () => {
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-[#0D1E54]/30 via-[#0D1E54]/65 to-[#0D1E54]/30"
+            className="absolute inset-0 bg-gradient-to-r from-[#450D19]/75 via-[#641626]/70 to-[#450D19]/75"
           />
 
           <div className="relative z-10 max-w-3xl mx-auto">
@@ -343,7 +343,7 @@ export const AboutUs: React.FC = () => {
               </h2>
               <GoldenBurstSvg className="w-6 h-6 sm:w-7 sm:h-7 -rotate-12 shrink-0" />
             </div>
-            <p className="mt-2.5 text-xs sm:text-sm md:text-[15px] text-sky-100/95 font-medium drop-shadow-sm">
+            <p className="mt-2.5 text-xs sm:text-sm md:text-[15px] text-[#F7EFE3]/95 font-medium drop-shadow-sm">
               Choose {siteName} for safe, colourful and unforgettable moments.
             </p>
           </div>
@@ -357,7 +357,7 @@ export const AboutUs: React.FC = () => {
       */}
 
       {/* Commented out: Ready To Celebrate? section
-      <section className="py-10 bg-white border-t border-slate-100">
+      <section className="py-10 bg-[#F7EFE3] border-t border-[#D8BD91]/40">
         ...
       </section>
       */}

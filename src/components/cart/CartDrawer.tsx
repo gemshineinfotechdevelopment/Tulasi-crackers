@@ -345,20 +345,20 @@ const CartDrawer = () => {
       setIsCartOpen(open);
       if (!open) setViewMode("cart");
     }}>
-      <SheetContent className="w-[92vw] sm:w-full sm:max-w-md overflow-y-auto p-0 bg-white border-l-0 sm:border-l flex flex-col font-sans">
+      <SheetContent className="w-[92vw] sm:w-full sm:max-w-md overflow-y-auto p-0 bg-[#F7EFE3] border-l-0 sm:border-l border-[#D8BD91]/60 flex flex-col font-sans text-[#35251F]">
         
         {/* Drawer Header */}
-        <SheetHeader className="p-4 border-b border-gray-200 sticky top-0 bg-white z-10 flex flex-row items-center justify-between shadow-sm">
+        <SheetHeader className="p-4 border-b border-[#D8BD91]/50 sticky top-0 bg-[#F7EFE3] z-10 flex flex-row items-center justify-between shadow-sm">
           {viewMode === "checkout" ? (
             <div className="flex items-center gap-2">
               <button 
                 onClick={() => setViewMode("cart")} 
-                className="p-1 text-gray-600 hover:text-[#0A3D91] hover:bg-blue-50 rounded-full transition-colors"
+                className="p-1 text-[#35251F]/70 hover:text-[#641626] hover:bg-[#D8BD91]/25 rounded-full transition-colors"
                 title="Back to Cart"
               >
                 <ArrowLeft className="h-5 w-5" />
               </button>
-              <SheetTitle className="text-[#0A3D91] font-black uppercase tracking-wider text-base m-0">
+              <SheetTitle className="text-[#641626] font-black uppercase tracking-wider text-base m-0">
                 CHECKOUT
               </SheetTitle>
               <SheetDescription className="sr-only">Shopping cart items and checkout drawer</SheetDescription>
@@ -367,18 +367,18 @@ const CartDrawer = () => {
             <div className="flex items-center gap-2">
               <button 
                 onClick={() => setViewMode("cart")} 
-                className="p-1 text-gray-600 hover:text-[#0A3D91] hover:bg-blue-50 rounded-full transition-colors"
+                className="p-1 text-[#35251F]/70 hover:text-[#641626] hover:bg-[#D8BD91]/25 rounded-full transition-colors"
                 title="Back to Cart"
               >
                 <ArrowLeft className="h-5 w-5" />
               </button>
-              <SheetTitle className="text-[#00a859] font-black uppercase tracking-wider text-base m-0 flex items-center gap-1.5">
+              <SheetTitle className="text-[#641626] font-black uppercase tracking-wider text-base m-0 flex items-center gap-1.5">
                 <ShieldCheck className="w-5 h-5" /> VERIFY WHATSAPP
               </SheetTitle>
             </div>
           ) : (
             <div>
-              <SheetTitle className="text-[#0A3D91] font-black uppercase tracking-wider text-base m-0">
+              <SheetTitle className="text-[#641626] font-black uppercase tracking-wider text-base m-0">
                 MY CART ({totalItems})
               </SheetTitle>
               <SheetDescription className="sr-only">
@@ -386,7 +386,7 @@ const CartDrawer = () => {
               </SheetDescription>
             </div>
           )}
-          <SheetClose className="rounded-full p-1.5 text-gray-500 hover:text-[#0A3D91] hover:bg-blue-50 transition-colors focus:outline-none">
+          <SheetClose className="rounded-full p-1.5 text-[#35251F]/65 hover:text-[#641626] hover:bg-[#D8BD91]/25 transition-colors focus:outline-none">
             <X className="h-5 w-5" />
             <span className="sr-only">Close</span>
           </SheetClose>
@@ -396,9 +396,9 @@ const CartDrawer = () => {
         {viewMode === "cart" && (
           <div className="flex-1 flex flex-col justify-between overflow-y-auto">
             {/* Cart Items List */}
-            <div className="flex-1 overflow-y-auto px-4 py-2 bg-white divide-y divide-gray-100">
+            <div className="flex-1 overflow-y-auto px-4 py-2 bg-white divide-y divide-[#D8BD91]/40">
               {items.length === 0 ? (
-                <div className="text-center py-12 text-gray-400 font-medium text-sm">
+                <div className="text-center py-12 text-[#35251F]/50 font-medium text-sm">
                   Your cart is empty.
                 </div>
               ) : (
@@ -412,18 +412,18 @@ const CartDrawer = () => {
                         src={getProductImageSrc(product)}
                         onError={handleProductImageError}
                         alt={product.name}
-                        className="w-14 h-14 rounded-md object-contain shrink-0 border border-gray-100 p-0.5 cursor-pointer hover:border-[#0A3D91]/40 transition-colors"
+                        className="w-14 h-14 rounded-md object-contain shrink-0 border border-[#D8BD91]/50 p-0.5 cursor-pointer hover:border-[#641626]/50 transition-colors"
                         onClick={() => setSelectedCartProduct(product)}
                       />
                       <div className="flex-1 min-w-0">
                         <div className="flex justify-between items-start gap-2 mb-1">
                           <h4
-                            className="product-title-font font-extrabold sm:font-bold text-base sm:text-sm text-gray-900 truncate cursor-pointer hover:text-[#0A3D91] transition-colors"
+                            className="product-title-font font-extrabold sm:font-bold text-base sm:text-sm text-[#35251F] truncate cursor-pointer hover:text-[#641626] transition-colors"
                             onClick={() => setSelectedCartProduct(product)}
                           >{product.name}</h4>
                           <button 
                             onClick={() => removeFromCart(productId)} 
-                            className="text-gray-400 hover:text-[#0A3D91] transition-colors p-0.5 shrink-0"
+                            className="text-[#35251F]/40 hover:text-[#641626] transition-colors p-0.5 shrink-0"
                             title="Remove item"
                           >
                             <Trash2 className="h-4 w-4" />
@@ -431,20 +431,20 @@ const CartDrawer = () => {
                         </div>
                         
                         <div className="flex items-center justify-between gap-1">
-                          <span className="font-bold text-[#0A3D91] text-sm shrink-0">₹{dp.toLocaleString('en-IN')}</span>
+                          <span className="font-bold text-[#641626] text-sm shrink-0">₹{dp.toLocaleString('en-IN')}</span>
                           
                           {/* Quantity Controls */}
-                          <div className="flex items-center border border-gray-300 rounded divide-x divide-gray-300 bg-white">
-                            <button onClick={() => updateQuantity(productId, quantity - 1)} className="px-2 py-0.5 hover:bg-gray-100 disabled:opacity-30 text-gray-700 transition-colors" disabled={quantity <= 1}>
+                          <div className="flex items-center border border-[#D8BD91] rounded divide-x divide-[#D8BD91] bg-[#F7EFE3]">
+                            <button onClick={() => updateQuantity(productId, quantity - 1)} className="px-2 py-0.5 hover:bg-[#D8BD91]/25 disabled:opacity-30 text-[#641626] transition-colors" disabled={quantity <= 1}>
                               <Minus className="h-3 w-3" />
                             </button>
-                            <span className="px-2 py-0.5 text-xs font-semibold text-gray-800 text-center min-w-[22px]">{quantity}</span>
-                            <button onClick={() => updateQuantity(productId, Math.min(stockVal, quantity + 1))} className="px-2 py-0.5 hover:bg-gray-100 disabled:opacity-30 text-gray-700 transition-colors" disabled={quantity >= stockVal}>
+                            <span className="px-2 py-0.5 text-xs font-semibold text-[#450D19] text-center min-w-[22px]">{quantity}</span>
+                            <button onClick={() => updateQuantity(productId, Math.min(stockVal, quantity + 1))} className="px-2 py-0.5 hover:bg-[#D8BD91]/25 disabled:opacity-30 text-[#641626] transition-colors" disabled={quantity >= stockVal}>
                               <Plus className="h-3 w-3" />
                             </button>
                           </div>
                           
-                          <span className="font-bold text-gray-900 text-sm shrink-0">₹{(dp * quantity).toLocaleString('en-IN')}</span>
+                          <span className="font-bold text-[#450D19] text-sm shrink-0">₹{(dp * quantity).toLocaleString('en-IN')}</span>
                         </div>
                       </div>
                     </div>
@@ -464,24 +464,24 @@ const CartDrawer = () => {
 
             {/* Cart Footer */}
             {items.length > 0 && (
-              <div className="p-4 bg-white border-t border-gray-100 space-y-3">
-                <div className="flex justify-between text-xs text-gray-600 font-medium">
+              <div className="p-4 bg-[#F7EFE3] border-t border-[#D8BD91]/60 space-y-3">
+                <div className="flex justify-between text-xs text-[#35251F]/75 font-medium">
                   <span>Items Total ({totalItems} Items)</span>
-                  <span className="text-gray-900 font-bold">₹{totalPrice.toLocaleString('en-IN')}</span>
+                  <span className="text-[#450D19] font-bold">₹{totalPrice.toLocaleString('en-IN')}</span>
                 </div>
-                <div className="flex justify-between text-xs text-gray-600 font-medium">
+                <div className="flex justify-between text-xs text-[#35251F]/75 font-medium">
                   <span>Packing Charge</span>
-                  <span className="text-gray-900 font-bold">₹{packingCharge.toLocaleString('en-IN')}</span>
+                  <span className="text-[#450D19] font-bold">₹{packingCharge.toLocaleString('en-IN')}</span>
                 </div>
                 {Math.round(estimatedTotal) - estimatedTotal !== 0 && (
-                  <div className="flex justify-between text-xs text-gray-600 font-medium">
+                  <div className="flex justify-between text-xs text-[#35251F]/75 font-medium">
                     <span>Round Off</span>
-                    <span className="text-gray-900 font-bold">{(Math.round(estimatedTotal) - estimatedTotal) > 0 ? '+' : ''}₹{(Math.round(estimatedTotal) - estimatedTotal).toLocaleString('en-IN')}</span>
+                    <span className="text-[#450D19] font-bold">{(Math.round(estimatedTotal) - estimatedTotal) > 0 ? '+' : ''}₹{(Math.round(estimatedTotal) - estimatedTotal).toLocaleString('en-IN')}</span>
                   </div>
                 )}
-                <div className="flex justify-between items-center py-2 pt-3 border-t border-gray-100">
-                  <span className="font-bold text-[#0A3D91] text-sm tracking-wide">ESTIMATED TOTAL</span>
-                  <span className="font-black text-[#0A3D91] text-xl">₹{Math.round(estimatedTotal).toLocaleString('en-IN')}</span>
+                <div className="flex justify-between items-center py-2 pt-3 border-t border-[#D8BD91]/50">
+                  <span className="font-bold text-[#641626] text-sm tracking-wide">ESTIMATED TOTAL</span>
+                  <span className="font-black text-[#450D19] text-xl">₹{Math.round(estimatedTotal).toLocaleString('en-IN')}</span>
                 </div>
 
                 {/* Minimum Subtotal Limit Warning Card (Compact) */}
@@ -491,9 +491,9 @@ const CartDrawer = () => {
                     <ShieldCheck className="w-3.5 h-3.5" /> Minimum Subtotal Limit
                   </span>
                   <div className="glamics-cart-warning-text text-[11px] flex justify-between items-center mt-1">
-                    <span>TN: <b className="text-gray-900 font-bold">₹{tnMinPurchase.toLocaleString('en-IN')}</b></span>
-                    <span className="text-blue-400/60">|</span>
-                    <span>Other States: <b className="text-gray-900 font-bold">₹{otherMinPurchase.toLocaleString('en-IN')}</b></span>
+                    <span>TN: <b className="text-[#450D19] font-bold">₹{tnMinPurchase.toLocaleString('en-IN')}</b></span>
+                    <span className="text-[#D8BD91]">|</span>
+                    <span>Other States: <b className="text-[#450D19] font-bold">₹{otherMinPurchase.toLocaleString('en-IN')}</b></span>
                   </div>
                 </div>
 
@@ -505,20 +505,20 @@ const CartDrawer = () => {
                       setIsCartOpen(false);
                       navigate("/cart?step=cart");
                     }}
-                    className="w-full border-2 border-[#0A3D91] bg-none bg-transparent text-[#0A3D91] hover:bg-gradient-to-r hover:from-[#041B4D] hover:via-[#0A3D91] hover:to-[#0EA5E9] hover:text-white hover:border-transparent font-extrabold tracking-wider py-5 rounded-md uppercase text-xs sm:text-sm shadow-xs transition-all cursor-pointer"
+                    className="w-full border-2 border-[#641626] bg-none bg-transparent text-[#641626] hover:bg-[#641626] hover:text-[#F7EFE3] font-extrabold tracking-wider py-5 rounded-md uppercase text-xs sm:text-sm shadow-xs transition-all cursor-pointer"
                   >
                     VIEW CART
                   </Button>
 
                   <Button 
                     onClick={handleStartEnquiry}
-                    className="w-full bg-[#0A3D91] hover:bg-[#062868] text-white font-extrabold tracking-wider py-5 rounded-md uppercase text-xs sm:text-sm shadow-sm transition-all cursor-pointer"
+                    className="w-full bg-[#641626] hover:bg-[#450D19] text-[#F7EFE3] font-extrabold tracking-wider py-5 rounded-md uppercase text-xs sm:text-sm shadow-sm transition-all cursor-pointer"
                   >
                     PROCEED TO CHECKOUT
                   </Button>
                 </div>
                 
-                <p className="text-center text-[11px] text-gray-500 mt-2 font-normal">
+                <p className="text-center text-[11px] text-[#35251F]/65 mt-2 font-normal">
                   * This is just an enquiry only.
                 </p>
               </div>
@@ -532,24 +532,24 @@ const CartDrawer = () => {
             {otpStep === "number" ? (
               <div className="p-4 space-y-5 flex-1 flex flex-col justify-between overflow-y-auto">
                 <div className="space-y-4">
-                  <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 flex flex-col items-center text-center space-y-2">
-                    <div className="w-12 h-12 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 shadow-sm">
+                  <div className="bg-white border border-[#D8BD91] rounded-2xl p-4 flex flex-col items-center text-center space-y-2">
+                    <div className="w-12 h-12 rounded-full bg-[#F7EFE3] border border-[#D8BD91] flex items-center justify-center text-[#641626] shadow-sm">
                       <Smartphone className="w-6 h-6" />
                     </div>
-                    <h3 className="font-extrabold text-gray-900 text-sm uppercase tracking-wide">
+                    <h3 className="font-extrabold text-[#450D19] text-sm uppercase tracking-wide">
                       WhatsApp Mobile Verification
                     </h3>
-                    <p className="text-xs text-gray-600 leading-relaxed">
+                    <p className="text-xs text-[#35251F]/80 leading-relaxed">
                       Please enter your WhatsApp mobile number. A verification code will be sent to verify your inquiry.
                     </p>
                   </div>
 
                   <div className="space-y-2">
-                    <Label htmlFor="verifyPhone" className="text-[#041B4D] font-semibold text-xs mb-1 block">
+                    <Label htmlFor="verifyPhone" className="text-[#450D19] font-semibold text-xs mb-1 block">
                       WhatsApp Mobile Number *
                     </Label>
                     <div className="flex gap-2">
-                      <div className="flex items-center px-3 bg-gray-100 border border-gray-300 rounded-md text-xs font-black text-gray-700">
+                      <div className="flex items-center px-3 bg-[#F7EFE3] border border-[#D8BD91] rounded-md text-xs font-black text-[#450D19]">
                         +91
                       </div>
                       <Input 
@@ -558,22 +558,22 @@ const CartDrawer = () => {
                         value={verifyPhone} 
                         onChange={(e) => setVerifyPhone(e.target.value.replace(/\D/g, "").slice(0, 10))}
                         placeholder="10-digit mobile number" 
-                        className="border-blue-200 bg-white focus:border-[#0A3D91] h-10 text-xs font-bold" 
+                        className="border-[#D8BD91] bg-white focus:border-[#641626] h-10 text-xs font-bold" 
                         maxLength={10}
                       />
                     </div>
                   </div>
                 </div>
 
-                <div className="space-y-3 pt-4 border-t border-gray-100">
+                <div className="space-y-3 pt-4 border-t border-[#D8BD91]/50">
                   <Button 
                     onClick={handleSendWhatsAppCode}
                     disabled={verifyPhone.length !== 10 || isSendingOtp}
-                    className="w-full bg-[#00a859] hover:bg-[#008f4c] text-white font-bold tracking-wider py-5 rounded-md uppercase text-xs shadow-md disabled:opacity-50"
+                    className="w-full bg-[#641626] hover:bg-[#450D19] text-[#F7EFE3] font-bold tracking-wider py-5 rounded-md uppercase text-xs shadow-md disabled:opacity-50"
                   >
                     {isSendingOtp ? "Generating Code..." : "SEND VERIFICATION CODE"}
                   </Button>
-                  <p className="text-center text-[11px] text-gray-500 font-normal">
+                  <p className="text-center text-[11px] text-[#35251F]/65 font-normal">
                     * This is just an enquiry only.
                   </p>
                 </div>
@@ -581,23 +581,23 @@ const CartDrawer = () => {
             ) : (
               <div className="p-4 space-y-5 flex-1 flex flex-col justify-between overflow-y-auto">
                 <div className="space-y-4">
-                  <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 flex flex-col items-center text-center space-y-2">
-                    <div className="w-12 h-12 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 shadow-sm">
+                  <div className="bg-white border border-[#D8BD91] rounded-2xl p-4 flex flex-col items-center text-center space-y-2">
+                    <div className="w-12 h-12 rounded-full bg-[#F7EFE3] border border-[#D8BD91] flex items-center justify-center text-[#641626] shadow-sm">
                       <ShieldCheck className="w-6 h-6" />
                     </div>
-                    <h3 className="font-extrabold text-gray-900 text-sm uppercase tracking-wide">
+                    <h3 className="font-extrabold text-[#450D19] text-sm uppercase tracking-wide">
                       Enter Verification Code
                     </h3>
-                    <p className="text-xs text-gray-600 leading-relaxed">
-                      We sent a verification code to <strong className="text-gray-900 font-black">+91 {verifyPhone}</strong>.
+                    <p className="text-xs text-[#35251F]/80 leading-relaxed">
+                      We sent a verification code to <strong className="text-[#450D19] font-black">+91 {verifyPhone}</strong>.
                     </p>
-                    <div className="bg-emerald-100/90 border border-emerald-300/60 px-3.5 py-1.5 rounded-lg text-emerald-950 text-xs font-black tracking-widest mt-1 shadow-xs">
+                    <div className="bg-[#D8BD91]/30 border border-[#D8BD91] px-3.5 py-1.5 rounded-lg text-[#450D19] text-xs font-black tracking-widest mt-1 shadow-xs">
                       DEMO CODE: {generatedOtp || "1234"}
                     </div>
                   </div>
 
                   <div className="space-y-2">
-                    <Label htmlFor="userOtp" className="text-[#041B4D] font-semibold text-xs mb-1 block">
+                    <Label htmlFor="userOtp" className="text-[#450D19] font-semibold text-xs mb-1 block">
                       Verification Code *
                     </Label>
                     <Input 
@@ -606,14 +606,14 @@ const CartDrawer = () => {
                       value={userOtp} 
                       onChange={(e) => setUserOtp(e.target.value.replace(/\D/g, "").slice(0, 6))}
                       placeholder="Enter verification code (e.g. 1234)" 
-                      className="border-blue-200 bg-white focus:border-[#0A3D91] h-11 text-center font-black tracking-widest text-lg" 
+                      className="border-[#D8BD91] bg-white focus:border-[#641626] h-11 text-center font-black tracking-widest text-lg" 
                       maxLength={6}
                     />
                   </div>
 
                   {/* Name Field below OTP */}
                   <div className="space-y-1.5">
-                    <Label htmlFor="checkoutName" className="text-[#041B4D] font-semibold text-xs mb-1 block">
+                    <Label htmlFor="checkoutName" className="text-[#450D19] font-semibold text-xs mb-1 block">
                       Your Full Name *
                     </Label>
                     <Input
@@ -622,7 +622,7 @@ const CartDrawer = () => {
                       value={formData.name}
                       onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
                       placeholder="Enter your full name"
-                      className="border-blue-200 bg-white focus:border-[#0A3D91] h-10 text-xs font-semibold"
+                      className="border-[#D8BD91] bg-white focus:border-[#641626] h-10 text-xs font-semibold"
                       required
                     />
                   </div>
@@ -631,29 +631,29 @@ const CartDrawer = () => {
                     <button 
                       type="button" 
                       onClick={() => setOtpStep("number")} 
-                      className="text-[#0A3D91] font-bold hover:underline"
+                      className="text-[#641626] font-bold hover:underline"
                     >
                       ← Change Phone Number
                     </button>
                     <button 
                       type="button" 
                       onClick={handleSendWhatsAppCode} 
-                      className="text-emerald-700 font-bold hover:underline"
+                      className="text-[#641626] font-bold hover:underline"
                     >
                       Resend Code
                     </button>
                   </div>
                 </div>
 
-                <div className="space-y-3 pt-4 border-t border-gray-100">
+                <div className="space-y-3 pt-4 border-t border-[#D8BD91]/50">
                   <Button 
                     onClick={handleVerifyOtp}
                     disabled={!userOtp}
-                    className="w-full bg-[#00a859] hover:bg-[#008f4c] text-white font-bold tracking-wider py-5 rounded-md uppercase text-xs shadow-md disabled:opacity-50"
+                    className="w-full bg-[#641626] hover:bg-[#450D19] text-[#F7EFE3] font-bold tracking-wider py-5 rounded-md uppercase text-xs shadow-md disabled:opacity-50"
                   >
                     VERIFY CODE & CONTINUE
                   </Button>
-                  <p className="text-center text-[11px] text-gray-500 font-normal">
+                  <p className="text-center text-[11px] text-[#35251F]/65 font-normal">
                     * This is just an enquiry only.
                   </p>
                 </div>
@@ -667,46 +667,46 @@ const CartDrawer = () => {
           <div className="flex-1 flex flex-col justify-between overflow-y-auto">
             <div className="p-4 space-y-4 overflow-y-auto flex-1">
               {/* Section 1: Customer Details */}
-              <div className="border border-blue-200/80 bg-blue-50/30 rounded-xl p-3.5 space-y-3">
-                <div className="flex items-center gap-2 text-[#0A3D91] font-bold text-xs uppercase tracking-wide border-b border-blue-200/60 pb-2">
+              <div className="border border-[#D8BD91]/80 bg-white rounded-xl p-3.5 space-y-3">
+                <div className="flex items-center gap-2 text-[#641626] font-bold text-xs uppercase tracking-wide border-b border-[#D8BD91]/50 pb-2">
                   <User className="h-4 w-4" />
                   <span>1. Customer Details</span>
                 </div>
                 <div className="space-y-3">
                   <div>
-                    <Label htmlFor="name" className="text-[#041B4D] font-semibold text-xs mb-1 block">Full Name *</Label>
-                    <Input id="name" name="name" value={formData.name} onChange={handleInputChange} placeholder="Your Full Name" className="border-blue-200 bg-white focus:border-[#0A3D91] h-9 text-xs" />
+                    <Label htmlFor="name" className="text-[#450D19] font-semibold text-xs mb-1 block">Full Name *</Label>
+                    <Input id="name" name="name" value={formData.name} onChange={handleInputChange} placeholder="Your Full Name" className="border-[#D8BD91] bg-white focus:border-[#641626] h-9 text-xs" />
                   </div>
                   <div>
-                    <Label htmlFor="email" className="text-[#041B4D] font-semibold text-xs mb-1 block">Email Address *</Label>
-                    <Input id="email" name="email" type="email" value={formData.email} onChange={handleInputChange} placeholder="your@email.com" className="border-blue-200 bg-white focus:border-[#0A3D91] h-9 text-xs" />
+                    <Label htmlFor="email" className="text-[#450D19] font-semibold text-xs mb-1 block">Email Address *</Label>
+                    <Input id="email" name="email" type="email" value={formData.email} onChange={handleInputChange} placeholder="your@email.com" className="border-[#D8BD91] bg-white focus:border-[#641626] h-9 text-xs" />
                   </div>
                   <div>
                     <div className="flex items-center justify-between mb-1">
-                      <Label htmlFor="phoneNumber" className="text-[#041B4D] font-semibold text-xs block">Phone Number *</Label>
+                      <Label htmlFor="phoneNumber" className="text-[#450D19] font-semibold text-xs block">Phone Number *</Label>
                       {(isPhoneVerified || isUserLoggedIn) && (
-                        <span className="text-[10px] bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
-                          <CheckCircle2 className="w-3 h-3 text-emerald-600" /> {isUserLoggedIn ? "Logged In" : "Verified"}
+                        <span className="text-[10px] bg-[#D8BD91]/35 text-[#450D19] border border-[#D8BD91] font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
+                          <CheckCircle2 className="w-3 h-3 text-[#641626]" /> {isUserLoggedIn ? "Logged In" : "Verified"}
                         </span>
                       )}
                     </div>
-                    <Input id="phoneNumber" name="phoneNumber" value={formData.phoneNumber || (isUserLoggedIn ? userPhone : "")} onChange={handleInputChange} placeholder="10-digit mobile number" className="border-blue-200 bg-white focus:border-[#0A3D91] h-9 text-xs font-bold" maxLength={10} disabled={isPhoneVerified || isUserLoggedIn} />
+                    <Input id="phoneNumber" name="phoneNumber" value={formData.phoneNumber || (isUserLoggedIn ? userPhone : "")} onChange={handleInputChange} placeholder="10-digit mobile number" className="border-[#D8BD91] bg-white focus:border-[#641626] h-9 text-xs font-bold" maxLength={10} disabled={isPhoneVerified || isUserLoggedIn} />
                   </div>
                 </div>
               </div>
 
               {/* Section 2: Delivery & Shipping Address */}
-              <div className="border border-blue-200/80 bg-blue-50/30 rounded-xl p-3.5 space-y-3">
-                <div className="flex items-center gap-2 text-[#0A3D91] font-bold text-xs uppercase tracking-wide border-b border-blue-200/60 pb-2">
+              <div className="border border-[#D8BD91]/80 bg-white rounded-xl p-3.5 space-y-3">
+                <div className="flex items-center gap-2 text-[#641626] font-bold text-xs uppercase tracking-wide border-b border-[#D8BD91]/50 pb-2">
                   <MapPin className="h-4 w-4" />
                   <span>2. Delivery Address</span>
                 </div>
                 <div className="space-y-3">
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <Label htmlFor="state" className="text-[#041B4D] font-semibold text-xs mb-1 block">State *</Label>
+                      <Label htmlFor="state" className="text-[#450D19] font-semibold text-xs mb-1 block">State *</Label>
                       <Select value={formData.state} onValueChange={(value) => setFormData(prev => ({ ...prev, state: value, district: "" }))}>
-                        <SelectTrigger className="border-blue-200 bg-white h-9 text-xs">
+                        <SelectTrigger className="border-[#D8BD91] bg-white h-9 text-xs">
                           <SelectValue placeholder="Select State" />
                         </SelectTrigger>
                         <SelectContent>
@@ -717,9 +717,9 @@ const CartDrawer = () => {
                       </Select>
                     </div>
                     <div>
-                      <Label htmlFor="district" className="text-[#041B4D] font-semibold text-xs mb-1 block">District *</Label>
+                      <Label htmlFor="district" className="text-[#450D19] font-semibold text-xs mb-1 block">District *</Label>
                       <Select value={formData.district} onValueChange={(value) => setFormData(prev => ({ ...prev, district: value }))} disabled={!formData.state}>
-                        <SelectTrigger className="border-blue-200 bg-white h-9 text-xs">
+                        <SelectTrigger className="border-[#D8BD91] bg-white h-9 text-xs">
                           <SelectValue placeholder="Select District" />
                         </SelectTrigger>
                         <SelectContent>
@@ -732,18 +732,18 @@ const CartDrawer = () => {
                   </div>
 
                   <div>
-                    <Label htmlFor="deliveryAddress" className="text-[#041B4D] font-semibold text-xs mb-1 block">Street / Door No / Area *</Label>
-                    <Textarea id="deliveryAddress" name="deliveryAddress" value={formData.deliveryAddress} onChange={handleInputChange} placeholder="House/Door No, Street Name, Area" className="border-blue-200 bg-white focus:border-[#0A3D91] text-xs" rows={2} />
+                    <Label htmlFor="deliveryAddress" className="text-[#450D19] font-semibold text-xs mb-1 block">Street / Door No / Area *</Label>
+                    <Textarea id="deliveryAddress" name="deliveryAddress" value={formData.deliveryAddress} onChange={handleInputChange} placeholder="House/Door No, Street Name, Area" className="border-[#D8BD91] bg-white focus:border-[#641626] text-xs" rows={2} />
                   </div>
 
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <Label htmlFor="pincode" className="text-[#041B4D] font-semibold text-xs mb-1 block">Pincode *</Label>
-                      <Input id="pincode" name="pincode" value={formData.pincode} onChange={handleInputChange} placeholder="6-digit Pincode" className="border-blue-200 bg-white focus:border-[#0A3D91] h-9 text-xs" maxLength={6} />
+                      <Label htmlFor="pincode" className="text-[#450D19] font-semibold text-xs mb-1 block">Pincode *</Label>
+                      <Input id="pincode" name="pincode" value={formData.pincode} onChange={handleInputChange} placeholder="6-digit Pincode" className="border-[#D8BD91] bg-white focus:border-[#641626] h-9 text-xs" maxLength={6} />
                     </div>
                     <div>
-                      <Label htmlFor="preferredTransport" className="text-[#041B4D] font-semibold text-xs mb-1 block">Preferred Transport</Label>
-                      <Input id="preferredTransport" name="preferredTransport" value={formData.preferredTransport} onChange={handleInputChange} placeholder="e.g. VRL Logistics, etc." className="border-blue-200 bg-white focus:border-[#0A3D91] h-9 text-xs" />
+                      <Label htmlFor="preferredTransport" className="text-[#450D19] font-semibold text-xs mb-1 block">Preferred Transport</Label>
+                      <Input id="preferredTransport" name="preferredTransport" value={formData.preferredTransport} onChange={handleInputChange} placeholder="e.g. VRL Logistics, etc." className="border-[#D8BD91] bg-white focus:border-[#641626] h-9 text-xs" />
                     </div>
                   </div>
                 </div>
@@ -755,7 +755,7 @@ const CartDrawer = () => {
             </div>
             
             {/* Checkout Footer Actions */}
-            <div className="p-4 bg-white border-t border-gray-100 space-y-3 sticky bottom-0 z-10 shadow-md">
+            <div className="p-4 bg-[#F7EFE3] border-t border-[#D8BD91]/60 space-y-3 sticky bottom-0 z-10 shadow-md">
               <div className="flex justify-between text-xs text-gray-600 font-medium">
                 <span>Items Total ({totalItems} Items)</span>
                 <span className="text-gray-900 font-bold">₹{totalPrice.toLocaleString('en-IN')}</span>
@@ -765,31 +765,31 @@ const CartDrawer = () => {
                 <span className="text-gray-900 font-bold">₹{packingCharge.toLocaleString('en-IN')}</span>
               </div>
               {gstAmount > 0 && (
-                <div className="flex justify-between text-xs text-gray-600 font-medium">
+                <div className="flex justify-between text-xs text-[#35251F]/75 font-medium">
                   <span>IGST ({gstPercent}%)</span>
                   <span className="text-gray-900 font-bold">₹{gstAmount.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
                 </div>
               )}
               {Math.round(estimatedTotal) - estimatedTotal !== 0 && (
-                <div className="flex justify-between text-xs text-gray-600 font-medium">
+                <div className="flex justify-between text-xs text-[#35251F]/75 font-medium">
                   <span>Round Off</span>
                   <span className="text-gray-900 font-bold">{(Math.round(estimatedTotal) - estimatedTotal) > 0 ? '+' : ''}₹{(Math.round(estimatedTotal) - estimatedTotal).toLocaleString('en-IN')}</span>
                 </div>
               )}
-              <div className="flex justify-between items-center py-2 pt-3 border-t border-gray-100 font-bold text-[#0A3D91] text-sm">
+              <div className="flex justify-between items-center py-2 pt-3 border-t border-[#D8BD91]/50 font-bold text-[#641626] text-sm">
                 <span>ESTIMATED TOTAL ({totalItems} Items)</span>
                 <span className="text-lg font-black">₹{Math.round(estimatedTotal).toLocaleString('en-IN')}</span>
               </div>
 
               {!canPlaceOrder && formData.state && (
-                <div className="bg-red-50 border border-red-300 rounded-xl p-3 text-xs text-red-950 space-y-1">
-                  <p className="font-extrabold text-red-700 flex items-center gap-1.5 uppercase text-[11px]">
+                <div className="bg-[#641626]/10 border border-[#641626]/40 rounded-xl p-3 text-xs text-[#450D19] space-y-1">
+                  <p className="font-extrabold text-[#641626] flex items-center gap-1.5 uppercase text-[11px]">
                     ⚠️ Minimum Purchase Limit Required ({formData.state})
                   </p>
-                  <p className="text-red-900">
-                    Minimum required: <strong className="text-red-950 font-bold">₹{dialogMinPurchase.toLocaleString('en-IN')}</strong>. Current: <strong className="text-red-950 font-bold">₹{totalPrice.toLocaleString('en-IN')}</strong>.
+                  <p className="text-[#450D19]">
+                    Minimum required: <strong className="text-[#450D19] font-bold">₹{dialogMinPurchase.toLocaleString('en-IN')}</strong>. Current: <strong className="text-[#450D19] font-bold">₹{totalPrice.toLocaleString('en-IN')}</strong>.
                   </p>
-                  <p className="font-extrabold text-red-700 text-[11px]">
+                  <p className="font-extrabold text-[#641626] text-[11px]">
                     Please add ₹{(dialogMinPurchase - totalPrice).toLocaleString('en-IN')} more to place order.
                   </p>
                 </div>
@@ -799,7 +799,7 @@ const CartDrawer = () => {
                 <Button 
                   variant="outline" 
                   onClick={() => setViewMode("cart")} 
-                  className="flex-1 border-gray-300 text-gray-700 font-bold py-5 text-xs uppercase"
+                  className="flex-1 border-[#D8BD91] bg-white text-[#641626] hover:bg-[#D8BD91]/25 font-bold py-5 text-xs uppercase"
                 >
                   Back to Cart
                 </Button>
@@ -807,7 +807,7 @@ const CartDrawer = () => {
                   <Button 
                     onClick={handlePlaceOrder} 
                     disabled={isPlacingOrder} 
-                    className="flex-1 bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] hover:brightness-110 text-white font-bold tracking-wider py-5 rounded-md uppercase text-xs shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="flex-1 bg-[#641626] hover:bg-[#450D19] text-[#F7EFE3] font-bold tracking-wider py-5 rounded-md uppercase text-xs shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {isPlacingOrder ? "Placing Order..." : "Place Order"}
                   </Button>
@@ -817,14 +817,14 @@ const CartDrawer = () => {
                       setIsCartOpen(false);
                       navigate("/catalog");
                     }} 
-                    className="flex-1 bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] hover:brightness-110 text-white font-bold tracking-wider py-5 rounded-md uppercase text-[11px] sm:text-xs shadow-sm flex items-center justify-center gap-1 cursor-pointer"
+                    className="flex-1 bg-[#641626] hover:bg-[#450D19] text-[#F7EFE3] font-bold tracking-wider py-5 rounded-md uppercase text-[11px] sm:text-xs shadow-sm flex items-center justify-center gap-1 cursor-pointer"
                   >
                     <span>Add ₹{(dialogMinPurchase - totalPrice).toLocaleString('en-IN')} More</span>
                   </Button>
                 )}
               </div>
 
-              <div className="bg-amber-50 border border-amber-200 text-amber-900 rounded-lg p-2 text-[11px] font-bold text-center mt-2 flex items-center justify-center gap-1">
+              <div className="bg-white border border-[#D8BD91] text-[#450D19] rounded-lg p-2 text-[11px] font-bold text-center mt-2 flex items-center justify-center gap-1">
                 <span>⚠️</span>
                 <span>Please don't refresh the page after placing your order!</span>
               </div>
@@ -835,77 +835,77 @@ const CartDrawer = () => {
 
       {/* Terms & Conditions Popup Modal */}
       <Dialog open={showTermsModal} onOpenChange={setShowTermsModal}>
-        <DialogContent className="max-w-lg w-[92vw] sm:w-full rounded-2xl p-0 overflow-hidden border border-gray-200 shadow-2xl bg-white font-sans">
-          <DialogHeader className="p-4 sm:p-5 border-b border-gray-200 flex flex-row items-center justify-between space-y-0">
-            <DialogTitle className="text-lg sm:text-xl font-bold text-gray-900">
+        <DialogContent className="max-w-lg w-[92vw] sm:w-full rounded-2xl p-0 overflow-hidden border border-[#D8BD91] shadow-2xl bg-[#F7EFE3] font-sans">
+          <DialogHeader className="p-4 sm:p-5 border-b border-[#D8BD91]/60 flex flex-row items-center justify-between space-y-0">
+            <DialogTitle className="text-lg sm:text-xl font-bold text-[#450D19]">
               Confirmation
             </DialogTitle>
             <DialogDescription className="sr-only">Terms and conditions details for order confirmation</DialogDescription>
           </DialogHeader>
 
-          <div className="p-5 sm:p-6 max-h-[65vh] overflow-y-auto space-y-4 text-gray-800 bg-white leading-normal">
-            <h2 className="text-xl sm:text-2xl font-black text-[#0A3D91] uppercase tracking-wide border-b border-gray-100 pb-3">
+          <div className="p-5 sm:p-6 max-h-[65vh] overflow-y-auto space-y-4 text-[#35251F] bg-white leading-normal">
+            <h2 className="text-xl sm:text-2xl font-black text-[#641626] uppercase tracking-wide border-b border-[#D8BD91]/40 pb-3">
               TERMS & CONDITIONS
             </h2>
 
-            <div className="space-y-4 text-gray-700 text-xs sm:text-sm">
+            <div className="space-y-4 text-[#35251F]/80 text-xs sm:text-sm">
               <p className="leading-relaxed">
-                <strong className="font-extrabold text-gray-900">1. Shipping:</strong> Direct dispatch from Sivakasi warehouse within 5–7 working days.
+                <strong className="font-extrabold text-[#450D19]">1. Shipping:</strong> Direct dispatch from Sivakasi warehouse within 5–7 working days.
               </p>
 
-              <div className="bg-amber-50/80 border border-amber-200 rounded-xl p-3.5 space-y-1">
-                <strong className="font-extrabold text-[#0A3D91] flex items-center gap-1.5 text-xs sm:text-sm">
+              <div className="bg-[#F7EFE3] border border-[#D8BD91] rounded-xl p-3.5 space-y-1">
+                <strong className="font-extrabold text-[#641626] flex items-center gap-1.5 text-xs sm:text-sm">
                   🚚 2. Transport Charges:
                 </strong>
-                <p className="text-gray-700 text-xs leading-relaxed">
+                <p className="text-[#35251F]/80 text-xs leading-relaxed">
                   Transport charges are payable entirely by the customer directly at the transport office upon parcel collection. The transport service operates independently from our shop.
                 </p>
               </div>
 
               <p className="leading-relaxed">
-                <strong className="font-extrabold text-gray-900">3. Payments:</strong> 100% advance payment required before dispatch.
+                <strong className="font-extrabold text-[#450D19]">3. Payments:</strong> 100% advance payment required before dispatch.
               </p>
 
               <p className="leading-relaxed">
-                <strong className="font-extrabold text-gray-900">4. Pricing & Taxes:</strong> Prices are subject to industry-based changes without notice. GST is applicable on all orders outside Tamil Nadu.
+                <strong className="font-extrabold text-[#450D19]">4. Pricing & Taxes:</strong> Prices are subject to industry-based changes without notice. GST is applicable on all orders outside Tamil Nadu.
               </p>
 
               <p className="leading-relaxed">
-                <strong className="font-extrabold text-gray-900">5. Stock Availability:</strong> If an item goes out of stock, we reserve the right to replace it with a product of equal or higher value. We will attempt to notify you.
+                <strong className="font-extrabold text-[#450D19]">5. Stock Availability:</strong> If an item goes out of stock, we reserve the right to replace it with a product of equal or higher value. We will attempt to notify you.
               </p>
 
               <p className="leading-relaxed">
-                <strong className="font-extrabold text-gray-900">6. Returns:</strong> No returns accepted once goods are dispatched.
+                <strong className="font-extrabold text-[#450D19]">6. Returns:</strong> No returns accepted once goods are dispatched.
               </p>
 
-              <div className="pt-2 border-t border-gray-100 text-center">
+              <div className="pt-2 border-t border-[#D8BD91]/40 text-center">
                 <Link 
                   to="/terms" 
                   onClick={() => setShowTermsModal(false)}
-                  className="text-xs font-extrabold text-[#0A3D91] hover:underline"
+                  className="text-xs font-extrabold text-[#641626] hover:underline"
                 >
                   Read Full Transport Charges & Terms & Conditions →
                 </Link>
               </div>
 
-              <div className="bg-amber-50 border border-amber-200 text-amber-900 rounded-xl p-3 text-xs font-extrabold flex items-center justify-center gap-2 mt-2">
-                <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
+              <div className="bg-[#F7EFE3] border border-[#D8BD91] text-[#450D19] rounded-xl p-3 text-xs font-extrabold flex items-center justify-center gap-2 mt-2">
+                <AlertTriangle className="w-4 h-4 text-[#641626] shrink-0" />
                 <span>⚠️ Don't refresh the page while your order estimate PDF is generating!</span>
               </div>
             </div>
           </div>
 
-          <div className="p-4 sm:p-5 bg-gray-50 border-t border-gray-100 flex flex-col-reverse sm:flex-row gap-3 justify-end items-center">
+          <div className="p-4 sm:p-5 bg-[#F7EFE3] border-t border-[#D8BD91]/50 flex flex-col-reverse sm:flex-row gap-3 justify-end items-center">
             <Button
               variant="outline"
               onClick={() => setShowTermsModal(false)}
-              className="w-full sm:w-auto border-gray-300 text-gray-700 font-bold py-2.5 px-5 text-xs uppercase rounded-md"
+              className="w-full sm:w-auto border-[#D8BD91] bg-white text-[#641626] hover:bg-[#D8BD91]/25 font-bold py-2.5 px-5 text-xs uppercase rounded-md"
             >
               Cancel
             </Button>
             <Button
               onClick={handleConfirmAndSubmitTerms}
-              className="w-full sm:w-auto bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] hover:brightness-110 text-white font-bold tracking-wider py-2.5 px-6 rounded-md uppercase text-xs shadow-md flex items-center justify-center gap-2"
+              className="w-full sm:w-auto bg-[#641626] hover:bg-[#450D19] text-[#F7EFE3] font-bold tracking-wider py-2.5 px-6 rounded-md uppercase text-xs shadow-md flex items-center justify-center gap-2"
             >
               <CheckCircle2 className="h-4 w-4" />
               Confirm & Submit
@@ -916,29 +916,29 @@ const CartDrawer = () => {
 
       {/* Success Popup Modal */}
       <Dialog open={showSuccessModal} onOpenChange={setShowSuccessModal}>
-        <DialogContent className="max-w-sm w-[90vw] sm:max-w-sm rounded-2xl p-6 text-center border border-gray-100 shadow-2xl bg-white font-sans">
+        <DialogContent className="max-w-sm w-[90vw] sm:max-w-sm rounded-2xl p-6 text-center border border-[#D8BD91] shadow-2xl bg-[#F7EFE3] font-sans">
           <div className="flex flex-col items-center justify-center py-2">
             {/* Green Checkmark Circle */}
-            <div className="w-20 h-20 rounded-full bg-emerald-50 border-4 border-emerald-100 flex items-center justify-center mb-5 animate-in zoom-in-50 duration-300">
-              <Check className="w-10 h-10 text-emerald-500 stroke-[3]" />
+            <div className="w-20 h-20 rounded-full bg-white border-4 border-[#D8BD91] flex items-center justify-center mb-5 animate-in zoom-in-50 duration-300">
+              <Check className="w-10 h-10 text-[#641626] stroke-[3]" />
             </div>
 
-            <DialogTitle className="text-2xl font-black text-gray-900 tracking-wide mb-2">
+            <DialogTitle className="text-2xl font-black text-[#450D19] tracking-wide mb-2">
               Success!
             </DialogTitle>
 
-            <DialogDescription className="text-sm text-gray-600 leading-relaxed mb-4 font-medium max-w-[260px]">
-              You enquiry request <strong className="text-[#0A3D91] font-bold">#{completedOrderNumber}</strong> was submitted successfully
+            <DialogDescription className="text-sm text-[#35251F]/80 leading-relaxed mb-4 font-medium max-w-[260px]">
+              You enquiry request <strong className="text-[#641626] font-bold">#{completedOrderNumber}</strong> was submitted successfully
             </DialogDescription>
 
-            <div className="bg-amber-50 border border-amber-200 text-amber-900 rounded-xl p-2.5 text-xs font-bold flex items-center justify-center gap-1.5 mb-4">
-              <AlertTriangle className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+            <div className="bg-white border border-[#D8BD91] text-[#450D19] rounded-xl p-2.5 text-xs font-bold flex items-center justify-center gap-1.5 mb-4">
+              <AlertTriangle className="w-3.5 h-3.5 text-[#641626] shrink-0" />
               <span>⚠️ Don't refresh the page until your estimate download is complete.</span>
             </div>
 
             <Button
               onClick={handleCloseSuccessModal}
-              className="w-full sm:w-36 bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] hover:brightness-110 text-white font-black tracking-wider py-3 rounded-xl uppercase text-xs shadow-md transition-all cursor-pointer"
+              className="w-full sm:w-36 bg-[#641626] hover:bg-[#450D19] text-[#F7EFE3] font-black tracking-wider py-3 rounded-xl uppercase text-xs shadow-md transition-all cursor-pointer"
             >
               OK
             </Button>
@@ -948,15 +948,15 @@ const CartDrawer = () => {
 
       {/* Full-screen Loading Overlay for Order Placement */}
       {isPlacingOrder && (
-        <div className="fixed inset-0 bg-black/60 backdrop-blur-xs z-[100] flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl p-6 sm:p-8 max-w-sm w-full text-center space-y-4 shadow-2xl border border-blue-100 font-sans">
-            <div className="w-16 h-16 bg-blue-50 text-[#0A3D91] rounded-full flex items-center justify-center mx-auto border border-blue-200 shadow-inner">
+        <div className="fixed inset-0 bg-[#450D19]/65 backdrop-blur-xs z-[100] flex items-center justify-center p-4">
+          <div className="bg-[#F7EFE3] rounded-3xl p-6 sm:p-8 max-w-sm w-full text-center space-y-4 shadow-2xl border border-[#D8BD91] font-sans">
+            <div className="w-16 h-16 bg-white text-[#641626] rounded-full flex items-center justify-center mx-auto border border-[#D8BD91] shadow-inner">
               <Loader2 className="w-9 h-9 animate-spin" />
             </div>
             <div>
-              <h3 className="text-lg font-black text-gray-900 uppercase tracking-tight">Processing Order...</h3>
-              <div className="text-xs font-black text-[#0A3D91] bg-blue-50 border border-blue-200/80 p-3 rounded-xl mt-3 flex items-center justify-center gap-1.5 shadow-2xs">
-                <AlertTriangle className="w-4 h-4 text-[#0A3D91] shrink-0" />
+              <h3 className="text-lg font-black text-[#450D19] uppercase tracking-tight">Processing Order...</h3>
+              <div className="text-xs font-black text-[#641626] bg-white border border-[#D8BD91] p-3 rounded-xl mt-3 flex items-center justify-center gap-1.5 shadow-2xs">
+                <AlertTriangle className="w-4 h-4 text-[#641626] shrink-0" />
                 <span>Please don't refresh or close the page!</span>
               </div>
             </div>

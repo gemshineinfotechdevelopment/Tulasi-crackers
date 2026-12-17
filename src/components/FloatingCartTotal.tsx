@@ -50,14 +50,14 @@ export const FloatingCartTotal: React.FC = () => {
     <button
       type="button"
       onClick={() => setIsCartOpen(true)}
-      className="fixed bottom-5 left-4 sm:bottom-6 sm:left-6 z-50 bg-[#03122F]/95 hover:bg-[#0A3D91] text-white px-4 py-2.5 rounded-full shadow-[0_10px_30px_rgba(3,18,47,0.35)] border border-amber-300/35 backdrop-blur-md cursor-pointer transition-all duration-200 hover:scale-105 active:scale-95 flex items-center gap-2.5 group"
+      className="fixed bottom-5 left-4 sm:bottom-6 sm:left-6 z-50 bg-[#641626]/95 hover:bg-[#450D19] text-[#F7EFE3] px-4 py-2.5 rounded-full shadow-[0_10px_30px_rgba(69,13,25,0.35)] border border-[#D8BD91]/50 backdrop-blur-md cursor-pointer transition-all duration-200 hover:scale-105 active:scale-95 flex items-center gap-2.5 group"
       title="View Cart & Estimate"
     >
-      <ShoppingBag className="w-4 h-4 text-[#F4C542]" />
+      <ShoppingBag className="w-4 h-4 text-[#D8BD91]" />
       <span className="text-xs sm:text-sm font-bold tracking-wide tabular-nums">
         {totalCount} {totalCount === 1 ? "item" : "items"} • ₹{Math.round(totalPrice).toLocaleString("en-IN")}
       </span>
-      <ArrowRight className="w-3.5 h-3.5 text-amber-300 group-hover:translate-x-0.5 transition-transform" />
+      <ArrowRight className="w-3.5 h-3.5 text-[#D8BD91] group-hover:translate-x-0.5 transition-transform" />
     </button>
   );
 };

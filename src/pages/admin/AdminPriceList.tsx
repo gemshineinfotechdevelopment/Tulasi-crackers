@@ -65,7 +65,7 @@ const AdminPriceList = () => {
       <AdminNavbar />
       <div className="flex min-h-screen">
         <AdminSidebar />
-        <main className="flex-1 p-6 lg:p-8 overflow-auto bg-gray-50 dark:bg-gray-900">
+        <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 overflow-x-hidden bg-gray-50 dark:bg-gray-900">
           <div className="mb-8 flex items-center justify-between">
             <div>
               <h1 className="text-2xl font-bold text-gray-900 dark:text-white flex items-center gap-2">
@@ -85,7 +85,7 @@ const AdminPriceList = () => {
             </CardHeader>
             <CardContent className="space-y-6">
               {currentPdfUrl ? (
-                <div className="p-4 border rounded-lg bg-blue-50/50 dark:bg-blue-900/10 border-blue-100 dark:border-blue-800 flex items-center justify-between">
+                <div className="p-4 border rounded-lg bg-blue-50/50 dark:bg-blue-900/10 border-blue-100 dark:border-blue-800 flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
                     <FileText className="h-8 w-8 text-blue-500" />
                     <div>

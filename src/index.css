@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Jost:wght@400;500;600&family=Kaushan+Script&family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Jost:wght@400;500;600&family=Kaushan+Script&family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Raleway:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@500;600;700&display=swap');
 
 @import "tailwindcss/base";
 @import "tailwindcss/components";
@@ -6,52 +6,52 @@
 
 @layer base {
   :root {
-    --background: 40 33% 98%;
-    --foreground: 222 54% 11%;
+    --background: 36 52% 93%;
+    --foreground: 16 26% 17%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 222 54% 11%;
+    --card: 36 52% 97%;
+    --card-foreground: 16 26% 17%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 222 54% 11%;
+    --popover: 36 52% 97%;
+    --popover-foreground: 16 26% 17%;
 
-    --primary: 217 87% 30%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 348 64% 24%;
+    --primary-foreground: 36 52% 93%;
 
-    --secondary: 222 89% 12%;
-    --secondary-foreground: 0 0% 100%;
+    --secondary: 347 68% 16%;
+    --secondary-foreground: 36 52% 93%;
 
-    --muted: 214 32% 95%;
-    --muted-foreground: 215 18% 44%;
+    --muted: 36 38% 88%;
+    --muted-foreground: 16 22% 34%;
 
-    --accent: 44 89% 60%;
-    --accent-foreground: 222 89% 12%;
+    --accent: 37 47% 71%;
+    --accent-foreground: 16 26% 17%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 214 30% 90%;
-    --input: 214 30% 88%;
-    --ring: 204 90% 48%;
+    --border: 37 38% 80%;
+    --input: 37 35% 82%;
+    --ring: 348 64% 24%;
 
     --radius: 0.75rem;
 
-    --midnight: #03122F;
-    --navy: #041B4D;
-    --indigo-royal: #0A3D91;
-    --sky-electric: #0EA5E9;
-    --ivory: #FAF9F6;
-    --champagne: #F4C542;
-    --festive-orange: #EA580C;
+    --midnight: #450D19;
+    --navy: #450D19;
+    --indigo-royal: #641626;
+    --sky-electric: #D8BD91;
+    --ivory: #F7EFE3;
+    --champagne: #D8BD91;
+    --festive-orange: #641626;
 
-    --sidebar-background: 221 90% 16%;
-    --sidebar-foreground: 0 0% 100%;
-    --sidebar-primary: 204 90% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 216 84% 28%;
-    --sidebar-accent-foreground: 0 0% 100%;
-    --sidebar-border: 221 90% 11%;
-    --sidebar-ring: 199 89% 56%;
+    --sidebar-background: 347 68% 16%;
+    --sidebar-foreground: 36 52% 93%;
+    --sidebar-primary: 37 47% 71%;
+    --sidebar-primary-foreground: 16 26% 17%;
+    --sidebar-accent: 348 64% 24%;
+    --sidebar-accent-foreground: 36 52% 93%;
+    --sidebar-border: 347 68% 12%;
+    --sidebar-ring: 37 47% 71%;
   }
 
   * {
@@ -66,8 +66,8 @@
 
   body {
     font-family: 'Plus Jakarta Sans', 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background-color: #FAF9F6;
-    color: #0F172A;
+    background-color: #F7EFE3;
+    color: #35251F;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -117,35 +117,45 @@
   font-family: 'Playfair Display', Georgia, serif;
 }
 
+.font-nav-brand {
+  font-family: 'Cinzel', Georgia, serif;
+}
+
+.font-nav-link {
+  font-family: 'Space Grotesk', 'Raleway', sans-serif;
+  letter-spacing: 0.02em;
+}
+
 .font-subtitle {
-  font-family: 'Outfit', 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
-  letter-spacing: 0.015em;
+  font-family: 'Raleway', 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: 0.02em;
+  line-height: 1.75;
 }
 
 .text-double-shade-dark {
-  background: linear-gradient(115deg, #03122F 0%, #0A3D91 52%, #0284C7 100%);
+  background: linear-gradient(115deg, #450D19 0%, #641626 55%, #35251F 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
 .text-double-shade-light {
-  background: linear-gradient(115deg, #FFFFFF 0%, #DBEAFE 48%, #F4C542 100%);
+  background: linear-gradient(115deg, #F7EFE3 0%, #F7EFE3 52%, #D8BD91 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
 .bg-blue-gradient {
-  background: linear-gradient(135deg, #03122F 0%, #0A3D91 55%, #0EA5E9 100%);
+  background: linear-gradient(135deg, #450D19 0%, #641626 100%);
 }
 
 .bg-blue-gradient-r {
-  background: linear-gradient(90deg, #03122F 0%, #0A3D91 52%, #0EA5E9 100%);
+  background: linear-gradient(90deg, #450D19 0%, #641626 100%);
 }
 
 .text-blue-gradient {
-  background: linear-gradient(90deg, #041B4D 0%, #0A3D91 50%, #0EA5E9 100%);
+  background: linear-gradient(90deg, #450D19 0%, #641626 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -164,7 +174,18 @@
 .animate-top-marquee {
   display: flex;
   width: max-content;
-  animation: topMarqueeScroll 32s linear infinite;
+  animation: topMarqueeScroll 28s linear infinite;
+}
+
+.animate-category-rtl {
+  display: flex;
+  width: max-content;
+  animation: topMarqueeScroll 34s linear infinite;
+  will-change: transform;
+}
+
+.animate-category-rtl:hover {
+  animation-play-state: paused;
 }
 
 .animate-top-marquee:hover {

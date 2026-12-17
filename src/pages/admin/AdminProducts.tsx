@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Plus, Pencil, Trash2, Search } from "lucide-react";
+import { Plus, Pencil, Trash2, Search, ArrowLeft } from "lucide-react";
 import AdminSidebar from "@/components/layout/AdminSidebar";
 import AdminNavbar from "@/components/layout/AdminNavbar";
 import { getProducts, getCategories, API_BASE_URL } from "@/lib/api";
@@ -7,7 +7,6 @@ import { Product, Category } from "@/data/products";
 import { useAuth } from "@/context/AuthContext";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { toast } from "sonner";
@@ -208,121 +207,103 @@ const AdminProducts = () => {
       <AdminNavbar />
       <div className="flex min-h-screen">
         <AdminSidebar />
-        <main className="flex-1 p-6 lg:p-8 overflow-auto pb-32">
-          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
-            <div className="flex items-start justify-between w-full md:w-auto">
-              <div>
-                <h1 className="font-display text-2xl font-bold">Products</h1>
-                <p className="text-sm text-muted-foreground">{productList.length} products total</p>
+        <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 overflow-x-hidden pb-32">
+          {dialogOpen ? (
+            <div className="max-w-5xl mx-auto space-y-6">
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <div className="flex items-center gap-3">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={() => setDialogOpen(false)}
+                    disabled={isSubmitting}
+                    className="gap-2"
+                  >
+                    <ArrowLeft className="h-4 w-4" />
+                    <span>Back to Products</span>
+                  </Button>
+                  <div>
+                    <h1 className="font-display text-2xl font-bold">
+                      {editing ? "Edit Product" : "Add New Product"}
+                    </h1>
+                    <p className="text-sm text-muted-foreground">
+                      {editing ? "Update product details and inventory" : "Create a new product in the store catalog"}
+                    </p>
+                  </div>
+                </div>
               </div>
-              <Link to="/" className="text-sm text-primary hover:underline lg:hidden mt-1">← Store</Link>
-            </div>
-            <div className="flex gap-2 w-full md:w-auto">
-              <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-                <DialogTrigger asChild>
-                  <Button onClick={openCreate} className="w-full md:w-auto bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] hover:brightness-110 text-white font-bold gap-2"><Plus className="h-4 w-4" /> Add Product</Button>
-                </DialogTrigger>
-                <DialogContent className="max-w-3xl">
-                  <DialogHeader>
-                    <DialogTitle className="font-display flex justify-between items-center">
-                      <span>{editing ? 'Edit Product' : 'Add New Product'}</span>
-                    </DialogTitle>
-                    <DialogDescription className="text-xs text-muted-foreground">
-                      {editing ? 'Update product details and inventory' : 'Create a new product in the store catalog'}
-                    </DialogDescription>
-                  </DialogHeader>
-                  <div className="space-y-4 max-h-[85vh] overflow-y-auto p-1.5 pr-3 custom-scrollbar">
-                    <div className="grid grid-cols-2 gap-4 items-start">
-                      <div>
-                        <Label className="text-xs font-bold uppercase text-gray-700">Product Name *</Label>
-                        <Input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Enter product name" className="mt-1" />
-                      </div>
-                      <div>
-                        <Label className="text-xs font-bold uppercase text-gray-700">SKU / Code (Auto Generated)</Label>
-                        <Input 
-                          value={editing ? (editing.sku || editing.code || 'N/A') : (form.sku || 'Select category to generate SKU')} 
-                          disabled 
-                          className="mt-1 font-mono font-bold bg-gray-100 text-[#0A3D91] border-blue-200" 
-                        />
-                      </div>
+
+              <Card className="shadow-sm border-gray-200">
+                <CardContent className="p-6 lg:p-8 space-y-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+                    <div>
+                      <Label className="text-xs font-bold uppercase text-gray-700">Product Name *</Label>
+                      <Input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Enter product name" className="mt-1" />
                     </div>
-                    <div className="grid grid-cols-2 gap-4 items-start">
-                      <div>
-                        <Label className="text-xs font-bold uppercase text-gray-700">Retail Price (₹)</Label>
-                        <Input value={form.price} onChange={(e) => setForm({ ...form, price: e.target.value })} type="number" placeholder="0" className="mt-1" />
-                      </div>
-                      <div>
-                        <Label className="text-xs font-bold uppercase text-gray-700">Net-Rate (₹)</Label>
-                        <Input value={form.netRate} onChange={(e) => setForm({ ...form, netRate: e.target.value })} type="number" placeholder="0" className="mt-1" />
-                      </div>
+                    <div>
+                      <Label className="text-xs font-bold uppercase text-gray-700">SKU / Code (Auto Generated)</Label>
+                      <Input 
+                        value={editing ? (editing.sku || editing.code || 'N/A') : (form.sku || 'Select category to generate SKU')} 
+                        disabled 
+                        className="mt-1 font-mono font-bold bg-gray-100 text-[#0A3D91] border-blue-200" 
+                      />
                     </div>
-                    <div className="grid grid-cols-2 gap-4 items-start">
-                      <div>
-                        <Label className="text-xs font-bold uppercase text-gray-700">Shop Stock (Pcs)</Label>
-                        <Input value={form.storeStockPieces} onChange={(e) => {
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-start">
+                    <div>
+                      <Label className="text-xs font-bold uppercase text-gray-700">Retail Price (₹)</Label>
+                      <Input
+                        value={form.price}
+                        onChange={(e) => setForm({ ...form, price: e.target.value })}
+                        onWheel={(e) => e.currentTarget.blur()}
+                        type="number"
+                        placeholder="0"
+                        className="mt-1 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                      />
+                    </div>
+                    <div>
+                      <Label className="text-xs font-bold uppercase text-gray-700">Net-Rate (₹)</Label>
+                      <Input
+                        value={form.netRate}
+                        onChange={(e) => setForm({ ...form, netRate: e.target.value })}
+                        onWheel={(e) => e.currentTarget.blur()}
+                        type="number"
+                        placeholder="0"
+                        className="mt-1 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                      />
+                    </div>
+                    <div>
+                      <Label className="text-xs font-bold uppercase text-gray-700">Shop Stock (Pcs)</Label>
+                      <Input
+                        value={form.storeStockPieces}
+                        onChange={(e) => {
                           const val = e.target.value;
                           setForm({ ...form, storeStockPieces: val, stock: val });
-                        }} type="number" placeholder="0" className="mt-1" />
-                      </div>
-                      <div>
-                        <Label className="text-xs font-bold uppercase text-gray-700">Star Rating (1 - 5 ⭐)</Label>
-                        <Input 
-                          value={form.rating} 
-                          onChange={(e) => setForm({ ...form, rating: e.target.value })} 
-                          type="number" 
-                          min="1" 
-                          max="5" 
-                          step="0.1" 
-                          placeholder="5" 
-                          className="mt-1" 
-                        />
-                      </div>
+                        }}
+                        onWheel={(e) => e.currentTarget.blur()}
+                        type="number"
+                        placeholder="0"
+                        className="mt-1 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                      />
                     </div>
                     <div>
-                      <Label className="text-xs font-bold uppercase text-gray-700">Content / Items Count (e.g. 10Pcs, 36 Items)</Label>
-                      <Input value={form.quantity} onChange={(e) => setForm({ ...form, quantity: e.target.value })} type="text" placeholder="e.g. 10Pcs or 36 Items" className="mt-1" />
+                      <Label className="text-xs font-bold uppercase text-gray-700">Star Rating (1 - 5 ⭐)</Label>
+                      <Input 
+                        value={form.rating} 
+                        onChange={(e) => setForm({ ...form, rating: e.target.value })} 
+                        onWheel={(e) => e.currentTarget.blur()}
+                        type="number" 
+                        min="1" 
+                        max="5" 
+                        step="0.1" 
+                        placeholder="5" 
+                        className="mt-1 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none" 
+                      />
                     </div>
-                    <div>
-                      <Label className="text-xs font-bold uppercase text-gray-700">Crackers Type *</Label>
-                      <select
-                        value={form.crackerType}
-                        onChange={(e) => setForm({ ...form, crackerType: e.target.value })}
-                        className="w-full mt-1 rounded-md border border-gray-300 bg-white p-2.5 text-sm text-gray-900 focus:border-[#0A3D91] focus:ring-1 focus:ring-[#0A3D91] outline-none font-medium shadow-xs"
-                      >
-                        <option value="Day Crackers">☀️ Day Crackers</option>
-                        <option value="Night Crackers">🌙 Night Crackers</option>
-                      </select>
-                    </div>
-                    <div className="flex flex-col gap-2 pt-2">
-                      <div className="flex items-center gap-2">
-                        <Checkbox 
-                          id="hasDiscount" 
-                          checked={form.hasDiscount && !form.displayNetRate} 
-                          disabled={form.displayNetRate}
-                          onCheckedChange={(checked) => setForm({ ...form, hasDiscount: !!checked })} 
-                        />
-                        <Label htmlFor="hasDiscount" className={`cursor-pointer ${form.displayNetRate ? 'opacity-50' : ''}`}>
-                          Has Discount
-                        </Label>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <Checkbox 
-                          id="displayNetRate" 
-                          checked={form.displayNetRate} 
-                          onCheckedChange={(checked) => {
-                            const isChecked = !!checked;
-                            setForm({ 
-                              ...form, 
-                              displayNetRate: isChecked,
-                              hasDiscount: isChecked ? false : form.hasDiscount
-                            });
-                          }} 
-                        />
-                        <Label htmlFor="displayNetRate" className="cursor-pointer">
-                          Display Net Rate on Shop
-                        </Label>
-                      </div>
-                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-start">
                     <div>
                       <Label className="text-xs font-bold uppercase text-gray-700">Category</Label>
                       <select 
@@ -381,6 +362,55 @@ const AdminProducts = () => {
                       </select>
                     </div>
                     <div>
+                      <Label className="text-xs font-bold uppercase text-gray-700">Crackers Type *</Label>
+                      <select
+                        value={form.crackerType}
+                        onChange={(e) => setForm({ ...form, crackerType: e.target.value })}
+                        className="w-full mt-1 rounded-md border border-gray-300 bg-white p-2.5 text-sm text-gray-900 focus:border-[#0A3D91] focus:ring-1 focus:ring-[#0A3D91] outline-none font-medium shadow-xs"
+                      >
+                        <option value="Day Crackers">☀️ Day Crackers</option>
+                        <option value="Night Crackers">🌙 Night Crackers</option>
+                      </select>
+                    </div>
+                    <div>
+                      <Label className="text-xs font-bold uppercase text-gray-700">Content / Items Count (e.g. 10Pcs, 36 Items)</Label>
+                      <Input value={form.quantity} onChange={(e) => setForm({ ...form, quantity: e.target.value })} type="text" placeholder="e.g. 10Pcs or 36 Items" className="mt-1" />
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap gap-6 pt-1">
+                    <div className="flex items-center gap-2">
+                      <Checkbox 
+                        id="hasDiscount" 
+                        checked={form.hasDiscount && !form.displayNetRate} 
+                        disabled={form.displayNetRate}
+                        onCheckedChange={(checked) => setForm({ ...form, hasDiscount: !!checked })} 
+                      />
+                      <Label htmlFor="hasDiscount" className={`cursor-pointer ${form.displayNetRate ? 'opacity-50' : ''}`}>
+                        Has Discount
+                      </Label>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Checkbox 
+                        id="displayNetRate" 
+                        checked={form.displayNetRate} 
+                        onCheckedChange={(checked) => {
+                          const isChecked = !!checked;
+                          setForm({ 
+                            ...form, 
+                            displayNetRate: isChecked,
+                            hasDiscount: isChecked ? false : form.hasDiscount
+                          });
+                        }} 
+                      />
+                      <Label htmlFor="displayNetRate" className="cursor-pointer">
+                        Display Net Rate on Shop
+                      </Label>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+                    <div>
                       <Label className="text-xs font-bold uppercase text-gray-700">Image (Max 1200x1600px, Max 1MB)</Label>
                       <input type="file" accept="image/*" onChange={(e) => {
                         const file = e.target.files?.[0];
@@ -407,22 +437,30 @@ const AdminProducts = () => {
                           URL.revokeObjectURL(url);
                         };
                         img.src = url;
-                      }} className="mt-1 block w-full text-xs text-gray-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-[#0A3D91] hover:file:bg-blue-100 cursor-pointer" />
+                      }} className="mt-1 block w-full text-xs text-gray-600 file:mr-2 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-[#0A3D91] hover:file:bg-blue-100 cursor-pointer" />
+                      {editing?.image && !imageFile && (
+                        <div className="mt-3 flex items-center gap-3">
+                          <img src={getProductImageSrc(editing)} onError={handleProductImageError} alt={editing.name} className="w-16 h-16 rounded-lg object-contain border border-gray-200 bg-white p-1" />
+                          <span className="text-xs text-muted-foreground">Current image</span>
+                        </div>
+                      )}
                     </div>
                     <div>
                       <Label className="text-xs font-bold uppercase text-gray-700">Description</Label>
                       <textarea 
                         value={form.description} 
                         onChange={(e) => setForm({ ...form, description: e.target.value })} 
-                        className="w-full mt-1 rounded-md border border-gray-300 bg-white p-2.5 text-sm text-gray-900 focus:border-[#0A3D91] focus:ring-1 focus:ring-[#0A3D91] outline-none font-medium shadow-xs min-h-[90px]" 
+                        className="w-full mt-1 rounded-md border border-gray-300 bg-white p-2.5 text-sm text-gray-900 focus:border-[#0A3D91] focus:ring-1 focus:ring-[#0A3D91] outline-none font-medium shadow-xs min-h-[100px]" 
                         placeholder="Product description..." 
                       />
                     </div>
-                    <Button className="w-full bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] hover:brightness-110 text-white font-bold" disabled={isSubmitting} onClick={async () => {
+                  </div>
+
+                  <div className="flex flex-wrap gap-3 pt-4 border-t border-gray-100">
+                    <Button className="bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] hover:brightness-110 text-white font-bold px-8" disabled={isSubmitting} onClick={async () => {
                       if (isSubmitting) return;
-                      // basic client-side validation
                       if (!form.name.trim()) return toast.error('Name required');
-                      const maxSize = 1 * 1024 * 1024; // 1MB
+                      const maxSize = 1 * 1024 * 1024;
                       if (imageFile && imageFile.size > maxSize) return toast.error('Image must be less than 1MB');
 
                       setIsSubmitting(true);
@@ -479,7 +517,6 @@ const AdminProducts = () => {
                         setEditing(null);
                         toast.success(editing ? 'Product updated!' : 'Product added!');
 
-                        // refresh products
                         getProducts().then((d) => {
                           const safeData = Array.isArray(d) ? d : [];
                           const mappedProducts = safeData.map((p: any) => ({
@@ -498,10 +535,25 @@ const AdminProducts = () => {
                     }}>
                       {isSubmitting ? (editing ? 'Updating Product...' : 'Saving Product...') : (editing ? 'Update Product' : 'Save Product')}
                     </Button>
-                    <Button variant="outline" className="w-full mt-2" disabled={isSubmitting} onClick={() => setDialogOpen(false)}>Close</Button>
+                    <Button variant="outline" disabled={isSubmitting} onClick={() => setDialogOpen(false)}>Cancel</Button>
                   </div>
-                </DialogContent>
-              </Dialog>
+                </CardContent>
+              </Card>
+            </div>
+          ) : (
+          <>
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
+            <div className="flex items-start justify-between w-full md:w-auto">
+              <div>
+                <h1 className="font-display text-2xl font-bold">Products</h1>
+                <p className="text-sm text-muted-foreground">{productList.length} products total</p>
+              </div>
+              <Link to="/" className="text-sm text-primary hover:underline lg:hidden mt-1">← Store</Link>
+            </div>
+            <div className="flex gap-2 w-full md:w-auto">
+              <Button onClick={openCreate} className="w-full md:w-auto bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] hover:brightness-110 text-white font-bold gap-2">
+                <Plus className="h-4 w-4" /> Add Product
+              </Button>
             </div>
           </div>
 
@@ -647,6 +699,8 @@ const AdminProducts = () => {
             </div>
           )}
           </div>
+          </>
+          )}
         </main>
       </div>
     </>

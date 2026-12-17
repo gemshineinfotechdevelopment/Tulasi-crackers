@@ -23,14 +23,14 @@ export function animatePageHero(root: HTMLElement): gsap.core.Timeline | null {
   const desc = root.querySelectorAll("[data-hero-desc]");
   const actions = root.querySelectorAll("[data-hero-action]");
 
-  if (eyebrow.length) tl.from(eyebrow, { opacity: 0, y: 14, duration: 0.5, clearProps: "transform,opacity" });
-  if (title.length) tl.from(title, { opacity: 0, y: 22, duration: 0.65, clearProps: "transform,opacity" }, "-=0.3");
-  if (desc.length) tl.from(desc, { opacity: 0, y: 18, duration: 0.6, clearProps: "transform,opacity" }, "-=0.35");
+  if (eyebrow.length) tl.from(eyebrow, { opacity: 0, y: 10, duration: 0.3, clearProps: "transform,opacity" });
+  if (title.length) tl.from(title, { opacity: 0, y: 14, duration: 0.38, clearProps: "transform,opacity" }, "-=0.2");
+  if (desc.length) tl.from(desc, { opacity: 0, y: 12, duration: 0.35, clearProps: "transform,opacity" }, "-=0.22");
   if (actions.length) {
     tl.from(
       actions,
-      { opacity: 0, y: 16, stagger: 0.08, duration: 0.5, clearProps: "transform,opacity" },
-      "-=0.35"
+      { opacity: 0, y: 10, stagger: 0.05, duration: 0.32, clearProps: "transform,opacity" },
+      "-=0.22"
     );
   }
   return tl;
@@ -47,13 +47,13 @@ export function setupSectionScrollAnimations(root: HTMLElement): void {
   root.querySelectorAll<HTMLElement>("[data-anim-heading]").forEach((heading) => {
     gsap.from(heading, {
       opacity: 0,
-      y: isMobile ? 16 : 24,
-      duration: 0.65,
-      ease: "power3.out",
+      y: isMobile ? 10 : 14,
+      duration: 0.38,
+      ease: "power2.out",
       clearProps: "transform,opacity",
       scrollTrigger: {
         trigger: heading,
-        start: "top 88%",
+        start: "top 95%",
         once: true,
       },
     });
@@ -62,17 +62,17 @@ export function setupSectionScrollAnimations(root: HTMLElement): void {
   // Information / channel cards batched cleanly per viewport row
   const cards = Array.from(root.querySelectorAll<HTMLElement>("[data-anim-card]"));
   if (cards.length) {
-    gsap.set(cards, { opacity: 0, y: isMobile ? 18 : 30 });
+    gsap.set(cards, { opacity: 0, y: isMobile ? 10 : 14 });
     ScrollTrigger.batch(cards, {
-      start: "top 86%",
+      start: "top 95%",
       once: true,
       onEnter: (batch) => {
         gsap.to(batch, {
           opacity: 1,
           y: 0,
-          duration: isMobile ? 0.48 : 0.68,
-          stagger: isMobile ? 0.05 : 0.09,
-          ease: "power3.out",
+          duration: 0.36,
+          stagger: 0.035,
+          ease: "power2.out",
           clearProps: "transform,opacity",
         });
 
@@ -82,13 +82,12 @@ export function setupSectionScrollAnimations(root: HTMLElement): void {
         if (icons.length) {
           gsap.fromTo(
             icons,
-            { scale: 0.85, opacity: 0 },
+            { scale: 0.92, opacity: 0 },
             {
               scale: 1,
               opacity: 1,
-              duration: 0.48,
-              delay: 0.08,
-              stagger: isMobile ? 0.04 : 0.07,
+              duration: 0.32,
+              stagger: 0.03,
               ease: "power2.out",
               clearProps: "transform,opacity",
             }
@@ -101,17 +100,17 @@ export function setupSectionScrollAnimations(root: HTMLElement): void {
   // Sequential numbered instructions / process steps
   const steps = Array.from(root.querySelectorAll<HTMLElement>("[data-anim-step]"));
   if (steps.length) {
-    gsap.set(steps, { opacity: 0, y: isMobile ? 16 : 26 });
+    gsap.set(steps, { opacity: 0, y: isMobile ? 10 : 14 });
     ScrollTrigger.batch(steps, {
-      start: "top 88%",
+      start: "top 95%",
       once: true,
       onEnter: (batch) => {
         gsap.to(batch, {
           opacity: 1,
           y: 0,
-          duration: isMobile ? 0.45 : 0.62,
-          stagger: isMobile ? 0.05 : 0.08,
-          ease: "power3.out",
+          duration: 0.35,
+          stagger: 0.035,
+          ease: "power2.out",
           clearProps: "transform,opacity",
         });
       },
@@ -122,13 +121,13 @@ export function setupSectionScrollAnimations(root: HTMLElement): void {
   root.querySelectorAll<HTMLElement>("[data-anim-panel]").forEach((panel) => {
     gsap.from(panel, {
       opacity: 0,
-      y: isMobile ? 16 : 24,
-      duration: 0.7,
-      ease: "power3.out",
+      y: isMobile ? 10 : 14,
+      duration: 0.38,
+      ease: "power2.out",
       clearProps: "transform,opacity",
       scrollTrigger: {
         trigger: panel,
-        start: "top 88%",
+        start: "top 95%",
         once: true,
       },
     });
@@ -138,13 +137,13 @@ export function setupSectionScrollAnimations(root: HTMLElement): void {
   root.querySelectorAll<HTMLElement>("[data-anim-media]").forEach((media) => {
     gsap.from(media, {
       opacity: 0,
-      scale: 0.985,
-      duration: 0.75,
+      scale: 0.99,
+      duration: 0.38,
       ease: "power2.out",
       clearProps: "transform,opacity",
       scrollTrigger: {
         trigger: media,
-        start: "top 88%",
+        start: "top 95%",
         once: true,
       },
     });
@@ -165,7 +164,7 @@ export const ScrollProgressBar: React.FC = () => {
   return (
     <motion.div
       aria-hidden="true"
-      className="fixed top-0 left-0 right-0 h-[2.5px] z-[65] origin-left bg-gradient-to-r from-[#0A3D91] via-[#0EA5E9] to-[#F4C542] pointer-events-none"
+      className="fixed top-0 left-0 right-0 h-[2.5px] z-[65] origin-left bg-gradient-to-r from-[#641626] via-[#D8BD91] to-[#450D19] pointer-events-none"
       style={{ scaleX }}
     />
   );
@@ -197,9 +196,9 @@ export const BackToTopButton: React.FC = () => {
       exit={{ opacity: 0, y: 16 }}
       transition={{ duration: 0.25 }}
       aria-label="Scroll back to top"
-      className="fixed bottom-24 right-4 sm:bottom-24 sm:right-6 z-40 w-10 h-10 rounded-full bg-[#03122F]/90 hover:bg-[#0A3D91] text-white border border-white/20 shadow-lg backdrop-blur-md flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer"
+      className="fixed bottom-24 right-4 sm:bottom-24 sm:right-6 z-40 w-10 h-10 rounded-full bg-[#641626] hover:bg-[#450D19] text-[#F7EFE3] border border-[#D8BD91]/50 shadow-lg backdrop-blur-md flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer"
     >
-      <ArrowUp className="w-4 h-4 text-[#F4C542]" />
+      <ArrowUp className="w-4 h-4 text-[#D8BD91]" />
     </motion.button>
   );
 };
@@ -220,7 +219,7 @@ export const GsapReveal: React.FC<GsapRevealProps> = ({
   className = "",
   variant = "fade-up",
   delay = 0,
-  duration = 0.75,
+  duration = 0.38,
 }) => {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -229,22 +228,21 @@ export const GsapReveal: React.FC<GsapRevealProps> = ({
     if (!el || prefersReducedMotion()) return;
 
     const ctx = gsap.context(() => {
-      const fromVars: gsap.TweenVars = { opacity: 0, duration, delay, ease: "power3.out" };
-      if (variant === "fade-up") fromVars.y = 28;
-      if (variant === "slide-left") fromVars.x = -28;
-      if (variant === "slide-right") fromVars.x = 28;
-      if (variant === "scale") fromVars.scale = 0.95;
+      const fromVars: gsap.TweenVars = { opacity: 0, duration, delay, ease: "power2.out" };
+      if (variant === "fade-up") fromVars.y = 14;
+      if (variant === "slide-left") fromVars.x = -16;
+      if (variant === "slide-right") fromVars.x = 16;
+      if (variant === "scale") fromVars.scale = 0.97;
       if (variant === "clip-up") {
-        fromVars.clipPath = "inset(14% 0% 0% 0%)";
-        fromVars.y = 18;
+        fromVars.y = 12;
       }
 
       gsap.from(el, {
         ...fromVars,
-        clearProps: "transform,clipPath,opacity",
+        clearProps: "transform,opacity",
         scrollTrigger: {
           trigger: el,
-          start: "top 87%",
+          start: "top 94%",
           once: true,
         },
       });
@@ -279,7 +277,7 @@ export const GsapStaggerGrid: React.FC<GsapStaggerGridProps> = ({
   itemSelector = "[data-stagger-item]",
   clipImageSelector,
   iconScaleSelector,
-  stagger = 0.08,
+  stagger = 0.035,
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -292,14 +290,14 @@ export const GsapStaggerGrid: React.FC<GsapStaggerGridProps> = ({
       if (items.length) {
         gsap.from(items, {
           opacity: 0,
-          y: 24,
-          duration: 0.65,
+          y: 12,
+          duration: 0.36,
           stagger,
-          ease: "power3.out",
+          ease: "power2.out",
           clearProps: "transform,opacity",
           scrollTrigger: {
             trigger: el,
-            start: "top 86%",
+            start: "top 94%",
             once: true,
           },
         });
@@ -309,15 +307,14 @@ export const GsapStaggerGrid: React.FC<GsapStaggerGridProps> = ({
         const imgs = el.querySelectorAll(clipImageSelector);
         if (imgs.length) {
           gsap.from(imgs, {
-            clipPath: "inset(18% 0% 0% 0%)",
-            scale: 1.07,
-            duration: 0.9,
+            scale: 1.03,
+            duration: 0.4,
             stagger,
-            ease: "power3.out",
-            clearProps: "transform,clipPath",
+            ease: "power2.out",
+            clearProps: "transform",
             scrollTrigger: {
               trigger: el,
-              start: "top 86%",
+              start: "top 94%",
               once: true,
             },
           });
@@ -328,15 +325,15 @@ export const GsapStaggerGrid: React.FC<GsapStaggerGridProps> = ({
         const icons = el.querySelectorAll(iconScaleSelector);
         if (icons.length) {
           gsap.from(icons, {
-            scale: 0.84,
+            scale: 0.9,
             opacity: 0,
-            duration: 0.55,
+            duration: 0.32,
             stagger,
             ease: "power2.out",
             clearProps: "transform,opacity",
             scrollTrigger: {
               trigger: el,
-              start: "top 86%",
+              start: "top 94%",
               once: true,
             },
           });

@@ -96,8 +96,8 @@ const AdminContent = () => {
       <AdminNavbar />
       <div className="flex min-h-screen">
         <AdminSidebar />
-        <main className="flex-1 p-6 lg:p-8 overflow-auto">
-          <div className="mb-8 flex items-center justify-between">
+        <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 overflow-x-hidden">
+          <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
             <div>
               <h1 className="font-display text-2xl font-bold flex items-center gap-2">
                 <Settings className="h-6 w-6 text-primary" /> Settings & Shop Details

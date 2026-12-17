@@ -80,31 +80,31 @@ const Contact: React.FC = () => {
     "3/1255/1B, Sri Ram Nagar, Paraipatti, Viswanatham, Sivakasi - 626189, Tamil Nadu";
 
   return (
-    <div ref={pageRef} className="min-h-screen flex flex-col bg-[#FAF9F6] text-[#0F172A] antialiased">
+    <div ref={pageRef} className="min-h-screen flex flex-col bg-[#F7EFE3] text-[#35251F] antialiased">
       <UserHeader />
 
-      {/* Midnight Editorial Hero Section */}
-      <section ref={heroRef} className="relative overflow-hidden bg-[#03122F] text-white py-14 sm:py-20 px-4 border-b border-white/10">
+      {/* Gradient Blue Hero Section (matches Burn First-Aid gradient) */}
+      <section ref={heroRef} className="relative overflow-hidden bg-gradient-to-br from-[#450D19] via-[#641626] to-[#450D19] text-[#F7EFE3] py-12 sm:py-16 px-4 border-b border-[#D8BD91]/25">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-24 left-1/4 w-96 h-96 rounded-full bg-[#0EA5E9]/15 blur-3xl"
+          className="pointer-events-none absolute -top-24 left-1/4 w-96 h-96 rounded-full bg-[#D8BD91]/15 blur-3xl"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-24 right-1/4 w-80 h-80 rounded-full bg-[#F4C542]/10 blur-3xl"
+          className="pointer-events-none absolute -bottom-24 right-1/4 w-80 h-80 rounded-full bg-[#D8BD91]/15 blur-3xl"
         />
 
         <div className="container mx-auto max-w-6xl relative z-10 text-center space-y-5">
-          <div data-hero-eyebrow className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-amber-300/35 text-amber-300 text-[11px] font-bold tracking-[0.2em] uppercase">
+          <div data-hero-eyebrow className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#450D19]/70 border border-[#D8BD91]/50 text-[#D8BD91] text-[11px] font-bold tracking-[0.2em] uppercase">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Sivakasi Direct Support &amp; Wholesale Desk</span>
           </div>
 
-          <h1 data-hero-title className="font-editorial text-3xl sm:text-5xl font-bold tracking-tight leading-tight">
-            Get in Touch With <span className="text-[#F4C542] italic">{brandName}</span>
+          <h1 data-hero-title className="font-editorial text-3xl sm:text-5xl font-bold tracking-tight leading-tight text-[#F7EFE3]">
+            Get in Touch With <span className="text-[#D8BD91] italic">{brandName}</span>
           </h1>
 
-          <p data-hero-desc className="text-blue-100/90 text-xs sm:text-base max-w-2xl mx-auto leading-relaxed font-medium">
+          <p data-hero-desc className="font-subtitle text-[#F7EFE3]/90 text-xs sm:text-base max-w-2xl mx-auto font-medium">
             Have questions about bulk pricing, transport dispatch, or custom Diwali gift packs?
             Reach our Sivakasi headquarters directly by phone, WhatsApp, or message below.
           </p>
@@ -113,7 +113,7 @@ const Contact: React.FC = () => {
             <a
               data-hero-action
               href={`tel:${cleanPhone}`}
-              className="cta-light-sweep inline-flex items-center gap-2 bg-[#F4C542] md:hover:bg-amber-300 text-[#041B4D] font-black text-xs sm:text-sm uppercase tracking-wider px-6 py-3 rounded-xl shadow-lg transition-transform md:hover:-translate-y-0.5"
+              className="cta-light-sweep inline-flex items-center gap-2 bg-[#D8BD91] md:hover:bg-[#F7EFE3] text-[#450D19] font-black text-xs sm:text-sm uppercase tracking-wider px-6 py-3 rounded-xl shadow-lg transition-transform md:hover:-translate-y-0.5"
             >
               <Phone className="w-4 h-4" />
               <span>Call {phoneNum}</span>
@@ -123,7 +123,7 @@ const Contact: React.FC = () => {
               href={`https://wa.me/${whatsappDigits}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-[#25D366] md:hover:bg-[#1ebe5b] text-white font-black text-xs sm:text-sm uppercase tracking-wider px-6 py-3 rounded-xl shadow-lg transition-transform md:hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2 bg-[#641626] md:hover:bg-[#450D19] text-[#F7EFE3] border border-[#D8BD91]/60 font-black text-xs sm:text-sm uppercase tracking-wider px-6 py-3 rounded-xl shadow-lg transition-transform md:hover:-translate-y-0.5"
             >
               <MessageSquare className="w-4 h-4" />
               <span>WhatsApp Chat</span>
@@ -138,19 +138,19 @@ const Contact: React.FC = () => {
           <a
             data-anim-card
             href={`tel:${cleanPhone}`}
-            className="bg-white border border-gray-200 md:hover:border-[#0A3D91] rounded-2xl p-5 shadow-2xs md:hover:shadow-lg md:hover:-translate-y-1 transition-all duration-300 group flex flex-col justify-between"
+            className="bg-white border border-[#D8BD91]/65 md:hover:border-[#641626] rounded-2xl p-5 shadow-2xs md:hover:shadow-lg md:hover:-translate-y-1 transition-all duration-300 group flex flex-col justify-between"
           >
-            <div data-anim-icon className="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-50 to-sky-50 text-[#0A3D91] border border-blue-100 flex items-center justify-center mb-4 md:group-hover:bg-gradient-to-br md:group-hover:from-[#041B4D] md:group-hover:via-[#0A3D91] md:group-hover:to-[#0EA5E9] md:group-hover:text-white transition-all duration-300">
+            <div data-anim-icon className="w-11 h-11 rounded-xl bg-[#F7EFE3] text-[#641626] border border-[#D8BD91] flex items-center justify-center mb-4 md:group-hover:bg-[#641626] md:group-hover:text-[#F7EFE3] transition-all duration-300">
               <Phone className="w-5 h-5" />
             </div>
             <div>
-              <p className="text-[10px] font-black uppercase tracking-widest text-[#0A3D91]">
+              <p className="text-[10px] font-black uppercase tracking-widest text-[#641626]">
                 Phone Support
               </p>
-              <h3 className="font-extrabold text-sm sm:text-base text-gray-900 mt-1">
+              <h3 className="font-extrabold text-sm sm:text-base text-[#450D19] mt-1">
                 {phoneNum}
               </h3>
-              <p className="text-xs text-gray-500 mt-1 font-medium">
+              <p className="text-xs text-[#35251F]/70 mt-1 font-medium">
                 Tap to call our Sivakasi support desk directly.
               </p>
             </div>
@@ -161,19 +161,19 @@ const Contact: React.FC = () => {
             href={`https://wa.me/${whatsappDigits}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-white border border-gray-200 md:hover:border-emerald-400 rounded-2xl p-5 shadow-2xs md:hover:shadow-lg md:hover:-translate-y-1 transition-all duration-300 group flex flex-col justify-between"
+            className="bg-white border border-[#D8BD91]/65 md:hover:border-[#641626] rounded-2xl p-5 shadow-2xs md:hover:shadow-lg md:hover:-translate-y-1 transition-all duration-300 group flex flex-col justify-between"
           >
-            <div data-anim-icon className="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-100 flex items-center justify-center mb-4 md:group-hover:bg-[#25D366] md:group-hover:text-white transition-colors duration-300">
+            <div data-anim-icon className="w-11 h-11 rounded-xl bg-[#F7EFE3] text-[#641626] border border-[#D8BD91] flex items-center justify-center mb-4 md:group-hover:bg-[#641626] md:group-hover:text-[#F7EFE3] transition-colors duration-300">
               <MessageSquare className="w-5 h-5" />
             </div>
             <div>
-              <p className="text-[10px] font-black uppercase tracking-widest text-emerald-600">
+              <p className="text-[10px] font-black uppercase tracking-widest text-[#641626]">
                 WhatsApp Orders
               </p>
-              <h3 className="font-extrabold text-sm sm:text-base text-gray-900 mt-1">
+              <h3 className="font-extrabold text-sm sm:text-base text-[#450D19] mt-1">
                 Instant Sales Chat
               </h3>
-              <p className="text-xs text-gray-500 mt-1 font-medium">
+              <p className="text-xs text-[#35251F]/70 mt-1 font-medium">
                 Fast replies for estimates, stock &amp; bulk packs.
               </p>
             </div>
@@ -182,36 +182,36 @@ const Contact: React.FC = () => {
           <a
             data-anim-card
             href={`mailto:${emailAddr}`}
-            className="bg-white border border-gray-200 md:hover:border-[#0A3D91] rounded-2xl p-5 shadow-2xs md:hover:shadow-lg md:hover:-translate-y-1 transition-all duration-300 group flex flex-col justify-between"
+            className="bg-white border border-[#D8BD91]/65 md:hover:border-[#641626] rounded-2xl p-5 shadow-2xs md:hover:shadow-lg md:hover:-translate-y-1 transition-all duration-300 group flex flex-col justify-between"
           >
-            <div data-anim-icon className="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-50 to-sky-50 text-[#0A3D91] border border-blue-100 flex items-center justify-center mb-4 md:group-hover:bg-gradient-to-br md:group-hover:from-[#041B4D] md:group-hover:via-[#0A3D91] md:group-hover:to-[#0EA5E9] md:group-hover:text-white transition-all duration-300">
+            <div data-anim-icon className="w-11 h-11 rounded-xl bg-[#F7EFE3] text-[#641626] border border-[#D8BD91] flex items-center justify-center mb-4 md:group-hover:bg-[#641626] md:group-hover:text-[#F7EFE3] transition-all duration-300">
               <Mail className="w-5 h-5" />
             </div>
             <div>
-              <p className="text-[10px] font-black uppercase tracking-widest text-[#0A3D91]">
+              <p className="text-[10px] font-black uppercase tracking-widest text-[#641626]">
                 Email Us
               </p>
-              <h3 className="font-extrabold text-sm text-gray-900 mt-1 break-all">
+              <h3 className="font-extrabold text-sm text-[#450D19] mt-1 break-all">
                 {emailAddr}
               </h3>
-              <p className="text-xs text-gray-500 mt-1 font-medium">
+              <p className="text-xs text-[#35251F]/70 mt-1 font-medium">
                 For corporate gifting &amp; wholesale price lists.
               </p>
             </div>
           </a>
 
-          <div data-anim-card className="bg-white border border-gray-200 rounded-2xl p-5 shadow-2xs md:hover:shadow-md transition-shadow duration-300 flex flex-col justify-between">
-            <div data-anim-icon className="w-11 h-11 rounded-xl bg-amber-50 text-amber-700 border border-amber-200 flex items-center justify-center mb-4">
+          <div data-anim-card className="bg-white border border-[#D8BD91]/65 rounded-2xl p-5 shadow-2xs md:hover:shadow-md transition-shadow duration-300 flex flex-col justify-between">
+            <div data-anim-icon className="w-11 h-11 rounded-xl bg-[#F7EFE3] text-[#641626] border border-[#D8BD91] flex items-center justify-center mb-4">
               <Clock className="w-5 h-5" />
             </div>
             <div>
-              <p className="text-[10px] font-black uppercase tracking-widest text-amber-700">
+              <p className="text-[10px] font-black uppercase tracking-widest text-[#641626]">
                 Support Hours
               </p>
-              <h3 className="font-extrabold text-sm sm:text-base text-gray-900 mt-1">
+              <h3 className="font-extrabold text-sm sm:text-base text-[#450D19] mt-1">
                 9:00 AM – 9:00 PM
               </h3>
-              <p className="text-xs text-gray-500 mt-1 font-medium">
+              <p className="text-xs text-[#35251F]/70 mt-1 font-medium">
                 Open Monday to Sunday during festival season.
               </p>
             </div>
@@ -219,32 +219,32 @@ const Contact: React.FC = () => {
         </div>
 
         {/* Factory & Headquarters + Interactive Map */}
-        <section data-anim-panel className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm">
+        <section data-anim-panel className="bg-white border border-[#D8BD91]/70 rounded-3xl p-6 sm:p-8 shadow-sm">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
             <div className="lg:col-span-5 flex flex-col justify-between gap-5">
               <div data-anim-heading className="space-y-4">
                 <div className="flex items-center gap-3">
-                  <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] text-white flex items-center justify-center shadow-md shrink-0">
+                  <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#450D19] to-[#641626] text-[#D8BD91] flex items-center justify-center shadow-md shrink-0">
                     <MapPin className="w-5 h-5" />
                   </div>
                   <div>
-                    <h2 className="font-display text-xl sm:text-2xl font-black text-gray-900">
+                    <h2 className="font-display text-xl sm:text-2xl font-black text-[#450D19]">
                       Factory &amp; Store Location
                     </h2>
-                    <p className="text-xs text-gray-500 font-semibold">
+                    <p className="text-xs text-[#35251F]/70 font-semibold">
                       Sivakasi, Virudhunagar District, Tamil Nadu
                     </p>
                   </div>
                 </div>
 
-                <div className="bg-slate-50 border border-gray-200/80 rounded-2xl p-5 space-y-2">
-                  <p className="text-xs font-black text-[#0A3D91] uppercase tracking-wider">
+                <div className="bg-[#F7EFE3]/70 border border-[#D8BD91]/60 rounded-2xl p-5 space-y-2">
+                  <p className="text-xs font-black text-[#641626] uppercase tracking-wider">
                     {brandName}
                   </p>
-                  <p className="text-xs sm:text-sm text-gray-700 font-semibold leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#35251F] font-semibold leading-relaxed">
                     {addressText}
                   </p>
-                  <div className="flex flex-wrap gap-x-4 gap-y-1 pt-2 border-t border-gray-200/60 text-[11px] text-gray-500 font-semibold">
+                  <div className="flex flex-wrap gap-x-4 gap-y-1 pt-2 border-t border-[#D8BD91]/50 text-[11px] text-[#35251F]/75 font-semibold">
                     <span>License: E/SC/TN/24/937 (E79455)</span>
                     {settings.billing?.gstNumber && (
                       <span>GST: {settings.billing.gstNumber}</span>
@@ -257,14 +257,14 @@ const Contact: React.FC = () => {
                 href="https://maps.google.com/?q=Sivakasi,Tamil+Nadu+626123"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group cta-light-sweep inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] hover:brightness-110 text-white text-xs sm:text-sm font-black uppercase tracking-wider px-5 py-3.5 rounded-xl transition-all shadow-sm w-full sm:w-fit"
+                className="group cta-light-sweep inline-flex items-center justify-center gap-2 bg-[#641626] hover:bg-[#450D19] text-[#F7EFE3] text-xs sm:text-sm font-black uppercase tracking-wider px-5 py-3.5 rounded-xl transition-all shadow-sm w-full sm:w-fit"
               >
                 <Navigation className="w-4 h-4 md:group-hover:translate-x-0.5 transition-transform" />
                 <span>Get Directions on Google Maps</span>
               </a>
             </div>
 
-            <div data-anim-media className="lg:col-span-7 w-full min-h-[280px] sm:min-h-[340px] rounded-2xl overflow-hidden border border-gray-200 shadow-inner relative bg-slate-100">
+            <div data-anim-media className="lg:col-span-7 w-full min-h-[280px] sm:min-h-[340px] rounded-2xl overflow-hidden border border-[#D8BD91]/70 shadow-inner relative bg-[#F7EFE3]">
               <iframe
                 title={`${brandName} Map Location`}
                 src="https://www.google.com/maps?q=Sivakasi,Tamil+Nadu+626123&output=embed"
@@ -281,15 +281,15 @@ const Contact: React.FC = () => {
         </section>
 
         {/* How Your Enquiry Works (4-Step Process) */}
-        <section className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-10 shadow-xs">
+        <section className="bg-white border border-[#D8BD91]/70 rounded-3xl p-6 sm:p-10 shadow-xs">
           <div data-anim-heading className="text-center max-w-2xl mx-auto mb-8">
-            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#0A3D91] bg-blue-50 border border-blue-100 px-3.5 py-1 rounded-full">
+            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#641626] bg-[#F7EFE3] border border-[#D8BD91] px-3.5 py-1 rounded-full">
               Transparent Offline Process
             </span>
-            <h2 className="font-editorial text-2xl sm:text-3xl font-bold text-[#03122F] mt-3">
+            <h2 className="font-editorial text-2xl sm:text-3xl font-bold text-[#450D19] mt-3">
               How Your Enquiry Works
             </h2>
-            <p className="text-xs sm:text-sm text-gray-500 font-medium mt-1">
+            <p className="text-xs sm:text-sm text-[#35251F]/70 font-medium mt-1">
               From submitting your requirement to receiving your parcel safely at your nearest transport office.
             </p>
           </div>
@@ -301,20 +301,20 @@ const Contact: React.FC = () => {
                 <div
                   key={item.step}
                   data-anim-step
-                  className="group bg-slate-50/80 border border-gray-200/80 rounded-2xl p-5 md:hover:border-blue-300 md:hover:bg-blue-50/30 md:hover:-translate-y-1 md:hover:shadow-md transition-all duration-300 flex flex-col"
+                  className="group bg-[#F7EFE3]/70 border border-[#D8BD91]/60 rounded-2xl p-5 md:hover:border-[#641626] md:hover:bg-white md:hover:-translate-y-1 md:hover:shadow-md transition-all duration-300 flex flex-col"
                 >
                   <div className="flex items-center justify-between mb-4">
-                    <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] text-[#F4C542] flex items-center justify-center shadow-sm transition-transform duration-300 md:group-hover:scale-105">
+                    <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#450D19] to-[#641626] text-[#D8BD91] flex items-center justify-center shadow-sm transition-transform duration-300 md:group-hover:scale-105">
                       <Icon className="w-5 h-5" />
                     </div>
-                    <span className="font-display text-2xl font-black text-sky-300">
+                    <span className="font-display text-2xl font-black text-[#D8BD91]">
                       {item.step}
                     </span>
                   </div>
-                  <h3 className="font-extrabold text-sm text-gray-900 uppercase tracking-wide mb-1.5">
+                  <h3 className="font-extrabold text-sm text-[#450D19] uppercase tracking-wide mb-1.5">
                     {item.title}
                   </h3>
-                  <p className="text-xs text-gray-600 font-medium leading-relaxed">
+                  <p className="text-xs text-[#35251F]/80 font-medium leading-relaxed">
                     {item.desc}
                   </p>
                 </div>
@@ -322,25 +322,25 @@ const Contact: React.FC = () => {
             })}
           </div>
 
-          <div data-anim-panel className="mt-8 pt-6 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-between gap-4 bg-[#03122F] text-white rounded-2xl p-5 sm:p-6">
+          <div data-anim-panel className="mt-8 pt-6 border-t border-[#D8BD91]/40 flex flex-col sm:flex-row items-center justify-between gap-4 bg-[#450D19] text-[#F7EFE3] rounded-2xl p-5 sm:p-6">
             <div>
               <h4 className="font-editorial text-lg sm:text-xl font-bold">
                 Ready to build your custom crackers estimate?
               </h4>
-              <p className="text-xs text-blue-100 mt-0.5 font-medium">
+              <p className="text-xs text-[#F7EFE3]/85 mt-0.5 font-medium">
                 Explore all crackers in our catalog or check our Transport Terms before ordering.
               </p>
             </div>
             <div className="flex items-center gap-3 shrink-0 w-full sm:w-auto">
               <Link
                 to="/terms"
-                className="flex-1 sm:flex-none text-center px-4 py-2.5 rounded-xl border border-white/30 hover:bg-white/10 text-white text-xs font-extrabold uppercase tracking-wider transition-colors"
+                className="flex-1 sm:flex-none text-center px-4 py-2.5 rounded-xl border border-[#D8BD91]/50 hover:bg-[#641626] text-[#F7EFE3] text-xs font-extrabold uppercase tracking-wider transition-colors"
               >
                 Transport Terms
               </Link>
               <Link
                 to="/catalog"
-                className="group cta-light-sweep flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#F4C542] hover:bg-amber-300 text-[#041B4D] text-xs font-black uppercase tracking-wider transition-colors shadow-sm"
+                className="group cta-light-sweep flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#D8BD91] hover:bg-[#F7EFE3] text-[#450D19] text-xs font-black uppercase tracking-wider transition-colors shadow-sm"
               >
                 <span>Browse Products</span>
                 <ArrowRight className="w-3.5 h-3.5 md:group-hover:translate-x-0.5 transition-transform" />

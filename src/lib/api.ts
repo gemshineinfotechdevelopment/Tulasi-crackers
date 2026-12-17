@@ -309,6 +309,24 @@ export async function getOrders(): Promise<Order[]> {
 
 export async function getMyEnquiries(): Promise<Order[]> {
   try {
+    // Ensure a valid customer_token exists when a customer phone is saved (e.g. cookie session or post-checkout)
+    const savedPhone =
+      (typeof window !== 'undefined' && localStorage.getItem('user_phone')) ||
+      (typeof document !== 'undefined'
+        ? document.cookie.match(/(?:^|;\s*)saiyogi_user_phone=([^;]+)/)?.[1]
+        : '');
+    const cleanPhone = savedPhone ? decodeURIComponent(savedPhone).replace(/\D/g, '').slice(-10) : '';
+
+    if (cleanPhone.length === 10 && !localStorage.getItem('customer_token')) {
+      try {
+        const authRes = await customerPhoneLoginAPI(cleanPhone);
+        if (authRes?.token) {
+          localStorage.setItem('customer_token', authRes.token);
+          if (authRes.user?.id) localStorage.setItem('customer_id', authRes.user.id);
+        }
+      } catch (_) {}
+    }
+
     const data = await fetchJSON<{ orders: Order[] } | Order[]>('/api/orders/my-enquiries');
     return Array.isArray(data) ? data : (data?.orders || []);
   } catch (error) {
@@ -350,6 +368,16 @@ export async function approveOrder(orderId: string): Promise<any> {
     return response.order || response;
   } catch (error) {
     console.error('Failed to approve order:', error);
+    throw error;
+  }
+}
+
+export async function unapproveOrder(orderId: string): Promise<any> {
+  try {
+    const response = await fetchJSON<{ order: Order }>(`/api/orders/${orderId}/unapprove`, 'PUT', {});
+    return response.order || response;
+  } catch (error) {
+    console.error('Failed to unapprove order:', error);
     throw error;
   }
 }

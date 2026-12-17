@@ -55,18 +55,15 @@ const UserHeader: React.FC<UserHeaderProps> = ({ isHidden = false }) => {
     }
   };
 
-  // Solid midnight navy header on all pages so bright hero sky imagery stays unobscured without dark top shadows
-  const showTransparent = false;
-
   return (
     <>
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 w-full ${
           isHidden ? "-translate-y-full" : "translate-y-0"
         } ${
-          showTransparent
-            ? "bg-transparent border-b border-white/10 text-white"
-            : "bg-[#03122F]/95 backdrop-blur-xl shadow-[0_8px_30px_rgba(3,18,47,0.28)] border-b border-white/10 text-white"
+          scrolled
+            ? "bg-[#F7EFE3]/95 backdrop-blur-xl shadow-[0_8px_28px_rgba(69,13,25,0.12)] border-b border-[#D8BD91]/70 text-[#35251F]"
+            : "bg-[#F7EFE3]/95 backdrop-blur-lg border-b border-[#D8BD91]/60 text-[#35251F]"
         }`}
       >
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
@@ -80,10 +77,10 @@ const UserHeader: React.FC<UserHeaderProps> = ({ isHidden = false }) => {
               />
             )}
             <div className="flex flex-col">
-              <span className="font-editorial font-bold text-xl sm:text-2xl tracking-tight leading-none text-white">
+              <span className="font-nav-brand font-bold text-lg sm:text-xl tracking-wide leading-none text-[#641626]">
                 {settings?.siteName || "Thulasi Crackers"}
               </span>
-              <span className="text-[9px] font-semibold uppercase tracking-[0.22em] text-amber-300/90 mt-0.5">
+              <span className="font-nav-link text-[10px] font-bold uppercase tracking-[0.26em] text-[#450D19]/80 mt-1">
                 Sivakasi
               </span>
             </div>
@@ -97,8 +94,8 @@ const UserHeader: React.FC<UserHeaderProps> = ({ isHidden = false }) => {
                 <Link
                   key={item.path}
                   to={item.path}
-                  className={`relative px-3.5 py-2 text-[13px] font-medium tracking-wide transition-colors duration-200 group ${
-                    active ? "text-amber-300" : "text-white/85 hover:text-white"
+                  className={`font-nav-link relative px-3.5 py-2 text-[14px] font-semibold transition-colors duration-200 group ${
+                    active ? "text-[#641626]" : "text-[#35251F] hover:text-[#641626]"
                   }`}
                 >
                   <span>{item.label}</span>
@@ -106,10 +103,10 @@ const UserHeader: React.FC<UserHeaderProps> = ({ isHidden = false }) => {
                     <motion.span
                       layoutId="desktop-nav-underline"
                       transition={{ type: "spring", stiffness: 360, damping: 30 }}
-                      className="absolute left-3.5 right-3.5 bottom-1 h-[2px] rounded-full bg-amber-300"
+                      className="absolute left-3.5 right-3.5 bottom-1 h-[2px] rounded-full bg-[#641626]"
                     />
                   ) : (
-                    <span className="absolute left-3.5 right-3.5 bottom-1 h-[1.5px] rounded-full origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 bg-white/70" />
+                    <span className="absolute left-3.5 right-3.5 bottom-1 h-[1.5px] rounded-full origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 bg-[#D8BD91]" />
                   )}
                 </Link>
               );
@@ -121,7 +118,7 @@ const UserHeader: React.FC<UserHeaderProps> = ({ isHidden = false }) => {
             <button
               type="button"
               onClick={handleUserClick}
-              className="h-9 px-3 rounded-full border border-white/20 bg-white/10 hover:bg-white/20 text-white transition-all duration-200 flex items-center gap-2 cursor-pointer"
+              className="h-9 px-3 rounded-full border border-[#D8BD91] bg-[#F7EFE3] hover:bg-[#D8BD91]/25 text-[#641626] transition-all duration-200 flex items-center gap-2 cursor-pointer shadow-2xs"
               title={
                 isUserLoggedIn
                   ? `Account (${userName && userName !== "Customer" ? userName : userPhone || "Member"})`
@@ -130,7 +127,7 @@ const UserHeader: React.FC<UserHeaderProps> = ({ isHidden = false }) => {
             >
               <User className="h-4 w-4 shrink-0" />
               {isUserLoggedIn && (
-                <span className="hidden xl:inline text-xs font-semibold tracking-tight max-w-[90px] truncate">
+                <span className="hidden xl:inline font-subtitle text-xs font-semibold tracking-tight max-w-[90px] truncate">
                   {userName && userName !== "Customer" ? userName : userPhone ? `+91 ${userPhone}` : "Account"}
                 </span>
               )}
@@ -139,13 +136,13 @@ const UserHeader: React.FC<UserHeaderProps> = ({ isHidden = false }) => {
             <button
               type="button"
               onClick={() => setIsCartOpen(true)}
-              className="relative h-9 px-3.5 rounded-full bg-[#F4C542] hover:bg-amber-300 text-[#03122F] shadow-sm transition-all duration-200 flex items-center gap-2 cursor-pointer"
+              className="relative h-9 px-3.5 rounded-full bg-[#641626] hover:bg-[#450D19] text-[#F7EFE3] border border-[#D8BD91]/40 shadow-sm transition-all duration-200 flex items-center gap-2 cursor-pointer"
               title="Open Cart"
             >
-              <ShoppingCart className="h-4 w-4" />
-              <span className="hidden sm:inline text-xs font-bold tracking-wide">Cart</span>
+              <ShoppingCart className="h-4 w-4 text-[#D8BD91]" />
+              <span className="hidden sm:inline font-nav-link text-xs font-bold tracking-wider uppercase">Cart</span>
               {totalItems > 0 && (
-                <span className="bg-[#03122F] text-white text-[10px] font-extrabold min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center">
+                <span className="bg-[#D8BD91] text-[#35251F] text-[10px] font-extrabold min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center">
                   {totalItems}
                 </span>
               )}
@@ -154,7 +151,7 @@ const UserHeader: React.FC<UserHeaderProps> = ({ isHidden = false }) => {
             <button
               type="button"
               onClick={() => setMenuOpen(true)}
-              className="lg:hidden h-9 w-9 rounded-full flex items-center justify-center border border-white/20 text-white hover:bg-white/10 transition-colors"
+              className="lg:hidden h-9 w-9 rounded-full flex items-center justify-center border border-[#D8BD91] bg-[#F7EFE3] text-[#641626] hover:bg-[#D8BD91]/25 transition-colors"
               aria-label="Open menu"
             >
               <Menu className="h-5 w-5" />
@@ -172,7 +169,7 @@ const UserHeader: React.FC<UserHeaderProps> = ({ isHidden = false }) => {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
-              className="absolute inset-0 bg-[#03122F]/75 backdrop-blur-sm"
+              className="absolute inset-0 bg-[#450D19]/75 backdrop-blur-sm"
               onClick={() => setMenuOpen(false)}
             />
 
@@ -181,21 +178,21 @@ const UserHeader: React.FC<UserHeaderProps> = ({ isHidden = false }) => {
               animate={{ x: 0 }}
               exit={{ x: "-100%" }}
               transition={{ type: "spring", stiffness: 320, damping: 32 }}
-              className="relative h-full w-[82vw] max-w-[320px] bg-[#03122F] text-white shadow-2xl flex flex-col border-r border-white/10"
+              className="relative h-full w-[82vw] max-w-[320px] bg-[#450D19] text-[#F7EFE3] shadow-2xl flex flex-col border-r border-[#D8BD91]/25"
             >
-              <div className="p-5 flex items-center justify-between border-b border-white/10">
+              <div className="p-5 flex items-center justify-between border-b border-[#D8BD91]/20">
                 <div>
-                  <span className="font-editorial font-bold text-xl tracking-tight text-white">
+                  <span className="font-editorial font-bold text-xl tracking-tight text-[#F7EFE3]">
                     {settings?.siteName || "Thulasi Crackers"}
                   </span>
-                  <p className="text-[10px] uppercase tracking-[0.2em] text-amber-300 mt-0.5">
+                  <p className="text-[10px] uppercase tracking-[0.2em] text-[#D8BD91] mt-0.5">
                     Sivakasi
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setMenuOpen(false)}
-                  className="p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
+                  className="p-2 rounded-full bg-[#641626] hover:bg-[#D8BD91]/20 text-[#F7EFE3] transition-colors"
                   aria-label="Close menu"
                 >
                   <X className="h-5 w-5" />
@@ -212,29 +209,29 @@ const UserHeader: React.FC<UserHeaderProps> = ({ isHidden = false }) => {
                       onClick={() => setMenuOpen(false)}
                       className={`flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold transition-all ${
                         active
-                          ? "bg-white text-[#03122F]"
-                          : "text-slate-200 hover:bg-white/10 hover:text-white"
+                          ? "bg-[#F7EFE3] text-[#641626]"
+                          : "text-[#F7EFE3]/90 hover:bg-[#641626] hover:text-[#F7EFE3]"
                       }`}
                     >
                       <span>{item.label}</span>
-                      <ArrowRight className={`w-4 h-4 ${active ? "text-[#0A3D91]" : "text-white/40"}`} />
+                      <ArrowRight className={`w-4 h-4 ${active ? "text-[#641626]" : "text-[#D8BD91]/70"}`} />
                     </Link>
                   );
                 })}
               </nav>
 
-              <div className="p-5 border-t border-white/10 bg-black/20 text-xs flex gap-2">
+              <div className="p-5 border-t border-[#D8BD91]/20 bg-[#35251F]/40 text-xs flex gap-2">
                 <Link
                   to="/my-account"
                   onClick={() => setMenuOpen(false)}
-                  className="flex-1 text-center py-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-white font-semibold transition-colors"
+                  className="flex-1 text-center py-2.5 rounded-lg bg-[#641626] hover:bg-[#641626]/80 text-[#F7EFE3] border border-[#D8BD91]/30 font-semibold transition-colors"
                 >
                   My Account
                 </Link>
                 <Link
                   to="/cart"
                   onClick={() => setMenuOpen(false)}
-                  className="flex-1 text-center py-2.5 rounded-lg bg-[#F4C542] text-[#03122F] font-bold transition-colors"
+                  className="flex-1 text-center py-2.5 rounded-lg bg-[#D8BD91] text-[#35251F] font-bold transition-colors"
                 >
                   Cart ({totalItems})
                 </Link>

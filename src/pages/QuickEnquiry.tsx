@@ -188,7 +188,7 @@ const QuickEnquiry = () => {
     return existing ? existing.quantity : 0;
   };
   return (
-    <div className="min-h-screen flex flex-col bg-white relative font-sans">
+    <div className="min-h-screen flex flex-col bg-[#F7EFE3] relative font-sans text-[#35251F]">
       <UserHeader isHidden={isNavbarHidden} />
 
       <main className={`flex-1 w-full pb-12 px-0 transition-all duration-300 ${isNavbarHidden
@@ -210,12 +210,12 @@ const QuickEnquiry = () => {
           isNavbarHidden={isNavbarHidden}
         />
 
-        <div className="w-full bg-white border-b border-gray-100 rounded-none mb-8 mt-0">
+        <div className="w-full bg-[#F7EFE3] border-b border-[#D8BD91]/50 rounded-none mb-8 mt-0">
           <div className="flex-1 container mx-auto px-0 md:px-4 py-0 md:py-3">
 
             {/* Sticky Table Header Bar for Desktop View */}
             {!loading && groupedProducts.length > 0 && (
-              <div className="hidden md:grid md:grid-cols-12 gap-4 bg-slate-100/90 text-slate-700 px-5 py-3 rounded-2xl font-black text-xs uppercase tracking-wider mb-4 border border-slate-200/80 shadow-2xs">
+              <div className="hidden md:grid md:grid-cols-12 gap-4 bg-[#F7EFE3] text-[#450D19] px-5 py-3 rounded-2xl font-black text-xs uppercase tracking-wider mb-4 border border-[#D8BD91]/70 shadow-2xs">
                 <div className="col-span-4 flex items-center">PRODUCT NAME</div>
                 <div className="col-span-2 text-center">ITEM CODE</div>
                 <div className="col-span-2 text-center">CONTENT</div>
@@ -239,7 +239,7 @@ const QuickEnquiry = () => {
                         ? 'top-[118px] sm:top-[122px] md:top-[52px]'
                         : 'top-[184px] sm:top-[198px] md:top-[160px]'
                     }`}>
-                      <div className="bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#38BDF8] text-white px-3.5 py-2 md:px-5 md:py-2.5 text-xs md:text-sm font-black uppercase tracking-wider font-sans flex items-center rounded-xl md:rounded-2xl shadow-md mx-1 md:mx-0 border border-sky-400/30">
+                      <div className="bg-gradient-to-r from-[#450D19] to-[#641626] text-[#F7EFE3] px-3.5 py-2 md:px-5 md:py-2.5 text-xs md:text-sm font-black uppercase tracking-wider font-sans flex items-center rounded-xl md:rounded-2xl shadow-md mx-1 md:mx-0 border border-[#D8BD91]/40">
                         <span className="mr-2 opacity-90 text-lg leading-none mt-[-2px]">•</span>
                         {group.categoryName}
                       </div>
@@ -271,7 +271,7 @@ const QuickEnquiry = () => {
                                 <span className="text-gray-500 text-[9px] font-bold font-mono tracking-tight shrink-0">
                                   {item.code ? (item.code.startsWith('#') ? item.code : `#${item.code}`) : (item.sku ? (item.sku.startsWith('#') ? item.sku : `#${item.sku}`) : (pId ? `#${pId.substring(0, 8).toUpperCase()}` : '#N/A'))}
                                 </span>
-                                <span className="bg-blue-50 text-[#0A3D91] border border-blue-200/80 text-[9px] font-black px-2 py-0.5 rounded-md whitespace-nowrap leading-none shrink-0 shadow-2xs">
+                                <span className="bg-[#F7EFE3] text-[#641626] border border-[#D8BD91] text-[9px] font-black px-2 py-0.5 rounded-md whitespace-nowrap leading-none shrink-0 shadow-2xs">
                                   {item.quantity || "1 Item"}
                                 </span>
                               </div>
@@ -288,7 +288,7 @@ const QuickEnquiry = () => {
                             {/* 4. Stepper Control */}
                             <div className="shrink-0">
                               {isOutOfStock && qty === 0 ? (
-                                <span className="text-[8px] font-black text-[#0A3D91] bg-blue-50 border border-blue-200 px-1.5 py-0.5 rounded shadow-2xs">
+                                <span className="text-[8px] font-black text-[#641626] bg-[#F7EFE3] border border-[#D8BD91] px-1.5 py-0.5 rounded shadow-2xs">
                                   Sold Out
                                 </span>
                               ) : (
@@ -296,7 +296,7 @@ const QuickEnquiry = () => {
                                   <button
                                     onClick={() => handleQtyChange(item, -1)}
                                     disabled={qty <= 0}
-                                    className="w-5 h-full flex items-center justify-center text-[#0A3D91] hover:bg-gradient-to-r hover:from-[#041B4D] hover:to-[#0EA5E9] hover:text-white transition-colors rounded-l font-bold text-xs leading-none pb-0.5 disabled:opacity-30 disabled:hover:bg-none disabled:hover:bg-transparent disabled:hover:text-[#0A3D91]"
+                                    className="w-5 h-full flex items-center justify-center text-[#641626] hover:bg-[#641626] hover:text-[#F7EFE3] transition-colors rounded-l font-bold text-xs leading-none pb-0.5 disabled:opacity-30 disabled:hover:bg-none disabled:hover:bg-transparent disabled:hover:text-[#641626]"
                                   >
                                     -
                                   </button>
@@ -304,7 +304,7 @@ const QuickEnquiry = () => {
                                   <button
                                     onClick={() => handleQtyChange(item, 1)}
                                     disabled={isOutOfStock || qty >= stockVal}
-                                    className="w-5 h-full flex items-center justify-center text-[#0A3D91] hover:bg-gradient-to-r hover:from-[#041B4D] hover:to-[#0EA5E9] hover:text-white transition-colors rounded-r font-bold text-xs leading-none pb-0.5 disabled:opacity-30 disabled:hover:bg-none disabled:hover:bg-transparent disabled:hover:text-[#0A3D91]"
+                                    className="w-5 h-full flex items-center justify-center text-[#641626] hover:bg-[#641626] hover:text-[#F7EFE3] transition-colors rounded-r font-bold text-xs leading-none pb-0.5 disabled:opacity-30 disabled:hover:bg-none disabled:hover:bg-transparent disabled:hover:text-[#641626]"
                                   >
                                     +
                                   </button>
@@ -313,16 +313,16 @@ const QuickEnquiry = () => {
                             </div>
 
                             {/* 5. Line Total */}
-                            <div className="w-9 text-right shrink-0 font-black text-[#0A3D91] text-[10px]">
+                            <div className="w-9 text-right shrink-0 font-black text-[#641626] text-[10px]">
                               ₹{lineTotal.toLocaleString('en-IN')}
                             </div>
                           </div>
                         );
 
                         const desktopView = (
-                          <div className={`hidden md:grid md:grid-cols-12 gap-4 ${bgColor} border-b border-amber-100/80 last:border-0 p-4 items-center hover:bg-[#F7F5F0] transition-colors`}>
+                          <div className={`hidden md:grid md:grid-cols-12 gap-4 ${bgColor} border-b border-[#D8BD91]/40 last:border-0 p-4 items-center hover:bg-[#F7EFE3]/60 transition-colors`}>
                             <div className="col-span-4 flex items-center gap-4">
-                              <div className="w-12 h-12 bg-[#FDFBF7] border border-amber-200/60 rounded-lg overflow-hidden flex items-center justify-center shrink-0 cursor-pointer relative" onClick={() => setActiveProduct(item)}>
+                              <div className="w-12 h-12 bg-[#F7EFE3]/70 border border-[#D8BD91]/60 rounded-lg overflow-hidden flex items-center justify-center shrink-0 cursor-pointer relative" onClick={() => setActiveProduct(item)}>
                                 <img src={displayImg} onError={handleProductImageError} alt={item.name} className="max-w-full max-h-full object-contain p-1 mix-blend-multiply" />
                               </div>
                               <h3 className="font-black text-black text-base uppercase leading-tight">{item.name}</h3>
@@ -333,7 +333,7 @@ const QuickEnquiry = () => {
                             </div>
 
                             <div className="col-span-2 flex justify-center">
-                              <span className="bg-blue-50 text-[#0A3D91] border border-blue-200/80 text-xs font-black px-3.5 py-1 rounded-lg whitespace-nowrap font-sans shadow-2xs">
+                              <span className="bg-[#F7EFE3] text-[#641626] border border-[#D8BD91] text-xs font-black px-3.5 py-1 rounded-lg whitespace-nowrap font-sans shadow-2xs">
                                 {item.quantity || "1 Item"}
                               </span>
                             </div>
@@ -347,7 +347,7 @@ const QuickEnquiry = () => {
 
                             <div className="col-span-2 flex justify-center font-sans">
                               {isOutOfStock && qty === 0 ? (
-                                <span className="text-xs font-black text-[#0A3D91] bg-blue-50 border border-blue-200 px-3 py-1.5 rounded-md shadow-2xs">
+                                <span className="text-xs font-black text-[#641626] bg-[#F7EFE3] border border-[#D8BD91] px-3 py-1.5 rounded-md shadow-2xs">
                                   Sold Out
                                 </span>
                               ) : (
@@ -355,7 +355,7 @@ const QuickEnquiry = () => {
                                   <button
                                     onClick={() => handleQtyChange(item, -1)}
                                     disabled={qty <= 0}
-                                    className="flex-1 h-full flex items-center justify-center text-[#0A3D91] hover:bg-gradient-to-r hover:from-[#041B4D] hover:to-[#0EA5E9] hover:text-white transition-colors rounded-l-lg font-bold text-base leading-none pb-0.5 disabled:opacity-30 disabled:hover:bg-none disabled:hover:bg-transparent disabled:hover:text-[#0A3D91]"
+                                    className="flex-1 h-full flex items-center justify-center text-[#641626] hover:bg-[#641626] hover:text-[#F7EFE3] transition-colors rounded-l-lg font-bold text-base leading-none pb-0.5 disabled:opacity-30 disabled:hover:bg-none disabled:hover:bg-transparent disabled:hover:text-[#641626]"
                                   >
                                     -
                                   </button>
@@ -363,7 +363,7 @@ const QuickEnquiry = () => {
                                   <button
                                     onClick={() => handleQtyChange(item, 1)}
                                     disabled={isOutOfStock || qty >= stockVal}
-                                    className="flex-1 h-full flex items-center justify-center text-[#0A3D91] hover:bg-gradient-to-r hover:from-[#041B4D] hover:to-[#0EA5E9] hover:text-white transition-colors rounded-r-lg font-bold text-base leading-none pb-0.5 disabled:opacity-30 disabled:hover:bg-none disabled:hover:bg-transparent disabled:hover:text-[#0A3D91]"
+                                    className="flex-1 h-full flex items-center justify-center text-[#641626] hover:bg-[#641626] hover:text-[#F7EFE3] transition-colors rounded-r-lg font-bold text-base leading-none pb-0.5 disabled:opacity-30 disabled:hover:bg-none disabled:hover:bg-transparent disabled:hover:text-[#641626]"
                                   >
                                     +
                                   </button>
@@ -371,7 +371,7 @@ const QuickEnquiry = () => {
                               )}
                             </div>
 
-                            <div className="col-span-1 text-right font-extrabold text-[#0A3D91] text-sm pr-2 font-sans">
+                            <div className="col-span-1 text-right font-extrabold text-[#641626] text-sm pr-2 font-sans">
                               {lineTotal > 0 ? `₹ ${lineTotal.toLocaleString('en-IN')}` : '₹ 0'}
                             </div>
                           </div>
@@ -394,22 +394,22 @@ const QuickEnquiry = () => {
 
         {/* Cart Summary Section */}
         <div className="flex justify-center md:justify-end mt-8 px-4 md:px-6 container mx-auto mb-12">
-          <div className="w-full max-w-md bg-white border border-gray-100/80 rounded-3xl p-6 sm:p-8 shadow-xl shadow-slate-200/50">
+          <div className="w-full max-w-md bg-white border border-[#D8BD91]/70 rounded-3xl p-6 sm:p-8 shadow-xl">
             {/* Header */}
             <div className="flex items-center gap-3 border-b border-gray-100 pb-4 mb-6">
-              <ShoppingBag className="w-6 h-6 text-slate-800" />
-              <h2 className="text-xl font-extrabold text-slate-900 tracking-tight">Cart Summary</h2>
+              <ShoppingBag className="w-6 h-6 text-[#641626]" />
+              <h2 className="text-xl font-extrabold text-[#450D19] tracking-tight">Cart Summary</h2>
             </div>
 
             {/* Subtotal & Total */}
             <div className="space-y-4 mb-6">
               <div className="flex justify-between items-center">
-                <span className="text-slate-600 font-bold text-base">Subtotal</span>
-                <span className="text-[#0A3D91] font-extrabold text-base">₹ {totalPrice.toLocaleString('en-IN')}</span>
+                <span className="text-[#35251F]/75 font-bold text-base">Subtotal</span>
+                <span className="text-[#641626] font-extrabold text-base">₹ {totalPrice.toLocaleString('en-IN')}</span>
               </div>
               <div className="flex justify-between items-center pt-1 border-t border-gray-50">
-                <span className="text-slate-900 font-extrabold text-base">Total</span>
-                <span className="text-[#0A3D91] font-black text-lg">₹ {totalPrice.toLocaleString('en-IN')}</span>
+                <span className="text-[#450D19] font-extrabold text-base">Total</span>
+                <span className="text-[#641626] font-black text-lg">₹ {totalPrice.toLocaleString('en-IN')}</span>
               </div>
             </div>
 
@@ -417,27 +417,27 @@ const QuickEnquiry = () => {
             <div className="w-full mb-5">
               <button
                 onClick={() => setIsCartOpen(true)}
-                className="w-full bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] hover:bg-none hover:bg-[#F4C542] hover:text-[#1A1A1A] text-white font-extrabold py-4 px-6 rounded-2xl shadow-lg shadow-blue-900/20 transition-all flex items-center justify-center gap-2 text-base uppercase tracking-wider cursor-pointer active:scale-[0.99]"
+                className="w-full bg-[#641626] hover:bg-[#450D19] text-[#F7EFE3] font-extrabold py-4 px-6 rounded-2xl shadow-lg transition-all flex items-center justify-center gap-2 text-base uppercase tracking-wider cursor-pointer active:scale-[0.99]"
               >
                 <ShoppingCart className="w-5 h-5 fill-current" />
                 <span>Proceed to Checkout</span>
               </button>
-              <div className="bg-amber-50 border border-amber-200 text-amber-900 rounded-xl p-2 text-xs font-bold text-center mt-2 flex items-center justify-center gap-1.5 shadow-2xs">
+              <div className="bg-[#F7EFE3] border border-[#D8BD91] text-[#450D19] rounded-xl p-2 text-xs font-bold text-center mt-2 flex items-center justify-center gap-1.5 shadow-2xs">
                 <span>⚠️</span>
                 <span>Please don't refresh the page during checkout!</span>
               </div>
             </div>
 
             {/* Minimum Order Warning Box */}
-            <div className="bg-[#FFFBEB] border border-[#FDE68A] rounded-2xl p-4 text-center">
-              <div className="flex items-center justify-center gap-1.5 text-[#78350F] font-extrabold text-sm mb-1">
+            <div className="bg-[#F7EFE3] border border-[#D8BD91] rounded-2xl p-4 text-center">
+              <div className="flex items-center justify-center gap-1.5 text-[#641626] font-extrabold text-sm mb-1">
                 <span>⚠️</span>
                 <span>Minimum Order:</span>
               </div>
-              <div className="text-[#78350F] font-bold text-xs sm:text-sm">
+              <div className="text-[#450D19] font-bold text-xs sm:text-sm">
                 <span>Tamil Nadu </span>
                 <span className="font-black">₹ 3,000.00</span>
-                <span className="mx-1 font-normal text-amber-700">|</span>
+                <span className="mx-1 font-normal text-[#D8BD91]">|</span>
                 <span>Other States </span>
                 <span className="font-black">₹ 5,000.00</span>
               </div>

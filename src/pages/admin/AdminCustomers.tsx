@@ -337,7 +337,7 @@ const AdminCustomers = () => {
       <AdminNavbar />
       <div className="flex min-h-screen">
         <AdminSidebar />
-        <main className="flex-1 p-6 lg:p-8 overflow-auto">
+        <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 overflow-x-hidden">
           <div className="mb-8 flex items-start justify-between w-full">
             <div>
               <h1 className="font-display text-2xl font-bold flex items-center gap-2">
@@ -512,7 +512,7 @@ const AdminCustomers = () => {
                   </div>
 
                   {/* Summary Stats Row */}
-                  <div className="grid grid-cols-3 gap-4 text-sm">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 text-sm">
                     <div className="bg-blue-50/80 p-4 rounded-2xl border border-blue-100">
                       <p className="text-xs font-medium text-muted-foreground">Total Orders</p>
                       <p className="font-bold text-xl text-foreground mt-1">{selectedCustomer.purchases.length}</p>

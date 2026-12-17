@@ -1,10 +1,11 @@
 import { Link, useNavigate } from "react-router-dom";
-import { Menu, X, LogOut, LayoutDashboard, Package, FolderTree, ShoppingBag, Users, Settings, BarChart3, FileText } from "lucide-react";
+import { Menu, X, LogOut, LayoutDashboard, Package, FolderTree, ShoppingBag, Users, Settings, BarChart3, FileText, Bell } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/context/AuthContext";
 import { useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
+import { useAdminOrderNotifications } from "@/hooks/useAdminOrderNotifications";
 
 const navItems = [
   { label: "Dashboard", icon: LayoutDashboard, href: "/admin" },
@@ -22,6 +23,7 @@ const AdminNavbar = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const { logout } = useAuth();
+  const { pendingOrdersCount } = useAdminOrderNotifications();
 
   const handleLogout = () => {
     logout();
@@ -37,12 +39,28 @@ const AdminNavbar = () => {
           <span className="font-display font-bold text-sidebar-primary sm:hidden text-lg leading-none">Admin</span>
         </Link>
 
-        <button
-          onClick={() => setMenuOpen(!menuOpen)}
-          className="p-2 text-white hover:bg-sidebar-accent hover:text-white rounded-lg transition-colors"
-        >
-          {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+        <div className="flex items-center gap-2">
+          <Link
+            to="/admin/orders"
+            aria-label={`View orders (${pendingOrdersCount} pending)`}
+            className="relative p-2 text-white hover:bg-white/15 rounded-lg transition-colors"
+          >
+            <Bell className="h-5 w-5" />
+            {pendingOrdersCount > 0 && (
+              <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-amber-400 text-[#03122F] text-[10px] font-black flex items-center justify-center shadow-xs">
+                {pendingOrdersCount}
+              </span>
+            )}
+          </Link>
+
+          <button
+            onClick={() => setMenuOpen(!menuOpen)}
+            className="p-2 text-white hover:bg-sidebar-accent hover:text-white rounded-lg transition-colors"
+            aria-label="Toggle admin menu"
+          >
+            {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Sidebar Drawer */}
@@ -86,7 +104,12 @@ const AdminNavbar = () => {
                   )}
                 >
                   <Icon className="h-4 w-4" />
-                  {item.label}
+                  <span className="flex-1">{item.label}</span>
+                  {item.href === "/admin/orders" && pendingOrdersCount > 0 && (
+                    <span className="px-2 py-0.5 rounded-full bg-amber-400 text-[#03122F] text-[11px] font-black">
+                      {pendingOrdersCount}
+                    </span>
+                  )}
                 </Link>
               );
             })}

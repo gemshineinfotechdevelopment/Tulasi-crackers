@@ -8,6 +8,7 @@ import {
   getUserOrders,
   getMyEnquiries,
   approveOrder,
+  unapproveOrder,
   updatePackingStatus,
   updateHoldDays,
   deleteOrder
@@ -26,6 +27,7 @@ router.get('/:id', auth, adminOnly, getOrderById);
 router.put('/:id/status', auth, adminOnly, updateOrderStatus);
 router.put('/:id/cancel', auth, adminOnly, cancelOrder);
 router.put('/:orderId/approve', auth, adminOnly, approveOrder);
+router.put('/:orderId/unapprove', auth, adminOnly, unapproveOrder);
 router.put('/:orderId/packing-status', auth, adminOnly, updatePackingStatus);
 router.put('/:orderId/hold-days', auth, adminOnly, updateHoldDays);
 router.delete('/:id', auth, adminOnly, deleteOrder);

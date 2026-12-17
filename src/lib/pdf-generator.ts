@@ -310,8 +310,6 @@ function generateReceiptHTML(order: OrderData, copies: number = 1): string {
   const authorizedSignatory = escapeHtml(order.authorizedSignatory?.trim() || 'Authorized Signature');
   const formattedDate = escapeHtml(formatInvoiceDate(order.date));
 
-  const pinSvg = `<svg width="11" height="11" viewBox="0 0 24 24" fill="#334155" style="display: block;"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>`;
-
   const singleInvoicePagesHTML = pages
     .map((page) => {
       const headerSection = page.isFirst
@@ -319,12 +317,7 @@ function generateReceiptHTML(order: OrderData, copies: number = 1): string {
           <div class="shop-header">
             <div class="shop-title">${shopName}</div>
             <div class="shop-tagline">${shopTagline}</div>
-            <table class="address-table">
-              <tr>
-                <td class="pin-cell">${pinSvg}</td>
-                <td class="addr-cell">${shopAddress}</td>
-              </tr>
-            </table>
+            <div class="shop-address">${shopAddress}</div>
             ${shopGst ? `<div class="shop-gstin">GSTIN : ${shopGst}</div>` : ''}
           </div>
 
@@ -503,18 +496,9 @@ body {
   color: #1f2937;
   margin-top: 3px;
 }
-.address-table {
+.shop-address {
   margin: 4px auto 0 auto;
-  border-collapse: collapse;
   max-width: 86%;
-}
-.address-table td.pin-cell {
-  vertical-align: top;
-  padding: 2px 5px 0 0;
-  width: 16px;
-}
-.address-table td.addr-cell {
-  vertical-align: top;
   text-align: center;
   font-size: 10.5px;
   font-weight: 600;

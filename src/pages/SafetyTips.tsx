@@ -190,31 +190,31 @@ const SafetyTips: React.FC = () => {
   }, [filter]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF9F6] text-[#0F172A]">
+    <div className="min-h-screen flex flex-col bg-[#F7EFE3] text-[#35251F]">
       <UserHeader />
 
-      {/* Midnight Editorial Hero Banner */}
-      <section ref={heroRef} className="relative overflow-hidden bg-[#03122F] text-white py-14 sm:py-20 px-4 border-b border-white/10">
+      {/* Gradient Blue Hero Banner (matches Burn First-Aid gradient) */}
+      <section ref={heroRef} className="relative overflow-hidden bg-gradient-to-br from-[#450D19] via-[#641626] to-[#450D19] text-[#F7EFE3] py-12 sm:py-16 px-4 border-b border-[#D8BD91]/25">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-[#0EA5E9]/15 blur-3xl"
+          className="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-[#D8BD91]/15 blur-3xl"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-[#F4C542]/10 blur-3xl"
+          className="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-[#D8BD91]/15 blur-3xl"
         />
 
         <div className="container mx-auto max-w-6xl relative z-10 text-center space-y-5">
-          <div data-hero-eyebrow className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-amber-300/35 text-amber-300 text-[11px] font-bold tracking-[0.2em] uppercase">
+          <div data-hero-eyebrow className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#450D19]/70 border border-[#D8BD91]/50 text-[#D8BD91] text-[11px] font-bold tracking-[0.2em] uppercase">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Thulasi Crackers Safety First Initiative</span>
           </div>
 
-          <h1 data-hero-title className="font-editorial text-3xl sm:text-5xl font-bold tracking-tight leading-tight">
-            Celebrate Brightly, <span className="text-[#F4C542] italic">Celebrate Safely</span>
+          <h1 data-hero-title className="font-editorial text-3xl sm:text-5xl font-bold tracking-tight leading-tight text-[#F7EFE3]">
+            Celebrate Brightly, <span className="text-[#D8BD91] italic">Celebrate Safely</span>
           </h1>
 
-          <p data-hero-desc className="text-blue-100/90 text-xs sm:text-base max-w-2xl mx-auto leading-relaxed font-medium">
+          <p data-hero-desc className="font-subtitle text-[#F7EFE3]/90 text-xs sm:text-base max-w-2xl mx-auto font-medium">
             Every joyful Diwali starts with smart preparation. Follow these verified safety rules,
             safety essentials kit, and emergency tips to keep your family and neighborhood protected.
           </p>
@@ -230,12 +230,12 @@ const SafetyTips: React.FC = () => {
               <div
                 key={idx}
                 data-hero-action
-                className="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl py-3 px-4 text-center"
+                className="bg-[#450D19]/50 backdrop-blur-sm border border-[#D8BD91]/35 rounded-2xl py-3 px-4 text-center"
               >
-                <div className="font-display text-xl sm:text-2xl font-black text-[#F4C542]">
+                <div className="font-display text-xl sm:text-2xl font-black text-[#D8BD91]">
                   {stat.value}
                 </div>
-                <div className="text-[11px] font-bold uppercase tracking-wider text-blue-100 mt-0.5">
+                <div className="font-subtitle text-[11px] font-bold uppercase tracking-wider text-[#F7EFE3]/85 mt-0.5">
                   {stat.label}
                 </div>
               </div>
@@ -248,13 +248,13 @@ const SafetyTips: React.FC = () => {
         {/* Safety Essentials Kit */}
         <section ref={essentialsRef} className="space-y-5">
           <div data-anim-heading className="text-center">
-            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#0A3D91] bg-blue-50 border border-blue-100 px-3.5 py-1 rounded-full">
+            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#641626] bg-white border border-[#D8BD91] px-3.5 py-1 rounded-full">
               Must-Have Before You Celebrate
             </span>
-            <h2 className="font-editorial text-2xl sm:text-3xl font-bold text-[#03122F] mt-3">
+            <h2 className="font-editorial text-2xl sm:text-3xl font-bold text-[#450D19] mt-3">
               Safety Essentials Kit
             </h2>
-            <p className="text-xs sm:text-sm text-gray-500 font-semibold mt-1">
+            <p className="text-xs sm:text-sm text-[#35251F]/70 font-semibold mt-1">
               Keep these 4 items beside your celebration area before lighting the very first cracker.
             </p>
           </div>
@@ -266,21 +266,21 @@ const SafetyTips: React.FC = () => {
                 <div
                   key={kit.title}
                   data-anim-card
-                  className="group bg-white border border-gray-200 rounded-2xl p-6 text-center shadow-2xs md:hover:shadow-lg md:hover:-translate-y-1 transition-all duration-300 flex flex-col items-center"
+                  className="group bg-white border border-[#D8BD91]/60 rounded-2xl p-6 text-center shadow-2xs md:hover:shadow-lg md:hover:-translate-y-1 md:hover:border-[#641626]/50 transition-all duration-300 flex flex-col items-center"
                 >
-                  <span className="text-[10px] font-black uppercase tracking-wider text-[#0A3D91] bg-gradient-to-r from-blue-50 to-sky-50 px-2.5 py-0.5 rounded-full mb-3 border border-blue-100">
+                  <span className="text-[10px] font-black uppercase tracking-wider text-[#641626] bg-[#F7EFE3] px-2.5 py-0.5 rounded-full mb-3 border border-[#D8BD91]">
                     {kit.badge}
                   </span>
                   <div
                     data-anim-icon
-                    className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#041B4D] via-[#0A3D91] to-[#38BDF8] text-[#F4C542] flex items-center justify-center shadow-md mb-4 transition-transform duration-300 md:group-hover:scale-105"
+                    className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#450D19] to-[#641626] text-[#D8BD91] flex items-center justify-center shadow-md mb-4 transition-transform duration-300 md:group-hover:scale-105"
                   >
                     <Icon className="w-7 h-7" />
                   </div>
-                  <h3 className="font-extrabold text-sm text-gray-900 uppercase tracking-wide mb-1.5">
+                  <h3 className="font-extrabold text-sm text-[#450D19] uppercase tracking-wide mb-1.5">
                     {kit.title}
                   </h3>
-                  <p className="text-xs text-gray-500 font-medium leading-relaxed">
+                  <p className="text-xs text-[#35251F]/75 font-medium leading-relaxed">
                     {kit.subtitle}
                   </p>
                 </div>
@@ -290,7 +290,7 @@ const SafetyTips: React.FC = () => {
         </section>
 
         {/* Filter Pills */}
-        <div className="flex flex-wrap items-center justify-center gap-2.5 bg-white border border-gray-200 p-2 rounded-2xl max-w-2xl mx-auto shadow-2xs">
+        <div className="flex flex-wrap items-center justify-center gap-2.5 bg-white border border-[#D8BD91]/70 p-2 rounded-2xl max-w-2xl mx-auto shadow-2xs">
           {[
             { key: "all", label: "All Guidelines" },
             { key: "dos", label: "Golden Do's (6)" },
@@ -303,8 +303,8 @@ const SafetyTips: React.FC = () => {
               onClick={() => setFilter(tab.key as typeof filter)}
               className={`flex-1 min-w-[125px] px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${
                 filter === tab.key
-                  ? "bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] text-white shadow-md"
-                  : "text-gray-600 hover:text-[#0A3D91] hover:bg-blue-50"
+                  ? "bg-gradient-to-r from-[#450D19] to-[#641626] text-[#F7EFE3] shadow-md"
+                  : "text-[#35251F]/75 hover:text-[#641626] hover:bg-[#F7EFE3]"
               }`}
             >
               {tab.label}
@@ -324,14 +324,14 @@ const SafetyTips: React.FC = () => {
             {/* Golden Do's */}
             {(filter === "all" || filter === "dos") && (
               <section className="space-y-4">
-                <div data-anim-heading className="flex items-center justify-between bg-emerald-600 text-white px-5 py-3.5 rounded-2xl shadow-sm">
+                <div data-anim-heading className="flex items-center justify-between bg-[#641626] text-[#F7EFE3] px-5 py-3.5 rounded-2xl shadow-sm border border-[#D8BD91]/30">
                   <div className="flex items-center gap-2.5">
                     <ShieldCheck className="w-5 h-5" />
                     <h2 className="font-display text-base sm:text-lg font-black uppercase tracking-wider">
                       The Golden Do&apos;s
                     </h2>
                   </div>
-                  <span className="text-[10px] font-black uppercase bg-white/20 px-2.5 py-0.5 rounded-full">
+                  <span className="text-[10px] font-black uppercase bg-[#450D19]/60 text-[#D8BD91] border border-[#D8BD91]/40 px-2.5 py-0.5 rounded-full">
                     Safe Practices
                   </span>
                 </div>
@@ -343,25 +343,25 @@ const SafetyTips: React.FC = () => {
                       <div
                         key={item.num}
                         data-anim-step
-                        className="group bg-white border border-emerald-100 md:hover:border-emerald-300 rounded-2xl p-4 sm:p-5 shadow-2xs md:hover:shadow-md md:hover:-translate-y-0.5 transition-all duration-300 flex items-start gap-4"
+                        className="group bg-white border border-[#D8BD91]/60 md:hover:border-[#641626] rounded-2xl p-4 sm:p-5 shadow-2xs md:hover:shadow-md md:hover:-translate-y-0.5 transition-all duration-300 flex items-start gap-4"
                       >
-                        <div className="w-11 h-11 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center shrink-0 transition-transform duration-300 md:group-hover:scale-105">
+                        <div className="w-11 h-11 rounded-xl bg-[#F7EFE3] border border-[#D8BD91] text-[#641626] flex items-center justify-center shrink-0 transition-transform duration-300 md:group-hover:scale-105">
                           <Icon className="w-5 h-5" />
                         </div>
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-2 mb-1">
-                            <span className="text-[10px] font-black text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
+                            <span className="text-[10px] font-black text-[#641626] bg-[#F7EFE3] px-2 py-0.5 rounded-md border border-[#D8BD91]">
                               #{item.num}
                             </span>
-                            <h3 className="font-extrabold text-sm text-gray-900 uppercase tracking-wide">
+                            <h3 className="font-extrabold text-sm text-[#450D19] uppercase tracking-wide">
                               {item.title}
                             </h3>
                           </div>
-                          <p className="text-xs sm:text-sm text-gray-600 leading-relaxed font-medium">
+                          <p className="text-xs sm:text-sm text-[#35251F]/80 leading-relaxed font-medium">
                             {item.desc}
                           </p>
                         </div>
-                        <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-5 h-5 text-[#641626] shrink-0 mt-0.5" />
                       </div>
                     );
                   })}
@@ -372,14 +372,14 @@ const SafetyTips: React.FC = () => {
             {/* Critical Don'ts */}
             {(filter === "all" || filter === "donts") && (
               <section className="space-y-4">
-                <div data-anim-heading className="flex items-center justify-between bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] text-white px-5 py-3.5 rounded-2xl shadow-sm">
+                <div data-anim-heading className="flex items-center justify-between bg-[#450D19] text-[#F7EFE3] px-5 py-3.5 rounded-2xl shadow-sm border border-[#D8BD91]/30">
                   <div className="flex items-center gap-2.5">
-                    <AlertTriangle className="w-5 h-5 text-[#F4C542]" />
+                    <AlertTriangle className="w-5 h-5 text-[#D8BD91]" />
                     <h2 className="font-display text-base sm:text-lg font-black uppercase tracking-wider">
                       Critical Don&apos;ts
                     </h2>
                   </div>
-                  <span className="text-[10px] font-black uppercase bg-[#F4C542] text-[#041B4D] px-2.5 py-0.5 rounded-full">
+                  <span className="text-[10px] font-black uppercase bg-[#D8BD91] text-[#450D19] px-2.5 py-0.5 rounded-full">
                     Strictly Avoid
                   </span>
                 </div>
@@ -391,25 +391,25 @@ const SafetyTips: React.FC = () => {
                       <div
                         key={item.num}
                         data-anim-step
-                        className="group bg-white border border-amber-200/80 md:hover:border-amber-400 rounded-2xl p-4 sm:p-5 shadow-2xs md:hover:shadow-md md:hover:-translate-y-0.5 transition-all duration-300 flex items-start gap-4"
+                        className="group bg-white border border-[#D8BD91]/60 md:hover:border-[#450D19] rounded-2xl p-4 sm:p-5 shadow-2xs md:hover:shadow-md md:hover:-translate-y-0.5 transition-all duration-300 flex items-start gap-4"
                       >
-                        <div className="w-11 h-11 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 flex items-center justify-center shrink-0 transition-transform duration-300 md:group-hover:scale-105">
+                        <div className="w-11 h-11 rounded-xl bg-[#450D19]/10 border border-[#D8BD91] text-[#450D19] flex items-center justify-center shrink-0 transition-transform duration-300 md:group-hover:scale-105">
                           <Icon className="w-5 h-5" />
                         </div>
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-2 mb-1">
-                            <span className="text-[10px] font-black text-amber-900 bg-amber-100 px-2 py-0.5 rounded-md border border-amber-200">
+                            <span className="text-[10px] font-black text-[#450D19] bg-[#D8BD91]/35 px-2 py-0.5 rounded-md border border-[#D8BD91]">
                               #{item.num}
                             </span>
-                            <h3 className="font-extrabold text-sm text-gray-900 uppercase tracking-wide">
+                            <h3 className="font-extrabold text-sm text-[#450D19] uppercase tracking-wide">
                               {item.title}
                             </h3>
                           </div>
-                          <p className="text-xs sm:text-sm text-gray-600 leading-relaxed font-medium">
+                          <p className="text-xs sm:text-sm text-[#35251F]/80 leading-relaxed font-medium">
                             {item.desc}
                           </p>
                         </div>
-                        <XCircle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+                        <XCircle className="w-5 h-5 text-[#450D19] shrink-0 mt-0.5" />
                       </div>
                     );
                   })}
@@ -425,10 +425,10 @@ const SafetyTips: React.FC = () => {
             {/* 3-Phase Protocol */}
             <section className="space-y-5">
               <div data-anim-heading className="text-center">
-                <span className="text-[10px] font-black uppercase tracking-widest text-[#0A3D91] bg-gradient-to-r from-blue-50 to-sky-50 border border-blue-100 px-3 py-1 rounded-full">
+                <span className="text-[10px] font-black uppercase tracking-widest text-[#641626] bg-white border border-[#D8BD91] px-3 py-1 rounded-full">
                   Step-by-Step Guide
                 </span>
-                <h2 className="font-display text-2xl sm:text-3xl font-black bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] bg-clip-text text-transparent mt-2 uppercase tracking-wide">
+                <h2 className="font-display text-2xl sm:text-3xl font-black text-double-shade-dark mt-2 uppercase tracking-wide">
                   3-Phase Celebration Protocol
                 </h2>
               </div>
@@ -438,18 +438,18 @@ const SafetyTips: React.FC = () => {
                   <div
                     key={step.phase}
                     data-anim-step
-                    className="bg-white border border-gray-200 rounded-3xl p-6 shadow-2xs md:hover:shadow-lg md:hover:-translate-y-1 md:hover:border-blue-200 transition-all duration-300 flex flex-col"
+                    className="bg-white border border-[#D8BD91]/65 rounded-3xl p-6 shadow-2xs md:hover:shadow-lg md:hover:-translate-y-1 md:hover:border-[#641626]/60 transition-all duration-300 flex flex-col"
                   >
-                    <span className="inline-block w-fit text-[10px] font-black uppercase tracking-widest bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] text-[#F4C542] px-3 py-1 rounded-full mb-3">
+                    <span className="inline-block w-fit text-[10px] font-black uppercase tracking-widest bg-gradient-to-r from-[#450D19] to-[#641626] text-[#D8BD91] px-3 py-1 rounded-full mb-3">
                       {step.phase}
                     </span>
-                    <h3 className="font-display text-lg font-black text-gray-900 mb-3">
+                    <h3 className="font-display text-lg font-black text-[#450D19] mb-3">
                       {step.title}
                     </h3>
-                    <ul className="space-y-2.5 text-xs sm:text-sm text-gray-600 font-medium flex-1">
+                    <ul className="space-y-2.5 text-xs sm:text-sm text-[#35251F]/80 font-medium flex-1">
                       {step.points.map((pt, i) => (
                         <li key={i} className="flex items-start gap-2">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#0A3D91] mt-1.5 shrink-0" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#641626] mt-1.5 shrink-0" />
                           <span>{pt}</span>
                         </li>
                       ))}
@@ -460,25 +460,25 @@ const SafetyTips: React.FC = () => {
             </section>
 
             {/* Burn First-Aid & Emergency Strip */}
-            <section data-anim-panel className="bg-gradient-to-br from-[#041B4D] via-[#0A3D91] to-[#38BDF8] text-white rounded-3xl p-6 sm:p-8 shadow-xl border border-[#F4C542]/25">
+            <section data-anim-panel className="bg-gradient-to-br from-[#450D19] to-[#641626] text-[#F7EFE3] rounded-3xl p-6 sm:p-8 shadow-xl border border-[#D8BD91]/40">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
                 <div className="lg:col-span-7 space-y-2.5">
-                  <div className="inline-flex items-center gap-2 text-[#F4C542] text-xs font-black uppercase tracking-widest">
+                  <div className="inline-flex items-center gap-2 text-[#D8BD91] text-xs font-black uppercase tracking-widest">
                     <HeartPulse className="w-4 h-4" />
                     <span>Quick Burn First-Aid Tip</span>
                   </div>
                   <h3 className="font-display text-xl sm:text-2xl font-black">
                     In Case of Minor Sparks or Burns
                   </h3>
-                  <p className="text-xs sm:text-sm text-blue-100/90 leading-relaxed font-medium">
+                  <p className="text-xs sm:text-sm text-[#F7EFE3]/90 leading-relaxed font-medium">
                     Immediately pour cool (not ice-cold) running water over the affected area for
                     10–15 minutes. Do not apply oil, toothpaste, or ice. Cover gently with a clean
                     cloth and consult a doctor promptly if needed.
                   </p>
                 </div>
 
-                <div className="lg:col-span-5 bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-5 space-y-3">
-                  <div className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-[#F4C542]">
+                <div className="lg:col-span-5 bg-[#450D19]/60 backdrop-blur-sm border border-[#D8BD91]/30 rounded-2xl p-5 space-y-3">
+                  <div className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-[#D8BD91]">
                     <PhoneCall className="w-4 h-4" />
                     <span>Emergency Helplines (India)</span>
                   </div>
@@ -491,10 +491,10 @@ const SafetyTips: React.FC = () => {
                       <a
                         key={em.code}
                         href={`tel:${em.code}`}
-                        className="bg-white/10 hover:bg-white/20 rounded-xl py-2.5 px-2 transition-colors block"
+                        className="bg-[#641626]/70 hover:bg-[#641626] border border-[#D8BD91]/25 rounded-xl py-2.5 px-2 transition-colors block"
                       >
-                        <div className="font-display text-lg font-black text-white">{em.code}</div>
-                        <div className="text-[10px] font-bold uppercase text-blue-100">
+                        <div className="font-display text-lg font-black text-[#F7EFE3]">{em.code}</div>
+                        <div className="text-[10px] font-bold uppercase text-[#D8BD91]">
                           {em.label}
                         </div>
                       </a>
@@ -503,7 +503,7 @@ const SafetyTips: React.FC = () => {
                   <div className="pt-1 text-center">
                     <Link
                       to="/catalog"
-                      className="inline-block text-xs font-extrabold text-[#F4C542] hover:underline"
+                      className="inline-block text-xs font-extrabold text-[#D8BD91] hover:underline"
                     >
                       Browse Certified Green Crackers →
                     </Link>

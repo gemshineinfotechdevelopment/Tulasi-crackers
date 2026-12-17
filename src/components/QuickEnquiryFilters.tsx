@@ -46,7 +46,7 @@ export const QuickEnquiryFilters: React.FC<QuickEnquiryFiltersProps> = ({
               {/* <select
                 value={selectedBrand}
                 onChange={e => setSelectedBrand(e.target.value)}
-                className="flex-1 md:flex-none md:w-40 p-1.5 sm:p-2.5 rounded-lg sm:rounded-xl border border-gray-200 text-xs sm:text-sm font-bold outline-none focus:border-[#0A3D91] text-gray-700 bg-white shadow-xs appearance-none cursor-pointer truncate pr-6 sm:pr-8"
+                className="flex-1 md:flex-none md:w-40 p-1.5 sm:p-2.5 rounded-lg sm:rounded-xl border border-[#D8BD91] text-xs sm:text-sm font-bold outline-none focus:border-[#641626] text-[#35251F] bg-white shadow-xs appearance-none cursor-pointer truncate pr-6 sm:pr-8"
                 style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' fill=\'none\' viewBox=\'0 0 24 24\' stroke=\'%238b2ce0\'%3E%3Cpath stroke-linecap=\'round\' stroke-linejoin=\'round\' stroke-width=\'2\' d=\'M19 9l-7 7-7-7\'%3E%3C/path%3E%3C/svg%3E")', backgroundRepeat: 'no-repeat', backgroundPosition: 'right 0.4rem center', backgroundSize: '0.75rem' }}
               >
                 {uniqueBrands.map(b => <option key={b} value={b}>{b}</option>)}
@@ -55,7 +55,7 @@ export const QuickEnquiryFilters: React.FC<QuickEnquiryFiltersProps> = ({
               <select
                 value={selectedCategory}
                 onChange={e => setSelectedCategory(e.target.value)}
-                className="w-full md:w-52 p-1.5 sm:p-2.5 rounded-lg sm:rounded-xl border border-gray-200 text-xs sm:text-sm font-bold outline-none focus:border-[#0A3D91] text-gray-700 bg-white shadow-xs appearance-none cursor-pointer truncate pr-6 sm:pr-8"
+                className="w-full md:w-52 p-1.5 sm:p-2.5 rounded-lg sm:rounded-xl border border-[#D8BD91] text-xs sm:text-sm font-bold outline-none focus:border-[#641626] text-[#35251F] bg-white shadow-xs appearance-none cursor-pointer truncate pr-6 sm:pr-8"
                 style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' fill=\'none\' viewBox=\'0 0 24 24\' stroke=\'%238b2ce0\'%3E%3Cpath stroke-linecap=\'round\' stroke-linejoin=\'round\' stroke-width=\'2\' d=\'M19 9l-7 7-7-7\'%3E%3C/path%3E%3C/svg%3E")', backgroundRepeat: 'no-repeat', backgroundPosition: 'right 0.4rem center', backgroundSize: '0.75rem' }}
               >
                 {uniqueCategoryNames.map(c => <option key={c} value={c}>{c}</option>)}
@@ -69,7 +69,7 @@ export const QuickEnquiryFilters: React.FC<QuickEnquiryFiltersProps> = ({
                 placeholder="Search products..."
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
-                className="w-full px-3 sm:pr-4 p-1.5 sm:py-2.5 rounded-lg sm:rounded-xl border border-gray-200 text-xs sm:text-sm font-medium outline-none focus:border-[#0A3D91] bg-white shadow-xs text-gray-800 font-sans placeholder:text-gray-400"
+                className="w-full px-3 sm:pr-4 p-1.5 sm:py-2.5 rounded-lg sm:rounded-xl border border-[#D8BD91] text-xs sm:text-sm font-medium outline-none focus:border-[#641626] bg-white shadow-xs text-[#35251F] font-sans placeholder:text-[#35251F]/45"
               />
             </div>
           </div>
@@ -78,13 +78,13 @@ export const QuickEnquiryFilters: React.FC<QuickEnquiryFiltersProps> = ({
           <button
             type="button"
             onClick={() => setIsCartOpen(true)}
-            className="w-full md:w-auto bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] hover:brightness-110 text-white rounded-lg sm:rounded-2xl px-3.5 sm:px-5 py-2 sm:py-2.5 flex items-center justify-center gap-3 shadow-md sm:shadow-lg border border-sky-400/30 cursor-pointer hover:scale-[1.02] active:scale-95 transition-all shrink-0"
+            className="w-full md:w-auto bg-gradient-to-r from-[#450D19] to-[#641626] hover:brightness-110 text-[#F7EFE3] rounded-lg sm:rounded-2xl px-3.5 sm:px-5 py-2 sm:py-2.5 flex items-center justify-center gap-3 shadow-md sm:shadow-lg border border-[#D8BD91]/40 cursor-pointer hover:scale-[1.02] active:scale-95 transition-all shrink-0"
             title="Click to view Cart"
             aria-label={`Open cart, ${totalItems} items, ₹${totalPrice.toLocaleString('en-IN')}`}
           >
             <div className="relative flex items-center justify-center">
               <ShoppingBag className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
-              <span className="absolute -top-1.5 -right-2 bg-[#F4C542] text-[#1A1A1A] text-[9px] sm:text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-black shadow-sm border border-white">
+              <span className="absolute -top-1.5 -right-2 bg-[#D8BD91] text-[#450D19] text-[9px] sm:text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-black shadow-sm border border-white">
                 {totalItems}
               </span>
             </div>

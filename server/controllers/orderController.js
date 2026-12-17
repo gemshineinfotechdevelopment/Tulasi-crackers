@@ -246,19 +246,34 @@ export const approveOrder = async (req, res, next) => {
     }
     const updatedOrder = await order.save();
 
-    let customer = await Customer.findOne({ email: order.customerEmail });
+    const cleanPhone = String(order.customerPhone || '').replace(/\D/g, '').slice(-10);
+    const cleanEmail = String(order.customerEmail || '').trim().toLowerCase();
+    const customerOr = [];
+    if (cleanPhone && cleanPhone.length === 10) {
+      customerOr.push({ phone: { $regex: cleanPhone.split('').join('[^\\d]*') } });
+    }
+    if (cleanEmail) {
+      customerOr.push({ email: cleanEmail });
+    }
+
+    let customer = customerOr.length > 0 ? await Customer.findOne({ $or: customerOr }) : null;
 
     if (customer) {
       customer.name = order.customerName;
       customer.phone = order.customerPhone;
+      if (cleanEmail) customer.email = cleanEmail;
       customer.alternatePhone = order.alternatePhoneNumber;
       customer.deliveryAddress = order.deliveryAddress;
       await customer.save();
+      if (!updatedOrder.customer || String(updatedOrder.customer) !== String(customer._id)) {
+        updatedOrder.customer = customer._id;
+        await updatedOrder.save();
+      }
     } else {
       // Create new customer if not exists
       customer = new Customer({
         name: order.customerName,
-        email: order.customerEmail,
+        email: cleanEmail || undefined,
         phone: order.customerPhone,
         alternatePhone: order.alternatePhoneNumber,
         deliveryAddress: order.deliveryAddress,
@@ -271,6 +286,29 @@ export const approveOrder = async (req, res, next) => {
 
     res.json({
       message: 'Order approved and customer updated successfully',
+      order: updatedOrder
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const unapproveOrder = async (req, res, next) => {
+  try {
+    const { orderId } = req.params;
+
+    const order = await Order.findById(orderId);
+    if (!order) {
+      return next(new AppError('Order not found', 404));
+    }
+
+    order.approved = false;
+    order.packingStatus = 'unpacked';
+    order.status = 'pending';
+    const updatedOrder = await order.save();
+
+    res.json({
+      message: 'Order unapproved and reverted to Pending',
       order: updatedOrder
     });
   } catch (error) {
@@ -321,7 +359,14 @@ export const getMyEnquiries = async (req, res, next) => {
     // SECURITY: Use authenticated user identity from JWT middleware ONLY.
     // Ignore any customerId or customerPhone sent in query/body by client.
     const userId = req.userId;
-    const userPhone = req.userPhone;
+    let userPhone = req.userPhone;
+
+    if (!userPhone && userId && mongoose.Types.ObjectId.isValid(userId)) {
+      const custRecord = await Customer.findById(userId).select('phone email').lean();
+      if (custRecord?.phone) {
+        userPhone = custRecord.phone;
+      }
+    }
 
     if (!userId && !userPhone) {
       return res.status(401).json({ error: 'Authentication required' });
@@ -334,7 +379,9 @@ export const getMyEnquiries = async (req, res, next) => {
       orConditions.push({ customer: userId });
     }
     if (cleanPhone && cleanPhone.length === 10) {
-      orConditions.push({ customerPhone: { $regex: cleanPhone } });
+      // Match digits regardless of spaces, hyphens, or +91 prefix (e.g. "+91 98765 43210")
+      const flexiblePhoneRegex = cleanPhone.split('').join('[^\\d]*');
+      orConditions.push({ customerPhone: { $regex: flexiblePhoneRegex } });
     }
 
     if (orConditions.length === 0) {

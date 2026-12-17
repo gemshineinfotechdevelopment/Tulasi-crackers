@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/context/AuthContext";
 import { useState, useEffect, useRef } from "react";
+import { useAdminOrderNotifications } from "@/hooks/useAdminOrderNotifications";
 
 const navItems = [
   { label: "Dashboard", icon: LayoutDashboard, href: "/admin" },
@@ -24,6 +25,7 @@ const AdminSidebar: React.FC<AdminSidebarProps> = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const { logout } = useAuth();
+  const { pendingOrdersCount } = useAdminOrderNotifications();
   
   const [isCollapsed, setIsCollapsed] = useState(() => {
     return sessionStorage.getItem("adminSidebarCollapsed") === "true";
@@ -94,7 +96,7 @@ const AdminSidebar: React.FC<AdminSidebarProps> = () => {
               to={item.href}
               title={isCollapsed ? item.label : undefined}
               className={cn(
-                "flex items-center px-3 py-2.5 rounded-lg text-sm font-medium transition-colors",
+                "relative flex items-center px-3 py-2.5 rounded-lg text-sm font-medium transition-colors",
                 isCollapsed ? "justify-center" : "gap-3",
                 isActive
                   ? "bg-gradient-to-r from-white/25 via-sky-400/30 to-sky-300/20 text-white shadow-sm border border-white/20"
@@ -102,7 +104,20 @@ const AdminSidebar: React.FC<AdminSidebarProps> = () => {
               )}
             >
               <item.icon className="h-5 w-5 shrink-0" />
-              {!isCollapsed && <span className="whitespace-nowrap">{item.label}</span>}
+              {!isCollapsed && (
+                <span className="whitespace-nowrap flex-1">{item.label}</span>
+              )}
+              {item.href === "/admin/orders" && pendingOrdersCount > 0 && (
+                isCollapsed ? (
+                  <span className="absolute top-1.5 right-2.5 min-w-[16px] h-4 px-1 rounded-full bg-amber-400 text-[#03122F] text-[10px] font-black flex items-center justify-center">
+                    {pendingOrdersCount}
+                  </span>
+                ) : (
+                  <span className="ml-auto px-2 py-0.5 rounded-full bg-amber-400 text-[#03122F] text-[11px] font-black shadow-xs animate-pulse">
+                    {pendingOrdersCount}
+                  </span>
+                )
+              )}
             </Link>
           );
         })}

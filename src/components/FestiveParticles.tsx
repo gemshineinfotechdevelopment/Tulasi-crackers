@@ -29,10 +29,10 @@ interface SparkEmber {
 
 // Controlled festival palette: Soft White, Champagne, Sapphire Blue, Festive Orange
 const BURST_PALETTE: readonly string[] = [
-  "255, 255, 255", // Crisp White
-  "244, 197, 66",  // Warm Champagne
-  "29, 78, 216",   // Royal Cobalt Blue
-  "251, 146, 60",  // Festive Orange
+  "247, 239, 227", // Soft Cream
+  "216, 189, 145", // Champagne
+  "100, 22, 38",   // Primary Burgundy
+  "69, 13, 25",    // Deep Burgundy
 ];
 
 /**
@@ -74,7 +74,7 @@ const FestiveParticles: React.FC = () => {
       width = window.innerWidth;
       height = window.innerHeight;
       isMobile = width < 768;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       canvas.style.width = `${width}px`;
@@ -85,7 +85,7 @@ const FestiveParticles: React.FC = () => {
     syncCanvasSize();
 
     // Pre-allocated Object Pool for Burst Particles (no frame-loop heap allocations)
-    const POOL_SIZE = isMobile ? 90 : 210;
+    const POOL_SIZE = isMobile ? 64 : 140;
     const particlePool: BurstParticle[] = Array.from({ length: POOL_SIZE }, () => ({
       active: false,
       x: 0,
@@ -101,7 +101,7 @@ const FestiveParticles: React.FC = () => {
     }));
 
     // Pre-allocated Ambient Spark Embers
-    const EMBER_COUNT = isMobile ? 16 : 34;
+    const EMBER_COUNT = isMobile ? 12 : 24;
     const embers: SparkEmber[] = Array.from({ length: EMBER_COUNT }, () => ({
       x: isMobile
         ? Math.random() * width
