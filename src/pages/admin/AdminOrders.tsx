@@ -254,7 +254,7 @@ const AdminOrders = () => {
                       )}
                       <Badge
                         variant={selectedOrder.packingStatus === 'packed' ? 'default' : 'secondary'}
-                        className={selectedOrder.packingStatus === 'packed' ? 'bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9]' : ''}
+                        className={selectedOrder.packingStatus === 'packed' ? 'bg-gradient-to-r from-[#42020B] via-[#5C0411] to-[#340108]' : ''}
                       >
                         {selectedOrder.packingStatus ? (selectedOrder.packingStatus === 'packed' ? '🚚 Shipped' : '🔹 Unshipped') : 'Unshipped'}
                       </Badge>
@@ -364,7 +364,7 @@ const AdminOrders = () => {
                       <Button
                         onClick={handleTogglePackingStatus}
                         disabled={isUpdatingPacking || isUnapproving || isDeletingOrder}
-                        className={`flex-1 ${selectedOrder.packingStatus === 'packed' ? 'bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] hover:brightness-110' : 'bg-none bg-orange-600 hover:bg-orange-700'} text-white`}
+                        className={`flex-1 ${selectedOrder.packingStatus === 'packed' ? 'bg-gradient-to-r from-[#42020B] via-[#5C0411] to-[#340108] hover:brightness-110' : 'bg-none bg-orange-600 hover:bg-orange-700'} text-white`}
                       >
                         {isUpdatingPacking ? "Updating..." : selectedOrder.packingStatus === 'packed' ? '🚚 Mark Unshipped' : '🚚 Mark Shipped'}
                       </Button>
@@ -402,7 +402,7 @@ const AdminOrders = () => {
                     </thead>
                     <tbody className="divide-y divide-gray-100">
                       {selectedOrder.items?.map((item: any, idx: number) => (
-                        <tr key={idx} className="hover:bg-blue-50/30">
+                        <tr key={idx} className="hover:bg-[#FCEBD0]/30">
                           <td className="p-3.5 text-gray-500">{idx + 1}</td>
                           <td className="p-3.5 font-semibold text-gray-900">
                             {item.product?.name || item.productName || 'Product'}
@@ -429,10 +429,10 @@ const AdminOrders = () => {
           {/* Filter tabs */}
           <div className="mb-4 flex flex-wrap gap-2">
             {([
-              { key: 'all',      label: 'All Orders',    icon: '📋', activeClass: 'bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] text-white border-transparent' },
+              { key: 'all',      label: 'All Orders',    icon: '📋', activeClass: 'bg-gradient-to-r from-[#42020B] via-[#5C0411] to-[#340108] text-white border-transparent' },
               { key: 'pending',  label: 'New / Pending', icon: '🔔', activeClass: 'bg-amber-500 text-white border-amber-500' },
               { key: 'approved', label: 'Approved',      icon: '✅', activeClass: 'bg-green-600 text-white border-green-600' },
-              { key: 'packing',  label: 'Shipped',       icon: '🚚', activeClass: 'bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] text-white border-transparent' },
+              { key: 'packing',  label: 'Shipped',       icon: '🚚', activeClass: 'bg-gradient-to-r from-[#42020B] via-[#5C0411] to-[#340108] text-white border-transparent' },
             ] as { key: StatusFilter; label: string; icon: string; activeClass: string }[]).map(({ key, label, icon, activeClass }) => (
               <button
                 key={key}
@@ -499,7 +499,7 @@ const AdminOrders = () => {
                       className={
                         isNewOrder
                           ? "bg-amber-50/85 hover:bg-amber-100/75 border-l-4 border-l-amber-500 transition-colors"
-                          : "hover:bg-blue-50/40 transition-colors"
+                          : "hover:bg-[#FCEBD0]/40 transition-colors"
                       }
                     >
                       <td className="p-4 font-semibold text-gray-900">
@@ -525,7 +525,7 @@ const AdminOrders = () => {
                       </td>
                       <td className="p-4 text-right font-bold text-primary">₹{Math.round(Number(o.subtotal) + (Number(o.packingCharge) || 0))}</td>
                       <td className="p-4 text-center">
-                        <Badge variant={o.packingStatus === 'packed' ? 'default' : 'secondary'} className={o.packingStatus === 'packed' ? 'bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9]' : ''}>
+                        <Badge variant={o.packingStatus === 'packed' ? 'default' : 'secondary'} className={o.packingStatus === 'packed' ? 'bg-gradient-to-r from-[#42020B] via-[#5C0411] to-[#340108]' : ''}>
                           {o.packingStatus ? (o.packingStatus === 'packed' ? '🚚 Shipped' : '🔹 Unshipped') : 'N/A'}
                         </Badge>
                       </td>

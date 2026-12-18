@@ -26,7 +26,7 @@ const UserFooter = () => {
   const gstNumber = settings?.billing?.gstNumber?.trim() || "33ACBPI9592C2ZP";
 
   return (
-    <footer className="relative z-20 mt-auto bg-gradient-to-br from-[#641626] via-[#641626] to-[#450D19] text-[#F7EFE3] border-t border-[#D8BD91]/30 overflow-hidden">
+    <footer className="relative z-20 mt-auto bg-gradient-to-br from-[#5C0411] via-[#42020B] to-[#340108] text-[#FFF8ED] border-t border-[#EABF83]/35 overflow-hidden">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-28 right-0 w-96 h-96 rounded-full bg-[#D8BD91]/10 blur-3xl"

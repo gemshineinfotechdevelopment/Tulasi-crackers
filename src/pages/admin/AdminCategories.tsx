@@ -282,7 +282,7 @@ const AdminCategories = () => {
                   <Input
                     value={editing ? (editing.categoryCode || 'N/A') : `${form.categoryCode} (Auto Created)`}
                     disabled
-                    className="font-mono font-bold bg-gray-100 text-[#0A3D91] border-blue-200"
+                    className="font-mono font-bold bg-gray-100 text-[#5C0411] border-[#EABF83]"
                   />
                 </div>
                 <div className="space-y-2">
@@ -316,7 +316,7 @@ const AdminCategories = () => {
                       URL.revokeObjectURL(url);
                     };
                     img.src = url;
-                  }} className="block w-full text-xs text-gray-600 file:mr-2 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-[#0A3D91] hover:file:bg-blue-100 cursor-pointer" />
+                  }} className="block w-full text-xs text-gray-600 file:mr-2 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-[#FCEBD0] file:text-[#5C0411] hover:file:bg-[#F8DCBA] cursor-pointer" />
                   {editing?.image && !imageFile && (
                     <div className="mt-3 flex items-center gap-3">
                       <img src={editing.image} alt={editing.name} className="w-16 h-16 rounded-lg object-cover border border-gray-200" />
@@ -326,7 +326,7 @@ const AdminCategories = () => {
                 </div>
 
                 <div className="flex flex-wrap gap-3 pt-4 border-t border-gray-100">
-                  <Button onClick={handleSave} disabled={!form.name.trim() || isSubmitting} className="bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] hover:brightness-110 text-white font-bold px-8">
+                  <Button onClick={handleSave} disabled={!form.name.trim() || isSubmitting} className="bg-gradient-to-r from-[#42020B] via-[#5C0411] to-[#340108] hover:brightness-110 text-white font-bold px-8">
                     {isSubmitting ? (editing ? "Saving..." : "Creating...") : (editing ? "Save Changes" : "Create Category")}
                   </Button>
                   <Button variant="outline" onClick={() => setDialogOpen(false)} disabled={isSubmitting}>Cancel</Button>
@@ -352,7 +352,7 @@ const AdminCategories = () => {
                   <div>
                     <div className="flex items-center gap-2">
                       <h1 className="font-display text-2xl font-bold text-gray-900">{viewingCategory.name}</h1>
-                      <Badge variant="outline" className="font-mono text-xs font-bold text-[#0A3D91] bg-blue-50 border-blue-200">
+                      <Badge variant="outline" className="font-mono text-xs font-bold text-[#5C0411] bg-[#FCEBD0] border-[#EABF83]">
                         Code: {viewingCategory.categoryCode}
                       </Badge>
                     </div>
@@ -395,7 +395,7 @@ const AdminCategories = () => {
                       <TableBody className="divide-y divide-gray-100">
                         {categoryProducts.map((p) => (
                           <TableRow key={p.id || p._id} className="hover:bg-gray-50">
-                            <TableCell className="py-2.5 font-mono text-xs text-[#0A3D91] font-bold">
+                            <TableCell className="py-2.5 font-mono text-xs text-[#5C0411] font-bold">
                               {p.sku || p.code || 'N/A'}
                             </TableCell>
                             <TableCell className="py-2.5">
@@ -409,7 +409,7 @@ const AdminCategories = () => {
                                 </div>
                               </div>
                             </TableCell>
-                            <TableCell className="py-2.5 font-bold text-[#0A3D91]">₹{p.price}</TableCell>
+                            <TableCell className="py-2.5 font-bold text-[#5C0411]">₹{p.price}</TableCell>
                             <TableCell className="py-2.5 font-medium text-gray-700">{p.netRate ? `₹${p.netRate}` : '-'}</TableCell>
                             <TableCell className="py-2.5">
                               <Badge variant={p.stock > 0 ? "outline" : "destructive"} className="text-xs font-bold">
@@ -438,7 +438,7 @@ const AdminCategories = () => {
               </div>
               <Link to="/" className="text-sm text-primary hover:underline lg:hidden mt-1">← Store</Link>
             </div>
-            <Button onClick={openCreate} className="gap-2 bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] hover:brightness-110 text-white font-bold w-full md:w-auto">
+            <Button onClick={openCreate} className="gap-2 bg-gradient-to-r from-[#42020B] via-[#5C0411] to-[#340108] hover:brightness-110 text-white font-bold w-full md:w-auto">
               <Plus className="h-4 w-4" /> New Category
             </Button>
           </div>
@@ -472,10 +472,10 @@ const AdminCategories = () => {
                   <TableRow 
                     key={cat.id} 
                     onClick={() => setViewingCategory(cat)}
-                    className="hover:bg-blue-50/40 cursor-pointer transition-colors"
+                    className="hover:bg-[#FCEBD0]/40 cursor-pointer transition-colors"
                   >
                     <TableCell className="py-2.5">
-                      <Badge variant="outline" className="font-mono font-bold text-[#0A3D91] bg-blue-50 border-blue-200">
+                      <Badge variant="outline" className="font-mono font-bold text-[#5C0411] bg-[#FCEBD0] border-[#EABF83]">
                         {cat.categoryCode}
                       </Badge>
                     </TableCell>
@@ -498,7 +498,7 @@ const AdminCategories = () => {
                           variant="outline" 
                           size="sm" 
                           onClick={() => setViewingCategory(cat)}
-                          className="h-8 w-8 p-0 text-gray-700 border-gray-200 hover:bg-gray-100 hover:text-[#0A3D91]"
+                          className="h-8 w-8 p-0 text-gray-700 border-gray-200 hover:bg-gray-100 hover:text-[#5C0411]"
                           title="View Products"
                         >
                           <Eye className="h-4 w-4" />
@@ -507,7 +507,7 @@ const AdminCategories = () => {
                           variant="outline" 
                           size="sm" 
                           onClick={() => openEdit(cat)}
-                          className="h-8 w-8 p-0 text-blue-600 border-blue-200 hover:bg-blue-50"
+                          className="h-8 w-8 p-0 text-[#5C0411] border-[#EABF83] hover:bg-[#FCEBD0]"
                           title="Edit Category"
                         >
                           <Pencil className="h-3.5 w-3.5" />

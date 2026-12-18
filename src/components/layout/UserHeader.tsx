@@ -62,8 +62,8 @@ const UserHeader: React.FC<UserHeaderProps> = ({ isHidden = false }) => {
           isHidden ? "-translate-y-full" : "translate-y-0"
         } ${
           scrolled
-            ? "bg-[#F7EFE3]/95 backdrop-blur-xl shadow-[0_8px_28px_rgba(69,13,25,0.12)] border-b border-[#D8BD91]/70 text-[#35251F]"
-            : "bg-[#F7EFE3]/95 backdrop-blur-lg border-b border-[#D8BD91]/60 text-[#35251F]"
+            ? "bg-gradient-to-r from-[#42020B]/95 via-[#5C0411]/95 to-[#42020B]/95 backdrop-blur-xl shadow-[0_8px_28px_rgba(92,4,17,0.28)] border-b border-[#EABF83]/45 text-[#FFF8ED]"
+            : "bg-gradient-to-r from-[#5C0411] via-[#7A0C18] to-[#5C0411] border-b border-[#EABF83]/40 text-[#FFF8ED]"
         }`}
       >
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
@@ -77,10 +77,10 @@ const UserHeader: React.FC<UserHeaderProps> = ({ isHidden = false }) => {
               />
             )}
             <div className="flex flex-col">
-              <span className="font-nav-brand font-bold text-lg sm:text-xl tracking-wide leading-none text-[#641626]">
+              <span className="font-nav-brand font-bold text-lg sm:text-xl tracking-wide leading-none text-[#FAD065]">
                 {settings?.siteName || "Thulasi Crackers"}
               </span>
-              <span className="font-nav-link text-[10px] font-bold uppercase tracking-[0.26em] text-[#450D19]/80 mt-1">
+              <span className="font-nav-link text-[10px] font-bold uppercase tracking-[0.26em] text-[#FFF8ED]/80 mt-1">
                 Sivakasi
               </span>
             </div>
@@ -95,7 +95,7 @@ const UserHeader: React.FC<UserHeaderProps> = ({ isHidden = false }) => {
                   key={item.path}
                   to={item.path}
                   className={`font-nav-link relative px-3.5 py-2 text-[14px] font-semibold transition-colors duration-200 group ${
-                    active ? "text-[#641626]" : "text-[#35251F] hover:text-[#641626]"
+                    active ? "text-[#FAD065]" : "text-white hover:text-[#FAD065]"
                   }`}
                 >
                   <span>{item.label}</span>
@@ -103,10 +103,10 @@ const UserHeader: React.FC<UserHeaderProps> = ({ isHidden = false }) => {
                     <motion.span
                       layoutId="desktop-nav-underline"
                       transition={{ type: "spring", stiffness: 360, damping: 30 }}
-                      className="absolute left-3.5 right-3.5 bottom-1 h-[2px] rounded-full bg-[#641626]"
+                      className="absolute left-3.5 right-3.5 bottom-1 h-[2px] rounded-full bg-[#FAD065] shadow-[0_0_8px_rgba(250,208,101,0.65)]"
                     />
                   ) : (
-                    <span className="absolute left-3.5 right-3.5 bottom-1 h-[1.5px] rounded-full origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 bg-[#D8BD91]" />
+                    <span className="absolute left-3.5 right-3.5 bottom-1 h-[1.5px] rounded-full origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 bg-[#FAD065]" />
                   )}
                 </Link>
               );

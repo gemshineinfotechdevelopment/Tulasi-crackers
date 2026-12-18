@@ -245,7 +245,7 @@ const AdminProducts = () => {
                       <Input 
                         value={editing ? (editing.sku || editing.code || 'N/A') : (form.sku || 'Select category to generate SKU')} 
                         disabled 
-                        className="mt-1 font-mono font-bold bg-gray-100 text-[#0A3D91] border-blue-200" 
+                        className="mt-1 font-mono font-bold bg-gray-100 text-[#5C0411] border-[#EABF83]" 
                       />
                     </div>
                   </div>
@@ -351,7 +351,7 @@ const AdminProducts = () => {
                             sku: calculatedSku
                           });
                         }} 
-                        className="w-full mt-1 rounded-md border border-gray-300 bg-white p-2.5 text-sm text-gray-900 focus:border-[#0A3D91] focus:ring-1 focus:ring-[#0A3D91] outline-none font-medium shadow-xs"
+                        className="w-full mt-1 rounded-md border border-gray-300 bg-white p-2.5 text-sm text-gray-900 focus:border-[#5C0411] focus:ring-1 focus:ring-[#5C0411] outline-none font-medium shadow-xs"
                       >
                         <option value="">Select category</option>
                         {categories.map((c) => (
@@ -366,7 +366,7 @@ const AdminProducts = () => {
                       <select
                         value={form.crackerType}
                         onChange={(e) => setForm({ ...form, crackerType: e.target.value })}
-                        className="w-full mt-1 rounded-md border border-gray-300 bg-white p-2.5 text-sm text-gray-900 focus:border-[#0A3D91] focus:ring-1 focus:ring-[#0A3D91] outline-none font-medium shadow-xs"
+                        className="w-full mt-1 rounded-md border border-gray-300 bg-white p-2.5 text-sm text-gray-900 focus:border-[#5C0411] focus:ring-1 focus:ring-[#5C0411] outline-none font-medium shadow-xs"
                       >
                         <option value="Day Crackers">☀️ Day Crackers</option>
                         <option value="Night Crackers">🌙 Night Crackers</option>
@@ -437,7 +437,7 @@ const AdminProducts = () => {
                           URL.revokeObjectURL(url);
                         };
                         img.src = url;
-                      }} className="mt-1 block w-full text-xs text-gray-600 file:mr-2 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-[#0A3D91] hover:file:bg-blue-100 cursor-pointer" />
+                      }} className="mt-1 block w-full text-xs text-gray-600 file:mr-2 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-[#FCEBD0] file:text-[#5C0411] hover:file:bg-[#F8DCBA] cursor-pointer" />
                       {editing?.image && !imageFile && (
                         <div className="mt-3 flex items-center gap-3">
                           <img src={getProductImageSrc(editing)} onError={handleProductImageError} alt={editing.name} className="w-16 h-16 rounded-lg object-contain border border-gray-200 bg-white p-1" />
@@ -450,14 +450,14 @@ const AdminProducts = () => {
                       <textarea 
                         value={form.description} 
                         onChange={(e) => setForm({ ...form, description: e.target.value })} 
-                        className="w-full mt-1 rounded-md border border-gray-300 bg-white p-2.5 text-sm text-gray-900 focus:border-[#0A3D91] focus:ring-1 focus:ring-[#0A3D91] outline-none font-medium shadow-xs min-h-[100px]" 
+                        className="w-full mt-1 rounded-md border border-gray-300 bg-white p-2.5 text-sm text-gray-900 focus:border-[#5C0411] focus:ring-1 focus:ring-[#5C0411] outline-none font-medium shadow-xs min-h-[100px]" 
                         placeholder="Product description..." 
                       />
                     </div>
                   </div>
 
                   <div className="flex flex-wrap gap-3 pt-4 border-t border-gray-100">
-                    <Button className="bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] hover:brightness-110 text-white font-bold px-8" disabled={isSubmitting} onClick={async () => {
+                    <Button className="bg-gradient-to-r from-[#42020B] via-[#5C0411] to-[#340108] hover:brightness-110 text-white font-bold px-8" disabled={isSubmitting} onClick={async () => {
                       if (isSubmitting) return;
                       if (!form.name.trim()) return toast.error('Name required');
                       const maxSize = 1 * 1024 * 1024;
@@ -551,7 +551,7 @@ const AdminProducts = () => {
               <Link to="/" className="text-sm text-primary hover:underline lg:hidden mt-1">← Store</Link>
             </div>
             <div className="flex gap-2 w-full md:w-auto">
-              <Button onClick={openCreate} className="w-full md:w-auto bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] hover:brightness-110 text-white font-bold gap-2">
+              <Button onClick={openCreate} className="w-full md:w-auto bg-gradient-to-r from-[#42020B] via-[#5C0411] to-[#340108] hover:brightness-110 text-white font-bold gap-2">
                 <Plus className="h-4 w-4" /> Add Product
               </Button>
             </div>
@@ -597,7 +597,7 @@ const AdminProducts = () => {
                     </tr>
                   ) : (
                     paginatedData.map((p) => (
-                      <tr key={p.id || p._id} className="hover:bg-blue-50/40 transition-colors">
+                      <tr key={p.id || p._id} className="hover:bg-[#FCEBD0]/40 transition-colors">
                         <td className="p-4 font-mono text-xs text-gray-500 whitespace-nowrap">{p.sku || p.code || 'N/A'}</td>
                         <td className="p-4 whitespace-nowrap">
                           <div className="flex items-center gap-4 pr-6">
@@ -606,7 +606,7 @@ const AdminProducts = () => {
                               <p className="font-bold text-gray-900 text-base tracking-tight">{p.name}</p>
                               {p.quantity && (
                                 <div className="flex items-center gap-2 mt-0.5">
-                                  <span className="bg-blue-50 text-[#0A3D91] border border-blue-200/80 text-[10px] font-black px-2 py-0.5 rounded-md">
+                                  <span className="bg-[#FCEBD0] text-[#5C0411] border border-[#EABF83] text-[10px] font-black px-2 py-0.5 rounded-md">
                                     {p.quantity}
                                   </span>
                                 </div>
@@ -627,7 +627,7 @@ const AdminProducts = () => {
                       <td className="p-3 text-right">
                         <span className="font-bold text-primary">₹{p.price}</span>
                       </td>
-                      <td className="p-3 text-right font-bold text-[#0A3D91]">
+                      <td className="p-3 text-right font-bold text-[#5C0411]">
                         ₹{p.netRate || 0}
                       </td>
                       <td className="p-3 text-center hidden md:table-cell">

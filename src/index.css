@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Jost:wght@400;500;600&family=Kaushan+Script&family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Raleway:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Jost:wght@400;500;600;700&family=Kaushan+Script&family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Raleway:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
 
 @import "tailwindcss/base";
 @import "tailwindcss/components";
@@ -65,16 +65,16 @@
   }
 
   body {
-    font-family: 'Plus Jakarta Sans', 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background-color: #F7EFE3;
-    color: #35251F;
+    font-family: 'Outfit', 'Jost', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: #FFF8ED;
+    color: #4A2922;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   .product-title-font {
-    font-family: 'Plus Jakarta Sans', 'Outfit', sans-serif;
+    font-family: 'Outfit', 'Jost', sans-serif;
   }
 
   /* Admin Scope Isolation: Keep Admin Side Fonts Untouched */
@@ -122,8 +122,8 @@
 }
 
 .font-nav-link {
-  font-family: 'Space Grotesk', 'Raleway', sans-serif;
-  letter-spacing: 0.02em;
+  font-family: 'Jost', 'Raleway', sans-serif;
+  letter-spacing: 0.03em;
 }
 
 .font-subtitle {
@@ -133,32 +133,23 @@
 }
 
 .text-double-shade-dark {
-  background: linear-gradient(115deg, #450D19 0%, #641626 55%, #35251F 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: #5C0411;
 }
 
 .text-double-shade-light {
-  background: linear-gradient(115deg, #F7EFE3 0%, #F7EFE3 52%, #D8BD91 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: #FFF8ED;
 }
 
 .bg-blue-gradient {
-  background: linear-gradient(135deg, #450D19 0%, #641626 100%);
+  background: linear-gradient(135deg, #42020B 0%, #5C0411 100%);
 }
 
 .bg-blue-gradient-r {
-  background: linear-gradient(90deg, #450D19 0%, #641626 100%);
+  background: linear-gradient(90deg, #42020B 0%, #5C0411 100%);
 }
 
 .text-blue-gradient {
-  background: linear-gradient(90deg, #450D19 0%, #641626 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: #97171C;
 }
 
 /* Top announcement marquee */
@@ -168,6 +159,16 @@
   }
   100% {
     transform: translate3d(-50%, 0, 0);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 

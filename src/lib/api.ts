@@ -8,25 +8,35 @@ export const API_BASE_URL = isLocalhost
   ? "http://localhost:5036" 
   : rawEnvUrl.trim().replace(/\/+$/, "");
 
-function resolveAuthToken(path: string): string | null {
+function resolveAuthToken(path: string, method: string = 'GET'): string | null {
   const adminToken = localStorage.getItem("admin_token");
   const customerToken = localStorage.getItem("customer_token");
 
   const cleanPath = path.toLowerCase();
+  const isWriteMethod = method !== 'GET' && method !== 'HEAD';
+  const isOnAdminPage = typeof window !== 'undefined' && window.location.pathname.startsWith('/admin');
   const isCustomerRoute = cleanPath.includes('/my-enquiries') || cleanPath.includes('/my-orders') || cleanPath.includes('/customer');
-  const isAdminOnlyRoute = cleanPath === '/api/orders' || cleanPath.startsWith('/api/orders/') || cleanPath === '/orders' || cleanPath === '/api/settings' || cleanPath.startsWith('/api/settings/') || cleanPath === '/settings' || cleanPath.includes('/admin/');
+  const isAdminOnlyRoute =
+    cleanPath === '/api/orders' ||
+    cleanPath.startsWith('/api/orders/') ||
+    cleanPath === '/orders' ||
+    cleanPath === '/api/settings' ||
+    cleanPath.startsWith('/api/settings/') ||
+    cleanPath === '/settings' ||
+    cleanPath.includes('/admin/') ||
+    (isWriteMethod && (cleanPath.startsWith('/api/products') || cleanPath.startsWith('/api/categories')));
 
   if (isCustomerRoute) {
     return customerToken || adminToken;
   }
-  if (isAdminOnlyRoute) {
+  if (isAdminOnlyRoute || isOnAdminPage) {
     return adminToken; // Never send customer token to admin routes
   }
   return adminToken || customerToken;
 }
 
 async function fetchJSON<T>(path: string, method: string = 'GET', body?: any): Promise<T> {
-  const token = resolveAuthToken(path);
+  const token = resolveAuthToken(path, method);
   const headers: HeadersInit = {
     'Content-Type': 'application/json'
   };
@@ -82,6 +92,10 @@ async function fetchJSON<T>(path: string, method: string = 'GET', body?: any): P
   }
 
   if (!res.ok) {
+    if (res.status === 401 && typeof window !== 'undefined' && window.location.pathname.startsWith('/admin')) {
+      localStorage.removeItem('admin_token');
+      window.location.href = '/admin/login';
+    }
     let errorBody: any = null;
     try {
       errorBody = await res.json();

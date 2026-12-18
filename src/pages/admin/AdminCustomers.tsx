@@ -80,7 +80,7 @@ const SourceBadges: React.FC<{ sources: string[] }> = ({ sources }) => {
   return (
     <div className="flex items-center gap-1.5 flex-wrap">
       {list.includes('normal_login') && (
-        <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200/80 whitespace-nowrap">
+        <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#FCEBD0] text-[#5C0411] border border-[#EABF83] whitespace-nowrap">
           🔐 Login
         </span>
       )}
@@ -367,7 +367,7 @@ const AdminCustomers = () => {
               onClick={() => { setSourceTab('normal_login'); setCurrentPage(1); }}
               className={`px-4 py-2 text-xs font-bold rounded-xl transition-all cursor-pointer flex items-center gap-1.5 ${
                 sourceTab === 'normal_login'
-                  ? 'bg-blue-600 text-white shadow-xs'
+                  ? 'bg-[#5C0411] text-white shadow-xs'
                   : 'bg-card border border-border text-muted-foreground hover:text-foreground hover:bg-muted/50'
               }`}
             >
@@ -513,11 +513,11 @@ const AdminCustomers = () => {
 
                   {/* Summary Stats Row */}
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 text-sm">
-                    <div className="bg-blue-50/80 p-4 rounded-2xl border border-blue-100">
+                    <div className="bg-[#FFF8ED] p-4 rounded-2xl border border-[#EABF83]">
                       <p className="text-xs font-medium text-muted-foreground">Total Orders</p>
                       <p className="font-bold text-xl text-foreground mt-1">{selectedCustomer.purchases.length}</p>
                     </div>
-                    <div className="bg-blue-50/80 p-4 rounded-2xl border border-blue-100">
+                    <div className="bg-[#FFF8ED] p-4 rounded-2xl border border-[#EABF83]">
                       <p className="text-xs font-medium text-muted-foreground">Total Spent</p>
                       <p className="font-semibold mt-1 text-lg">
                         ₹{(
@@ -526,7 +526,7 @@ const AdminCustomers = () => {
                         ).toLocaleString()}
                       </p>
                     </div>
-                    <div className="bg-blue-50/80 p-4 rounded-2xl border border-blue-100">
+                    <div className="bg-[#FFF8ED] p-4 rounded-2xl border border-[#EABF83]">
                       <p className="text-xs font-medium text-muted-foreground">Location</p>
                       <p className="font-bold text-base text-foreground mt-1 truncate" title={selectedCustomer.district && selectedCustomer.state ? `${selectedCustomer.district}, ${selectedCustomer.state}` : (selectedCustomer.state || selectedCustomer.district || "—")}>
                         {selectedCustomer.district && selectedCustomer.state ? `${selectedCustomer.district}, ${selectedCustomer.state}` : (selectedCustomer.state || selectedCustomer.district || "—")}
@@ -592,7 +592,7 @@ const AdminCustomers = () => {
                                     toast({ title: "Downloading Invoice" });
                                   }}
                                   title="Download PDF Invoice"
-                                  className="h-8 w-8 p-0 cursor-pointer text-blue-600 hover:text-blue-700 hover:bg-blue-50"
+                                  className="h-8 w-8 p-0 cursor-pointer text-[#5C0411] hover:text-[#5C0411] hover:bg-[#FCEBD0]"
                                 >
                                   <FileText className="h-4 w-4" />
                                 </Button>

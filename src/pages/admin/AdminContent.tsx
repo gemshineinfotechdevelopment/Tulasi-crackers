@@ -143,7 +143,7 @@ const AdminContent = () => {
               <div className="space-y-2">
                 <Label>Site Description</Label>
                 <textarea
-                  className={`w-full rounded-lg border border-gray-300 bg-white text-gray-900 p-2.5 text-sm min-h-[60px] focus:outline-none focus:ring-2 focus:ring-blue-600 ${!isEditing ? "bg-gray-100 cursor-not-allowed opacity-90" : ""}`}
+                  className={`w-full rounded-lg border border-gray-300 bg-white text-gray-900 p-2.5 text-sm min-h-[60px] focus:outline-none focus:ring-2 focus:ring-[#5C0411] ${!isEditing ? "bg-gray-100 cursor-not-allowed opacity-90" : ""}`}
                   value={form.siteDescription}
                   onChange={(e) => setForm({ ...form, siteDescription: e.target.value.slice(0, 300) })}
                   disabled={!isEditing}
@@ -159,7 +159,7 @@ const AdminContent = () => {
               <div className="space-y-2">
                 <Label>News (Marquee Text)</Label>
                 <textarea
-                  className={`w-full rounded-lg border border-gray-300 bg-white text-gray-900 p-2.5 text-sm min-h-[80px] focus:outline-none focus:ring-2 focus:ring-blue-600 ${!isEditing ? "bg-gray-100 cursor-not-allowed opacity-90" : ""}`}
+                  className={`w-full rounded-lg border border-gray-300 bg-white text-gray-900 p-2.5 text-sm min-h-[80px] focus:outline-none focus:ring-2 focus:ring-[#5C0411] ${!isEditing ? "bg-gray-100 cursor-not-allowed opacity-90" : ""}`}
                   placeholder="Enter important news or announcements to show in the marquee..."
                   value={form.news || ""}
                   onChange={(e) => setForm({ ...form, news: e.target.value })}
@@ -197,7 +197,7 @@ const AdminContent = () => {
               <div className="space-y-2">
                 <Label>Address</Label>
                 <textarea
-                  className={`w-full rounded-lg border border-gray-300 bg-white text-gray-900 p-2.5 text-sm min-h-[80px] focus:outline-none focus:ring-2 focus:ring-blue-600 ${!isEditing ? "bg-gray-100 cursor-not-allowed opacity-90" : ""}`}
+                  className={`w-full rounded-lg border border-gray-300 bg-white text-gray-900 p-2.5 text-sm min-h-[80px] focus:outline-none focus:ring-2 focus:ring-[#5C0411] ${!isEditing ? "bg-gray-100 cursor-not-allowed opacity-90" : ""}`}
                   value={form.contact?.address || ""}
                   onChange={(e) => setForm({ ...form, contact: { ...form.contact!, address: e.target.value.slice(0, 300) } })}
                   disabled={!isEditing}
@@ -235,7 +235,7 @@ const AdminContent = () => {
                 <div className="space-y-2 md:col-span-2">
                   <Label>Shop Bill Address</Label>
                   <textarea
-                    className={`w-full rounded-lg border border-gray-300 bg-white text-gray-900 p-2.5 text-sm min-h-[64px] focus:outline-none focus:ring-2 focus:ring-blue-600 ${!isEditing ? "bg-gray-100 cursor-not-allowed opacity-90" : ""}`}
+                    className={`w-full rounded-lg border border-gray-300 bg-white text-gray-900 p-2.5 text-sm min-h-[64px] focus:outline-none focus:ring-2 focus:ring-[#5C0411] ${!isEditing ? "bg-gray-100 cursor-not-allowed opacity-90" : ""}`}
                     placeholder="Full shop address displayed at top of bill (falls back to Contact Address if empty)"
                     value={form.billing?.address || ""}
                     onChange={(e) => setForm({ ...form, billing: { ...form.billing, address: e.target.value } })}

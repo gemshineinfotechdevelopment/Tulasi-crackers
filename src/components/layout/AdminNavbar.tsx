@@ -31,7 +31,7 @@ const AdminNavbar = () => {
   };
 
   return (
-    <nav className="lg:hidden sticky top-0 z-50 border-b border-sky-400/20 bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9]">
+    <nav className="lg:hidden sticky top-0 z-50 border-b border-[#FAD065]/30 bg-gradient-to-r from-[#42020B] via-[#5C0411] to-[#340108]">
       <div className="flex items-center justify-between p-4">
         <Link to="/admin" className="flex items-center gap-3">
           <span className="font-display font-black text-xl sm:text-2xl tracking-tight text-white leading-none">Thulasi</span>
@@ -74,7 +74,7 @@ const AdminNavbar = () => {
 
         {/* Drawer content */}
         <div
-          className={`absolute top-0 left-0 h-full w-[75vw] max-w-[300px] bg-gradient-to-b from-[#041B4D] via-[#0A3D91] to-[#0284C7] shadow-2xl flex flex-col transition-transform duration-300 ease-in-out ${menuOpen ? "translate-x-0" : "-translate-x-full"
+          className={`absolute top-0 left-0 h-full w-[75vw] max-w-[300px] bg-gradient-to-b from-[#42020B] via-[#5C0411] to-[#340108] shadow-2xl flex flex-col transition-transform duration-300 ease-in-out ${menuOpen ? "translate-x-0" : "-translate-x-full"
             }`}
         >
           <div className="p-4 border-b border-border flex justify-between items-center bg-sidebar-accent/50">
@@ -99,7 +99,7 @@ const AdminNavbar = () => {
                   className={cn(
                     "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors",
                     isActive
-                      ? "bg-gradient-to-r from-white/25 via-sky-400/30 to-sky-300/20 text-white shadow-sm border border-white/20"
+                      ? "bg-gradient-to-r from-[#FAD065]/25 via-[#EF9A28]/25 to-[#FAD065]/15 text-[#FAD065] shadow-sm border border-[#FAD065]/40"
                       : "text-sidebar-foreground hover:bg-white/10"
                   )}
                 >
@@ -130,7 +130,7 @@ const AdminNavbar = () => {
                 setMenuOpen(false);
               }}
               variant="default"
-              className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] hover:brightness-110 text-white border border-white/20"
+              className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-[#42020B] via-[#5C0411] to-[#340108] hover:brightness-110 text-white border border-white/20"
             >
               <LogOut className="h-4 w-4" />
               Logout

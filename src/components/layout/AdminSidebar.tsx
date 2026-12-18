@@ -57,7 +57,7 @@ const AdminSidebar: React.FC<AdminSidebarProps> = () => {
     <>
       {/* Fixed Sidebar */}
       <aside className={cn(
-        "border-r border-sky-400/20 bg-gradient-to-b from-[#041B4D] via-[#0A3D91] to-[#0284C7] h-screen fixed top-0 left-0 hidden lg:flex flex-col transition-all duration-300 z-40",
+        "border-r border-[#FAD065]/25 bg-gradient-to-b from-[#42020B] via-[#5C0411] to-[#340108] h-screen fixed top-0 left-0 hidden lg:flex flex-col transition-all duration-300 z-40",
         isCollapsed ? "w-20" : "w-64"
       )}>
       <div className={cn("p-4 shrink-0 flex flex-col gap-2", !isCollapsed && "p-6")}>
@@ -99,7 +99,7 @@ const AdminSidebar: React.FC<AdminSidebarProps> = () => {
                 "relative flex items-center px-3 py-2.5 rounded-lg text-sm font-medium transition-colors",
                 isCollapsed ? "justify-center" : "gap-3",
                 isActive
-                  ? "bg-gradient-to-r from-white/25 via-sky-400/30 to-sky-300/20 text-white shadow-sm border border-white/20"
+                  ? "bg-gradient-to-r from-[#FAD065]/25 via-[#EF9A28]/25 to-[#FAD065]/15 text-[#FAD065] shadow-sm border border-[#FAD065]/40"
                   : "text-sidebar-foreground hover:bg-white/10"
               )}
             >
@@ -127,7 +127,7 @@ const AdminSidebar: React.FC<AdminSidebarProps> = () => {
         <Button 
           onClick={handleLogout} 
           variant="default" 
-          className={cn("flex items-center justify-center bg-gradient-to-r from-[#041B4D] via-[#0A3D91] to-[#0EA5E9] hover:brightness-110 text-white border border-white/20 shadow-md", isCollapsed ? "w-10 h-10 p-0" : "w-full gap-2")}
+          className={cn("flex items-center justify-center bg-gradient-to-r from-[#42020B] via-[#5C0411] to-[#340108] hover:brightness-110 text-white border border-white/20 shadow-md", isCollapsed ? "w-10 h-10 p-0" : "w-full gap-2")}
           title={isCollapsed ? "Logout" : undefined}
         >
           <LogOut className="h-5 w-5 shrink-0" />

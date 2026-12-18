@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+﻿import React, { useState } from "react";
 import AdminSidebar from "@/components/layout/AdminSidebar";
 import AdminNavbar from "@/components/layout/AdminNavbar";
 import { Button } from "@/components/ui/button";
@@ -85,12 +85,12 @@ const AdminPriceList = () => {
             </CardHeader>
             <CardContent className="space-y-6">
               {currentPdfUrl ? (
-                <div className="p-4 border rounded-lg bg-blue-50/50 dark:bg-blue-900/10 border-blue-100 dark:border-blue-800 flex flex-wrap items-center justify-between gap-3">
+                <div className="p-4 border rounded-lg bg-[#FFF8ED] dark:bg-[#5C0411]/10 border-[#EABF83] dark:border-[#EABF83] flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
-                    <FileText className="h-8 w-8 text-blue-500" />
+                    <FileText className="h-8 w-8 text-[#97171C]" />
                     <div>
                       <p className="font-medium text-gray-900 dark:text-white">Price List PDF</p>
-                      <a href={currentPdfUrl} target="_blank" rel="noopener noreferrer" className="text-sm text-blue-600 hover:underline">
+                      <a href={currentPdfUrl} target="_blank" rel="noopener noreferrer" className="text-sm text-[#5C0411] hover:underline">
                         View Current File
                       </a>
                     </div>

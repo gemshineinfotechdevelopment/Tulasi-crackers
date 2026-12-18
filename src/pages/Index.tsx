@@ -2,7 +2,7 @@ import { useState, useEffect, useRef, useMemo } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
 import {
   ArrowRight,
   Sparkles,
@@ -14,6 +14,9 @@ import {
   BadgeIndianRupee,
   HeartHandshake,
   Calendar,
+  Gem,
+  Truck,
+  Headphones,
 } from "lucide-react";
 import UserHeader from "@/components/layout/UserHeader";
 import UserFooter from "@/components/layout/UserFooter";
@@ -22,17 +25,16 @@ import { useSiteSettings } from "@/context/SiteSettingsContext";
 import { openPriceListModal } from "@/components/PriceListModal";
 import { getProducts, getCategories } from "@/lib/api";
 import { Product, Category } from "@/data/products";
-import {
-  GsapReveal,
-  GsapStaggerGrid,
-  ParallaxMedia,
-  prefersReducedMotion,
-} from "@/components/motion/MotionPrimitives";
-import heroCelebrationBg from "@/assets/Unforgettable Festive Fireworks Celebration.png";
+import { GsapReveal, prefersReducedMotion } from "@/components/motion/MotionPrimitives";
+import { SparklerAmbientBg } from "@/components/motion/SparklerAmbientBg";
+import heroCelebrationBg from "@/assets/Family Festival Fireworks Celebration.png";
 import aboutStoryCones from "@/assets/about-story-cones.jpg";
-import aboutCtaSky from "@/assets/about-cta-sky.jpg";
-import royalCelebrationTransparent from "@/assets/royal-celebration-transparent.png";
+import aboutCtaSky from "@/assets/Diwali.jpg";
 import redirectNoticeImg from "@/assets/Redirect Notice.jpg";
+import diwaliOccImg from "@/assets/Diwali.jpg";
+import birthdayOccImg from "@/assets/download (1).jpg";
+import weddingOccImg from "@/assets/wedding.jpg";
+import briaCutoutImg from "@/assets/bria-rmbg3-cutout.png";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -57,10 +59,16 @@ const Index = () => {
   const [loadingData, setLoadingData] = useState(true);
   const [activeFilter, setActiveFilter] = useState<"all" | "day" | "night">("all");
   const [countdown, setCountdown] = useState(getDiwaliCountdown);
+  const [activeCategoryIdx, setActiveCategoryIdx] = useState(0);
 
-  const heroRef = useRef<HTMLElement>(null);
   const favouritesGridRef = useRef<HTMLDivElement>(null);
-  const promiseSectionRef = useRef<HTMLElement>(null);
+  const heroSectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress: heroScrollProgress } = useScroll({
+    target: heroSectionRef,
+    offset: ["start start", "end start"],
+  });
+  const heroTextY = useTransform(heroScrollProgress, [0, 1], [0, 42]);
+  const heroTextOpacity = useTransform(heroScrollProgress, [0, 0.75], [1, 0.15]);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -94,24 +102,6 @@ const Index = () => {
     };
   }, []);
 
-  // Lightweight Hero entrance (immediate visibility, no slow load fade or heavy PNG parallax)
-  useEffect(() => {
-    const hero = heroRef.current;
-    if (!hero || prefersReducedMotion()) return;
-
-    const ctx = gsap.context(() => {
-      gsap.from(".hero-cta", {
-        y: 10,
-        duration: 0.35,
-        ease: "power2.out",
-        clearProps: "transform",
-      });
-    }, heroRef);
-
-    return () => ctx.revert();
-  }, []);
-
-  // Featured Products crisp scroll-triggered stagger
   useEffect(() => {
     const grid = favouritesGridRef.current;
     if (!grid || loadingData || prefersReducedMotion()) return;
@@ -121,80 +111,38 @@ const Index = () => {
       if (!cards.length) return;
       gsap.from(cards, {
         opacity: 0,
-        y: 12,
-        duration: 0.35,
-        stagger: 0.03,
+        y: 14,
+        duration: 0.45,
+        stagger: 0.035,
         ease: "power2.out",
         clearProps: "transform,opacity",
         scrollTrigger: {
           trigger: grid,
-          start: "top 95%",
+          start: "top 94%",
           once: true,
         },
       });
     }, favouritesGridRef);
 
     const rafId = requestAnimationFrame(() => ScrollTrigger.refresh());
-
     return () => {
       cancelAnimationFrame(rafId);
       ctx.revert();
     };
   }, [loadingData]);
 
-  // "Why Choose Thulasi Crackers?" Sivakasi Promise snappy reveal
-  useEffect(() => {
-    const section = promiseSectionRef.current;
-    if (!section || prefersReducedMotion()) return;
-
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: section,
-          start: "top 92%",
-          once: true,
-        },
-        defaults: { ease: "power2.out" },
-      });
-
-      tl.from("[data-promise-head]", {
-        opacity: 0,
-        y: 12,
-        duration: 0.35,
-        stagger: 0.04,
-        clearProps: "transform,opacity",
-      })
-        .from(
-          "[data-promise-center]",
-          {
-            opacity: 0,
-            scale: 0.96,
-            y: 10,
-            duration: 0.4,
-            clearProps: "transform,opacity",
-          },
-          "-=0.25"
-        )
-        .from(
-          "[data-promise-left], [data-promise-right]",
-          {
-            opacity: 0,
-            y: 12,
-            duration: 0.36,
-            stagger: 0.04,
-            clearProps: "transform,opacity",
-          },
-          "-=0.3"
-        );
-    }, promiseSectionRef);
-
-    return () => ctx.revert();
-  }, []);
-
   const displayCategories = useMemo(
     () => categories.filter((c) => !(c.name || "").toLowerCase().includes("combo")),
     [categories]
   );
+
+  useEffect(() => {
+    if (displayCategories.length <= 1) return;
+    const timer = setInterval(() => {
+      setActiveCategoryIdx((prev) => (prev + 1) % displayCategories.length);
+    }, 2000);
+    return () => clearInterval(timer);
+  }, [displayCategories.length]);
 
   const featuredProducts = useMemo(() => {
     let list = products;
@@ -203,649 +151,591 @@ const Index = () => {
     } else if (activeFilter === "night") {
       list = products.filter((p) => p.crackerType === "Night Crackers");
     }
-    return list.slice(0, 8);
+    return list.slice(0, 10);
   }, [products, activeFilter]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7EFE3] text-[#35251F]">
+    <div className="min-h-screen flex flex-col bg-[#FFF8ED] text-[#4A2922] relative">
+      <SparklerAmbientBg />
       <UserHeader />
 
       {/* =================================================================== */}
-      {/* 1. FULL-WIDTH FESTIVE HERO BANNER + INTERACTIVE SHOP NOW CTA        */}
+      {/* 1. FULL-BLEED CINEMATIC HERO SHOWCASE + BLENDED GOLD RIBBON         */}
       {/* =================================================================== */}
-      <section
-        ref={heroRef}
-        className="relative w-full aspect-[16/9] overflow-hidden bg-[#450D19]"
-      >
-        <img
-          src={heroCelebrationBg}
-          alt="Make Every Celebration Unforgettable — Thulasi Crackers"
-          width={1672}
-          height={941}
-          className="hero-bg-image w-full h-full object-cover object-center select-none"
-          decoding="sync"
-          fetchPriority="high"
-        />
+      <section ref={heroSectionRef} className="relative w-full bg-[#42020B] overflow-hidden">
+        <div className="relative w-full h-[320px] sm:h-[460px] lg:h-[calc(100svh-4rem)] lg:max-h-[720px] overflow-hidden">
+          <img
+            src={heroCelebrationBg}
+            alt="Make Every Celebration Unforgettable — Thulasi Crackers"
+            width={1672}
+            height={941}
+            className="w-full h-full object-cover object-center select-none"
+            decoding="sync"
+            fetchPriority="high"
+          />
 
-        {/* Mask baked-in banner pill area cleanly with exact background burgundy */}
-        <div
-          aria-hidden="true"
-          className="absolute left-[69.3%] top-[74.6%] w-[18.9%] h-[12.5%] bg-[#5B121C] rounded-full z-[10]"
-        />
+          {/* Left-side burgundy readability gradient (lighter opacity so image shines through) */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-r from-[#42020B]/75 via-[#5C0411]/45 to-[#42020B]/15 pointer-events-none z-[10]"
+          />
 
-        {/* Real interactive React CTA button in Soft Cream & Burgundy */}
-        <Link
-          to="/catalog"
-          className="cta-light-sweep group absolute left-[78.7%] top-[81.0%] -translate-x-1/2 -translate-y-1/2 z-30 inline-flex items-center justify-center gap-1.5 sm:gap-2.5 pl-3 pr-1.5 py-1 sm:pl-5 sm:pr-2 sm:py-1.5 md:pl-6 md:pr-2.5 md:py-2 lg:pl-7 lg:pr-2.5 lg:py-2 rounded-full bg-[#F7EFE3] md:hover:bg-white text-[#450D19] font-extrabold text-[10px] sm:text-xs md:text-sm lg:text-[15px] tracking-wide shadow-[0_12px_30px_rgba(0,0,0,0.45)] md:hover:shadow-[0_14px_34px_rgba(247,239,227,0.35)] border-2 border-[#D8BD91] transition-all duration-200 md:hover:-translate-y-0.5 active:scale-95 whitespace-nowrap"
-        >
-          <span>Shop Now</span>
-          <span className="w-4 h-4 sm:w-6 sm:h-6 md:w-7 md:h-7 rounded-full bg-[#641626] text-[#D8BD91] flex items-center justify-center transition-transform duration-200 md:group-hover:translate-x-0.5">
-            <ArrowRight className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 md:w-4 md:h-4" />
-          </span>
-        </Link>
-      </section>
-
-      {/* =================================================================== */}
-      {/* 2. OUR PRODUCTS — ADMIN-CONTROLLED COMPACT 4-CARD SHOWCASE          */}
-      {/* =================================================================== */}
-      <section className="relative z-20 py-10 sm:py-14 bg-white border-b border-[#D8BD91]/40">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
-          <div className="text-center mb-7">
-            <h2 className="font-editorial text-2xl sm:text-3xl font-bold text-[#450D19] tracking-tight">
-              Our Products
-            </h2>
-          </div>
-
-          {loadingData ? (
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
-              {Array.from({ length: 4 }).map((_, i) => (
-                <div key={i} className="aspect-[4/3] rounded-2xl bg-[#F7EFE3] animate-pulse" />
-              ))}
-            </div>
-          ) : (
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
-              {displayCategories.slice(0, 4).map((cat) => (
-                <Link
-                  key={cat._id || cat.id || cat.name}
-                  to={`/catalog?category=${encodeURIComponent(cat.name)}`}
-                  className="group flex flex-col items-center text-center"
-                >
-                  <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-[#450D19] border border-[#D8BD91]/55 shadow-sm md:group-hover:-translate-y-1 md:group-hover:shadow-[0_14px_28px_rgba(69,13,25,0.18)] transition-all duration-300 flex flex-col justify-end p-3">
-                    <img
-                      src={cat.image || aboutStoryCones}
-                      alt={cat.name}
-                      loading="lazy"
-                      className="absolute inset-0 w-full h-full object-cover md:group-hover:scale-105 transition-transform duration-500"
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1A050B]/80 via-transparent to-transparent"
-                    />
-                    <div className="relative z-10 flex justify-center">
-                      <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#F7EFE3] text-[#450D19] group-hover:bg-[#D8BD91] text-[10px] font-extrabold uppercase tracking-wider shadow-sm transition-colors">
-                        <span>Shop Now</span>
-                        <ArrowRight className="w-2.5 h-2.5" />
-                      </span>
-                    </div>
-                  </div>
-                  <span className="mt-2 font-editorial text-sm sm:text-base font-bold text-[#450D19] group-hover:text-[#641626] transition-colors truncate max-w-full">
-                    {cat.name}
-                  </span>
-                </Link>
-              ))}
-            </div>
-          )}
-        </div>
-      </section>
-
-      {/* =================================================================== */}
-      {/* 3. CATEGORY SHOWCASE — "Explore Our Collections"                    */}
-      {/* =================================================================== */}
-      <section id="collections" className="relative z-20 overflow-hidden py-20 sm:py-24 bg-[#F7EFE3]">
-        {/* Background Ambient Parallax Glows */}
-        <ParallaxMedia
-          aria-hidden="true"
-          className="hidden md:block pointer-events-none absolute -top-24 right-0 w-96 h-96 opacity-40"
-          yPercent={14}
-        >
-          <div className="w-full h-full rounded-full bg-[#D8BD91]/25 blur-3xl" />
-        </ParallaxMedia>
-
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
-            <div className="max-w-xl">
-              <GsapReveal>
-                <h2 className="font-editorial text-3xl sm:text-4xl lg:text-5xl font-bold text-double-shade-dark tracking-tight pb-1">
-                  Shop by Category
-                </h2>
-              </GsapReveal>
-              <GsapReveal delay={0.1}>
-                <p className="font-subtitle text-sm sm:text-base text-[#35251F]/75 mt-2">
-                  Find the perfect favourites for your celebrations.
-                </p>
-              </GsapReveal>
-            </div>
-            <Link
-              to="/catalog"
-              className="group inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#641626] hover:text-[#450D19] transition-colors self-start md:self-auto"
+          {/* Animated Hero Text & Centered Golden Shop Now CTA on Left Side */}
+          <motion.div
+            style={prefersReducedMotion() ? undefined : { y: heroTextY, opacity: heroTextOpacity }}
+            className="absolute inset-y-0 left-0 w-[88%] sm:w-[64%] lg:w-[54%] z-20 flex flex-col items-center justify-center text-center px-5 sm:px-10 lg:px-14 pb-10"
+          >
+            <motion.p
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, ease: "easeOut" }}
+              className="font-editorial italic text-lg sm:text-3xl md:text-4xl lg:text-[42px] text-[#FFF8ED] tracking-wide drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]"
             >
-              <span>View All Categories</span>
-              <ArrowRight className="w-4 h-4 md:group-hover:translate-x-1.5 transition-transform duration-300" />
-            </Link>
-          </div>
+              Make Every Celebration
+            </motion.p>
 
-          {loadingData ? (
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
-              {Array.from({ length: 4 }).map((_, idx) => (
-                <div
-                  key={idx}
-                  className="aspect-[4/3] rounded-2xl bg-[#D8BD91]/35 animate-pulse"
-                />
-              ))}
-            </div>
-          ) : displayCategories.length > 0 ? (
-            <div className="relative w-full overflow-hidden py-2">
-              <div className="animate-category-rtl gap-5 px-2.5">
-                {[...displayCategories, ...displayCategories].map((cat, idx) => (
-                  <button
-                    key={`${cat._id || cat.id || cat.name}-${idx}`}
-                    type="button"
-                    onClick={() => navigate(`/catalog?category=${encodeURIComponent(cat.name)}`)}
-                    className="group relative w-[210px] sm:w-[250px] md:w-[270px] shrink-0 rounded-2xl overflow-hidden bg-white border border-[#D8BD91]/60 text-left shadow-xs md:hover:-translate-y-1.5 md:hover:shadow-[0_18px_38px_rgba(69,13,25,0.12)] md:hover:border-[#641626]/50 transition-all duration-300 cursor-pointer flex flex-col"
-                  >
-                    <div className="relative w-full aspect-[4/3] overflow-hidden bg-[#450D19]">
-                      <img
-                        src={cat.image || aboutStoryCones}
-                        alt={cat.name}
-                        width={480}
-                        height={360}
-                        loading="lazy"
-                        className="w-full h-full object-cover transition-transform duration-500 ease-out md:group-hover:scale-105"
-                      />
-                      <div
-                        aria-hidden="true"
-                        className="absolute inset-0 bg-gradient-to-t from-[#450D19]/35 via-transparent to-transparent opacity-60 md:group-hover:opacity-20 transition-opacity duration-300"
-                      />
-                    </div>
-                    <div className="relative px-4 py-3.5 flex items-center justify-between gap-2 bg-white">
-                      <span
-                        aria-hidden="true"
-                        className="absolute top-0 left-0 h-[2px] w-0 bg-gradient-to-r from-[#641626] to-[#D8BD91] md:group-hover:w-full transition-all duration-300"
-                      />
-                      <h3 className="font-editorial text-sm sm:text-base font-bold text-[#35251F] truncate transition-colors duration-200 md:group-hover:text-[#641626]">
-                        {cat.name}
-                      </h3>
-                      <span className="w-7 h-7 rounded-full bg-[#F7EFE3] text-[#641626] flex items-center justify-center shrink-0 md:group-hover:bg-[#641626] md:group-hover:text-[#F7EFE3] transition-colors duration-300">
-                        <ArrowRight className="w-3.5 h-3.5 md:group-hover:translate-x-0.5 transition-transform" />
-                      </span>
-                    </div>
-                  </button>
-                ))}
-              </div>
-            </div>
-          ) : (
-            <div className="text-center py-12 rounded-2xl bg-white border border-[#D8BD91]/60">
-              <p className="text-sm text-[#35251F]/75 mb-4">
-                Browse our full fireworks inventory in the product catalog.
-              </p>
+            <motion.h1
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.12, ease: "easeOut" }}
+              className="font-brush text-4xl sm:text-6xl md:text-7xl lg:text-[84px] text-[#FAD065] drop-shadow-[0_4px_16px_rgba(0,0,0,0.5)] leading-[1.05] mt-1"
+            >
+              Unforgettable.
+            </motion.h1>
+
+            <motion.p
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.24, ease: "easeOut" }}
+              className="font-subtitle text-xs sm:text-base md:text-lg text-[#FFF8ED]/95 mt-3 sm:mt-4 px-3 sm:px-8 max-w-md leading-relaxed drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)]"
+            >
+              Explore our premium collection of crackers
+              <br className="hidden sm:inline" /> and light up your festive moments.
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, scale: 0.94 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.45, delay: 0.34, ease: "easeOut" }}
+              className="mt-4 sm:mt-6 flex justify-center w-full"
+            >
               <Link
                 to="/catalog"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#641626] text-[#F7EFE3] text-xs font-bold uppercase tracking-wider"
+                className="cta-light-sweep group inline-flex items-center justify-center gap-2 sm:gap-2.5 pl-5 pr-2 py-2 sm:pl-7 sm:pr-2.5 sm:py-2.5 rounded-full bg-gradient-to-r from-[#FAD065] via-[#EF9A28] to-[#FAD065] md:hover:from-[#FFF8ED] md:hover:to-[#FAD065] text-[#5C0411] font-extrabold text-xs sm:text-sm lg:text-[15px] tracking-wide shadow-[0_12px_30px_rgba(0,0,0,0.48)] border-2 border-[#FFF8ED] transition-all duration-200 md:hover:-translate-y-0.5 active:scale-95 whitespace-nowrap"
               >
-                <span>Open Catalog</span>
-                <ArrowRight className="w-4 h-4" />
+                <span>Shop Now</span>
+                <span className="w-5 h-5 sm:w-7 sm:h-7 rounded-full bg-[#5C0411] text-[#FAD065] flex items-center justify-center transition-transform duration-200 md:group-hover:translate-x-0.5">
+                  <ArrowRight className="w-3 h-3 sm:w-4 sm:h-4" />
+                </span>
               </Link>
+            </motion.div>
+          </motion.div>
+
+          {/* Blended Flowing Golden & Cream Ribbon at Bottom Edge of Hero */}
+          <div aria-hidden="true" className="absolute -bottom-[2px] left-0 right-0 z-30 overflow-hidden leading-none pointer-events-none">
+            <svg viewBox="0 0 1440 64" preserveAspectRatio="none" className="w-full h-9 sm:h-14">
+              <defs>
+                <linearGradient id="goldRibbonGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor="#B87314" />
+                  <stop offset="25%" stopColor="#FAD065" />
+                  <stop offset="50%" stopColor="#EF9A28" />
+                  <stop offset="75%" stopColor="#FAD065" />
+                  <stop offset="100%" stopColor="#5C0411" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M0,34 C180,58 360,10 560,36 C760,62 960,12 1160,36 C1290,50 1380,28 1440,20 L1440,64 L0,64 Z"
+                fill="#F5E5CC"
+              />
+              <path
+                d="M0,30 C180,54 360,6 560,32 C760,58 960,8 1160,32 C1290,46 1380,24 1440,16 L1440,26 C1380,34 1290,56 1160,42 C960,18 760,68 560,42 C360,16 180,64 0,40 Z"
+                fill="url(#goldRibbonGrad)"
+              />
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      {/* =================================================================== */}
+      {/* 2. SHOP BY CATEGORY — WARM GOLD-PEACH CARDS                         */}
+      {/* =================================================================== */}
+      <section id="collections" className="relative z-20 py-10 sm:py-14 bg-gradient-to-b from-[#F5E5CC] to-[#F2DEC0] overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_15%,rgba(250,208,101,0.28)_0%,transparent_45%),radial-gradient(circle_at_85%_80%,rgba(239,154,40,0.2)_0%,transparent_45%)]"
+        />
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl relative z-10">
+          <div className="flex items-center justify-center gap-2 sm:gap-5 mb-8">
+            <div className="flex items-center flex-1 max-w-[70px] sm:max-w-[200px]">
+              <div className="h-[1.5px] w-full bg-gradient-to-r from-transparent via-[#EABF83] to-[#EF9A28]" />
+              <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rotate-45 bg-[#FAD065] border border-[#5C0411]/40 shrink-0 ml-1" />
             </div>
+            <div className="relative inline-flex items-center justify-center px-5 sm:px-9 py-2 rounded-full bg-gradient-to-r from-[#5C0411] via-[#97171C] to-[#5C0411] border border-[#FAD065]/75 shadow-[0_6px_20px_rgba(92,4,17,0.24)]">
+              <h2 className="font-editorial text-base sm:text-2xl font-bold text-[#FFF8ED] tracking-wide whitespace-nowrap">
+                Shop by Category
+              </h2>
+            </div>
+            <div className="flex items-center flex-1 max-w-[70px] sm:max-w-[200px]">
+              <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rotate-45 bg-[#FAD065] border border-[#5C0411]/40 shrink-0 mr-1" />
+              <div className="h-[1.5px] w-full bg-gradient-to-l from-transparent via-[#EABF83] to-[#EF9A28]" />
+            </div>
+          </div>
+        </div>
+
+        {/* Full-width edge-to-edge scrolling marquee */}
+        <div className="relative z-10 w-full">
+          {loadingData ? (
+            <div className="flex gap-4 overflow-hidden px-4">
+              {Array.from({ length: 7 }).map((_, i) => (
+                <div key={i} className="w-[195px] sm:w-[235px] shrink-0 aspect-[4/4.2] rounded-2xl bg-[#FCEBD0]/80 animate-pulse border border-[#EABF83]" />
+              ))}
+            </div>
+          ) : (
+            displayCategories.length > 0 && (
+              <div className="relative w-full overflow-hidden py-2">
+                <div className="animate-category-rtl flex-nowrap gap-4 sm:gap-5 px-2">
+                  {[...displayCategories, ...displayCategories].map((cat, idx) => (
+                    <Link
+                      key={`${cat._id || cat.id || cat.name}-${idx}`}
+                      to={`/catalog?category=${encodeURIComponent(cat.name)}`}
+                      className="group w-[190px] sm:w-[235px] shrink-0 flex flex-col justify-between rounded-2xl sm:rounded-3xl overflow-hidden bg-gradient-to-b from-[#FCEBD0] via-[#F8DCBA] to-[#F3CA9E] border border-[#EABF83] md:hover:border-[#EF9A28] shadow-[0_12px_28px_rgba(92,4,17,0.16)] md:hover:-translate-y-1.5 md:hover:shadow-[0_18px_36px_rgba(92,4,17,0.22),0_0_16px_rgba(250,208,101,0.3)] transition-all duration-300 p-3 sm:p-4"
+                    >
+                      <div className="relative aspect-[4/3.2] overflow-hidden flex items-center justify-center p-2">
+                        <img
+                          src={cat.image || aboutStoryCones}
+                          alt={cat.name}
+                          loading="lazy"
+                          className="w-full h-full object-contain mix-blend-multiply md:group-hover:scale-105 transition-transform duration-500"
+                        />
+                      </div>
+                      <div className="mt-2 px-3.5 py-2 rounded-full bg-[#FBEAD2]/90 border border-[#EABF83]/70 flex items-center justify-between gap-2 shadow-2xs">
+                        <span className="font-editorial text-xs sm:text-sm font-bold text-[#4A2922] truncate">
+                          {cat.name}
+                        </span>
+                        <span className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#5C0411] group-hover:bg-[#97171C] text-[#FFF8ED] flex items-center justify-center shrink-0 transition-colors">
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </span>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )
           )}
         </div>
       </section>
 
       {/* =================================================================== */}
-      {/* 4. FEATURED PRODUCTS — "Discover Our Favourites"                    */}
+      {/* 2. OUR PRODUCTS â€” ASYMMETRIC BENTO SHOWCASE (ADMIN-DRIVEN)          */}
       {/* =================================================================== */}
-      <section className="relative z-20 py-20 sm:py-24 bg-white border-y border-[#D8BD91]/50">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <GsapReveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
-            <div>
-              <h2 className="font-editorial text-3xl sm:text-4xl lg:text-5xl font-bold text-double-shade-dark tracking-tight pb-1">
-                Discover Our Favourites
-              </h2>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2 self-start lg:self-auto">
-              {[
-                { id: "all" as const, label: "All" },
-                { id: "day" as const, label: "Day Crackers" },
-                { id: "night" as const, label: "Night Crackers" },
-              ].map((tab) => (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setActiveFilter(tab.id)}
-                  className={`px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer border ${
-                    activeFilter === tab.id
-                      ? "bg-[#641626] text-[#F7EFE3] border-[#641626]"
-                      : "bg-[#F7EFE3] text-[#35251F]/80 border-[#D8BD91]/70 hover:border-[#641626]/60 hover:text-[#641626]"
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              ))}
-            </div>
+      {/* =================================================================== */}
+      {/* 2B. MAKE EVERY CELEBRATION UNFORGETTABLE (BELOW SHOP BY CATEGORY)   */}
+      {/* =================================================================== */}
+      <section className="relative z-20 overflow-hidden pt-14 pb-20 sm:pt-18 sm:pb-24 bg-[#42020B] text-[#FFF8ED] text-center">
+        <img
+          src={aboutCtaSky}
+          alt="Festive sky fireworks"
+          width={1920}
+          height={900}
+          loading="lazy"
+          className="absolute inset-0 w-full h-full object-cover opacity-35"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-b from-[#42020B]/75 via-[#5C0411]/55 to-[#42020B]/90"
+        />
+        <div className="container mx-auto px-4 relative z-10 max-w-2xl space-y-5">
+          <GsapReveal>
+            <h2 className="font-editorial text-3xl sm:text-5xl font-bold leading-tight text-[#FFF8ED] pb-1">
+              Make Every Celebration Unforgettable.
+            </h2>
           </GsapReveal>
-
-          {loadingData ? (
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
-              {Array.from({ length: 4 }).map((_, idx) => (
-                <div key={idx} className="aspect-[3/4] rounded-2xl bg-[#D8BD91]/25 animate-pulse" />
-              ))}
-            </div>
-          ) : featuredProducts.length > 0 ? (
-            <div ref={favouritesGridRef}>
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={activeFilter}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: 0.22 }}
-                  className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-4"
-                >
-                  {featuredProducts.map((product) => (
-                    <ProductCard key={product._id || product.id || product.name} product={product} />
-                  ))}
-                </motion.div>
-              </AnimatePresence>
-            </div>
-          ) : (
-            <div className="text-center py-12 rounded-2xl bg-[#F7EFE3] border border-[#D8BD91]/60">
-              <p className="text-sm text-[#35251F]/75">No products available for this filter.</p>
-            </div>
-          )}
-
-          <div className="mt-12 flex flex-wrap items-center justify-center gap-3.5">
+          <div className="flex flex-wrap items-center justify-center gap-3.5">
             <Link
               to="/catalog"
-              className="cta-light-sweep group inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-[#641626] md:hover:bg-[#450D19] text-[#F7EFE3] text-xs sm:text-sm font-bold uppercase tracking-[0.14em] transition-colors"
+              className="cta-light-sweep group inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-gradient-to-r from-[#FAD065] via-[#EF9A28] to-[#FAD065] md:hover:from-[#FFF8ED] md:hover:to-[#FAD065] text-[#5C0411] font-bold text-xs sm:text-sm uppercase tracking-[0.14em] shadow-[0_12px_32px_rgba(250,208,101,0.28)] transition-all md:hover:-translate-y-0.5"
             >
-              <span>View All Products</span>
+              <span>Explore Our Collection</span>
               <ArrowRight className="w-4 h-4 md:group-hover:translate-x-1 transition-transform" />
             </Link>
             <button
               type="button"
               onClick={openPriceListModal}
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#F7EFE3] md:hover:bg-[#D8BD91]/30 text-[#641626] border border-[#D8BD91] text-xs sm:text-sm font-bold uppercase tracking-[0.14em] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#42020B]/60 md:hover:bg-[#5C0411]/85 text-[#FFF8ED] border border-[#FAD065]/60 font-bold text-xs sm:text-sm uppercase tracking-[0.14em] transition-all md:hover:-translate-y-0.5 cursor-pointer"
             >
-              <FileText className="w-4 h-4" />
+              <FileText className="w-4 h-4 text-[#FAD065]" />
               <span>View Price List</span>
             </button>
           </div>
         </div>
+
+        {/* Organic Curved Bottom Blend into Our Products */}
+        <div aria-hidden="true" className="absolute -bottom-[2px] left-0 right-0 overflow-hidden leading-none pointer-events-none">
+          <svg viewBox="0 0 1440 48" preserveAspectRatio="none" className="w-full h-7 sm:h-10 fill-[#FFF8ED]">
+            <path d="M0,22 C360,54 1080,-6 1440,26 L1440,48 L0,48 Z" />
+          </svg>
+        </div>
       </section>
 
       {/* =================================================================== */}
-      {/* 5. BRAND STORY SECTION (DOUBLE-COLOR ROYAL GRADIENT + PARALLAX)     */}
+      {/* 3. OUR PRODUCTS — DAY CRACKERS & NIGHT CRACKERS                     */}
       {/* =================================================================== */}
-      <section className="relative z-20 overflow-hidden py-24 sm:py-28 bg-gradient-to-r from-[#450D19] via-[#641626] to-[#450D19] text-[#F7EFE3]">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_78%_28%,rgba(216,189,145,0.22)_0%,transparent_58%)]"
-        />
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            {/* Editorial Staggered Copy (Sticky feel on desktop) */}
-            <div className="lg:col-span-6 space-y-6 lg:sticky lg:top-28">
-              <GsapReveal delay={0}>
-                <p className="font-subtitle text-xs font-bold uppercase tracking-[0.24em] text-[#D8BD91]">
-                  Our Heritage
-                </p>
-              </GsapReveal>
-              <GsapReveal delay={0.1}>
-                <h2 className="font-editorial text-3xl sm:text-5xl font-bold leading-tight text-double-shade-light pb-1">
-                  Tradition That Lights Up Every Sky.
-                </h2>
-              </GsapReveal>
-              <GsapReveal delay={0.18}>
-                <p className="font-subtitle text-sm sm:text-base text-[#F7EFE3]/90 leading-relaxed max-w-xl">
-                  Rooted in Sivakasi, {settings.siteName || "Thulasi Crackers"} brings families
-                  together with carefully sourced, vibrant fireworks that honour traditional Indian
-                  festivities with reliable craftsmanship.
-                </p>
-              </GsapReveal>
-              <GsapReveal delay={0.24}>
+      <section className="relative z-20 py-12 sm:py-16 bg-[#FFF8ED]">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+            <div>
+              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#97171C]">
+                Curated Highlights
+              </p>
+              <h2 className="font-editorial text-2xl sm:text-4xl font-bold text-[#5C0411] tracking-tight mt-1">
+                Our Products
+              </h2>
+            </div>
+            <Link
+              to="/catalog"
+              className="group inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.16em] text-[#5C0411] hover:text-[#97171C]"
+            >
+              <span>Explore Full Catalog</span>
+              <ArrowRight className="w-4 h-4 md:group-hover:translate-x-1 transition-transform" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-7">
+            {[
+              {
+                title: "Day Crackers",
+                subtitle: "Sparklers, chakkars, flower pots & joyful daytime celebrations.",
+                badge: "Daytime Favourites",
+                img: aboutStoryCones,
+                to: "/catalog?type=day",
+              },
+              {
+                title: "Night Crackers",
+                subtitle: "Sky shots, aerial rockets & dazzling night-sky displays.",
+                badge: "Nighttime Spectacle",
+                img: aboutCtaSky,
+                to: "/catalog?type=night",
+              },
+            ].map((item, idx) => (
+              <motion.div
+                key={item.title}
+                initial={prefersReducedMotion() ? false : { opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.55, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
+              >
                 <Link
-                  to="/about-us"
-                  className="group inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#D8BD91] hover:text-white transition-colors"
+                  to={item.to}
+                  className="group relative flex flex-col justify-end rounded-3xl overflow-hidden bg-[#42020B] border-2 border-[#EABF83] md:hover:border-[#EF9A28] min-h-[240px] sm:min-h-[280px] p-6 shadow-[0_14px_32px_rgba(92,4,17,0.18)] md:hover:-translate-y-1 transition-all duration-300"
                 >
-                  <span>Our Story</span>
-                  <ArrowRight className="w-4 h-4 md:group-hover:translate-x-1 transition-transform" />
+                  <img
+                    src={item.img}
+                    alt={item.title}
+                    loading="lazy"
+                    className="absolute inset-0 w-full h-full object-cover md:group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#240106]/95 via-[#5C0411]/45 to-transparent" />
+                  <div className="relative z-10 flex items-end justify-between gap-4">
+                    <div>
+                      <span className="inline-block px-3 py-0.5 rounded-full bg-[#FAD065] text-[#5C0411] text-[10px] font-extrabold uppercase tracking-wider mb-2">
+                        {item.badge}
+                      </span>
+                      <h3 className="font-editorial text-2xl sm:text-3xl font-bold text-[#FFF8ED]">
+                        {item.title}
+                      </h3>
+                      <p className="font-subtitle text-xs sm:text-sm text-[#FFF8ED]/85 mt-1 max-w-xs">
+                        {item.subtitle}
+                      </p>
+                    </div>
+                    <span className="w-11 h-11 rounded-full bg-[#FAD065] text-[#5C0411] flex items-center justify-center shrink-0 md:group-hover:bg-[#FFF8ED] transition-colors shadow-md">
+                      <ArrowRight className="w-5 h-5 md:group-hover:translate-x-0.5 transition-transform" />
+                    </span>
+                  </div>
                 </Link>
-              </GsapReveal>
-            </div>
-
-            {/* Masked Parallax Festive Cones Showcase */}
-            <GsapReveal variant="clip-up" duration={0.95} className="lg:col-span-6">
-              <ParallaxMedia
-                yPercent={7}
-                className="rounded-3xl overflow-hidden border border-[#D8BD91]/30 shadow-2xl aspect-[4/3] bg-[#450D19]"
-              >
-                <img
-                  src={aboutStoryCones}
-                  alt="Vibrant Sivakasi fountain cones and Diwali sparklers by Thulasi Crackers"
-                  width={1200}
-                  height={900}
-                  loading="lazy"
-                  className="w-full h-full object-cover"
-                />
-              </ParallaxMedia>
-            </GsapReveal>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
 
       {/* =================================================================== */}
-      {/* 6. WHY CHOOSE US — SAPPHIRE SPOTLIGHT BENTO SHOWCASE                */}
+      {/* 4. OUR FESTIVE FAVOURITES â€” COMPACT 5-COLUMN PRODUCT SHOWCASE       */}
       {/* =================================================================== */}
-      <section
-        ref={promiseSectionRef}
-        className="relative z-20 overflow-hidden bg-white border-y border-[#D8BD91]/55"
-      >
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-22">
-          {/* Header Block */}
-          <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-            <div
-              data-promise-head
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#F7EFE3] border border-[#D8BD91] px-4 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[#641626] mb-3.5"
-            >
-              <Sparkles className="w-3.5 h-3.5 text-[#D8BD91]" />
-              <span>THE SIVAKASI PROMISE</span>
-            </div>
-
-            <h2
-              data-promise-head
-              className="font-editorial text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-double-shade-dark pb-1"
-            >
-              Why Choose {settings.siteName || "Thulasi Crackers"}?
-            </h2>
-
-            <p
-              data-promise-head
-              className="font-subtitle text-sm sm:text-base text-[#35251F]/75 leading-relaxed mt-2"
-            >
-              Genuine quality, tested safety, and honest factory value for every festive
-              celebration.
-            </p>
-          </div>
-
-          {/* 3-Column Bento Grid: Zero wasted side space, transparent crate in Sapphire Spotlight */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-            {/* Left Stack (01, 02) */}
-            <div className="lg:col-span-4 flex flex-col gap-5 order-2 lg:order-1">
-              <div
-                data-promise-left
-                className="group flex-1 rounded-2xl bg-[#F7EFE3]/80 border border-[#D8BD91]/60 p-6 flex flex-col justify-between md:hover:bg-white md:hover:border-[#641626]/50 md:hover:shadow-lg transition-all duration-300"
-              >
-                <div className="flex items-start justify-between gap-4 mb-5">
-                  <div
-                    data-promise-badge-icon
-                    className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#641626] to-[#450D19] text-[#D8BD91] shadow-md shadow-[#641626]/20 flex items-center justify-center shrink-0 transition-transform duration-300 md:group-hover:scale-110"
-                  >
-                    <Award className="w-6 h-6" />
-                  </div>
-                  <span className="font-editorial text-2xl font-bold text-[#D8BD91]/70 group-hover:text-[#641626]/40 transition-colors">
-                    01
-                  </span>
-                </div>
-                <div>
-                  <h3 className="text-lg font-bold text-[#450D19] mb-1.5">Quality Craftsmanship</h3>
-                  <p className="font-subtitle text-sm text-[#35251F]/75">
-                    Quality &amp; innovation are the foundation of every sparkler, fountain, and
-                    aerial we curate.
-                  </p>
-                </div>
+      <section className="relative z-20 pt-14 pb-20 sm:pt-20 sm:pb-24 bg-gradient-to-b from-[#F5E5CC] to-[#F2DEC0]">
+        <div className="w-full px-3 sm:px-6 lg:px-10">
+          <GsapReveal>
+            <div className="flex items-center justify-center gap-2 sm:gap-5 mb-4">
+              <div className="flex items-center flex-1 max-w-[65px] sm:max-w-[220px]">
+                <div className="h-[1.5px] w-full bg-gradient-to-r from-transparent via-[#D8BD91] to-[#EF9A28]" />
+                <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rotate-45 bg-[#FAD065] border border-[#5C0411]/40 shrink-0 ml-1" />
               </div>
-
-              <div
-                data-promise-left
-                className="group flex-1 rounded-2xl bg-[#F7EFE3]/80 border border-[#D8BD91]/60 p-6 flex flex-col justify-between md:hover:bg-white md:hover:border-[#641626]/50 md:hover:shadow-lg transition-all duration-300"
-              >
-                <div className="flex items-start justify-between gap-4 mb-5">
-                  <div
-                    data-promise-badge-icon
-                    className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#450D19] to-[#641626] text-[#F7EFE3] border border-[#D8BD91]/40 shadow-md shadow-[#450D19]/20 flex items-center justify-center shrink-0 transition-transform duration-300 md:group-hover:scale-110"
-                  >
-                    <ShieldCheck className="w-6 h-6" />
-                  </div>
-                  <span className="font-editorial text-2xl font-bold text-[#D8BD91]/70 group-hover:text-[#641626]/40 transition-colors">
-                    02
-                  </span>
-                </div>
-                <div>
-                  <h3 className="text-lg font-bold text-[#450D19] mb-1.5">Safe &amp; Tested</h3>
-                  <p className="font-subtitle text-sm text-[#35251F]/75">
-                    Crackers sourced from verified Sivakasi makers using fine, reliable raw
-                    materials.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Center Illuminated Sapphire Spotlight Pedestal (True Transparent PNG) */}
-            <div
-              data-promise-center
-              className="lg:col-span-4 order-1 lg:order-2 rounded-3xl bg-gradient-to-br from-[#450D19] via-[#641626] to-[#450D19] p-6 sm:p-7 flex flex-col items-center justify-between text-center text-[#F7EFE3] relative overflow-hidden shadow-xl min-h-[340px]"
-            >
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(216,189,145,0.24)_0%,transparent_68%)]"
-              />
-              <span className="relative z-10 text-[10px] font-bold uppercase tracking-[0.22em] text-[#D8BD91]">
-                Sivakasi Heritage Collection
-              </span>
-
-              <div data-promise-float className="relative z-10 w-full max-w-[300px] sm:max-w-[330px] my-4">
-                <img
-                  src={royalCelebrationTransparent}
-                  alt="Thulasi Crackers authentic festive assortment crate"
-                  width={947}
-                  height={785}
-                  loading="lazy"
-                  className="w-full h-auto object-contain drop-shadow-[0_20px_28px_rgba(0,0,0,0.48)] select-none"
-                />
-              </div>
-
-              <Link
-                to="/catalog"
-                className="relative z-10 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#F7EFE3] hover:text-[#D8BD91] transition-colors"
-              >
-                <span>Browse All Favorites</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
-
-            {/* Right Stack (03, 04) */}
-            <div className="lg:col-span-4 flex flex-col gap-5 order-3">
-              <div
-                data-promise-right
-                className="group flex-1 rounded-2xl bg-[#F7EFE3]/80 border border-[#D8BD91]/60 p-6 flex flex-col justify-between md:hover:bg-white md:hover:border-[#641626]/50 md:hover:shadow-lg transition-all duration-300"
-              >
-                <div className="flex items-start justify-between gap-4 mb-5">
-                  <div
-                    data-promise-badge-icon
-                    className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#641626] to-[#450D19] text-[#D8BD91] shadow-md shadow-[#641626]/20 flex items-center justify-center shrink-0 transition-transform duration-300 md:group-hover:scale-110"
-                  >
-                    <BadgeIndianRupee className="w-6 h-6" />
-                  </div>
-                  <span className="font-editorial text-2xl font-bold text-[#D8BD91]/70 group-hover:text-[#641626]/40 transition-colors">
-                    03
-                  </span>
-                </div>
-                <div>
-                  <h3 className="text-lg font-bold text-[#450D19] mb-1.5">Genuine Factory Price</h3>
-                  <p className="font-subtitle text-sm text-[#35251F]/75">
-                    Honest Sivakasi pricing so families enjoy maximum celebration value every
-                    season.
-                  </p>
-                </div>
-              </div>
-
-              <div
-                data-promise-right
-                className="group flex-1 rounded-2xl bg-[#F7EFE3]/80 border border-[#D8BD91]/60 p-6 flex flex-col justify-between md:hover:bg-white md:hover:border-[#641626]/50 md:hover:shadow-lg transition-all duration-300"
-              >
-                <div className="flex items-start justify-between gap-4 mb-5">
-                  <div
-                    data-promise-badge-icon
-                    className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#450D19] to-[#641626] text-[#F7EFE3] border border-[#D8BD91]/40 shadow-md shadow-[#450D19]/20 flex items-center justify-center shrink-0 transition-transform duration-300 md:group-hover:scale-110"
-                  >
-                    <HeartHandshake className="w-6 h-6" />
-                  </div>
-                  <span className="font-editorial text-2xl font-bold text-[#D8BD91]/70 group-hover:text-[#641626]/40 transition-colors">
-                    04
-                  </span>
-                </div>
-                <div>
-                  <h3 className="text-lg font-bold text-[#450D19] mb-1.5">
-                    Customer Satisfaction
-                  </h3>
-                  <p className="font-subtitle text-sm text-[#35251F]/75">
-                    Trusted service, careful packing, and timely dispatch that families rely on
-                    year after year.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =================================================================== */}
-      {/* 7. DIWALI 2027 CELEBRATION COUNTDOWN (OPEN EDITORIAL + CRACKERS)    */}
-      {/* =================================================================== */}
-      <section className="relative z-20 py-16 sm:py-20 bg-[#F7EFE3] overflow-hidden border-b border-[#D8BD91]/40">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            {/* Left Crackers Visual */}
-            <div className="lg:col-span-5 flex justify-center relative">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-4 rounded-full bg-[#D8BD91]/30 blur-3xl"
-              />
-              <img
-                src={redirectNoticeImg}
-                alt="Festive Crackers Collection"
-                width={460}
-                height={460}
-                loading="lazy"
-                className="relative z-10 w-64 sm:w-80 lg:w-full max-w-[380px] h-auto object-cover rounded-3xl border border-[#D8BD91]/60 shadow-[0_20px_32px_rgba(69,13,25,0.2)] select-none"
-              />
-            </div>
-
-            {/* Right Countdown Editorial Stage */}
-            <div className="lg:col-span-7 text-center lg:text-left space-y-6">
-              <div className="space-y-3">
-                <div className="inline-flex items-center gap-2 rounded-full bg-white border border-[#D8BD91] px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-[#641626] shadow-2xs">
-                  <span className="relative flex h-2 w-2">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#641626] opacity-75" />
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-[#641626]" />
-                  </span>
-                  <Calendar className="w-3.5 h-3.5" />
-                  <span>Diwali Celebration &bull; 29 October 2027</span>
-                </div>
-
-                <h2 className="font-editorial text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#450D19] leading-tight">
-                  Countdown to the{" "}
-                  <span className="text-[#641626] italic font-semibold">Festival of Lights</span>
+              <div className="relative inline-flex items-center justify-center px-5 sm:px-9 py-2 rounded-full bg-gradient-to-r from-[#5C0411] via-[#97171C] to-[#5C0411] border border-[#FAD065]/75 shadow-[0_6px_20px_rgba(92,4,17,0.22)]">
+                <h2 className="font-editorial text-base sm:text-2xl font-bold text-[#FFF8ED] tracking-wide whitespace-nowrap">
+                  Our Festive Favourites
                 </h2>
-
-                <p className="font-subtitle text-sm sm:text-base text-[#35251F]/80 max-w-xl mx-auto lg:mx-0">
-                  Pre-plan your family celebration early with factory-direct Sivakasi crackers and curated festive packs.
-                </p>
               </div>
+              <div className="flex items-center flex-1 max-w-[65px] sm:max-w-[220px]">
+                <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rotate-45 bg-[#FAD065] border border-[#5C0411]/40 shrink-0 mr-1" />
+                <div className="h-[1.5px] w-full bg-gradient-to-l from-transparent via-[#D8BD91] to-[#EF9A28]" />
+              </div>
+            </div>
+            <p className="font-editorial text-xl sm:text-2xl font-bold text-[#5C0411] text-center mb-8">
+              Every Occasion Deserves a Celebration
+            </p>
+          </GsapReveal>
 
-              {/* Sculpted Burgundy & Champagne Clock Tiles */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-xl mx-auto lg:mx-0">
-                {[
-                  {
-                    label: "Days",
-                    value: String(countdown.days).padStart(2, "0"),
-                    progress: Math.min(1, (countdown.days % 365) / 365),
-                  },
-                  {
-                    label: "Hours",
-                    value: String(countdown.hours).padStart(2, "0"),
-                    progress: countdown.hours / 24,
-                  },
-                  {
-                    label: "Minutes",
-                    value: String(countdown.minutes).padStart(2, "0"),
-                    progress: countdown.minutes / 60,
-                  },
-                  {
-                    label: "Seconds",
-                    value: String(countdown.seconds).padStart(2, "0"),
-                    progress: countdown.seconds / 60,
-                  },
-                ].map((unit) => (
-                  <div
-                    key={unit.label}
-                    className="group relative rounded-2xl bg-gradient-to-b from-[#641626] to-[#450D19] border border-[#D8BD91]/65 px-3 py-4 sm:py-5 text-center shadow-lg overflow-hidden md:hover:-translate-y-1 transition-transform duration-300"
-                  >
-                    <div className="relative h-10 sm:h-12 flex items-center justify-center overflow-hidden">
-                      <AnimatePresence mode="popLayout" initial={false}>
-                        <motion.span
-                          key={unit.value}
-                          initial={{ y: 12, opacity: 0 }}
-                          animate={{ y: 0, opacity: 1 }}
-                          exit={{ y: -12, opacity: 0 }}
-                          transition={{ duration: 0.22, ease: "easeOut" }}
-                          className="font-editorial text-3xl sm:text-4xl font-bold text-[#D8BD91] leading-none tabular-nums block"
-                        >
-                          {unit.value}
-                        </motion.span>
-                      </AnimatePresence>
-                    </div>
-                    <div className="mt-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-[#F7EFE3]/85">
-                      {unit.label}
-                    </div>
-                    <div className="mt-3 h-[3px] w-full rounded-full bg-[#F7EFE3]/15 overflow-hidden">
-                      <motion.div
-                        className="h-full bg-gradient-to-r from-[#D8BD91]/70 via-[#F7EFE3] to-[#D8BD91] rounded-full origin-left"
-                        animate={{ scaleX: Math.max(0.06, unit.progress) }}
-                        transition={{ duration: 0.35, ease: "easeOut" }}
-                      />
-                    </div>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+            {[
+              { title: "Diwali Celebrations", img: diwaliOccImg },
+              { title: "Birthday Celebrations", img: birthdayOccImg },
+              { title: "Wedding Celebrations", img: weddingOccImg },
+              { title: "Special Occasions", img: redirectNoticeImg },
+            ].map((occ, idx) => (
+              <motion.div
+                key={occ.title}
+                initial={prefersReducedMotion() ? false : { opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.52, delay: idx * 0.07, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <Link
+                  to="/catalog"
+                  className="group flex flex-col h-full rounded-2xl overflow-hidden bg-[#FFF8ED] border border-[#EABF83] md:hover:border-[#EF9A28] shadow-[0_10px_24px_rgba(92,4,17,0.14)] md:hover:-translate-y-1 md:hover:shadow-[0_16px_32px_rgba(92,4,17,0.2)] transition-all duration-300"
+                >
+                  <div className="relative aspect-[16/10] overflow-hidden bg-[#42020B]">
+                    <img
+                      src={occ.img}
+                      alt={occ.title}
+                      loading="lazy"
+                      className="w-full h-full object-cover md:group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#1A050B]/40 via-transparent to-transparent" />
                   </div>
+                  <div className="py-2.5 px-3 text-center bg-gradient-to-r from-[#FCEBD0] to-[#F8DCBA] flex flex-col items-center gap-2 flex-1 justify-between">
+                    <span className="font-editorial text-xs sm:text-sm font-bold text-[#5C0411]">
+                      {occ.title}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#5C0411] group-hover:bg-[#97171C] text-[#FFF8ED] text-[10px] sm:text-xs font-bold uppercase tracking-wider transition-colors">
+                      <span>View Products</span>
+                      <ArrowRight className="w-3 h-3" />
+                    </span>
+                  </div>
+                </Link>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+
+        {/* Organic Curved Section Divider */}
+        <div aria-hidden="true" className="absolute -bottom-[2px] left-0 right-0 overflow-hidden leading-none pointer-events-none">
+          <svg viewBox="0 0 1440 48" preserveAspectRatio="none" className="w-full h-7 sm:h-10 fill-[#42020B]">
+            <path d="M0,32 C420,-4 1020,56 1440,18 L1440,48 L0,48 Z" />
+          </svg>
+        </div>
+      </section>
+
+      {/* =================================================================== */}
+      {/* 5. WHY CHOOSE THULASI CRACKERS? â€” SHORT & CRISP                     */}
+      {/* =================================================================== */}
+      <section className="relative z-20 pt-10 pb-20 sm:pt-12 sm:pb-24 bg-gradient-to-r from-[#450D19] via-[#641626] to-[#450D19] text-[#F7EFE3] overflow-hidden">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl relative z-10">
+          <GsapReveal>
+            <div className="flex items-center justify-center gap-3 sm:gap-5 mb-8">
+              <div className="hidden sm:flex items-center flex-1 max-w-[140px]">
+                <div className="h-[1px] w-full bg-gradient-to-r from-transparent to-[#D8BD91]" />
+                <span className="w-2 h-2 rotate-45 bg-[#D8BD91] shrink-0 ml-1" />
+              </div>
+              <h2 className="font-editorial text-2xl sm:text-3xl font-bold text-[#F7EFE3] text-center tracking-wide">
+                Why Choose Thulasi Crackers?
+              </h2>
+              <div className="hidden sm:flex items-center flex-1 max-w-[140px]">
+                <span className="w-2 h-2 rotate-45 bg-[#D8BD91] shrink-0 mr-1" />
+                <div className="h-[1px] w-full bg-gradient-to-l from-transparent to-[#D8BD91]" />
+              </div>
+            </div>
+          </GsapReveal>
+
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 text-center">
+            {[
+              { icon: Gem, title: "Premium Quality", subtitle: "Crackers" },
+              { icon: ShieldCheck, title: "Safe & Reliable", subtitle: "Celebrations" },
+              { icon: Truck, title: "Fast & On-Time", subtitle: "Delivery" },
+              { icon: Headphones, title: "Dedicated", subtitle: "Customer Support" },
+            ].map((item, idx) => {
+              const Icon = item.icon;
+              return (
+                <motion.div
+                  key={item.title}
+                  initial={prefersReducedMotion() ? false : { opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.5, delay: idx * 0.07, ease: [0.22, 1, 0.36, 1] }}
+                  className="flex flex-col items-center gap-2.5"
+                >
+                  <div className="w-14 h-14 rounded-full bg-gradient-to-br from-[#FAD065] to-[#EF9A28] text-[#5C0411] flex items-center justify-center shadow-[0_0_22px_rgba(250,208,101,0.5)]">
+                    <Icon className="w-7 h-7 stroke-[1.85]" />
+                  </div>
+                  <div className="leading-tight">
+                    <p className="text-sm sm:text-base font-bold text-[#F7EFE3]">{item.title}</p>
+                    <p className="text-xs text-[#D8BD91]">{item.subtitle}</p>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Organic Curved Section Divider */}
+        <div aria-hidden="true" className="absolute -bottom-[2px] left-0 right-0 overflow-hidden leading-none pointer-events-none">
+          <svg viewBox="0 0 1440 48" preserveAspectRatio="none" className="w-full h-7 sm:h-10 fill-[#F5E5CC]">
+            <path d="M0,18 C480,54 960,-6 1440,30 L1440,48 L0,48 Z" />
+          </svg>
+        </div>
+      </section>
+
+      {/* =================================================================== */}
+      {/* 6. FESTIVAL COUNTDOWN (MARQUEE BULB LIGHTINGS)                      */}
+      {/* =================================================================== */}
+      <section className="relative z-20 pt-10 pb-8 sm:pt-14 sm:pb-12 bg-gradient-to-b from-[#F5E5CC] to-[#F2DEC0] overflow-hidden">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
+          <div className="max-w-2xl mx-auto">
+            <div className="relative rounded-[32px] p-[10px] sm:p-[12px] bg-gradient-to-r from-[#EF9A28] via-[#FAD065] to-[#EF9A28] shadow-[0_0_36px_rgba(250,208,101,0.55),0_18px_42px_rgba(92,4,17,0.28)]">
+              {/* Top & Bottom Marquee Bulbs */}
+              <div aria-hidden="true" className="absolute top-[2px] left-6 right-6 flex justify-between pointer-events-none">
+                {Array.from({ length: 14 }).map((_, i) => (
+                  <span
+                    key={`top-bulb-${i}`}
+                    className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#FFF8ED] shadow-[0_0_8px_3px_#FAD065]"
+                  />
+                ))}
+              </div>
+              <div aria-hidden="true" className="absolute bottom-[2px] left-6 right-6 flex justify-between pointer-events-none">
+                {Array.from({ length: 14 }).map((_, i) => (
+                  <span
+                    key={`bot-bulb-${i}`}
+                    className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#FFF8ED] shadow-[0_0_8px_3px_#FAD065]"
+                  />
+                ))}
+              </div>
+              {/* Left & Right Marquee Bulbs */}
+              <div aria-hidden="true" className="absolute left-[2px] top-6 bottom-6 flex flex-col justify-between pointer-events-none">
+                {Array.from({ length: 6 }).map((_, i) => (
+                  <span
+                    key={`left-bulb-${i}`}
+                    className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#FFF8ED] shadow-[0_0_8px_3px_#FAD065]"
+                  />
+                ))}
+              </div>
+              <div aria-hidden="true" className="absolute right-[2px] top-6 bottom-6 flex flex-col justify-between pointer-events-none">
+                {Array.from({ length: 6 }).map((_, i) => (
+                  <span
+                    key={`right-bulb-${i}`}
+                    className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#FFF8ED] shadow-[0_0_8px_3px_#FAD065]"
+                  />
                 ))}
               </div>
 
-              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
-                <Link
-                  to="/catalog"
-                  className="cta-light-sweep group inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#641626] md:hover:bg-[#450D19] text-[#F7EFE3] text-xs sm:text-sm font-bold uppercase tracking-[0.14em] shadow-md transition-all"
-                >
-                  <Sparkles className="w-4 h-4 text-[#D8BD91]" />
-                  <span>Explore Fireworks</span>
-                  <ArrowRight className="w-4 h-4 text-[#D8BD91] transition-transform duration-200 md:group-hover:translate-x-1" />
-                </Link>
-                <button
-                  type="button"
-                  onClick={openPriceListModal}
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white md:hover:bg-[#D8BD91]/20 text-[#641626] border border-[#D8BD91] text-xs sm:text-sm font-bold uppercase tracking-[0.14em] transition-all cursor-pointer"
-                >
-                  <FileText className="w-4 h-4" />
-                  <span>View Price List</span>
-                </button>
+              <div className="rounded-[22px] bg-gradient-to-b from-[#97171C] via-[#5C0411] to-[#3D020A] border border-[#FAD065]/70 px-5 py-6 sm:px-8 sm:py-8 text-center">
+                {/* Top Header */}
+                <div className="flex items-center justify-center gap-3 mb-5">
+                  <div className="hidden sm:flex items-center gap-1.5">
+                    <span className="w-8 h-[1px] bg-[#FAD065]/80" />
+                    <span className="w-2 h-2 rotate-45 bg-[#FAD065]" />
+                  </div>
+                  <h2 className="font-editorial text-2xl sm:text-3xl font-bold text-[#FFF8ED] tracking-wide">
+                    Festival Countdown
+                  </h2>
+                  <div className="hidden sm:flex items-center gap-1.5">
+                    <span className="w-2 h-2 rotate-45 bg-[#FAD065]" />
+                    <span className="w-8 h-[1px] bg-[#FAD065]/80" />
+                  </div>
+                </div>
+
+                {/* 4 Inner Countdown Boxes */}
+                <div className="grid grid-cols-4 gap-2.5 sm:gap-4 max-w-lg mx-auto">
+                  {[
+                    { label: "Days", value: String(countdown.days).padStart(2, "0") },
+                    { label: "Hours", value: String(countdown.hours).padStart(2, "0") },
+                    { label: "Mins", value: String(countdown.minutes).padStart(2, "0") },
+                    { label: "Secs", value: String(countdown.seconds).padStart(2, "0") },
+                  ].map((unit) => (
+                    <div
+                      key={unit.label}
+                      className="rounded-2xl bg-[#38020A] border-2 border-[#EABF83] px-2 py-3.5 sm:py-4 text-center shadow-[0_0_14px_rgba(250,208,101,0.22),inset_0_0_12px_rgba(250,208,101,0.12)]"
+                    >
+                      <div className="relative h-8 sm:h-10 flex items-center justify-center overflow-hidden">
+                        <AnimatePresence mode="popLayout" initial={false}>
+                          <motion.span
+                            key={unit.value}
+                            initial={{ y: 10, opacity: 0 }}
+                            animate={{ y: 0, opacity: 1 }}
+                            exit={{ y: -10, opacity: 0 }}
+                            transition={{ duration: 0.22, ease: "easeOut" }}
+                            className="font-editorial text-2xl sm:text-3xl font-bold text-[#FFF8ED] leading-none tabular-nums block"
+                          >
+                            {unit.value}
+                          </motion.span>
+                        </AnimatePresence>
+                      </div>
+                      <div className="mt-1 text-[11px] sm:text-xs font-medium text-[#FAD065]">
+                        {unit.label}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Bottom Tagline */}
+                <div className="flex items-center justify-center gap-3 mt-5">
+                  <div className="hidden sm:flex items-center gap-1.5">
+                    <span className="w-8 h-[1px] bg-[#FAD065]/80" />
+                    <span className="w-2 h-2 rotate-45 bg-[#FAD065]" />
+                  </div>
+                  <p className="font-subtitle text-xs sm:text-sm font-medium text-[#FFF8ED]/95">
+                    Don&apos;t miss the festive magic!
+                  </p>
+                  <div className="hidden sm:flex items-center gap-1.5">
+                    <span className="w-2 h-2 rotate-45 bg-[#FAD065]" />
+                    <span className="w-8 h-[1px] bg-[#FAD065]/80" />
+                  </div>
+                </div>
               </div>
             </div>
           </div>
+
+          {/* Cutout Crackers Showcase Below Festival Countdown (Exact In-Place Interactive Shop Now Button) */}
+          <GsapReveal delay={0.08} duration={0.6} className="mt-6 sm:mt-8 w-full flex justify-center">
+            <div className="relative w-full max-w-4xl">
+              <img
+                src={briaCutoutImg}
+                alt="Thulasi Crackers Festive Collection"
+                decoding="sync"
+                onClick={() => navigate("/catalog")}
+                className="w-full h-auto object-contain select-none block cursor-pointer"
+              />
+              <Link
+                to="/catalog"
+                aria-label="Shop Now — Explore Our Premium Crackers"
+                className="cta-light-sweep group absolute left-[61.8%] top-[70.8%] -translate-x-1/2 -translate-y-1/2 w-[23.6%] min-h-[26px] h-[16%] rounded-full bg-gradient-to-b from-[#FFF1B8] via-[#FAD065] to-[#E69B2E] md:hover:from-[#5C0411] md:hover:to-[#97171C] text-[#4A1C07] md:hover:text-[#FFF8ED] font-extrabold text-[9px] sm:text-sm md:text-base lg:text-lg tracking-wide shadow-[0_6px_22px_rgba(250,208,101,0.55),inset_0_1px_2px_rgba(255,255,255,0.85)] border border-[#FFF8ED]/80 flex items-center justify-center gap-1 sm:gap-2 transition-all duration-200 md:hover:scale-[1.03] active:scale-95 whitespace-nowrap cursor-pointer z-20"
+              >
+                <span>Shop Now</span>
+                <ArrowRight className="w-2.5 h-2.5 sm:w-4 sm:h-4 md:w-5 md:h-5 transition-transform duration-200 md:group-hover:translate-x-0.5" />
+              </Link>
+            </div>
+          </GsapReveal>
+        </div>
+
+        {/* Organic Curved Section Divider */}
+        <div aria-hidden="true" className="absolute -bottom-[2px] left-0 right-0 overflow-hidden leading-none pointer-events-none">
+          <svg viewBox="0 0 1440 48" preserveAspectRatio="none" className="w-full h-7 sm:h-10 fill-[#F5E5CC]">
+            <path d="M0,28 C380,-4 1060,54 1440,20 L1440,48 L0,48 Z" />
+          </svg>
         </div>
       </section>
 
       {/* =================================================================== */}
-      {/* 8. SAFETY INFORMATION (LIGHT & COMPACT)                             */}
+      {/* 7. SAFETY INFORMATION                                               */}
       {/* =================================================================== */}
-      <section className="relative z-20 py-16 sm:py-20 bg-[#F7EFE3]">
+      <section className="relative z-20 pt-6 pb-12 sm:pt-8 sm:pb-14 bg-gradient-to-b from-[#F5E5CC] to-[#F2DEC0]">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <GsapReveal className="rounded-3xl bg-white border border-[#D8BD91]/65 p-7 sm:p-10 shadow-xs">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -871,67 +761,22 @@ const Index = () => {
 
               <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {[
-                  "Read and follow instructions printed on every firework package.",
+                  "Always follow the safety instructions printed on product packaging.",
                   "Use crackers only in open outdoor spaces under adult supervision.",
                   "Keep water and sand nearby and safely soak spent shells after use.",
                   "Store fireworks securely away from children, pets, and heat sources.",
                 ].map((tip) => (
                   <div
                     key={tip}
-                    className="flex items-start gap-3 p-4 rounded-2xl bg-[#F7EFE3]/75 border border-[#D8BD91]/50"
+                    className="flex items-start gap-3 p-4 rounded-2xl bg-gradient-to-r from-[#FCEBD0] to-[#F6D7A8] border border-[#EF9A28]/80 shadow-[0_6px_18px_rgba(92,4,17,0.1)]"
                   >
-                    <CheckCircle2 className="w-4 h-4 text-[#641626] shrink-0 mt-1" />
-                    <p className="font-subtitle text-xs sm:text-sm text-[#35251F]">{tip}</p>
+                    <CheckCircle2 className="w-4 h-4 text-[#5C0411] shrink-0 mt-1" />
+                    <p className="font-subtitle text-xs sm:text-sm font-medium text-[#4A2922]">{tip}</p>
                   </div>
                 ))}
               </div>
             </div>
           </GsapReveal>
-        </div>
-      </section>
-
-      {/* =================================================================== */}
-      {/* 8. FINAL CTA (REVEAL + LIGHT SWEEP CTA)                             */}
-      {/* =================================================================== */}
-      <section className="relative z-20 overflow-hidden py-24 sm:py-28 bg-[#450D19] text-[#F7EFE3] text-center">
-        <ParallaxMedia className="absolute inset-0 opacity-45" yPercent={8}>
-          <img
-            src={aboutCtaSky}
-            alt="Evening fireworks horizon"
-            width={1600}
-            height={900}
-            loading="lazy"
-            className="w-full h-full object-cover object-bottom"
-          />
-        </ParallaxMedia>
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-b from-[#450D19]/75 via-[#641626]/55 to-[#450D19]/90"
-        />
-
-        <div className="container mx-auto px-4 sm:px-6 relative z-10 max-w-3xl space-y-7">
-          <GsapReveal>
-            <h2 className="font-editorial text-3xl sm:text-5xl font-bold leading-tight text-double-shade-light pb-1">
-              Make Every Celebration Unforgettable.
-            </h2>
-          </GsapReveal>
-          <div className="flex flex-wrap items-center justify-center gap-3.5">
-            <Link
-              to="/catalog"
-              className="cta-light-sweep group inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-[#D8BD91] md:hover:bg-[#F7EFE3] text-[#450D19] font-bold text-xs sm:text-sm uppercase tracking-[0.14em] shadow-[0_12px_32px_rgba(216,189,145,0.28)] md:hover:shadow-[0_14px_38px_rgba(216,189,145,0.42)] transition-all md:hover:-translate-y-0.5"
-            >
-              <span>Explore Our Collection</span>
-              <ArrowRight className="w-4 h-4 md:group-hover:translate-x-1 transition-transform" />
-            </Link>
-            <button
-              type="button"
-              onClick={openPriceListModal}
-              className="inline-flex items-center gap-2 px-7 py-4 rounded-full bg-[#450D19]/50 md:hover:bg-[#641626]/80 text-[#F7EFE3] border border-[#D8BD91]/50 font-bold text-xs sm:text-sm uppercase tracking-[0.14em] transition-all md:hover:-translate-y-0.5 cursor-pointer"
-            >
-              <FileText className="w-4 h-4 text-[#D8BD91]" />
-              <span>View Price List</span>
-            </button>
-          </div>
         </div>
       </section>
 

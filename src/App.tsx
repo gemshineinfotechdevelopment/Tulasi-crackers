@@ -56,7 +56,7 @@ const App = () => (
                 <Sonner />
                 <ScrollProgressBar />
                 <ScrollToTop />
-                <FestiveParticles />
+                {/* <FestiveParticles /> */}
                 <BackToTopButton />
                 <GlobalLoginModal />
                 <FloatingCartTotal />

@@ -16,6 +16,7 @@ interface ProductCardProps {
   className?: string;
   showDetailOnly?: boolean;
   onDetailClose?: () => void;
+  compact?: boolean;
 }
 
 const ProductCard = ({
@@ -25,6 +26,7 @@ const ProductCard = ({
   className,
   showDetailOnly,
   onDetailClose,
+  compact = false,
 }: ProductCardProps) => {
   const [showDetails, setShowDetails] = useState(!!showDetailOnly);
 
@@ -159,7 +161,9 @@ const ProductCard = ({
         <div className="group h-full" data-stagger-item data-catalog-card>
           <div
             className={cn(
-              "rounded-2xl overflow-hidden bg-white border border-[#D8BD91]/60 md:hover:border-[#641626]/55 transition-all duration-300 ease-out md:hover:-translate-y-1 md:hover:shadow-[0_16px_36px_rgba(69,13,25,0.12)] flex flex-col h-full relative cursor-pointer",
+              compact
+                ? "rounded-[14px] overflow-hidden bg-gradient-to-b from-[#FCEBD0] via-[#F8DCBA] to-[#F3CA9E] border border-[#EABF83] md:hover:border-[#EF9A28] shadow-[0_10px_24px_rgba(92,4,17,0.15)] transition-all duration-300 ease-out md:hover:-translate-y-1 md:hover:shadow-[0_16px_32px_rgba(92,4,17,0.22),0_0_14px_rgba(250,208,101,0.25)] flex flex-col h-full relative cursor-pointer"
+                : "rounded-2xl overflow-hidden bg-[#FFF8ED] border border-[#EABF83] md:hover:border-[#EF9A28] shadow-[0_10px_28px_rgba(92,4,17,0.15)] transition-all duration-300 ease-out md:hover:-translate-y-1 md:hover:shadow-[0_18px_38px_rgba(92,4,17,0.22),0_0_16px_rgba(239,154,40,0.22)] flex flex-col h-full relative cursor-pointer",
               className
             )}
             onClick={() => (onCardClick ? onCardClick() : setShowDetails(true))}
@@ -173,8 +177,13 @@ const ProductCard = ({
               </div>
             )}
 
-            {/* Consistent Square Product Image Container */}
-            <div className="relative aspect-square overflow-hidden bg-[#F7EFE3]/70 p-3 sm:p-4 border-b border-[#D8BD91]/35">
+            {/* Consistent Product Image Container */}
+            <div
+              className={cn(
+                "relative overflow-hidden border-b border-[#EABF83]/60",
+                compact ? "h-[96px] p-2 bg-transparent" : "aspect-square bg-[#F7EFE3]/70 p-3 sm:p-4"
+              )}
+            >
               <img
                 src={getProductImageSrc(product)}
                 alt={product.name}
@@ -239,27 +248,32 @@ const ProductCard = ({
             </div>
 
             {/* Structured Product Details */}
-            <div className="p-3 sm:p-4 flex-1 flex flex-col justify-between gap-2.5">
-              <div className="space-y-1 text-center">
-                {resolvedCategory && (
+            <div className={cn("flex-1 flex flex-col justify-between", compact ? "p-2.5 gap-1.5" : "p-3 sm:p-4 gap-2.5")}>
+              <div className="space-y-0.5 text-center">
+                {!compact && resolvedCategory && (
                   <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#35251F]/60 truncate">
                     {resolvedCategory}
                   </p>
                 )}
-                <h3 className="product-title-font font-bold text-sm sm:text-[15px] text-[#35251F] leading-snug line-clamp-2 min-h-[2.5rem] flex items-center justify-center transition-transform duration-300 md:group-hover:-translate-y-0.5">
+                <h3
+                  className={cn(
+                    "product-title-font font-bold text-[#4A2922] leading-snug flex items-center justify-center transition-transform duration-300 md:group-hover:-translate-y-0.5",
+                    compact ? "text-xs sm:text-sm line-clamp-1 min-h-[1.25rem]" : "text-sm sm:text-[15px] line-clamp-2 min-h-[2.5rem]"
+                  )}
+                >
                   {product.name}
                 </h3>
-                {product.quantity && (
+                {!compact && product.quantity && (
                   <span className="inline-block bg-[#F7EFE3] text-[#35251F] border border-[#D8BD91]/60 text-[10px] font-semibold px-2 py-0.5 rounded-md">
                     {product.quantity}
                   </span>
                 )}
               </div>
 
-              <div className="space-y-2.5">
+              <div className={compact ? "space-y-1.5" : "space-y-2.5"}>
                 {/* Original & Selling Price (Static for clear legibility) */}
-                <div className="flex items-baseline justify-center gap-2 flex-wrap min-h-[24px]">
-                  <span className="font-bold text-[#450D19] text-lg sm:text-xl leading-none tabular-nums">
+                <div className="flex items-baseline justify-center gap-1.5 flex-wrap min-h-[20px]">
+                  <span className={cn("font-bold text-[#97171C] leading-none tabular-nums", compact ? "text-sm sm:text-base" : "text-lg sm:text-xl")}>
                     ₹{sellingPrice.toLocaleString("en-IN")}
                   </span>
                   {hasValidDiscount && (
