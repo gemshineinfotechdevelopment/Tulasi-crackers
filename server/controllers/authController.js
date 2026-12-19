@@ -212,3 +212,35 @@ export const customerPhoneLogin = async (req, res, next) => {
     next(error);
   }
 };
+
+export const changePassword = async (req, res, next) => {
+  try {
+    const { newPassword } = req.body;
+
+    if (!newPassword) {
+      return next(new AppError('New password is required', 400));
+    }
+
+    if (String(newPassword).length < 6) {
+      return next(new AppError('New password must be at least 6 characters', 400));
+    }
+
+    const user = await User.findById(req.userId);
+    if (!user) {
+      return next(new AppError('Admin account not found', 404));
+    }
+
+    user.password = await bcryptjs.hash(String(newPassword), 10);
+    await user.save();
+
+    logger.info(`Admin password changed (${user.email})`, {
+      reqId: req.id,
+      userId: user._id,
+      email: user.email
+    });
+
+    res.json({ message: 'Password updated successfully' });
+  } catch (error) {
+    next(error);
+  }
+};

@@ -1,12 +1,12 @@
 import { useState, useEffect } from "react";
-import { Save, Settings, Loader, Edit2, X, Plus, Trash2, Upload, Loader2 } from "lucide-react";
+import { Save, Settings, Loader, Edit2, X, Plus, Trash2, Upload, Loader2, KeyRound, Eye, EyeOff } from "lucide-react";
 import AdminSidebar from "@/components/layout/AdminSidebar";
 import AdminNavbar from "@/components/layout/AdminNavbar";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useSiteSettings, SiteSettings } from "@/context/SiteSettingsContext";
-import { updateSettings as updateSettingsAPI, uploadImageToCloudinary } from "@/lib/api";
+import { changeAdminPassword, updateSettings as updateSettingsAPI, uploadImageToCloudinary } from "@/lib/api";
 import { toast } from "sonner";
 
 const AdminContent = () => {
@@ -15,6 +15,10 @@ const AdminContent = () => {
   const [isSaving, setIsSaving] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
   const [isUploadingLogo, setIsUploadingLogo] = useState(false);
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [showNewPassword, setShowNewPassword] = useState(false);
+  const [isChangingPassword, setIsChangingPassword] = useState(false);
 
   useEffect(() => {
     // Only sync remote settings into the form when not actively editing
@@ -88,6 +92,34 @@ const AdminContent = () => {
       console.error("Failed to update settings:", error);
     } finally {
       setIsSaving(false);
+    }
+  };
+
+  const handlePasswordChange = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newPassword || !confirmPassword) {
+      toast.error("Please fill in both password fields");
+      return;
+    }
+    if (newPassword.length < 6) {
+      toast.error("New password must be at least 6 characters");
+      return;
+    }
+    if (newPassword !== confirmPassword) {
+      toast.error("New password and confirmation do not match");
+      return;
+    }
+
+    setIsChangingPassword(true);
+    try {
+      const res = await changeAdminPassword(newPassword);
+      toast.success(res.message || "Admin password updated successfully!");
+      setNewPassword("");
+      setConfirmPassword("");
+    } catch (error: any) {
+      toast.error(error?.message || "Failed to update password");
+    } finally {
+      setIsChangingPassword(false);
     }
   };
 
@@ -489,6 +521,74 @@ const AdminContent = () => {
                 </Button>
               </div>
             )}
+
+            {/* Admin Security / Change Password */}
+            <form onSubmit={handlePasswordChange} className="bg-card border border-border rounded-lg p-6 space-y-4">
+              <div>
+                <h2 className="font-display font-bold text-lg flex items-center gap-2">
+                  <KeyRound className="h-5 w-5 text-[#5C0411]" /> Admin Password
+                </h2>
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  Update your admin panel login password.
+                </p>
+              </div>
+
+              <div className="grid sm:grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="new-password">New Password</Label>
+                  <div className="relative">
+                    <Input
+                      id="new-password"
+                      type={showNewPassword ? "text" : "password"}
+                      value={newPassword}
+                      onChange={(e) => setNewPassword(e.target.value)}
+                      placeholder="Min 6 characters"
+                      disabled={isChangingPassword}
+                      className="bg-white text-gray-900 border-gray-300 pr-10"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowNewPassword((prev) => !prev)}
+                      aria-label={showNewPassword ? "Hide new password" : "Show new password"}
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-800 cursor-pointer"
+                    >
+                      {showNewPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                    </button>
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="confirm-password">Confirm New Password</Label>
+                  <Input
+                    id="confirm-password"
+                    type={showNewPassword ? "text" : "password"}
+                    value={confirmPassword}
+                    onChange={(e) => setConfirmPassword(e.target.value)}
+                    placeholder="Re-enter new password"
+                    disabled={isChangingPassword}
+                    className="bg-white text-gray-900 border-gray-300"
+                  />
+                </div>
+              </div>
+
+              <div className="flex justify-end pt-2">
+                <Button
+                  type="submit"
+                  disabled={isChangingPassword}
+                  className="bg-none bg-gradient-to-r from-[#FAD065] via-[#EF9A28] to-[#FAD065] hover:from-[#EF9A28] hover:to-[#FAD065] text-[#5C0411] border border-[#EABF83] font-bold gap-2 cursor-pointer"
+                >
+                  {isChangingPassword ? (
+                    <>
+                      <Loader2 className="h-4 w-4 animate-spin" /> Updating...
+                    </>
+                  ) : (
+                    <>
+                      <KeyRound className="h-4 w-4" /> Update Password
+                    </>
+                  )}
+                </Button>
+              </div>
+            </form>
           </div>
         </main>
       </div>

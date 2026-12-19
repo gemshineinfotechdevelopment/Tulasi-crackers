@@ -23,6 +23,7 @@ function resolveAuthToken(path: string, method: string = 'GET'): string | null {
     cleanPath === '/api/settings' ||
     cleanPath.startsWith('/api/settings/') ||
     cleanPath === '/settings' ||
+    cleanPath === '/api/auth/change-password' ||
     cleanPath.includes('/admin/') ||
     (isWriteMethod && (cleanPath.startsWith('/api/products') || cleanPath.startsWith('/api/categories')));
 
@@ -508,6 +509,19 @@ export async function updateSettings(settings: Partial<SiteSettings>): Promise<S
     console.error('Failed to update settings:', error);
     throw error;
   }
+}
+
+export async function changeAdminPassword(newPassword: string): Promise<{ message: string }> {
+  const res = await fetchWithApiFallback('/api/auth/change-password', {
+    method: 'PUT',
+    body: JSON.stringify({ newPassword }),
+  });
+
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(data?.error?.message || data?.message || 'Failed to update password');
+  }
+  return data;
 }
 
 export async function getSiteInfo(): Promise<SiteSettings> {
