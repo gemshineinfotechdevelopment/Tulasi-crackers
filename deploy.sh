@@ -138,8 +138,68 @@ pm2 save
 
 # 6. Configure Nginx reverse proxy for thulasicrackers.gemshine.tech -> 127.0.0.1:5036
 echo "[6/7] Configuring Nginx for ${DOMAIN}..."
-cp "${APP_DIR}/deploy/nginx-thulasicrackers.conf" "/etc/nginx/sites-available/${DOMAIN}"
-ln -sf "/etc/nginx/sites-available/${DOMAIN}" "/etc/nginx/sites-enabled/${DOMAIN}"
+NGINX_SITE="/etc/nginx/sites-available/${DOMAIN}"
+CERT_FULLCHAIN="/etc/letsencrypt/live/${DOMAIN}/fullchain.pem"
+CERT_PRIVKEY="/etc/letsencrypt/live/${DOMAIN}/privkey.pem"
+
+if [ -f "${NGINX_SITE}" ] && grep -q "ssl_certificate" "${NGINX_SITE}"; then
+  echo "Existing SSL Nginx config found for ${DOMAIN}, preserving it."
+elif [ -f "${CERT_FULLCHAIN}" ] && [ -f "${CERT_PRIVKEY}" ]; then
+  echo "Existing Let's Encrypt certificate found for ${DOMAIN}, restoring HTTPS Nginx config..."
+  SSL_OPTIONS_INCLUDE=""
+  if [ -f /etc/letsencrypt/options-ssl-nginx.conf ]; then
+    SSL_OPTIONS_INCLUDE="    include /etc/letsencrypt/options-ssl-nginx.conf;"
+  fi
+  SSL_DHPARAM_LINE=""
+  if [ -f /etc/letsencrypt/ssl-dhparams.pem ]; then
+    SSL_DHPARAM_LINE="    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;"
+  fi
+  cat > "${NGINX_SITE}" <<EOF
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    server_name ${DOMAIN};
+
+    ssl_certificate ${CERT_FULLCHAIN};
+    ssl_certificate_key ${CERT_PRIVKEY};
+${SSL_OPTIONS_INCLUDE}
+${SSL_DHPARAM_LINE}
+
+    client_max_body_size 50M;
+
+    add_header X-Frame-Options "SAMEORIGIN" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+
+    location / {
+        proxy_pass http://127.0.0.1:${PORT};
+        proxy_http_version 1.1;
+
+        proxy_set_header Upgrade \$http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header Host \$host;
+        proxy_set_header X-Real-IP \$remote_addr;
+        proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto \$scheme;
+
+        proxy_cache_bypass \$http_upgrade;
+        proxy_read_timeout 120s;
+        proxy_connect_timeout 60s;
+        proxy_send_timeout 120s;
+    }
+}
+
+server {
+    listen 80;
+    listen [::]:80;
+    server_name ${DOMAIN};
+    return 301 https://\$host\$request_uri;
+}
+EOF
+else
+  cp "${APP_DIR}/deploy/nginx-thulasicrackers.conf" "${NGINX_SITE}"
+fi
+ln -sf "${NGINX_SITE}" "/etc/nginx/sites-enabled/${DOMAIN}"
 
 # Remove default Nginx site if it conflicts
 if [ -L /etc/nginx/sites-enabled/default ]; then
