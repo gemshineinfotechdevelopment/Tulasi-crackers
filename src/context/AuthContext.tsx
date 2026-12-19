@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useState, useEffect } from "react";
 import { setCookie, getCookie, deleteCookie } from "@/lib/cookieUtils";
 import { toast } from "sonner";
-import { trackCustomerAction, customerPhoneLoginAPI } from "@/lib/api";
+import { trackCustomerAction, customerPhoneLoginAPI, buildApiUrls } from "@/lib/api";
 
 const isLocalhost = typeof window !== 'undefined' && 
   (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
@@ -158,18 +158,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const login = async (email: string, password: string) => {
-    const rawBase = isLocalhost ? "" : ((import.meta.env.VITE_API_URL as string) || "http://localhost:5036");
-    const primaryBase = rawBase.trim().replace(/\/+$/, "");
-    const urlsToTry = isLocalhost
-      ? [
-          `${primaryBase}/api/auth/login`,
-          "http://127.0.0.1:5036/api/auth/login",
-          "http://localhost:5036/api/auth/login",
-        ].filter((v, i, a) => a.indexOf(v) === i && v.trim() !== "")
-      : [`${primaryBase}/api/auth/login`].filter((v) => v.trim() !== "");
+    const urlsToTry = buildApiUrls("/api/auth/login");
 
     let data: any = null;
     let lastError: any = null;
+    let reachedServer = false;
 
     for (const url of urlsToTry) {
       try {
@@ -177,7 +170,16 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ email, password }),
+          credentials: "include",
         });
+
+        const contentType = response.headers.get("content-type") || "";
+        if (response.ok && contentType.includes("text/html")) {
+          lastError = new Error(`HTML response received for ${url}`);
+          continue;
+        }
+
+        reachedServer = true;
 
         if (!response.ok) {
           const error = await response.json().catch(() => ({}));
@@ -188,22 +190,27 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         break;
       } catch (err: any) {
         lastError = err;
+        if (reachedServer) {
+          throw err;
+        }
       }
     }
 
     if (!data) {
-      console.warn("Backend login failed or server offline, evaluating fallback admin login:", lastError);
-      
-      const cleanEmail = email.trim().toLowerCase();
-      if (
-        (cleanEmail === "cracker@thulasi.com" || cleanEmail === "admin@thulasi.com" || cleanEmail === "admin@crackerhub.com" || cleanEmail === "admin@gmail.com" || cleanEmail.startsWith("admin")) &&
-        (password === "admin123" || password === "admin")
-      ) {
-        data = {
-          token: "mock_demo_admin_token_2026",
-          user: { role: "admin", email: cleanEmail }
-        };
-      } else {
+      if (isLocalhost && !reachedServer) {
+        console.warn("Local backend offline, evaluating local fallback admin login:", lastError);
+        const cleanEmail = email.trim().toLowerCase();
+        if (
+          (cleanEmail === "cracker@thulasi.com" || cleanEmail === "admin@thulasi.com" || cleanEmail === "admin@crackerhub.com" || cleanEmail === "admin@gmail.com" || cleanEmail.startsWith("admin")) &&
+          (password === "admin123" || password === "admin")
+        ) {
+          data = {
+            token: "mock_demo_admin_token_2026",
+            user: { role: "admin", email: cleanEmail }
+          };
+        }
+      }
+      if (!data) {
         throw lastError || new Error("Login failed");
       }
     }

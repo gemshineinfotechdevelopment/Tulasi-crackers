@@ -81,7 +81,7 @@ const AdminLogin = () => {
 
             <Button 
               type="submit" 
-              className="w-full mt-6" 
+              className="w-full mt-6 bg-none bg-gradient-to-r from-[#FAD065] via-[#EF9A28] to-[#FAD065] hover:from-[#EF9A28] hover:to-[#FAD065] text-[#5C0411] border border-[#EABF83] font-extrabold uppercase tracking-wider shadow-md cursor-pointer" 
               disabled={loading}
               size="lg"
             >
