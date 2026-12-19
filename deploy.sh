@@ -139,13 +139,23 @@ pm2 save
 # 6. Configure Nginx reverse proxy for thulasicrackers.gemshine.tech -> 127.0.0.1:5036
 echo "[6/7] Configuring Nginx for ${DOMAIN}..."
 NGINX_SITE="/etc/nginx/sites-available/${DOMAIN}"
-CERT_FULLCHAIN="/etc/letsencrypt/live/${DOMAIN}/fullchain.pem"
-CERT_PRIVKEY="/etc/letsencrypt/live/${DOMAIN}/privkey.pem"
+CERT_DIR=""
+if [ -f "/etc/letsencrypt/live/${DOMAIN}/fullchain.pem" ] && [ -f "/etc/letsencrypt/live/${DOMAIN}/privkey.pem" ]; then
+  CERT_DIR="/etc/letsencrypt/live/${DOMAIN}"
+else
+  for candidate in /etc/letsencrypt/live/${DOMAIN}-*; do
+    if [ -f "${candidate}/fullchain.pem" ] && [ -f "${candidate}/privkey.pem" ]; then
+      CERT_DIR="${candidate}"
+    fi
+  done
+fi
 
 if [ -f "${NGINX_SITE}" ] && grep -q "ssl_certificate" "${NGINX_SITE}"; then
   echo "Existing SSL Nginx config found for ${DOMAIN}, preserving it."
-elif [ -f "${CERT_FULLCHAIN}" ] && [ -f "${CERT_PRIVKEY}" ]; then
-  echo "Existing Let's Encrypt certificate found for ${DOMAIN}, restoring HTTPS Nginx config..."
+elif [ -n "${CERT_DIR}" ]; then
+  CERT_FULLCHAIN="${CERT_DIR}/fullchain.pem"
+  CERT_PRIVKEY="${CERT_DIR}/privkey.pem"
+  echo "Existing Let's Encrypt certificate found at ${CERT_DIR}, restoring HTTPS Nginx config..."
   SSL_OPTIONS_INCLUDE=""
   if [ -f /etc/letsencrypt/options-ssl-nginx.conf ]; then
     SSL_OPTIONS_INCLUDE="    include /etc/letsencrypt/options-ssl-nginx.conf;"
@@ -197,6 +207,8 @@ server {
 }
 EOF
 else
+  echo "No SSL certificate found for ${DOMAIN}; writing HTTP (port 80) Nginx config."
+  echo "Run 'sudo certbot --nginx -d ${DOMAIN}' to enable HTTPS."
   cp "${APP_DIR}/deploy/nginx-thulasicrackers.conf" "${NGINX_SITE}"
 fi
 ln -sf "${NGINX_SITE}" "/etc/nginx/sites-enabled/${DOMAIN}"
