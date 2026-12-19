@@ -1,6 +1,7 @@
 import { v2 as cloudinary } from 'cloudinary';
 import dotenv from 'dotenv';
 import streamifier from 'streamifier';
+import axios from 'axios';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
@@ -52,6 +53,100 @@ export const uploadToCloudinary = (buffer, originalname, folder = 'uploads') => 
   });
 };
 
+export const parseCloudinaryUrl = (sourceUrl) => {
+  if (!sourceUrl || typeof sourceUrl !== 'string' || !sourceUrl.includes('res.cloudinary.com')) {
+    return null;
+  }
+  try {
+    const parsed = new URL(sourceUrl);
+    const segments = parsed.pathname.split('/').filter(Boolean);
+    const deliveryIdx = segments.findIndex(s => s === 'upload' || s === 'authenticated' || s === 'private');
+    if (deliveryIdx === -1) return null;
+
+    const deliveryType = segments[deliveryIdx];
+    const maybeResource = segments[deliveryIdx - 1];
+    const resourceType = ['raw', 'image', 'video'].includes(maybeResource) ? maybeResource : 'raw';
+    let rest = segments.slice(deliveryIdx + 1);
+
+    const versionIdx = rest.findIndex(s => /^v\d+$/.test(s));
+    if (versionIdx !== -1) {
+      rest = rest.slice(versionIdx + 1);
+    } else {
+      while (rest.length > 1 && (/^(fl_|c_|w_|h_|q_|f_|dpr_|e_|b_|a_|g_|l_|u_|t_|pg_)/i.test(rest[0]) || rest[0].includes(','))) {
+        rest.shift();
+      }
+    }
+
+    const publicId = decodeURIComponent(rest.join('/'));
+    if (!publicId) return null;
+    return { resourceType, deliveryType, publicId };
+  } catch {
+    return null;
+  }
+};
+
+export const getCloudinarySignedDownloadUrl = (urlOrPublicId, options = {}) => {
+  const info = typeof urlOrPublicId === 'string' && urlOrPublicId.includes('res.cloudinary.com')
+    ? parseCloudinaryUrl(urlOrPublicId)
+    : {
+        resourceType: options.resourceType || 'raw',
+        deliveryType: options.deliveryType || 'upload',
+        publicId: urlOrPublicId
+      };
+
+  if (!info || !info.publicId) return null;
+
+  if (info.resourceType === 'raw') {
+    return cloudinary.utils.private_download_url(info.publicId, '', {
+      resource_type: 'raw',
+      type: info.deliveryType
+    });
+  }
+
+  const cleanPublicId = info.publicId.replace(/\.pdf$/i, '');
+  return cloudinary.utils.private_download_url(cleanPublicId, 'pdf', {
+    resource_type: info.resourceType,
+    type: info.deliveryType
+  });
+};
+
+export const fetchPdfBuffer = async (sourceUrl) => {
+  if (!sourceUrl || typeof sourceUrl !== 'string') {
+    throw new Error('Invalid PDF source URL');
+  }
+
+  const cfg = cloudinary.config();
+  const hasCloudinaryAuth = Boolean(cfg.api_key && cfg.api_secret);
+
+  if (sourceUrl.includes('res.cloudinary.com') && hasCloudinaryAuth) {
+    const signedUrl = getCloudinarySignedDownloadUrl(sourceUrl);
+    if (signedUrl) {
+      try {
+        const signedRes = await axios.get(signedUrl, {
+          responseType: 'arraybuffer',
+          timeout: 20000
+        });
+        const buf = Buffer.from(signedRes.data);
+        if (buf.length > 0) {
+          return { buffer: buf, contentType: 'application/pdf' };
+        }
+      } catch (err) {
+        console.warn('Signed Cloudinary PDF download failed, falling back to direct URL:', err?.response?.status || err.message);
+      }
+    }
+  }
+
+  const directRes = await axios.get(sourceUrl, {
+    responseType: 'arraybuffer',
+    timeout: 20000
+  });
+  const buf = Buffer.from(directRes.data);
+  if (!buf.length) {
+    throw new Error('Empty PDF response');
+  }
+  return { buffer: buf, contentType: directRes.headers['content-type'] || 'application/pdf' };
+};
+
 export const deleteFromCloudinary = async (imageUrl) => {
   try {
     if (!imageUrl) return;
@@ -80,5 +175,8 @@ export const deleteFromCloudinary = async (imageUrl) => {
 
 export default {
   uploadToCloudinary,
-  deleteFromCloudinary
+  deleteFromCloudinary,
+  parseCloudinaryUrl,
+  getCloudinarySignedDownloadUrl,
+  fetchPdfBuffer
 };

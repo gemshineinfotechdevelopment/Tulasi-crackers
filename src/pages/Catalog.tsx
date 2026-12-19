@@ -449,7 +449,7 @@ const Catalog = () => {
               Try clearing your search term or selecting another collection above.
             </p>
             <Button
-              className="bg-[#641626] hover:bg-[#450D19] text-[#F7EFE3] px-7 py-5 rounded-full font-bold text-xs uppercase tracking-wider"
+              className="bg-none bg-gradient-to-r from-[#FAD065] via-[#EF9A28] to-[#FAD065] hover:from-[#EF9A28] hover:to-[#FAD065] text-[#5C0411] border border-[#EABF83] shadow-sm px-7 py-5 rounded-full font-extrabold text-xs uppercase tracking-wider cursor-pointer"
               onClick={() => {
                 handleCategorySelect("All Categories");
                 handleSearchChange("");

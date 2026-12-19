@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Download, FileText, FileX, Loader2, Sparkles, ArrowRight, Eye, ExternalLink } from "lucide-react";
+import { Download, FileText, FileX, Loader2, Sparkles, ArrowRight } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { useSiteSettings } from "@/context/SiteSettingsContext";
+import { downloadPriceListPdf } from "@/lib/api";
 import { toast } from "sonner";
 
 export const OPEN_PRICE_LIST_EVENT = "open-price-list";
@@ -21,13 +22,11 @@ export const openPriceListModal = () => {
 const PriceListModal: React.FC = () => {
   const [open, setOpen] = useState(false);
   const [downloading, setDownloading] = useState(false);
-  const [showPreview, setShowPreview] = useState(false);
   const { settings, isLoading } = useSiteSettings();
   const navigate = useNavigate();
 
   useEffect(() => {
     const handleOpen = () => {
-      setShowPreview(false);
       setOpen(true);
     };
     window.addEventListener(OPEN_PRICE_LIST_EVENT, handleOpen);
@@ -38,37 +37,12 @@ const PriceListModal: React.FC = () => {
     if (!settings.priceListPdf) return;
     setDownloading(true);
     try {
-      let pdfUrl = settings.priceListPdf;
-      if (pdfUrl.includes("/upload/") && !pdfUrl.includes("fl_attachment")) {
-        pdfUrl = pdfUrl.replace("/upload/", "/upload/fl_attachment:Thulasi_Crackers_Pricelist/");
+      const result = await downloadPriceListPdf(settings.priceListPdf);
+      if (result === "downloaded") {
+        toast.success("Thulasi Crackers Pricelist downloaded successfully!");
+      } else {
+        toast.info("Opening Thulasi Crackers Pricelist in a new tab.");
       }
-
-      const response = await fetch(pdfUrl);
-      if (!response.ok) throw new Error("Download request failed");
-      const blob = await response.blob();
-      const blobUrl = window.URL.createObjectURL(blob);
-
-      const link = document.createElement("a");
-      link.href = blobUrl;
-      link.download = "Thulasi Crackers Pricelist.pdf";
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      window.URL.revokeObjectURL(blobUrl);
-
-      toast.success("Thulasi Crackers Pricelist downloaded successfully!");
-    } catch (error) {
-      console.error("Direct blob download failed, fallback to attachment link:", error);
-      let fallbackUrl = settings.priceListPdf;
-      if (fallbackUrl.includes("/upload/") && !fallbackUrl.includes("fl_attachment")) {
-        fallbackUrl = fallbackUrl.replace("/upload/", "/upload/fl_attachment:Thulasi_Crackers_Pricelist/");
-      }
-      const link = document.createElement("a");
-      link.href = fallbackUrl;
-      link.download = "Thulasi Crackers Pricelist.pdf";
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
     } finally {
       setDownloading(false);
     }
@@ -76,11 +50,7 @@ const PriceListModal: React.FC = () => {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogContent
-        className={`${
-          showPreview && settings.priceListPdf ? "sm:max-w-3xl" : "sm:max-w-lg"
-        } rounded-3xl p-0 overflow-hidden border border-[#D8BD91]/70 shadow-2xl bg-[#F7EFE3] transition-all duration-200`}
-      >
+      <DialogContent className="sm:max-w-lg rounded-3xl p-0 overflow-hidden border border-[#D8BD91]/70 shadow-2xl bg-[#F7EFE3] transition-all duration-200">
         {/* Top Gradient Header */}
         <div className="bg-gradient-to-br from-[#450D19] to-[#641626] p-6 text-[#F7EFE3] relative overflow-hidden">
           <div
@@ -104,71 +74,36 @@ const PriceListModal: React.FC = () => {
         {/* Body */}
         <div className="p-6 space-y-5">
           {!isLoading && settings.priceListPdf ? (
-            <div className="bg-white/85 border border-[#D8BD91]/60 rounded-2xl p-4 sm:p-5 flex flex-col items-center text-center gap-4">
-              {showPreview ? (
-                <div className="w-full space-y-2.5">
-                  <div className="flex items-center justify-between text-xs font-semibold text-[#35251F]/80 px-1">
-                    <span>Price List Preview</span>
-                    <a
-                      href={settings.priceListPdf}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-[#641626] hover:underline font-bold"
-                    >
-                      <span>Open in New Tab</span>
-                      <ExternalLink className="w-3.5 h-3.5" />
-                    </a>
-                  </div>
-                  <iframe
-                    src={settings.priceListPdf}
-                    title={`${settings.siteName || "Thulasi Crackers"} Price List PDF`}
-                    className="w-full h-[55vh] rounded-xl border border-[#D8BD91]/60 bg-white"
-                  />
-                </div>
-              ) : (
-                <>
-                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#450D19] to-[#641626] text-[#D8BD91] flex items-center justify-center shadow-lg">
-                    <FileText className="w-8 h-8" />
-                  </div>
-                  <div>
-                    <h3 className="font-display font-black text-lg text-[#641626]">
-                      Ready to View &amp; Download
-                    </h3>
-                    <p className="text-xs text-[#35251F]/70 font-semibold mt-0.5">
-                      PDF Format • Updated {new Date().getFullYear()} Factory Rates
-                    </p>
-                  </div>
-                </>
-              )}
-
-              <div className="flex flex-col sm:flex-row gap-2.5 w-full pt-1">
-                <Button
-                  type="button"
-                  onClick={() => setShowPreview((prev) => !prev)}
-                  variant="outline"
-                  className="flex-1 border-[#D8BD91] bg-[#F7EFE3] text-[#641626] hover:bg-[#D8BD91]/25 font-black text-xs uppercase tracking-wider h-11 rounded-xl cursor-pointer"
-                >
-                  <Eye className="mr-2 h-4 w-4" />
-                  {showPreview ? "Hide Preview" : "View Price List"}
-                </Button>
-                <Button
-                  onClick={handleDownload}
-                  disabled={downloading}
-                  className="flex-1 bg-[#641626] hover:bg-[#450D19] text-[#F7EFE3] font-black text-xs uppercase tracking-wider h-11 rounded-xl shadow-md cursor-pointer"
-                >
-                  {downloading ? (
-                    <>
-                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                      Downloading...
-                    </>
-                  ) : (
-                    <>
-                      <Download className="mr-2 h-4 w-4 text-[#D8BD91]" />
-                      Download PDF
-                    </>
-                  )}
-                </Button>
+            <div className="bg-white/85 border border-[#D8BD91]/60 rounded-2xl p-5 sm:p-6 flex flex-col items-center text-center gap-4">
+              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#450D19] to-[#641626] text-[#D8BD91] flex items-center justify-center shadow-lg">
+                <FileText className="w-8 h-8" />
               </div>
+              <div>
+                <h3 className="font-display font-black text-lg text-[#641626]">
+                  Ready to Download
+                </h3>
+                <p className="text-xs text-[#35251F]/70 font-semibold mt-0.5">
+                  PDF Format • Updated {new Date().getFullYear()} Factory Rates
+                </p>
+              </div>
+
+              <Button
+                onClick={handleDownload}
+                disabled={downloading}
+                className="w-full bg-none bg-[#641626] hover:bg-[#450D19] text-[#F7EFE3] font-black text-xs uppercase tracking-wider h-11 rounded-xl shadow-md cursor-pointer"
+              >
+                {downloading ? (
+                  <>
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    Downloading...
+                  </>
+                ) : (
+                  <>
+                    <Download className="mr-2 h-4 w-4 text-[#D8BD91]" />
+                    Download PDF
+                  </>
+                )}
+              </Button>
               <Button
                 type="button"
                 variant="ghost"

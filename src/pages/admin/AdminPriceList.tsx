@@ -1,4 +1,4 @@
-﻿import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import AdminSidebar from "@/components/layout/AdminSidebar";
 import AdminNavbar from "@/components/layout/AdminNavbar";
 import { Button } from "@/components/ui/button";
@@ -6,13 +6,22 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Upload, FileText, Loader2, Save } from "lucide-react";
 import { toast } from "sonner";
 import { useSiteSettings } from "@/context/SiteSettingsContext";
-import { uploadImageToCloudinary, updateSettings as updateSettingsAPI } from "@/lib/api";
+import { getPriceListFileUrl, uploadImageToCloudinary, updateSettings as updateSettingsAPI } from "@/lib/api";
 
 const AdminPriceList = () => {
   const { settings, updateSettings } = useSiteSettings();
   const [isUploading, setIsUploading] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [currentPdfUrl, setCurrentPdfUrl] = useState(settings.priceListPdf || "");
+  const [hasLocalEdit, setHasLocalEdit] = useState(false);
+
+  useEffect(() => {
+    if (!hasLocalEdit && settings.priceListPdf) {
+      setCurrentPdfUrl(settings.priceListPdf);
+    }
+  }, [settings.priceListPdf, hasLocalEdit]);
+
+  const viewCurrentPdfUrl = getPriceListFileUrl(currentPdfUrl, { previewOnly: true });
 
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -27,6 +36,7 @@ const AdminPriceList = () => {
     try {
       // Reusing the upload endpoint. It should accept PDFs since we changed resource_type to 'auto' in backend.
       const url = await uploadImageToCloudinary(file, "price_lists");
+      setHasLocalEdit(true);
       setCurrentPdfUrl(url);
       toast.success("PDF uploaded successfully! Don't forget to save changes.");
     } catch (err: any) {
@@ -90,12 +100,12 @@ const AdminPriceList = () => {
                     <FileText className="h-8 w-8 text-[#97171C]" />
                     <div>
                       <p className="font-medium text-gray-900 dark:text-white">Price List PDF</p>
-                      <a href={currentPdfUrl} target="_blank" rel="noopener noreferrer" className="text-sm text-[#5C0411] hover:underline">
+                      <a href={viewCurrentPdfUrl} target="_blank" rel="noopener noreferrer" className="text-sm text-[#5C0411] hover:underline">
                         View Current File
                       </a>
                     </div>
                   </div>
-                  <Button variant="destructive" size="sm" onClick={() => setCurrentPdfUrl("")}>
+                  <Button variant="destructive" size="sm" onClick={() => { setHasLocalEdit(true); setCurrentPdfUrl(""); }}>
                     Remove
                   </Button>
                 </div>

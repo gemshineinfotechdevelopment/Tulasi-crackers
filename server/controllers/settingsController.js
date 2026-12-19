@@ -1,5 +1,12 @@
 import Settings from '../models/Settings.js';
 import { AppError } from '../middleware/errorHandler.js';
+import { fetchPdfBuffer } from '../utils/cloudinary.js';
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 export const getSettings = async (req, res, next) => {
   try {
@@ -94,5 +101,37 @@ export const getPricingSettings = async (req, res, next) => {
     res.json(pricing);
   } catch (error) {
     next(error);
+  }
+};
+
+export const getPriceListPdf = async (req, res, next) => {
+  try {
+    const settings = await Settings.findOne();
+    const pdfUrl = settings?.priceListPdf;
+
+    if (!pdfUrl) {
+      return next(new AppError('Price list PDF has not been uploaded yet', 404));
+    }
+
+    let buffer;
+    if (pdfUrl.startsWith('/uploads/')) {
+      const localPath = path.join(__dirname, '..', 'public', pdfUrl.replace(/^\/+/, '').split('?')[0]);
+      buffer = await fs.promises.readFile(localPath);
+    } else {
+      const result = await fetchPdfBuffer(pdfUrl);
+      buffer = result.buffer;
+    }
+
+    const isDownload = req.query.download === '1' || req.query.download === 'true';
+    const disposition = isDownload ? 'attachment' : 'inline';
+
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', `${disposition}; filename="Thulasi Crackers Pricelist.pdf"`);
+    res.setHeader('Content-Length', buffer.length);
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.status(200).send(buffer);
+  } catch (error) {
+    console.error('Error serving price list PDF:', error?.message || error);
+    next(new AppError('Failed to load price list PDF', 502));
   }
 };

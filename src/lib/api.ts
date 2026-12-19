@@ -35,39 +35,46 @@ function resolveAuthToken(path: string, method: string = 'GET'): string | null {
   return adminToken || customerToken;
 }
 
-async function fetchJSON<T>(path: string, method: string = 'GET', body?: any): Promise<T> {
-  const token = resolveAuthToken(path, method);
-  const headers: HeadersInit = {
-    'Content-Type': 'application/json'
-  };
+export function buildApiUrls(path: string): string[] {
+  if (path.startsWith('http')) {
+    return [path];
+  }
+  const cleanPath = path.startsWith('/') ? path : `/${path}`;
+  if (isLocalhost) {
+    return [
+      `http://127.0.0.1:5036${cleanPath}`,
+      `http://localhost:5036${cleanPath}`,
+      `${API_BASE_URL}${cleanPath}`,
+      cleanPath,
+    ].filter((v, i, a) => a.indexOf(v) === i && !!v);
+  }
+  return [
+    `${API_BASE_URL}${cleanPath}`,
+    cleanPath,
+  ].filter((v, i, a) => a.indexOf(v) === i && !!v);
+}
 
-  if (token) {
-    headers['Authorization'] = `Bearer ${token}`;
+export async function fetchWithApiFallback(path: string, init: RequestInit = {}): Promise<Response> {
+  const method = (init.method || 'GET').toUpperCase();
+  const token = resolveAuthToken(path, method);
+  const headers = new Headers(init.headers);
+
+  if (token && !headers.has('Authorization')) {
+    headers.set('Authorization', `Bearer ${token}`);
+  }
+  if (init.body && !(init.body instanceof FormData) && !headers.has('Content-Type')) {
+    headers.set('Content-Type', 'application/json');
   }
 
   const options: RequestInit = {
+    ...init,
     method,
     headers,
-    credentials: 'include',
-    cache: 'no-store'
+    credentials: init.credentials ?? 'include',
+    cache: init.cache ?? 'no-store',
   };
 
-  if (body) {
-    options.body = JSON.stringify(body);
-  }
-
-  const cleanPath = path.startsWith('/') ? path : `/${path}`;
-
-  const urlsToTry = path.startsWith('http')
-    ? [path]
-    : isLocalhost
-      ? [
-          `http://127.0.0.1:5036${cleanPath}`,
-          `http://localhost:5036${cleanPath}`,
-          `${API_BASE_URL}${cleanPath}`,
-        ].filter((v, i, a) => a.indexOf(v) === i && !!v)
-      : [`${API_BASE_URL}${cleanPath}`];
-
+  const urlsToTry = buildApiUrls(path);
   let res: Response | null = null;
   let lastError: any = null;
 
@@ -75,8 +82,7 @@ async function fetchJSON<T>(path: string, method: string = 'GET', body?: any): P
     try {
       const response = await fetch(url, options);
       const contentType = response.headers.get('content-type') || '';
-      // If server returned 200 OK HTML (SPA fallback), skip and try next API URL
-      if (response.ok && contentType.includes('text/html') && isLocalhost) {
+      if (response.ok && contentType.includes('text/html')) {
         lastError = new Error(`HTML response received for ${url}`);
         continue;
       }
@@ -90,6 +96,14 @@ async function fetchJSON<T>(path: string, method: string = 'GET', body?: any): P
   if (!res) {
     throw new Error(lastError?.message || "Failed to connect to backend server");
   }
+  return res;
+}
+
+async function fetchJSON<T>(path: string, method: string = 'GET', body?: any): Promise<T> {
+  const res = await fetchWithApiFallback(path, {
+    method,
+    body: body ? JSON.stringify(body) : undefined,
+  });
 
   if (!res.ok) {
     if (res.status === 401 && typeof window !== 'undefined' && window.location.pathname.startsWith('/admin')) {
@@ -694,6 +708,77 @@ export async function uploadImageToCloudinary(fileOrBase64: File | string, folde
     return data.url;
   }
   throw new Error("Invalid Cloudinary upload response");
+}
+
+export function getPriceListFileUrl(
+  rawPdfUrl?: string,
+  options: { download?: boolean; previewOnly?: boolean } = {}
+): string {
+  if (!rawPdfUrl) return "";
+
+  const base = isLocalhost
+    ? `http://${typeof window !== "undefined" ? window.location.hostname : "localhost"}:5036`
+    : API_BASE_URL;
+
+  const params = new URLSearchParams();
+  const versionMatch = rawPdfUrl.match(/\/v(\d+)\//);
+  if (versionMatch?.[1]) {
+    params.set("v", versionMatch[1]);
+  } else {
+    params.set("v", String(rawPdfUrl.length));
+  }
+
+  if (options.download) {
+    params.set("download", "1");
+  }
+
+  if (options.previewOnly && rawPdfUrl.includes("res.cloudinary.com") && rawPdfUrl.includes("/price_lists/")) {
+    params.set("url", rawPdfUrl);
+    return `${base}/api/upload/price-list-preview?${params.toString()}`;
+  }
+
+  if (rawPdfUrl.startsWith("http://") || rawPdfUrl.startsWith("https://") || rawPdfUrl.startsWith("/uploads/")) {
+    return `${base}/api/settings/public/price-list.pdf?${params.toString()}`;
+  }
+
+  return rawPdfUrl;
+}
+
+export async function downloadPriceListPdf(rawPdfUrl: string): Promise<"downloaded" | "opened_new_tab"> {
+  const downloadUrl = getPriceListFileUrl(rawPdfUrl, { download: true });
+
+  try {
+    const response = await fetch(downloadUrl, { cache: "no-store" });
+    const contentType = (response.headers.get("content-type") || "").toLowerCase();
+    if (!response.ok || (!contentType.includes("pdf") && !contentType.includes("octet-stream"))) {
+      throw new Error(`Invalid PDF download response (${response.status})`);
+    }
+
+    const blob = await response.blob();
+    const blobUrl = window.URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+    link.href = blobUrl;
+    link.download = "Thulasi Crackers Pricelist.pdf";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    window.URL.revokeObjectURL(blobUrl);
+
+    return "downloaded";
+  } catch (error) {
+    console.error("Direct blob download failed, opening PDF in new tab:", error);
+    const link = document.createElement("a");
+    link.href = downloadUrl;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.download = "Thulasi Crackers Pricelist.pdf";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    return "opened_new_tab";
+  }
 }
 
 export interface ProductEnquiryItem {

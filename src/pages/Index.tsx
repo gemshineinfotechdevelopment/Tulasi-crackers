@@ -163,13 +163,13 @@ const Index = () => {
       {/* 1. FULL-BLEED CINEMATIC HERO SHOWCASE + BLENDED GOLD RIBBON         */}
       {/* =================================================================== */}
       <section ref={heroSectionRef} className="relative w-full bg-[#42020B] overflow-hidden">
-        <div className="relative w-full h-[320px] sm:h-[460px] lg:h-[calc(100svh-4rem)] lg:max-h-[720px] overflow-hidden">
+        <div className="relative w-full aspect-[1672/941] sm:aspect-auto sm:h-[460px] lg:h-[calc(100svh-4rem)] lg:max-h-[720px] overflow-hidden">
           <img
             src={heroCelebrationBg}
             alt="Make Every Celebration Unforgettable — Thulasi Crackers"
             width={1672}
             height={941}
-            className="w-full h-full object-cover object-center select-none"
+            className="w-full h-full object-contain sm:object-cover object-center select-none"
             decoding="sync"
             fetchPriority="high"
           />
@@ -183,13 +183,13 @@ const Index = () => {
           {/* Animated Hero Text & Centered Golden Shop Now CTA on Left Side */}
           <motion.div
             style={prefersReducedMotion() ? undefined : { y: heroTextY, opacity: heroTextOpacity }}
-            className="absolute inset-y-0 left-0 w-[88%] sm:w-[64%] lg:w-[54%] z-20 flex flex-col items-center justify-center text-center px-5 sm:px-10 lg:px-14 pb-10"
+            className="absolute inset-y-0 left-0 w-[68%] sm:w-[64%] lg:w-[54%] z-20 flex flex-col items-center justify-center text-center px-3 sm:px-10 lg:px-14 pb-5 sm:pb-10"
           >
             <motion.p
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, ease: "easeOut" }}
-              className="font-editorial italic text-lg sm:text-3xl md:text-4xl lg:text-[42px] text-[#FFF8ED] tracking-wide drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]"
+              className="font-editorial italic text-sm sm:text-3xl md:text-4xl lg:text-[42px] text-[#FFF8ED] tracking-wide drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]"
             >
               Make Every Celebration
             </motion.p>
@@ -198,7 +198,7 @@ const Index = () => {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.12, ease: "easeOut" }}
-              className="font-brush text-4xl sm:text-6xl md:text-7xl lg:text-[84px] text-[#FAD065] drop-shadow-[0_4px_16px_rgba(0,0,0,0.5)] leading-[1.05] mt-1"
+              className="font-brush text-[26px] sm:text-6xl md:text-7xl lg:text-[84px] text-[#FAD065] drop-shadow-[0_4px_16px_rgba(0,0,0,0.5)] leading-[1.05] mt-0.5 sm:mt-1"
             >
               Unforgettable.
             </motion.h1>
@@ -207,7 +207,7 @@ const Index = () => {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.24, ease: "easeOut" }}
-              className="font-subtitle text-xs sm:text-base md:text-lg text-[#FFF8ED]/95 mt-3 sm:mt-4 px-3 sm:px-8 max-w-md leading-relaxed drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)]"
+              className="font-subtitle text-[10px] sm:text-base md:text-lg text-[#FFF8ED]/95 mt-1 sm:mt-4 px-1 sm:px-8 max-w-[230px] sm:max-w-md leading-snug sm:leading-relaxed drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)]"
             >
               Explore our premium collection of crackers
               <br className="hidden sm:inline" /> and light up your festive moments.
@@ -217,11 +217,11 @@ const Index = () => {
               initial={{ opacity: 0, scale: 0.94 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.45, delay: 0.34, ease: "easeOut" }}
-              className="mt-4 sm:mt-6 flex justify-center w-full"
+              className="mt-2 sm:mt-6 flex justify-center w-full"
             >
               <Link
                 to="/catalog"
-                className="cta-light-sweep group inline-flex items-center justify-center gap-2 sm:gap-2.5 pl-5 pr-2 py-2 sm:pl-7 sm:pr-2.5 sm:py-2.5 rounded-full bg-gradient-to-r from-[#FAD065] via-[#EF9A28] to-[#FAD065] md:hover:from-[#FFF8ED] md:hover:to-[#FAD065] text-[#5C0411] font-extrabold text-xs sm:text-sm lg:text-[15px] tracking-wide shadow-[0_12px_30px_rgba(0,0,0,0.48)] border-2 border-[#FFF8ED] transition-all duration-200 md:hover:-translate-y-0.5 active:scale-95 whitespace-nowrap"
+                className="cta-light-sweep group inline-flex items-center justify-center gap-1.5 sm:gap-2.5 pl-3.5 pr-1.5 py-1.5 sm:pl-7 sm:pr-2.5 sm:py-2.5 rounded-full bg-gradient-to-r from-[#FAD065] via-[#EF9A28] to-[#FAD065] md:hover:from-[#FFF8ED] md:hover:to-[#FAD065] text-[#5C0411] font-extrabold text-[11px] sm:text-sm lg:text-[15px] tracking-wide shadow-[0_12px_30px_rgba(0,0,0,0.48)] border-2 border-[#FFF8ED] transition-all duration-200 md:hover:-translate-y-0.5 active:scale-95 whitespace-nowrap"
               >
                 <span>Shop Now</span>
                 <span className="w-5 h-5 sm:w-7 sm:h-7 rounded-full bg-[#5C0411] text-[#FAD065] flex items-center justify-center transition-transform duration-200 md:group-hover:translate-x-0.5">
@@ -233,7 +233,7 @@ const Index = () => {
 
           {/* Blended Flowing Golden & Cream Ribbon at Bottom Edge of Hero */}
           <div aria-hidden="true" className="absolute -bottom-[2px] left-0 right-0 z-30 overflow-hidden leading-none pointer-events-none">
-            <svg viewBox="0 0 1440 64" preserveAspectRatio="none" className="w-full h-9 sm:h-14">
+            <svg viewBox="0 0 1440 64" preserveAspectRatio="none" className="w-full h-6 sm:h-14">
               <defs>
                 <linearGradient id="goldRibbonGrad" x1="0%" y1="0%" x2="100%" y2="0%">
                   <stop offset="0%" stopColor="#B87314" />

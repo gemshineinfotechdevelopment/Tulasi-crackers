@@ -4,6 +4,7 @@ import UserFooter from "@/components/layout/UserFooter";
 import { useSiteSettings } from "@/context/SiteSettingsContext";
 import { Download, FileText, FileX, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { downloadPriceListPdf } from "@/lib/api";
 import { toast } from "sonner";
 
 const ProductList = () => {
@@ -14,38 +15,12 @@ const ProductList = () => {
     if (!settings.priceListPdf) return;
     setDownloading(true);
     try {
-      // Format Cloudinary URL if available to force attachment download
-      let pdfUrl = settings.priceListPdf;
-      if (pdfUrl.includes('/upload/') && !pdfUrl.includes('fl_attachment')) {
-        pdfUrl = pdfUrl.replace('/upload/', '/upload/fl_attachment:Thulasi_Crackers_Pricelist/');
+      const result = await downloadPriceListPdf(settings.priceListPdf);
+      if (result === "downloaded") {
+        toast.success("Thulasi Crackers Pricelist downloaded successfully!");
+      } else {
+        toast.info("Opening Thulasi Crackers Pricelist in a new tab.");
       }
-
-      const response = await fetch(pdfUrl);
-      if (!response.ok) throw new Error('Download request failed');
-      const blob = await response.blob();
-      const blobUrl = window.URL.createObjectURL(blob);
-
-      const link = document.createElement('a');
-      link.href = blobUrl;
-      link.download = 'Thulasi Crackers Pricelist.pdf';
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      window.URL.revokeObjectURL(blobUrl);
-
-      toast.success("Thulasi Crackers Pricelist downloaded successfully!");
-    } catch (error) {
-      console.error("Direct blob download failed, fallback to attachment link:", error);
-      let fallbackUrl = settings.priceListPdf;
-      if (fallbackUrl.includes('/upload/') && !fallbackUrl.includes('fl_attachment')) {
-        fallbackUrl = fallbackUrl.replace('/upload/', '/upload/fl_attachment:Thulasi_Crackers_Pricelist/');
-      }
-      const link = document.createElement('a');
-      link.href = fallbackUrl;
-      link.download = 'Thulasi Crackers Pricelist.pdf';
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
     } finally {
       setDownloading(false);
     }

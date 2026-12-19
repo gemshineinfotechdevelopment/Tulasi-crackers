@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Plus, Pencil, Trash2, FolderTree, Eye, Package, Search, ArrowLeft } from "lucide-react";
 import AdminSidebar from "@/components/layout/AdminSidebar";
 import AdminNavbar from "@/components/layout/AdminNavbar";
-import { getCategories, getProducts, API_BASE_URL } from "@/lib/api";
+import { getCategories, getProducts, fetchWithApiFallback } from "@/lib/api";
 import { Category } from "@/data/products";
 import { useAuth } from "@/context/AuthContext";
 import { Button } from "@/components/ui/button";
@@ -120,10 +120,9 @@ const AdminCategories = () => {
         headers['Authorization'] = `Bearer ${token}`;
       }
 
-      const res = await fetch(`${API_BASE_URL}/api/categories/${cat.id}`, {
+      const res = await fetchWithApiFallback(`/api/categories/${cat.id}`, {
         method: 'DELETE',
         headers,
-        credentials: 'include'
       });
 
       if (!res.ok) {
@@ -178,11 +177,10 @@ const AdminCategories = () => {
 
       if (editing) {
         console.log('Updating category:', editing.id);
-        const res = await fetch(`${API_BASE_URL}/api/categories/${editing.id}`, {
+        const res = await fetchWithApiFallback(`/api/categories/${editing.id}`, {
           method: 'PUT',
           body: fd,
           headers,
-          credentials: 'include'
         });
         const data = await res.json();
 
@@ -207,11 +205,10 @@ const AdminCategories = () => {
         }, 500);
       } else {
         console.log('Creating new category');
-        const res = await fetch(`${API_BASE_URL}/api/categories`, {
+        const res = await fetchWithApiFallback('/api/categories', {
           method: 'POST',
           body: fd,
           headers,
-          credentials: 'include'
         });
         const data = await res.json();
 
