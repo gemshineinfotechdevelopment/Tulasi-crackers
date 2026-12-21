@@ -11,7 +11,8 @@ import ProductCard from "@/components/ProductCard";
 import UserHeader from "@/components/layout/UserHeader";
 import UserFooter from "@/components/layout/UserFooter";
 import { Button } from "@/components/ui/button";
-import { Search, X, ShoppingBag, Home, ChevronRight, SlidersHorizontal, FileText, Sparkles } from "lucide-react";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Search, X, ShoppingBag, Home, ChevronRight, SlidersHorizontal, FileText, Sparkles, Filter, ChevronDown, Check } from "lucide-react";
 import { GsapReveal, prefersReducedMotion } from "@/components/motion/MotionPrimitives";
 import { openPriceListModal } from "@/components/PriceListModal";
 
@@ -23,6 +24,8 @@ const Catalog = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>("All Categories");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [sortBy, setSortBy] = useState<string>("default");
+  const [filterOpen, setFilterOpen] = useState<boolean>(false);
+  const [categorySearch, setCategorySearch] = useState<string>("");
 
   const { settings } = useSiteSettings();
   const { items, setIsCartOpen } = useCart();
@@ -313,39 +316,127 @@ const Catalog = () => {
         </div>
       </section>
 
-      {/* Sticky Filter & Search Toolbar */}
+      {/* Sticky Filter & Sort Toolbar */}
       <div className="sticky top-16 z-30 bg-[#F7EFE3]/95 backdrop-blur-xl border-b border-[#D8BD91]/60 shadow-xs">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-3 space-y-3">
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-            <div className="relative flex-1">
-              <Search className="w-4 h-4 text-[#641626]/60 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
-                type="text"
-                placeholder="Search sparklers, flower pots, rockets, combos..."
-                value={searchQuery}
-                onChange={(e) => handleSearchChange(e.target.value)}
-                className="w-full h-10 pl-10 pr-9 rounded-xl border border-[#D8BD91] bg-white focus:bg-white text-sm text-[#35251F] placeholder:text-[#35251F]/45 outline-none focus:border-[#641626] transition-colors"
-              />
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => handleSearchChange("")}
-                  aria-label="Clear search"
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-full hover:bg-[#D8BD91]/30 text-[#641626] cursor-pointer"
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-3">
+          <div className="flex flex-wrap items-center justify-between gap-2.5">
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => handleCategorySelect("All Categories")}
+                className={`px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all cursor-pointer border ${
+                  selectedCategory === "All Categories"
+                    ? "bg-[#641626] text-[#F7EFE3] border-[#641626] shadow-xs"
+                    : "bg-white text-[#35251F] border-[#D8BD91]/70 hover:border-[#641626]/50 hover:text-[#641626]"
+                }`}
+              >
+                All
+              </button>
+
+              <Popover
+                open={filterOpen}
+                onOpenChange={(open) => {
+                  setFilterOpen(open);
+                  if (!open) setCategorySearch("");
+                }}
+              >
+                <PopoverTrigger asChild>
+                  <button
+                    type="button"
+                    className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all cursor-pointer border ${
+                      selectedCategory !== "All Categories"
+                        ? "bg-[#641626] text-[#F7EFE3] border-[#641626] shadow-xs"
+                        : "bg-white text-[#35251F] border-[#D8BD91]/70 hover:border-[#641626]/50 hover:text-[#641626]"
+                    }`}
+                  >
+                    <Filter className="w-3.5 h-3.5" />
+                    <span>
+                      {selectedCategory !== "All Categories" ? `Filter: ${selectedCategory}` : "Filter"}
+                    </span>
+                    <ChevronDown className="w-3.5 h-3.5 opacity-75" />
+                  </button>
+                </PopoverTrigger>
+                <PopoverContent
+                  align="start"
+                  className="w-64 p-2 bg-white border border-[#D8BD91] rounded-xl shadow-lg space-y-2"
                 >
-                  <X className="w-3.5 h-3.5" />
-                </button>
-              )}
+                  <div className="relative">
+                    <Search className="w-3.5 h-3.5 text-[#641626]/60 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <input
+                      type="text"
+                      placeholder="Search category..."
+                      value={categorySearch}
+                      onChange={(e) => setCategorySearch(e.target.value)}
+                      className="w-full h-8 pl-8 pr-7 rounded-lg border border-[#D8BD91]/80 bg-[#F7EFE3]/40 focus:bg-white text-xs text-[#35251F] placeholder:text-[#35251F]/45 outline-none focus:border-[#641626] transition-colors"
+                    />
+                    {categorySearch && (
+                      <button
+                        type="button"
+                        onClick={() => setCategorySearch("")}
+                        aria-label="Clear category search"
+                        className="absolute right-2 top-1/2 -translate-y-1/2 p-0.5 rounded-full hover:bg-[#D8BD91]/30 text-[#641626] cursor-pointer"
+                      >
+                        <X className="w-3 h-3" />
+                      </button>
+                    )}
+                  </div>
+
+                  {(() => {
+                    const query = categorySearch.trim().toLowerCase();
+                    const visibleCategories = query
+                      ? uniqueCategoryNames.filter((cat) =>
+                          (cat === "All Categories" ? "all" : cat).toLowerCase().includes(query)
+                        )
+                      : uniqueCategoryNames.slice(0, 7);
+
+                    return visibleCategories.length > 0 ? (
+                      <div className="max-h-64 overflow-y-auto space-y-0.5">
+                        {visibleCategories.map((cat) => {
+                          const active = selectedCategory.toLowerCase() === cat.toLowerCase();
+                          return (
+                            <button
+                              key={cat}
+                              type="button"
+                              onClick={() => {
+                                handleCategorySelect(cat);
+                                setFilterOpen(false);
+                                setCategorySearch("");
+                              }}
+                              className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold text-left transition-colors cursor-pointer ${
+                                active
+                                  ? "bg-[#641626] text-[#F7EFE3]"
+                                  : "text-[#35251F] hover:bg-[#F7EFE3] hover:text-[#641626]"
+                              }`}
+                            >
+                              <span className="truncate">{cat === "All Categories" ? "All" : cat}</span>
+                              {active && <Check className="w-3.5 h-3.5 shrink-0" />}
+                            </button>
+                          );
+                        })}
+                        {!query && uniqueCategoryNames.length > 7 && (
+                          <p className="px-3 pt-1.5 pb-0.5 text-[10px] text-[#35251F]/55 font-medium">
+                            Type above to search all {uniqueCategoryNames.length - 1} categories
+                          </p>
+                        )}
+                      </div>
+                    ) : (
+                      <p className="px-3 py-3 text-center text-xs text-[#35251F]/60">
+                        No categories found
+                      </p>
+                    );
+                  })()}
+                </PopoverContent>
+              </Popover>
             </div>
 
-            <div className="flex items-center gap-2">
-              <div className="relative flex-1 sm:flex-none">
+            <div className="flex items-center gap-2 ml-auto">
+              <div className="relative">
                 <SlidersHorizontal className="w-3.5 h-3.5 text-[#641626] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value)}
                   aria-label="Sort products"
-                  className="w-full sm:w-44 h-10 pl-8 pr-4 rounded-xl border border-[#D8BD91] bg-white text-xs font-semibold text-[#35251F] outline-none focus:border-[#641626] cursor-pointer"
+                  className="w-36 sm:w-44 h-10 pl-8 pr-4 rounded-xl border border-[#D8BD91] bg-white text-xs font-semibold text-[#35251F] outline-none focus:border-[#641626] cursor-pointer"
                 >
                   <option value="default">Sort: Featured</option>
                   <option value="price-low">Price: Low to High</option>
@@ -374,26 +465,6 @@ const Catalog = () => {
                 </span>
               </button>
             </div>
-          </div>
-
-          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
-            {uniqueCategoryNames.map((cat) => {
-              const active = selectedCategory.toLowerCase() === cat.toLowerCase();
-              return (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => handleCategorySelect(cat)}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all cursor-pointer border ${
-                    active
-                      ? "bg-[#641626] text-[#F7EFE3] border-[#641626] shadow-xs"
-                      : "bg-white text-[#35251F] border-[#D8BD91]/70 hover:border-[#641626]/50 hover:text-[#641626]"
-                  }`}
-                >
-                  {cat}
-                </button>
-              );
-            })}
           </div>
         </div>
       </div>
