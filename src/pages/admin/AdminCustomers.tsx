@@ -1,5 +1,5 @@
 import { useState, useMemo, useEffect } from "react";
-import { Users, FileText, ArrowUpDown, Tag, ShoppingBag, HelpCircle, UserCheck } from "lucide-react";
+import { Users, FileText, ArrowUpDown } from "lucide-react";
 import { Link } from "react-router-dom";
 import AdminSidebar from "@/components/layout/AdminSidebar";
 import AdminNavbar from "@/components/layout/AdminNavbar";
@@ -9,7 +9,6 @@ import { useSiteSettings } from "@/context/SiteSettingsContext";
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
-import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 
 export interface ProductEnquiryItem {
@@ -75,24 +74,6 @@ const getCustomerLatestTimestamp = (c: Customer): number => {
   return timestamps.length > 0 ? Math.max(...timestamps) : 0;
 };
 
-const SourceBadges: React.FC<{ sources: string[] }> = ({ sources }) => {
-  const list = sources || ['normal_login'];
-  return (
-    <div className="flex items-center gap-1.5 flex-wrap">
-      {list.includes('normal_login') && (
-        <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#FCEBD0] text-[#5C0411] border border-[#EABF83] whitespace-nowrap">
-          🔐 Login
-        </span>
-      )}
-      {list.includes('product_enquiry') && (
-        <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-purple-50 text-purple-700 border border-purple-200/80 whitespace-nowrap">
-          🔎 Enquiry
-        </span>
-      )}
-    </div>
-  );
-};
-
 const cleanPhone = (phone?: string) => {
   if (!phone) return "";
   return String(phone).replace(/\D/g, "").slice(-10);
@@ -107,7 +88,7 @@ const buildMergedCustomers = (apiCustomers: any[], ordersData: any[]): Customer[
     if (!pKey) return;
 
     const sourcesSet = new Set<"normal_login" | "product_enquiry">(
-      Array.isArray(c.sources) ? c.sources.filter((s: string) => s !== "chit_scheme") : ["normal_login"]
+      Array.isArray(c.sources) ? c.sources : ["normal_login"]
     );
 
     map.set(pKey, {
@@ -277,7 +258,6 @@ const AdminCustomers = () => {
   const { settings } = useSiteSettings();
   const [orders, setOrders] = useState<any[]>([]);
   const [apiCustomersList, setApiCustomersList] = useState<any[]>([]);
-  const [sourceTab, setSourceTab] = useState<'all' | 'normal_login' | 'product_enquiry'>('all');
   const [phoneFilter, setPhoneFilter] = useState("");
   const [sortAsc, setSortAsc] = useState(false);
   const [selectedCustomer, setSelectedCustomer] = useState<Customer | null>(null);
@@ -299,12 +279,7 @@ const AdminCustomers = () => {
   const filteredCustomers = useMemo(() => {
     return customers
       .filter((c) => {
-        // 1. Source Tab Filter
-        if (sourceTab !== 'all' && !c.sources.includes(sourceTab)) {
-          return false;
-        }
-
-        // 2. Search Filter (Phone/Name/Email)
+        // Search Filter (Phone/Name/Email)
         const q = phoneFilter.trim().toLowerCase();
         if (!q) return true;
 
@@ -318,7 +293,7 @@ const AdminCustomers = () => {
         const dateB = getCustomerLatestTimestamp(b);
         return dateB - dateA;
       });
-  }, [customers, sourceTab, phoneFilter]);
+  }, [customers, phoneFilter]);
 
   const sortedPurchases = useMemo(() => {
     if (!selectedCustomer) return [];
@@ -344,46 +319,10 @@ const AdminCustomers = () => {
                 <Users className="h-6 w-6 text-primary" /> Customers Management
               </h1>
               <p className="text-sm text-muted-foreground">
-                {filteredCustomers.length} of {customers.length} unique customers registered across Login & Enquiries
+                {filteredCustomers.length} of {customers.length} total customers
               </p>
             </div>
             <Link to="/" className="text-sm text-primary hover:underline lg:hidden mt-1">← Store</Link>
-          </div>
-
-          {/* Source Filter Tabs */}
-          <div className="flex items-center gap-2 flex-wrap mb-6">
-            <button
-              onClick={() => { setSourceTab('all'); setCurrentPage(1); }}
-              className={`px-4 py-2 text-xs font-bold rounded-xl transition-all cursor-pointer ${
-                sourceTab === 'all'
-                  ? 'bg-primary text-white shadow-xs'
-                  : 'bg-card border border-border text-muted-foreground hover:text-foreground hover:bg-muted/50'
-              }`}
-            >
-              All Customers ({customers.length})
-            </button>
-
-            <button
-              onClick={() => { setSourceTab('normal_login'); setCurrentPage(1); }}
-              className={`px-4 py-2 text-xs font-bold rounded-xl transition-all cursor-pointer flex items-center gap-1.5 ${
-                sourceTab === 'normal_login'
-                  ? 'bg-[#5C0411] text-white shadow-xs'
-                  : 'bg-card border border-border text-muted-foreground hover:text-foreground hover:bg-muted/50'
-              }`}
-            >
-              <span>🔐</span> Normal Login ({customers.filter(c => c.sources.includes('normal_login')).length})
-            </button>
-
-            <button
-              onClick={() => { setSourceTab('product_enquiry'); setCurrentPage(1); }}
-              className={`px-4 py-2 text-xs font-bold rounded-xl transition-all cursor-pointer flex items-center gap-1.5 ${
-                sourceTab === 'product_enquiry'
-                  ? 'bg-purple-600 text-white shadow-xs'
-                  : 'bg-card border border-border text-muted-foreground hover:text-foreground hover:bg-muted/50'
-              }`}
-            >
-              <span>🔎</span> Product Enquiry ({customers.filter(c => c.sources.includes('product_enquiry')).length})
-            </button>
           </div>
 
           {/* Search Input */}
@@ -413,7 +352,6 @@ const AdminCustomers = () => {
                   <TableHead className="font-bold">Name</TableHead>
                   <TableHead className="font-bold">Phone</TableHead>
                   <TableHead className="font-bold">Location</TableHead>
-                  <TableHead className="font-bold">Source</TableHead>
                   <TableHead className="font-bold">Orders</TableHead>
                   <TableHead className="font-bold">Total Spent</TableHead>
                   <TableHead className="hidden md:table-cell font-bold">Last Login / Activity</TableHead>
@@ -423,7 +361,7 @@ const AdminCustomers = () => {
               <TableBody>
                 {paginatedData.length === 0 ? (
                   <TableRow>
-                    <TableCell colSpan={8} className="text-center py-12 text-muted-foreground text-sm font-medium">
+                    <TableCell colSpan={7} className="text-center py-12 text-muted-foreground text-sm font-medium">
                       No customers found matching your criteria.
                     </TableCell>
                   </TableRow>
@@ -434,9 +372,6 @@ const AdminCustomers = () => {
                       <TableCell className="text-muted-foreground font-mono text-xs">{c.phone || "—"}</TableCell>
                       <TableCell className="text-muted-foreground text-xs">
                         {c.district && c.state ? `${c.district}, ${c.state}` : (c.state || c.district || "—")}
-                      </TableCell>
-                      <TableCell>
-                        <SourceBadges sources={c.sources} />
                       </TableCell>
                       <TableCell className="font-medium">{c.totalOrders > 0 ? c.totalOrders : "—"}</TableCell>
                       <TableCell className="font-medium">
