@@ -73,7 +73,7 @@ const UserHeader: React.FC<UserHeaderProps> = ({ isHidden = false }) => {
               <img
                 src={settings.logo}
                 alt={settings.siteName || "Thulasi Crackers"}
-                className="h-8 w-8 object-contain rounded-lg transition-transform duration-300 group-hover:scale-105"
+                className="h-11 sm:h-12 w-auto max-w-[140px] sm:max-w-[170px] object-contain rounded-lg transition-transform duration-300 group-hover:scale-105"
               />
             )}
             <div className="flex flex-col">
