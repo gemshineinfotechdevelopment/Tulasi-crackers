@@ -452,12 +452,12 @@ const Index = () => {
                 to: "/catalog?type=night",
               },
               {
-                title: "Kids",
+                title: "Kids Crackers",
                 subtitle: "Gentle, low-smoke sparklers & colourful fun for children.",
                 badge: "Kids Special",
                 img: kidsCrackersImg,
                 isContain: false,
-                to: `/catalog?category=${encodeURIComponent("Kids")}`,
+                to: "/catalog?type=kids",
               },
               {
                 title: "Gift Boxes",
@@ -465,7 +465,7 @@ const Index = () => {
                 badge: "Festive Packs",
                 img: giftBoxCrackersImg,
                 isContain: false,
-                to: `/catalog?category=${encodeURIComponent("Gift Boxes")}`,
+                to: "/catalog?type=gift",
               },
             ].map((item, idx) => (
               <motion.div

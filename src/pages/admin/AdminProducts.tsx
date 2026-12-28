@@ -287,20 +287,6 @@ const AdminProducts = () => {
                         className="mt-1 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                       />
                     </div>
-                    <div>
-                      <Label className="text-xs font-bold uppercase text-gray-700">Star Rating (1 - 5 ⭐)</Label>
-                      <Input 
-                        value={form.rating} 
-                        onChange={(e) => setForm({ ...form, rating: e.target.value })} 
-                        onWheel={(e) => e.currentTarget.blur()}
-                        type="number" 
-                        min="1" 
-                        max="5" 
-                        step="0.1" 
-                        placeholder="5" 
-                        className="mt-1 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none" 
-                      />
-                    </div>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-start">
@@ -370,6 +356,8 @@ const AdminProducts = () => {
                       >
                         <option value="Day Crackers">☀️ Day Crackers</option>
                         <option value="Night Crackers">🌙 Night Crackers</option>
+                        <option value="Kids Crackers">🧒 Kids Crackers</option>
+                        <option value="Gift Boxes">🎁 Gift Boxes</option>
                       </select>
                     </div>
                     <div>
@@ -619,9 +607,19 @@ const AdminProducts = () => {
                         <span className={`text-[11px] font-extrabold px-2.5 py-1 rounded-full border inline-flex items-center gap-1 ${
                           p.crackerType === 'Night Crackers'
                             ? 'bg-purple-50 text-purple-700 border-purple-200'
-                            : 'bg-amber-50 text-amber-700 border-amber-200'
+                            : p.crackerType === 'Kids Crackers'
+                              ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                              : p.crackerType === 'Gift Boxes'
+                                ? 'bg-rose-50 text-rose-700 border-rose-200'
+                                : 'bg-amber-50 text-amber-700 border-amber-200'
                         }`}>
-                          {p.crackerType === 'Night Crackers' ? '🌙 Night' : '☀️ Day'}
+                          {p.crackerType === 'Night Crackers'
+                            ? '🌙 Night'
+                            : p.crackerType === 'Kids Crackers'
+                              ? '🧒 Kids'
+                              : p.crackerType === 'Gift Boxes'
+                                ? '🎁 Gift Boxes'
+                                : '☀️ Day'}
                         </span>
                       </td>
                       <td className="p-3 text-right">

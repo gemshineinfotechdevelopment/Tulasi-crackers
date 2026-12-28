@@ -91,6 +91,14 @@ const Catalog = () => {
       setSelectedCategory("Night Crackers");
       return;
     }
+    if (typeParam === "kids") {
+      setSelectedCategory("Kids Crackers");
+      return;
+    }
+    if (typeParam === "gift") {
+      setSelectedCategory("Gift Boxes");
+      return;
+    }
 
     if (catParam && catParam !== "all") {
       const found = categories.find((c) => {
@@ -110,7 +118,9 @@ const Catalog = () => {
 
   const uniqueCategoryNames = useMemo(() => {
     const names = categories.map((c) => c.name);
-    return ["All Categories", "Day Crackers", "Night Crackers", ...names];
+    const base = ["All Categories", "Day Crackers", "Night Crackers", "Kids Crackers", "Gift Boxes"];
+    const extra = names.filter((n) => !base.some((b) => b.toLowerCase() === n.toLowerCase()));
+    return [...base, ...extra];
   }, [categories]);
 
   const filtered = useMemo(() => {
@@ -121,6 +131,10 @@ const Catalog = () => {
         result = result.filter((p) => p.crackerType === "Day Crackers" || !p.crackerType);
       } else if (selectedCategory.toLowerCase() === "night crackers") {
         result = result.filter((p) => p.crackerType === "Night Crackers");
+      } else if (selectedCategory.toLowerCase() === "kids crackers") {
+        result = result.filter((p) => p.crackerType === "Kids Crackers");
+      } else if (selectedCategory.toLowerCase() === "gift boxes") {
+        result = result.filter((p) => p.crackerType === "Gift Boxes");
       } else {
         result = result.filter((p) => {
           const cat = p.category as unknown as { _id?: string; id?: string; name?: string } | string;

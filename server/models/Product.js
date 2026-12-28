@@ -111,7 +111,7 @@ const productSchema = new mongoose.Schema(
     },
     crackerType: {
       type: String,
-      enum: ['Day Crackers', 'Night Crackers'],
+      enum: ['Day Crackers', 'Night Crackers', 'Kids Crackers', 'Gift Boxes'],
       default: 'Day Crackers'
     }
   },

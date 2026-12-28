@@ -25,7 +25,7 @@ export interface Product {
   godownStockPieces?: number;
   minimumStock?: number;
   isSaiYogiVerified?: boolean;
-  crackerType?: 'Day Crackers' | 'Night Crackers' | string;
+  crackerType?: 'Day Crackers' | 'Night Crackers' | 'Kids Crackers' | 'Gift Boxes' | string;
 }
 
 export interface Category {
