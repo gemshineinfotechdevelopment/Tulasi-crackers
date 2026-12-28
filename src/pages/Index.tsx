@@ -218,7 +218,7 @@ const Index = () => {
       {/* 1. FULL-WIDTH BANNER SHOWCASE (NO TEXT / NO OVERLAY / NO CROP)      */}
       {/* =================================================================== */}
       <section className="relative w-full bg-[#FFFFFF] overflow-hidden">
-        <div className="relative w-full aspect-[16/9] lg:aspect-auto lg:h-[calc(100svh-6.25rem)] bg-[#42020B] flex items-center justify-center overflow-hidden">
+        <div className="relative w-full aspect-[16/9] lg:aspect-auto lg:h-[calc(100svh-6.75rem)] bg-[#42020B] flex items-center justify-center overflow-hidden">
           <AnimatePresence mode="wait">
             <motion.img
               key={heroImages[activeHeroIdx] || heroCelebrationBg}

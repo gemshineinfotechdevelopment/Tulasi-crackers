@@ -94,14 +94,14 @@ const UserHeader: React.FC<UserHeaderProps> = ({ isHidden = false }) => {
             ))}
           </div>
         </div>
-        <div className="container mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
+        <div className="container mx-auto px-3 sm:px-6 lg:px-8 h-[68px] sm:h-[76px] flex items-center justify-between gap-2 sm:gap-4">
           {/* Brand */}
-          <Link to="/" className="flex items-center gap-2 min-w-0 flex-1 lg:flex-none group">
+          <Link to="/" className="flex items-center gap-2.5 min-w-0 flex-1 lg:flex-none group">
             {settings?.logo && (
               <img
                 src={settings.logo}
                 alt={settings.siteName || "Thulasi Crackers"}
-                className="h-8 sm:h-10 w-auto max-w-[88px] sm:max-w-[140px] object-contain rounded-lg shrink-0 transition-transform duration-300 group-hover:scale-105"
+                className="h-12 sm:h-14 lg:h-[60px] w-auto max-w-[150px] sm:max-w-[200px] lg:max-w-[240px] object-contain rounded-lg shrink-0 transition-transform duration-300 group-hover:scale-105"
               />
             )}
             <div className="hidden lg:flex flex-col min-w-0">
@@ -269,8 +269,8 @@ const UserHeader: React.FC<UserHeaderProps> = ({ isHidden = false }) => {
         )}
       </AnimatePresence>
 
-      {/* Consistent 96px header spacer (32px announcement + 64px navbar) so hero stays unobscured */}
-      <div className="w-full shrink-0 h-24" />
+      {/* Consistent header spacer (32px announcement + 68px/76px navbar) so hero stays unobscured */}
+      <div className="w-full shrink-0 h-[100px] sm:h-[108px]" />
     </>
   );
 };

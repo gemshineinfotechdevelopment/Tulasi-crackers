@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Save, Settings, Loader, Edit2, X, Plus, Trash2, Upload, Loader2, KeyRound, Eye, EyeOff, Image as ImageIcon, ArrowLeft, ArrowRight, Youtube } from "lucide-react";
+import { Save, Settings, Loader, Edit2, X, Plus, Trash2, Upload, Loader2, KeyRound, Eye, EyeOff, Image as ImageIcon, ArrowLeft, ArrowRight, Youtube, Check } from "lucide-react";
 import AdminSidebar from "@/components/layout/AdminSidebar";
 import AdminNavbar from "@/components/layout/AdminNavbar";
 import { Button } from "@/components/ui/button";
@@ -16,6 +16,8 @@ const AdminContent = () => {
   const [isEditing, setIsEditing] = useState(false);
   const [isUploadingLogo, setIsUploadingLogo] = useState(false);
   const [isUploadingBanner, setIsUploadingBanner] = useState(false);
+  const [isSavingShorts, setIsSavingShorts] = useState(false);
+  const [newlyAddedShortIdx, setNewlyAddedShortIdx] = useState<number | null>(null);
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showNewPassword, setShowNewPassword] = useState(false);
@@ -68,11 +70,14 @@ const AdminContent = () => {
         const url = await uploadImageToCloudinary(file, "hero_banners");
         uploadedUrls.push(url);
       }
+      const nextBanners = [...(form.heroBanners || []), ...uploadedUrls].slice(0, 4);
       setForm((prev) => ({
         ...prev,
-        heroBanners: [...(prev.heroBanners || []), ...uploadedUrls].slice(0, 4),
+        heroBanners: nextBanners,
       }));
-      toast.success(`${uploadedUrls.length} banner image${uploadedUrls.length > 1 ? "s" : ""} uploaded!`);
+      await updateSettingsAPI({ heroBanners: nextBanners });
+      await updateSettings({ ...settings, heroBanners: nextBanners });
+      toast.success(`${uploadedUrls.length} banner image${uploadedUrls.length > 1 ? "s" : ""} uploaded & saved!`);
     } catch (err: any) {
       toast.error(`Failed to upload banner: ${err.message || err}`);
     } finally {
@@ -81,21 +86,53 @@ const AdminContent = () => {
     }
   };
 
-  const handleRemoveBanner = (index: number) => {
+  const handleRemoveBanner = async (index: number) => {
+    const nextBanners = (form.heroBanners || []).filter((_, i) => i !== index);
     setForm((prev) => ({
       ...prev,
-      heroBanners: (prev.heroBanners || []).filter((_, i) => i !== index),
+      heroBanners: nextBanners,
     }));
+    try {
+      await updateSettingsAPI({ heroBanners: nextBanners });
+      await updateSettings({ ...settings, heroBanners: nextBanners });
+      toast.success("Banner removed!");
+    } catch (err: any) {
+      toast.error(err?.message || "Failed to remove banner");
+    }
   };
 
-  const handleMoveBanner = (index: number, direction: -1 | 1) => {
-    setForm((prev) => {
-      const list = [...(prev.heroBanners || [])];
-      const targetIndex = index + direction;
-      if (targetIndex < 0 || targetIndex >= list.length) return prev;
-      [list[index], list[targetIndex]] = [list[targetIndex], list[index]];
-      return { ...prev, heroBanners: list };
-    });
+  const handleMoveBanner = async (index: number, direction: -1 | 1) => {
+    const list = [...(form.heroBanners || [])];
+    const targetIndex = index + direction;
+    if (targetIndex < 0 || targetIndex >= list.length) return;
+    [list[index], list[targetIndex]] = [list[targetIndex], list[index]];
+    setForm((prev) => ({ ...prev, heroBanners: list }));
+    try {
+      await updateSettingsAPI({ heroBanners: list });
+      await updateSettings({ ...settings, heroBanners: list });
+    } catch (err: any) {
+      toast.error(err?.message || "Failed to reorder banners");
+    }
+  };
+
+  const isValidYoutubeUrl = (url: string) =>
+    /(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/i.test(
+      (url || "").trim()
+    );
+
+  const handleConfirmYoutubeShorts = async (customList?: { title: string; url: string }[]) => {
+    const source = customList ?? (form.youtubeVideos || []);
+    const cleaned = source.filter((v) => v.url?.trim());
+    setIsSavingShorts(true);
+    try {
+      await updateSettingsAPI({ youtubeVideos: cleaned });
+      await updateSettings({ ...settings, youtubeVideos: cleaned });
+      toast.success("YouTube Shorts saved to homepage!");
+    } catch (err: any) {
+      toast.error(err?.message || "Failed to save YouTube Shorts");
+    } finally {
+      setIsSavingShorts(false);
+    }
   };
 
   const handleCancel = () => {
@@ -273,36 +310,34 @@ const AdminContent = () => {
                         <span className="text-xs font-semibold text-gray-700">
                           Banner #{idx + 1}
                         </span>
-                        {isEditing && (
-                          <div className="flex items-center gap-1">
-                            <button
-                              type="button"
-                              onClick={() => handleMoveBanner(idx, -1)}
-                              disabled={idx === 0}
-                              title="Move Left"
-                              className="p-1 rounded hover:bg-gray-200 text-gray-700 disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed"
-                            >
-                              <ArrowLeft className="h-3.5 w-3.5" />
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => handleMoveBanner(idx, 1)}
-                              disabled={idx === (form.heroBanners?.length || 0) - 1}
-                              title="Move Right"
-                              className="p-1 rounded hover:bg-gray-200 text-gray-700 disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed"
-                            >
-                              <ArrowRight className="h-3.5 w-3.5" />
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => handleRemoveBanner(idx)}
-                              title="Remove Banner"
-                              className="p-1 rounded hover:bg-red-100 text-red-600 cursor-pointer"
-                            >
-                              <Trash2 className="h-3.5 w-3.5" />
-                            </button>
-                          </div>
-                        )}
+                        <div className="flex items-center gap-1">
+                          <button
+                            type="button"
+                            onClick={() => handleMoveBanner(idx, -1)}
+                            disabled={idx === 0}
+                            title="Move Left"
+                            className="p-1 rounded hover:bg-gray-200 text-gray-700 disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed"
+                          >
+                            <ArrowLeft className="h-3.5 w-3.5" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleMoveBanner(idx, 1)}
+                            disabled={idx === (form.heroBanners?.length || 0) - 1}
+                            title="Move Right"
+                            className="p-1 rounded hover:bg-gray-200 text-gray-700 disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed"
+                          >
+                            <ArrowRight className="h-3.5 w-3.5" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleRemoveBanner(idx)}
+                            title="Remove Banner"
+                            className="p-1 rounded hover:bg-red-100 text-red-600 cursor-pointer"
+                          >
+                            <Trash2 className="h-3.5 w-3.5" />
+                          </button>
+                        </div>
                       </div>
                     </div>
                   ))}
@@ -313,38 +348,32 @@ const AdminContent = () => {
                 </div>
               )}
 
-              {isEditing ? (
-                (form.heroBanners || []).length < 4 ? (
-                  <div className="pt-1">
-                    <label className="inline-flex cursor-pointer bg-gray-100 text-gray-900 border border-gray-300 text-xs font-semibold px-4 py-2.5 rounded-md hover:bg-gray-200 items-center gap-2 transition-colors">
-                      {isUploadingBanner ? (
-                        <Loader2 className="h-4 w-4 animate-spin" />
-                      ) : (
-                        <Upload className="h-4 w-4" />
-                      )}
-                      <span>
-                        {isUploadingBanner
-                          ? "Uploading Banner..."
-                          : `Upload Banner Image (${4 - (form.heroBanners || []).length} left)`}
-                      </span>
-                      <input
-                        type="file"
-                        accept="image/*"
-                        multiple
-                        disabled={isUploadingBanner}
-                        onChange={handleBannerUpload}
-                        className="hidden"
-                      />
-                    </label>
-                  </div>
-                ) : (
-                  <p className="text-xs font-medium text-amber-700">
-                    Maximum limit of 4 banner images reached. Remove one to upload a new banner.
-                  </p>
-                )
+              {(form.heroBanners || []).length < 4 ? (
+                <div className="pt-1">
+                  <label className="inline-flex cursor-pointer bg-gray-100 text-gray-900 border border-gray-300 text-xs font-semibold px-4 py-2.5 rounded-md hover:bg-gray-200 items-center gap-2 transition-colors">
+                    {isUploadingBanner ? (
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                    ) : (
+                      <Upload className="h-4 w-4" />
+                    )}
+                    <span>
+                      {isUploadingBanner
+                        ? "Uploading Banner..."
+                        : `Upload Banner Image (${4 - (form.heroBanners || []).length} left)`}
+                    </span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      multiple
+                      disabled={isUploadingBanner}
+                      onChange={handleBannerUpload}
+                      className="hidden"
+                    />
+                  </label>
+                </div>
               ) : (
-                <p className="text-[11px] text-muted-foreground italic">
-                  Click the Edit button at the top to upload, reorder, or remove banner images.
+                <p className="text-xs font-medium text-amber-700">
+                  Maximum limit of 4 banner images reached. Remove one to upload a new banner.
                 </p>
               )}
             </div>
@@ -375,85 +404,123 @@ const AdminContent = () => {
                     <Youtube className="h-5 w-5 text-[#5C0411]" /> Homepage YouTube Shorts
                   </h2>
                   <p className="text-xs text-muted-foreground mt-0.5">
-                    Add YouTube Shorts links to display in the vertical (9:16) slow-motion scrolling showcase on the homepage.
+                    Paste YouTube Shorts links and click the green tick (✓) to save them to the homepage.
                   </p>
                 </div>
-                {isEditing && (
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    onClick={() =>
-                      setForm((prev) => ({
-                        ...prev,
-                        youtubeVideos: [...(prev.youtubeVideos || []), { title: "", url: "" }],
-                      }))
-                    }
-                    className="gap-1.5"
-                  >
-                    <Plus className="h-4 w-4" /> Add Video
-                  </Button>
-                )}
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => {
+                    const nextIdx = (form.youtubeVideos || []).length;
+                    setForm((prev) => ({
+                      ...prev,
+                      youtubeVideos: [...(prev.youtubeVideos || []), { title: "", url: "" }],
+                    }));
+                    setNewlyAddedShortIdx(nextIdx);
+                  }}
+                  className="gap-1.5"
+                >
+                  <Plus className="h-4 w-4" /> Add Video
+                </Button>
               </div>
 
               {(form.youtubeVideos || []).length > 0 ? (
                 <div className="space-y-3">
-                  {(form.youtubeVideos || []).map((video, idx) => (
-                    <div
-                      key={idx}
-                      className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end p-3 rounded-lg border border-border bg-gray-50/70"
-                    >
-                      <div className="sm:col-span-4 space-y-1">
-                        <Label className="text-xs">Title (Optional)</Label>
-                        <Input
-                          placeholder="e.g. Sky Shots Demo"
-                          value={video.title || ""}
-                          disabled={!isEditing}
-                          onChange={(e) => {
-                            const updated = [...(form.youtubeVideos || [])];
-                            updated[idx] = { ...updated[idx], title: e.target.value };
-                            setForm({ ...form, youtubeVideos: updated });
-                          }}
-                          className={`bg-white text-gray-900 border-gray-300 ${!isEditing ? "bg-gray-100 cursor-not-allowed opacity-90" : ""}`}
-                        />
+                  {(form.youtubeVideos || []).map((video, idx) => {
+                    const validLink = isValidYoutubeUrl(video.url || "");
+                    const isNewRow = idx === newlyAddedShortIdx || !video.url?.trim();
+                    return (
+                      <div
+                        key={idx}
+                        className={`p-3 rounded-lg border transition-all space-y-2 ${
+                          isNewRow
+                            ? "border-[#5C0411]/50 bg-[#FAD065]/15 ring-2 ring-[#5C0411]/20"
+                            : "border-border bg-gray-50/70"
+                        }`}
+                      >
+                        <div className="flex items-center justify-between">
+                          <span className="text-[11px] font-bold text-[#5C0411] uppercase tracking-wider">
+                            Short #{idx + 1}
+                          </span>
+                          {isNewRow && (
+                            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#5C0411] text-[#FAD065]">
+                              New — Paste Link Below
+                            </span>
+                          )}
+                        </div>
+                        <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
+                          <div className="sm:col-span-4 space-y-1">
+                            <Label className="text-xs">Title (Optional)</Label>
+                            <Input
+                              placeholder="e.g. Sky Shots Demo"
+                              value={video.title || ""}
+                              onChange={(e) => {
+                                const updated = [...(form.youtubeVideos || [])];
+                                updated[idx] = { ...updated[idx], title: e.target.value };
+                                setForm({ ...form, youtubeVideos: updated });
+                              }}
+                              className="bg-white text-gray-900 border-gray-300"
+                            />
+                          </div>
+                          <div className="sm:col-span-6 space-y-1">
+                            <Label className="text-xs">YouTube Shorts URL</Label>
+                            <Input
+                              autoFocus={idx === newlyAddedShortIdx}
+                              placeholder="https://www.youtube.com/shorts/..."
+                              value={video.url || ""}
+                              onChange={(e) => {
+                                const updated = [...(form.youtubeVideos || [])];
+                                updated[idx] = { ...updated[idx], url: e.target.value };
+                                setForm({ ...form, youtubeVideos: updated });
+                              }}
+                              className="bg-white text-gray-900 border-gray-300"
+                            />
+                          </div>
+                          <div className="sm:col-span-2 flex items-center justify-end gap-1.5">
+                            {validLink && (
+                              <button
+                                type="button"
+                                disabled={isSavingShorts}
+                                onClick={() => {
+                                  setNewlyAddedShortIdx(null);
+                                  handleConfirmYoutubeShorts();
+                                }}
+                                title="Save this YouTube Short"
+                                className="p-2 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs cursor-pointer disabled:opacity-50"
+                              >
+                                {isSavingShorts ? (
+                                  <Loader2 className="h-4 w-4 animate-spin" />
+                                ) : (
+                                  <Check className="h-4 w-4" />
+                                )}
+                              </button>
+                            )}
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setNewlyAddedShortIdx(null);
+                                const nextList = (form.youtubeVideos || []).filter((_, i) => i !== idx);
+                                setForm((prev) => ({
+                                  ...prev,
+                                  youtubeVideos: nextList,
+                                }));
+                                handleConfirmYoutubeShorts(nextList);
+                              }}
+                              title="Remove Video"
+                              className="p-2 rounded-md text-red-600 hover:bg-red-100 cursor-pointer"
+                            >
+                              <Trash2 className="h-4 w-4" />
+                            </button>
+                          </div>
+                        </div>
                       </div>
-                      <div className="sm:col-span-7 space-y-1">
-                        <Label className="text-xs">YouTube Shorts URL</Label>
-                        <Input
-                          placeholder="https://www.youtube.com/shorts/..."
-                          value={video.url || ""}
-                          disabled={!isEditing}
-                          onChange={(e) => {
-                            const updated = [...(form.youtubeVideos || [])];
-                            updated[idx] = { ...updated[idx], url: e.target.value };
-                            setForm({ ...form, youtubeVideos: updated });
-                          }}
-                          className={`bg-white text-gray-900 border-gray-300 ${!isEditing ? "bg-gray-100 cursor-not-allowed opacity-90" : ""}`}
-                        />
-                      </div>
-                      <div className="sm:col-span-1 flex justify-end">
-                        {isEditing && (
-                          <button
-                            type="button"
-                            onClick={() =>
-                              setForm((prev) => ({
-                                ...prev,
-                                youtubeVideos: (prev.youtubeVideos || []).filter((_, i) => i !== idx),
-                              }))
-                            }
-                            title="Remove Video"
-                            className="p-2 rounded-md text-red-600 hover:bg-red-100 cursor-pointer"
-                          >
-                            <Trash2 className="h-4 w-4" />
-                          </button>
-                        )}
-                      </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               ) : (
                 <div className="rounded-lg border border-dashed border-gray-300 bg-gray-50/70 p-4 text-center text-xs text-muted-foreground">
-                  No YouTube videos added yet. Click Edit and "+ Add Video" to add video links.
+                  No YouTube Shorts added yet. Click &quot;+ Add Video&quot; and paste a Shorts link.
                 </div>
               )}
             </div>
@@ -651,77 +718,6 @@ const AdminContent = () => {
                     </label>
                   </div>
                 </div>
-              </div>
-            </div>
-
-            {/* YouTube Promotional Videos */}
-            <div className="bg-card border border-border rounded-lg p-6 space-y-4">
-              <h2 className="font-display font-bold text-lg flex items-center gap-2">
-                Promotional YouTube Videos
-              </h2>
-              <div className="space-y-4">
-                {(form.youtubeVideos || []).map((video, index) => (
-                  <div key={index} className="flex gap-4 items-end bg-gray-50 p-4 rounded-lg border border-gray-200 flex-wrap md:flex-nowrap">
-                    <div className="flex-1 space-y-2 w-full min-w-[200px]">
-                      <Label>Title</Label>
-                      <Input
-                        placeholder="e.g. Grand Celebration Video"
-                        value={video.title}
-                        onChange={(e) => {
-                          const newVideos = [...(form.youtubeVideos || [])];
-                          newVideos[index].title = e.target.value;
-                          setForm({ ...form, youtubeVideos: newVideos });
-                        }}
-                        disabled={!isEditing}
-                        className={`bg-white text-gray-900 border-gray-300 ${!isEditing ? "bg-gray-100 cursor-not-allowed opacity-90" : "focus:bg-white"}`}
-                      />
-                    </div>
-                    <div className="flex-1 space-y-2 w-full min-w-[200px]">
-                      <Label>YouTube URL</Label>
-                      <Input
-                        placeholder="e.g. https://www.youtube.com/watch?v=..."
-                        value={video.url}
-                        onChange={(e) => {
-                          const newVideos = [...(form.youtubeVideos || [])];
-                          newVideos[index].url = e.target.value;
-                          setForm({ ...form, youtubeVideos: newVideos });
-                        }}
-                        disabled={!isEditing}
-                        className={`bg-white text-gray-900 border-gray-300 ${!isEditing ? "bg-gray-100 cursor-not-allowed opacity-90" : "focus:bg-white"}`}
-                      />
-                    </div>
-                    {isEditing && (
-                      <Button
-                        type="button"
-                        variant="destructive"
-                        size="icon"
-                        onClick={() => {
-                          const newVideos = [...(form.youtubeVideos || [])];
-                          newVideos.splice(index, 1);
-                          setForm({ ...form, youtubeVideos: newVideos });
-                        }}
-                        className="shrink-0"
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </Button>
-                    )}
-                  </div>
-                ))}
-                
-                {isEditing && (
-                  <Button
-                    type="button"
-                    variant="outline"
-                    className="w-full gap-2 border-dashed"
-                    onClick={() => {
-                      const newVideos = [...(form.youtubeVideos || []), { title: '', url: '' }];
-                      setForm({ ...form, youtubeVideos: newVideos });
-                    }}
-                  >
-                    <Plus className="h-4 w-4" /> Add Video
-                  </Button>
-                )}
-                <p className="text-[10px] text-muted-foreground italic">These videos will be displayed in the Fireworks Showcase section on the Home page.</p>
               </div>
             </div>
 
