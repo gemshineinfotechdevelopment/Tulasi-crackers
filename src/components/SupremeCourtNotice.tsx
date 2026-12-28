@@ -17,8 +17,8 @@ const SupremeCourtNotice: React.FC = () => {
       aria-labelledby="sc-notice-title"
       className="fixed inset-0 z-[200] bg-black/65 backdrop-blur-xs flex items-end justify-center p-3 sm:p-6 pb-4 sm:pb-6 animate-in fade-in duration-200"
     >
-      <div className="bg-[#F7EFE3] rounded-2xl max-w-xl w-full shadow-2xl border-2 border-[#D8BD91] overflow-hidden animate-notice-slide-up">
-        <div className="bg-gradient-to-r from-[#450D19] to-[#641626] px-6 py-4 flex items-center gap-3 text-[#F7EFE3]">
+      <div className="bg-[#FFFFFF] rounded-2xl max-w-xl w-full shadow-2xl border-2 border-[#D8BD91] overflow-hidden animate-notice-slide-up">
+        <div className="bg-gradient-to-r from-[#450D19] to-[#641626] px-6 py-4 flex items-center gap-3 text-[#FFFFFF]">
           <div className="w-10 h-10 rounded-full bg-[#D8BD91]/20 border border-[#D8BD91]/60 flex items-center justify-center shrink-0">
             <AlertTriangle className="w-5 h-5 text-[#D8BD91]" />
           </div>
@@ -35,7 +35,7 @@ const SupremeCourtNotice: React.FC = () => {
           <button
             type="button"
             onClick={() => setIsOpen(false)}
-            className="w-full sm:w-auto min-w-[140px] px-8 py-2.5 bg-[#641626] hover:bg-[#450D19] text-[#F7EFE3] font-extrabold text-sm uppercase tracking-wider rounded-xl shadow-md hover:shadow-lg transition-all active:scale-95 cursor-pointer"
+            className="w-full sm:w-auto min-w-[140px] px-8 py-2.5 bg-[#641626] hover:bg-[#450D19] text-[#FFFFFF] font-extrabold text-sm uppercase tracking-wider rounded-xl shadow-md hover:shadow-lg transition-all active:scale-95 cursor-pointer"
           >
             OK
           </button>

@@ -50,9 +50,9 @@ const PriceListModal: React.FC = () => {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogContent className="sm:max-w-lg rounded-3xl p-0 overflow-hidden border border-[#D8BD91]/70 shadow-2xl bg-[#F7EFE3] transition-all duration-200">
+      <DialogContent className="sm:max-w-lg rounded-3xl p-0 overflow-hidden border border-[#D8BD91]/70 shadow-2xl bg-[#FFFFFF] transition-all duration-200">
         {/* Top Gradient Header */}
-        <div className="bg-gradient-to-br from-[#450D19] to-[#641626] p-6 text-[#F7EFE3] relative overflow-hidden">
+        <div className="bg-gradient-to-br from-[#450D19] to-[#641626] p-6 text-[#FFFFFF] relative overflow-hidden">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -top-12 -right-12 w-36 h-36 rounded-full bg-[#D8BD91]/20 blur-2xl"
@@ -62,10 +62,10 @@ const PriceListModal: React.FC = () => {
               <Sparkles className="w-3 h-3" />
               <span>{new Date().getFullYear()} Official Catalog</span>
             </span>
-            <DialogTitle className="font-display text-2xl sm:text-3xl font-black tracking-tight text-[#F7EFE3]">
+            <DialogTitle className="font-display text-2xl sm:text-3xl font-black tracking-tight text-[#FFFFFF]">
               {settings.siteName || "Thulasi Crackers"} Price List
             </DialogTitle>
-            <DialogDescription className="text-[#F7EFE3]/90 text-xs sm:text-sm font-medium">
+            <DialogDescription className="text-[#FFFFFF]/90 text-xs sm:text-sm font-medium">
               Download our latest Sivakasi wholesale price list PDF directly to your device.
             </DialogDescription>
           </DialogHeader>
@@ -90,7 +90,7 @@ const PriceListModal: React.FC = () => {
               <Button
                 onClick={handleDownload}
                 disabled={downloading}
-                className="w-full bg-none bg-[#641626] hover:bg-[#450D19] text-[#F7EFE3] font-black text-xs uppercase tracking-wider h-11 rounded-xl shadow-md cursor-pointer"
+                className="w-full bg-none bg-[#641626] hover:bg-[#450D19] text-[#FFFFFF] font-black text-xs uppercase tracking-wider h-11 rounded-xl shadow-md cursor-pointer"
               >
                 {downloading ? (
                   <>
@@ -119,7 +119,7 @@ const PriceListModal: React.FC = () => {
             </div>
           ) : !isLoading && !settings.priceListPdf ? (
             <div className="bg-white/80 border border-[#D8BD91]/60 rounded-2xl p-6 text-center space-y-3">
-              <div className="w-14 h-14 mx-auto rounded-2xl bg-[#F7EFE3] text-[#641626] border border-[#D8BD91] flex items-center justify-center">
+              <div className="w-14 h-14 mx-auto rounded-2xl bg-[#FFFFFF] text-[#641626] border border-[#D8BD91] flex items-center justify-center">
                 <FileX className="w-7 h-7" />
               </div>
               <div>
@@ -136,7 +136,7 @@ const PriceListModal: React.FC = () => {
                   setOpen(false);
                   navigate("/catalog");
                 }}
-                className="bg-[#641626] hover:bg-[#450D19] text-[#F7EFE3] font-bold text-xs uppercase tracking-wider h-10 px-5 rounded-xl cursor-pointer"
+                className="bg-[#641626] hover:bg-[#450D19] text-[#FFFFFF] font-bold text-xs uppercase tracking-wider h-10 px-5 rounded-xl cursor-pointer"
               >
                 <span>Open All Products</span>
                 <ArrowRight className="ml-1.5 h-4 w-4" />

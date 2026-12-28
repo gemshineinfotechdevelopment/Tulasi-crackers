@@ -55,6 +55,16 @@ const UserHeader: React.FC<UserHeaderProps> = ({ isHidden = false }) => {
     }
   };
 
+  const announcements = [
+    settings?.news?.trim() || "",
+    settings?.discountPercent && settings.discountPercent > 0
+      ? `Flat ${settings.discountPercent}% OFF on Sivakasi Crackers`
+      : "",
+    `Minimum Order ₹${(settings?.minimumPurchaseAmount || 500).toLocaleString("en-IN")}`,
+    "Direct Factory Wholesale & Retail",
+    "Moisture-Proof Packing & Pan-India Dispatch",
+  ].filter(Boolean);
+
   return (
     <>
       <header
@@ -62,25 +72,43 @@ const UserHeader: React.FC<UserHeaderProps> = ({ isHidden = false }) => {
           isHidden ? "-translate-y-full" : "translate-y-0"
         } ${
           scrolled
-            ? "bg-gradient-to-r from-[#42020B]/95 via-[#5C0411]/95 to-[#42020B]/95 backdrop-blur-xl shadow-[0_8px_28px_rgba(92,4,17,0.28)] border-b border-[#EABF83]/45 text-[#FFF8ED]"
-            : "bg-gradient-to-r from-[#5C0411] via-[#7A0C18] to-[#5C0411] border-b border-[#EABF83]/40 text-[#FFF8ED]"
+            ? "bg-white/95 backdrop-blur-xl shadow-[0_8px_24px_rgba(92,4,17,0.1)] border-b border-[#D8BD91]/75 text-[#35251F]"
+            : "bg-white border-b border-[#D8BD91]/65 text-[#35251F]"
         }`}
       >
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        {/* Top Announcement Bar */}
+        <div className="w-full h-8 bg-gradient-to-r from-[#42020B] via-[#5C0411] to-[#42020B] text-white border-b border-[#FAD065]/35 overflow-hidden flex items-center">
+          <div className="animate-top-marquee flex items-center hover:[animation-play-state:paused]">
+            {[0, 1].map((dup) => (
+              <div key={dup} className="flex items-center gap-6 px-4 shrink-0">
+                {announcements.map((text, idx) => (
+                  <span
+                    key={`${dup}-${idx}`}
+                    className="inline-flex items-center gap-2 text-[11px] sm:text-xs font-semibold tracking-wide text-white/95 whitespace-nowrap"
+                  >
+                    <span className="text-[#FAD065] text-[10px]">◆</span>
+                    <span>{text}</span>
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="container mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
           {/* Brand */}
-          <Link to="/" className="flex items-center gap-2.5 shrink-0 group">
+          <Link to="/" className="flex items-center gap-2 min-w-0 flex-1 lg:flex-none group">
             {settings?.logo && (
               <img
                 src={settings.logo}
                 alt={settings.siteName || "Thulasi Crackers"}
-                className="h-11 sm:h-12 w-auto max-w-[140px] sm:max-w-[170px] object-contain rounded-lg transition-transform duration-300 group-hover:scale-105"
+                className="h-8 sm:h-10 w-auto max-w-[88px] sm:max-w-[140px] object-contain rounded-lg shrink-0 transition-transform duration-300 group-hover:scale-105"
               />
             )}
-            <div className="flex flex-col">
-              <span className="font-nav-brand font-bold text-lg sm:text-xl tracking-wide leading-none text-[#FAD065]">
+            <div className="hidden lg:flex flex-col min-w-0">
+              <span className="font-nav-brand font-bold text-xs sm:text-base lg:text-lg tracking-wide leading-none text-[#5C0411] truncate">
                 {settings?.siteName || "Thulasi Crackers"}
               </span>
-              <span className="font-nav-link text-[10px] font-bold uppercase tracking-[0.26em] text-[#FFF8ED]/80 mt-1">
+              <span className="font-nav-link text-[8px] sm:text-[10px] font-bold uppercase tracking-[0.2em] text-[#97171C]/85 mt-0.5 sm:mt-1 truncate">
                 Sivakasi
               </span>
             </div>
@@ -95,7 +123,7 @@ const UserHeader: React.FC<UserHeaderProps> = ({ isHidden = false }) => {
                   key={item.path}
                   to={item.path}
                   className={`font-nav-link relative px-3.5 py-2 text-[14px] font-semibold transition-colors duration-200 group ${
-                    active ? "text-[#FAD065]" : "text-white hover:text-[#FAD065]"
+                    active ? "text-[#5C0411]" : "text-[#35251F] hover:text-[#5C0411]"
                   }`}
                 >
                   <span>{item.label}</span>
@@ -103,10 +131,10 @@ const UserHeader: React.FC<UserHeaderProps> = ({ isHidden = false }) => {
                     <motion.span
                       layoutId="desktop-nav-underline"
                       transition={{ type: "spring", stiffness: 360, damping: 30 }}
-                      className="absolute left-3.5 right-3.5 bottom-1 h-[2px] rounded-full bg-[#FAD065] shadow-[0_0_8px_rgba(250,208,101,0.65)]"
+                      className="absolute left-3.5 right-3.5 bottom-1 h-[2.5px] rounded-full bg-[#5C0411]"
                     />
                   ) : (
-                    <span className="absolute left-3.5 right-3.5 bottom-1 h-[1.5px] rounded-full origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 bg-[#FAD065]" />
+                    <span className="absolute left-3.5 right-3.5 bottom-1 h-[2px] rounded-full origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 bg-[#EF9A28]" />
                   )}
                 </Link>
               );
@@ -114,11 +142,11 @@ const UserHeader: React.FC<UserHeaderProps> = ({ isHidden = false }) => {
           </nav>
 
           {/* Right Controls */}
-          <div className="flex items-center gap-2.5 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
             <button
               type="button"
               onClick={handleUserClick}
-              className="h-9 px-3 rounded-full border border-[#D8BD91] bg-[#F7EFE3] hover:bg-[#D8BD91]/25 text-[#641626] transition-all duration-200 flex items-center gap-2 cursor-pointer shadow-2xs"
+              className="h-8 w-8 sm:h-9 sm:w-auto sm:px-3 rounded-full border border-[#D8BD91] bg-white hover:border-[#5C0411] text-[#5C0411] transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer shadow-2xs shrink-0"
               title={
                 isUserLoggedIn
                   ? `Account (${userName && userName !== "Customer" ? userName : userPhone || "Member"})`
@@ -136,13 +164,13 @@ const UserHeader: React.FC<UserHeaderProps> = ({ isHidden = false }) => {
             <button
               type="button"
               onClick={() => setIsCartOpen(true)}
-              className="relative h-9 px-3.5 rounded-full bg-[#641626] hover:bg-[#450D19] text-[#F7EFE3] border border-[#D8BD91]/40 shadow-sm transition-all duration-200 flex items-center gap-2 cursor-pointer"
+              className="relative h-8 px-2.5 sm:h-9 sm:px-3.5 rounded-full bg-[#5C0411] hover:bg-[#42020B] text-white border border-[#D8BD91]/50 shadow-sm transition-all duration-200 flex items-center gap-1.5 sm:gap-2 cursor-pointer shrink-0"
               title="Open Cart"
             >
-              <ShoppingCart className="h-4 w-4 text-[#D8BD91]" />
+              <ShoppingCart className="h-4 w-4 text-[#FAD065] shrink-0" />
               <span className="hidden sm:inline font-nav-link text-xs font-bold tracking-wider uppercase">Cart</span>
               {totalItems > 0 && (
-                <span className="bg-[#D8BD91] text-[#35251F] text-[10px] font-extrabold min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center">
+                <span className="bg-[#FAD065] text-[#5C0411] text-[10px] font-extrabold min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center">
                   {totalItems}
                 </span>
               )}
@@ -151,10 +179,10 @@ const UserHeader: React.FC<UserHeaderProps> = ({ isHidden = false }) => {
             <button
               type="button"
               onClick={() => setMenuOpen(true)}
-              className="lg:hidden h-9 w-9 rounded-full flex items-center justify-center border border-[#D8BD91] bg-[#F7EFE3] text-[#641626] hover:bg-[#D8BD91]/25 transition-colors"
+              className="lg:hidden h-8 w-8 sm:h-9 sm:w-9 rounded-full flex items-center justify-center border border-[#D8BD91] bg-white text-[#5C0411] hover:border-[#5C0411] transition-colors shrink-0"
               aria-label="Open menu"
             >
-              <Menu className="h-5 w-5" />
+              <Menu className="h-4 w-4 sm:h-5 sm:w-5" />
             </button>
           </div>
         </div>
@@ -178,11 +206,11 @@ const UserHeader: React.FC<UserHeaderProps> = ({ isHidden = false }) => {
               animate={{ x: 0 }}
               exit={{ x: "-100%" }}
               transition={{ type: "spring", stiffness: 320, damping: 32 }}
-              className="relative h-full w-[82vw] max-w-[320px] bg-[#450D19] text-[#F7EFE3] shadow-2xl flex flex-col border-r border-[#D8BD91]/25"
+              className="relative h-full w-[82vw] max-w-[320px] bg-[#450D19] text-[#FFFFFF] shadow-2xl flex flex-col border-r border-[#D8BD91]/25"
             >
               <div className="p-5 flex items-center justify-between border-b border-[#D8BD91]/20">
                 <div>
-                  <span className="font-editorial font-bold text-xl tracking-tight text-[#F7EFE3]">
+                  <span className="font-editorial font-bold text-xl tracking-tight text-[#FFFFFF]">
                     {settings?.siteName || "Thulasi Crackers"}
                   </span>
                   <p className="text-[10px] uppercase tracking-[0.2em] text-[#D8BD91] mt-0.5">
@@ -192,7 +220,7 @@ const UserHeader: React.FC<UserHeaderProps> = ({ isHidden = false }) => {
                 <button
                   type="button"
                   onClick={() => setMenuOpen(false)}
-                  className="p-2 rounded-full bg-[#641626] hover:bg-[#D8BD91]/20 text-[#F7EFE3] transition-colors"
+                  className="p-2 rounded-full bg-[#641626] hover:bg-[#D8BD91]/20 text-[#FFFFFF] transition-colors"
                   aria-label="Close menu"
                 >
                   <X className="h-5 w-5" />
@@ -209,8 +237,8 @@ const UserHeader: React.FC<UserHeaderProps> = ({ isHidden = false }) => {
                       onClick={() => setMenuOpen(false)}
                       className={`flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold transition-all ${
                         active
-                          ? "bg-[#F7EFE3] text-[#641626]"
-                          : "text-[#F7EFE3]/90 hover:bg-[#641626] hover:text-[#F7EFE3]"
+                          ? "bg-[#FFFFFF] text-[#641626]"
+                          : "text-[#FFFFFF]/90 hover:bg-[#641626] hover:text-[#FFFFFF]"
                       }`}
                     >
                       <span>{item.label}</span>
@@ -224,7 +252,7 @@ const UserHeader: React.FC<UserHeaderProps> = ({ isHidden = false }) => {
                 <Link
                   to="/my-account"
                   onClick={() => setMenuOpen(false)}
-                  className="flex-1 text-center py-2.5 rounded-lg bg-[#641626] hover:bg-[#641626]/80 text-[#F7EFE3] border border-[#D8BD91]/30 font-semibold transition-colors"
+                  className="flex-1 text-center py-2.5 rounded-lg bg-[#641626] hover:bg-[#641626]/80 text-[#FFFFFF] border border-[#D8BD91]/30 font-semibold transition-colors"
                 >
                   My Account
                 </Link>
@@ -241,8 +269,8 @@ const UserHeader: React.FC<UserHeaderProps> = ({ isHidden = false }) => {
         )}
       </AnimatePresence>
 
-      {/* Consistent 64px header spacer across all routes so the full hero banner stays unobscured */}
-      <div className="w-full shrink-0 h-16" />
+      {/* Consistent 96px header spacer (32px announcement + 64px navbar) so hero stays unobscured */}
+      <div className="w-full shrink-0 h-24" />
     </>
   );
 };

@@ -136,11 +136,11 @@ const ProductCard = ({
         onClick={handleDecrement}
         disabled={quantity <= 0}
         aria-label="Decrease quantity"
-        className="h-8 w-8 sm:h-9 sm:w-9 flex items-center justify-center rounded-xl bg-[#F7EFE3] border border-[#D8BD91] text-[#641626] md:hover:border-[#641626] md:hover:bg-[#D8BD91]/25 active:scale-95 transition-all font-bold shadow-xs disabled:opacity-40 cursor-pointer"
+        className="h-8 w-8 sm:h-9 sm:w-9 flex items-center justify-center rounded-xl bg-[#FFFFFF] border border-[#D8BD91] text-[#641626] md:hover:border-[#641626] md:hover:bg-[#D8BD91]/25 active:scale-95 transition-all font-bold shadow-xs disabled:opacity-40 cursor-pointer"
       >
         <Minus className="h-3.5 w-3.5 stroke-[2.5]" />
       </button>
-      <span className="flex-1 max-w-[60px] h-8 sm:h-9 flex items-center justify-center font-bold text-[#F7EFE3] bg-[#641626] rounded-xl text-xs sm:text-sm shadow-xs tabular-nums">
+      <span className="flex-1 max-w-[60px] h-8 sm:h-9 flex items-center justify-center font-bold text-[#FFFFFF] bg-[#641626] rounded-xl text-xs sm:text-sm shadow-xs tabular-nums">
         {quantity}
       </span>
       <button
@@ -148,7 +148,7 @@ const ProductCard = ({
         onClick={handleIncrement}
         disabled={isOutOfStock || quantity >= stockVal}
         aria-label="Increase quantity"
-        className="h-8 w-8 sm:h-9 sm:w-9 flex items-center justify-center rounded-xl bg-[#F7EFE3] border border-[#D8BD91] text-[#641626] md:hover:border-[#641626] md:hover:bg-[#D8BD91]/25 active:scale-95 transition-all font-bold shadow-xs disabled:opacity-40 cursor-pointer"
+        className="h-8 w-8 sm:h-9 sm:w-9 flex items-center justify-center rounded-xl bg-[#FFFFFF] border border-[#D8BD91] text-[#641626] md:hover:border-[#641626] md:hover:bg-[#D8BD91]/25 active:scale-95 transition-all font-bold shadow-xs disabled:opacity-40 cursor-pointer"
       >
         <Plus className="h-3.5 w-3.5 stroke-[2.5]" />
       </button>
@@ -162,8 +162,8 @@ const ProductCard = ({
           <div
             className={cn(
               compact
-                ? "rounded-[14px] overflow-hidden bg-gradient-to-b from-[#FCEBD0] via-[#F8DCBA] to-[#F3CA9E] border border-[#EABF83] md:hover:border-[#EF9A28] shadow-[0_10px_24px_rgba(92,4,17,0.15)] transition-all duration-300 ease-out md:hover:-translate-y-1 md:hover:shadow-[0_16px_32px_rgba(92,4,17,0.22),0_0_14px_rgba(250,208,101,0.25)] flex flex-col h-full relative cursor-pointer"
-                : "rounded-2xl overflow-hidden bg-[#FFF8ED] border border-[#EABF83] md:hover:border-[#EF9A28] shadow-[0_10px_28px_rgba(92,4,17,0.15)] transition-all duration-300 ease-out md:hover:-translate-y-1 md:hover:shadow-[0_18px_38px_rgba(92,4,17,0.22),0_0_16px_rgba(239,154,40,0.22)] flex flex-col h-full relative cursor-pointer",
+                ? "rounded-[14px] overflow-hidden bg-white border border-[#D8BD91]/80 md:hover:border-[#EF9A28] shadow-[0_6px_18px_rgba(92,4,17,0.08)] transition-all duration-300 ease-out md:hover:-translate-y-1 md:hover:shadow-[0_14px_28px_rgba(92,4,17,0.14)] flex flex-col h-full relative cursor-pointer"
+                : "rounded-2xl overflow-hidden bg-white border border-[#D8BD91]/80 md:hover:border-[#EF9A28] shadow-[0_6px_20px_rgba(92,4,17,0.08)] transition-all duration-300 ease-out md:hover:-translate-y-1 md:hover:shadow-[0_14px_30px_rgba(92,4,17,0.14)] flex flex-col h-full relative cursor-pointer",
               className
             )}
             onClick={() => (onCardClick ? onCardClick() : setShowDetails(true))}
@@ -180,8 +180,8 @@ const ProductCard = ({
             {/* Consistent Product Image Container */}
             <div
               className={cn(
-                "relative overflow-hidden border-b border-[#EABF83]/60",
-                compact ? "h-[96px] p-2 bg-transparent" : "aspect-square bg-[#F7EFE3]/70 p-3 sm:p-4"
+                "relative overflow-hidden border-b border-[#D8BD91]/40 bg-white flex items-center justify-center",
+                compact ? "h-[96px] p-2" : "aspect-square p-3 sm:p-4"
               )}
             >
               <img
@@ -190,7 +190,7 @@ const ProductCard = ({
                 width={400}
                 height={400}
                 className={cn(
-                  "w-full h-full object-contain transition-all duration-300 ease-out md:group-hover:scale-105 mix-blend-multiply",
+                  "max-w-full max-h-full w-auto h-auto object-contain transition-all duration-300 ease-out md:group-hover:scale-105 mix-blend-multiply",
                   alternateImage && "md:group-hover:opacity-0"
                 )}
                 loading="lazy"
@@ -204,13 +204,13 @@ const ProductCard = ({
                   width={400}
                   height={400}
                   loading="lazy"
-                  className="hidden md:block absolute inset-0 w-full h-full object-contain p-3 sm:p-4 opacity-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-300 ease-out mix-blend-multiply pointer-events-none"
+                  className="hidden md:block absolute inset-0 m-auto max-w-full max-h-full w-auto h-auto object-contain p-3 sm:p-4 opacity-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-300 ease-out mix-blend-multiply pointer-events-none"
                 />
               )}
 
               {/* Subtle Desktop Quick View Hint */}
               <div className="hidden md:flex absolute inset-0 bg-[#450D19]/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 items-center justify-center pointer-events-none">
-                <span className="inline-flex items-center gap-1.5 bg-[#F7EFE3]/95 backdrop-blur-sm text-[#641626] text-[11px] font-bold px-3.5 py-1.5 rounded-full shadow-md translate-y-2 group-hover:translate-y-0 transition-transform duration-300 uppercase tracking-wider border border-[#D8BD91]/50">
+                <span className="inline-flex items-center gap-1.5 bg-[#FFFFFF]/95 backdrop-blur-sm text-[#641626] text-[11px] font-bold px-3.5 py-1.5 rounded-full shadow-md translate-y-2 group-hover:translate-y-0 transition-transform duration-300 uppercase tracking-wider border border-[#D8BD91]/50">
                   <Eye className="w-3.5 h-3.5 text-[#641626]" />
                   View Details
                 </span>
@@ -220,27 +220,27 @@ const ProductCard = ({
               {showDiscountBadge && (
                 <span
                   data-discount-badge
-                  className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 z-10 inline-flex items-center px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md bg-gradient-to-r from-[#641626] to-[#450D19] text-[#F7EFE3] text-[10px] sm:text-[11px] font-bold tracking-wide shadow-[0_2px_8px_rgba(69,13,25,0.28)] ring-1 ring-[#D8BD91]/40 select-none pointer-events-none"
+                  className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 z-10 inline-flex items-center px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md bg-gradient-to-r from-[#641626] to-[#450D19] text-[#FFFFFF] text-[10px] sm:text-[11px] font-bold tracking-wide shadow-[0_2px_8px_rgba(69,13,25,0.28)] ring-1 ring-[#D8BD91]/40 select-none pointer-events-none"
                 >
                   {discountPercent}% OFF
                 </span>
               )}
 
               {isNetRate && (
-                <span className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 z-10 bg-[#641626] text-[#F7EFE3] text-[10px] font-bold px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md shadow-xs uppercase tracking-wider select-none pointer-events-none">
+                <span className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 z-10 bg-[#641626] text-[#FFFFFF] text-[10px] font-bold px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md shadow-xs uppercase tracking-wider select-none pointer-events-none">
                   Net Rate
                 </span>
               )}
 
               {isOutOfStock ? (
-                <span className="absolute inset-0 flex items-center justify-center bg-[#F7EFE3]/75 backdrop-blur-[2px] z-10">
-                  <span className="bg-[#450D19] text-[#F7EFE3] text-xs font-bold px-3.5 py-1 rounded-full shadow-md uppercase tracking-wider">
+                <span className="absolute inset-0 flex items-center justify-center bg-[#FFFFFF]/75 backdrop-blur-[2px] z-10">
+                  <span className="bg-[#450D19] text-[#FFFFFF] text-xs font-bold px-3.5 py-1 rounded-full shadow-md uppercase tracking-wider">
                     Sold Out
                   </span>
                 </span>
               ) : (
                 stockVal < 20 && (
-                  <span className="absolute bottom-2 left-2.5 sm:left-3 bg-[#F7EFE3] text-[#450D19] border border-[#D8BD91] text-[10px] font-semibold px-2 py-0.5 rounded-full z-10">
+                  <span className="absolute bottom-2 left-2.5 sm:left-3 bg-[#FFFFFF] text-[#450D19] border border-[#D8BD91] text-[10px] font-semibold px-2 py-0.5 rounded-full z-10">
                     Only {stockVal} left
                   </span>
                 )
@@ -264,7 +264,7 @@ const ProductCard = ({
                   {product.name}
                 </h3>
                 {!compact && product.quantity && (
-                  <span className="inline-block bg-[#F7EFE3] text-[#35251F] border border-[#D8BD91]/60 text-[10px] font-semibold px-2 py-0.5 rounded-md">
+                  <span className="inline-block bg-[#FFFFFF] text-[#35251F] border border-[#D8BD91]/60 text-[10px] font-semibold px-2 py-0.5 rounded-md">
                     {product.quantity}
                   </span>
                 )}
@@ -299,8 +299,8 @@ const ProductCard = ({
                       className={cn(
                         "cta-light-sweep w-full h-9 sm:h-10 rounded-xl flex items-center justify-center gap-1.5 text-xs font-bold uppercase tracking-wider transition-all duration-300 active:scale-[0.98] select-none",
                         isOutOfStock
-                          ? "bg-[#F7EFE3] text-[#35251F]/40 cursor-not-allowed border border-[#D8BD91]/50"
-                          : "bg-[#641626] md:group-hover:bg-[#450D19] md:group-hover:shadow-md text-[#F7EFE3] shadow-xs cursor-pointer"
+                          ? "bg-[#FFFFFF] text-[#35251F]/40 cursor-not-allowed border border-[#D8BD91]/50"
+                          : "bg-[#641626] md:group-hover:bg-[#450D19] md:group-hover:shadow-md text-[#FFFFFF] shadow-xs cursor-pointer"
                       )}
                     >
                       <ShoppingCart className="w-3.5 h-3.5" />
@@ -337,14 +337,14 @@ const ProductCard = ({
                 type="button"
                 onClick={handleCloseDetails}
                 aria-label="Close modal"
-                className="absolute top-4 right-4 z-10 bg-[#F7EFE3] border border-[#D8BD91] rounded-full p-2 hover:bg-[#D8BD91]/30 transition-colors shadow-sm cursor-pointer"
+                className="absolute top-4 right-4 z-10 bg-[#FFFFFF] border border-[#D8BD91] rounded-full p-2 hover:bg-[#D8BD91]/30 transition-colors shadow-sm cursor-pointer"
               >
                 <X className="h-4 w-4 text-[#641626]" />
               </button>
 
-              <div className="relative w-full md:w-1/2 aspect-square md:aspect-auto bg-[#F7EFE3] p-6 md:p-8 flex items-center justify-center border-b md:border-b-0 md:border-r border-[#D8BD91]/40">
+              <div className="relative w-full md:w-1/2 aspect-square md:aspect-auto bg-[#FFFFFF] p-6 md:p-8 flex items-center justify-center border-b md:border-b-0 md:border-r border-[#D8BD91]/40">
                 {showDiscountBadge && (
-                  <span className="absolute top-3 left-3 z-10 inline-flex items-center px-2.5 py-1 rounded-md bg-gradient-to-r from-[#641626] to-[#450D19] text-[#F7EFE3] text-xs font-bold shadow-sm border border-[#D8BD91]/40">
+                  <span className="absolute top-3 left-3 z-10 inline-flex items-center px-2.5 py-1 rounded-md bg-gradient-to-r from-[#641626] to-[#450D19] text-[#FFFFFF] text-xs font-bold shadow-sm border border-[#D8BD91]/40">
                     {discountPercent}% OFF
                   </span>
                 )}
@@ -371,7 +371,7 @@ const ProductCard = ({
 
                 {product.quantity && (
                   <div className="mb-3">
-                    <span className="inline-block bg-[#F7EFE3] text-[#35251F] border border-[#D8BD91]/70 text-xs font-semibold px-2.5 py-0.5 rounded-md">
+                    <span className="inline-block bg-[#FFFFFF] text-[#35251F] border border-[#D8BD91]/70 text-xs font-semibold px-2.5 py-0.5 rounded-md">
                       Pack: {product.quantity}
                     </span>
                   </div>
@@ -403,8 +403,8 @@ const ProductCard = ({
                       className={cn(
                         "cta-light-sweep w-full h-12 rounded-xl text-sm font-bold uppercase tracking-wider transition-colors",
                         isOutOfStock
-                          ? "bg-[#F7EFE3] text-[#35251F]/45 cursor-not-allowed border border-[#D8BD91]/50"
-                          : "bg-[#641626] hover:bg-[#450D19] text-[#F7EFE3] shadow-md"
+                          ? "bg-[#FFFFFF] text-[#35251F]/45 cursor-not-allowed border border-[#D8BD91]/50"
+                          : "bg-[#641626] hover:bg-[#450D19] text-[#FFFFFF] shadow-md"
                       )}
                       onClick={handleAddToCart}
                       disabled={isOutOfStock}

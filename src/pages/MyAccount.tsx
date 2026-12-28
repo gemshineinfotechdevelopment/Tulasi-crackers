@@ -179,12 +179,12 @@ const MyAccount: React.FC = () => {
     downloadOrderReceiptPDF(pdfData);
   };
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7EFE3] font-sans text-[#35251F]">
+    <div className="min-h-screen flex flex-col bg-[#FFFFFF] font-sans text-[#35251F]">
       {/* Header */}
       <UserHeader />
 
       {/* Breadcrumb Header Bar */}
-      <div className="bg-[#F7EFE3] border-b border-[#D8BD91]/50 py-3.5 px-4 sm:px-12">
+      <div className="bg-[#FFFFFF] border-b border-[#D8BD91]/50 py-3.5 px-4 sm:px-12">
         <div className="max-w-5xl mx-auto flex items-center gap-2 text-xs text-[#35251F]/70 font-medium">
           <Link to="/" className="hover:text-[#641626] transition-colors">
             Home
@@ -259,7 +259,7 @@ const MyAccount: React.FC = () => {
                 </div>
                 <button
                   onClick={openLoginModal}
-                  className="bg-[#641626] hover:bg-[#450D19] text-[#F7EFE3] text-xs font-bold px-4 py-2 rounded-xl transition-all shadow-md shrink-0 cursor-pointer uppercase tracking-wider"
+                  className="bg-[#641626] hover:bg-[#450D19] text-[#FFFFFF] text-xs font-bold px-4 py-2 rounded-xl transition-all shadow-md shrink-0 cursor-pointer uppercase tracking-wider"
                 >
                   Login with Mobile
                 </button>
@@ -287,7 +287,7 @@ const MyAccount: React.FC = () => {
                     </tr>
                   ) : (
                     enquiries.map((item, index) => (
-                      <tr key={item.id || index} className="hover:bg-[#F7EFE3]/50 transition-colors">
+                      <tr key={item.id || index} className="hover:bg-[#FFFFFF]/50 transition-colors">
                         <td className="py-4 px-2 text-center text-[#35251F]/65 font-medium">
                           {index + 1}
                         </td>
@@ -303,10 +303,10 @@ const MyAccount: React.FC = () => {
                         <td className="py-4 px-6">
                           <span className={
                             item.status === 'Shipped'
-                              ? 'bg-[#641626] text-[#F7EFE3] border border-[#641626] text-xs font-black px-2.5 py-1 rounded-full inline-flex items-center gap-1 shadow-2xs'
+                              ? 'bg-[#641626] text-[#FFFFFF] border border-[#641626] text-xs font-black px-2.5 py-1 rounded-full inline-flex items-center gap-1 shadow-2xs'
                               : item.status === 'Approved'
                               ? 'bg-[#D8BD91]/30 text-[#450D19] border border-[#D8BD91] text-xs font-black px-2.5 py-1 rounded-full inline-flex items-center gap-1 shadow-2xs'
-                              : 'bg-[#F7EFE3] text-[#35251F] border border-[#D8BD91]/70 text-xs font-bold px-2.5 py-1 rounded-full inline-flex items-center gap-1 shadow-2xs'
+                              : 'bg-[#FFFFFF] text-[#35251F] border border-[#D8BD91]/70 text-xs font-bold px-2.5 py-1 rounded-full inline-flex items-center gap-1 shadow-2xs'
                           }>
                             {item.status === 'Shipped' ? '🚚 Shipped' : item.status === 'Approved' ? '✓ Approved' : item.status || 'Pending'}
                           </span>
@@ -341,7 +341,7 @@ const MyAccount: React.FC = () => {
       {/* Enquiry Details Modal */}
       {selectedEnquiry && (
         <Dialog open={!!selectedEnquiry} onOpenChange={() => setSelectedEnquiry(null)}>
-          <DialogContent className="sm:max-w-lg p-6 bg-[#F7EFE3] border border-[#D8BD91] rounded-2xl">
+          <DialogContent className="sm:max-w-lg p-6 bg-[#FFFFFF] border border-[#D8BD91] rounded-2xl">
             <DialogHeader className="border-b border-[#D8BD91]/60 pb-3">
               <DialogTitle className="text-lg font-bold text-[#450D19] flex items-center justify-between">
                 <span>Enquiry #{selectedEnquiry.enquiryNumber}</span>
@@ -395,7 +395,7 @@ const MyAccount: React.FC = () => {
               </button>
               <button
                 onClick={() => handleDownloadEstimate(selectedEnquiry)}
-                className="px-4 py-2 bg-[#641626] hover:bg-[#450D19] text-[#F7EFE3] rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 shadow-sm cursor-pointer"
+                className="px-4 py-2 bg-[#641626] hover:bg-[#450D19] text-[#FFFFFF] rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 shadow-sm cursor-pointer"
               >
                 <FileText className="w-4 h-4" />
                 <span>Download Estimate</span>

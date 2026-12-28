@@ -59,7 +59,7 @@ const ProductDetail = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex flex-col bg-[#F7EFE3]">
+      <div className="min-h-screen flex flex-col bg-[#FFFFFF]">
         <UserHeader />
         <div className="flex-1 flex items-center justify-center">
           <div className="animate-spin rounded-full h-11 w-11 border-b-2 border-[#641626]" />
@@ -71,13 +71,13 @@ const ProductDetail = () => {
 
   if (!product) {
     return (
-      <div className="min-h-screen flex flex-col bg-[#F7EFE3]">
+      <div className="min-h-screen flex flex-col bg-[#FFFFFF]">
         <UserHeader />
         <div className="flex-1 flex items-center justify-center px-4">
           <div className="text-center bg-white rounded-3xl border border-[#D8BD91]/70 p-10 max-w-md w-full shadow-sm">
             <h1 className="font-editorial text-2xl font-bold mb-3 text-[#450D19]">Product Not Found</h1>
             <p className="text-sm text-[#35251F]/70 mb-6">This product may no longer be active in the catalog.</p>
-            <Button asChild className="bg-[#641626] hover:bg-[#450D19] text-[#F7EFE3] rounded-full px-6">
+            <Button asChild className="bg-[#641626] hover:bg-[#450D19] text-[#FFFFFF] rounded-full px-6">
               <Link to="/catalog">Back to Catalog</Link>
             </Button>
           </div>
@@ -120,7 +120,7 @@ const ProductDetail = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7EFE3] text-[#35251F]">
+    <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#35251F]">
       <UserHeader />
 
       <main className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 flex-1">
@@ -138,7 +138,7 @@ const ProductDetail = () => {
               <button
                 type="button"
                 onClick={() => setShowImageModal(true)}
-                className="group relative w-full rounded-2xl overflow-hidden bg-[#F7EFE3]/70 border border-[#D8BD91]/60 aspect-square p-6 sm:p-10 flex items-center justify-center cursor-zoom-in"
+                className="group relative w-full rounded-2xl overflow-hidden bg-[#FFFFFF]/70 border border-[#D8BD91]/60 aspect-square p-6 sm:p-10 flex items-center justify-center cursor-zoom-in"
               >
                 <img
                   src={getProductImageSrc(product)}
@@ -146,7 +146,7 @@ const ProductDetail = () => {
                   alt={product.name}
                   className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500 mix-blend-multiply"
                 />
-                <span className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 bg-[#F7EFE3]/95 backdrop-blur-sm text-xs font-semibold text-[#641626] px-3 py-1.5 rounded-full border border-[#D8BD91] shadow-xs">
+                <span className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 bg-[#FFFFFF]/95 backdrop-blur-sm text-xs font-semibold text-[#641626] px-3 py-1.5 rounded-full border border-[#D8BD91] shadow-xs">
                   <ZoomIn className="w-3.5 h-3.5" /> Zoom
                 </span>
               </button>
@@ -164,7 +164,7 @@ const ProductDetail = () => {
                   {product.name}
                 </h1>
                 {product.quantity && (
-                  <span className="inline-block bg-[#F7EFE3] text-[#35251F] border border-[#D8BD91]/70 text-xs font-semibold px-3 py-1 rounded-md">
+                  <span className="inline-block bg-[#FFFFFF] text-[#35251F] border border-[#D8BD91]/70 text-xs font-semibold px-3 py-1 rounded-md">
                     Pack / Unit: {product.quantity}
                   </span>
                 )}
@@ -184,7 +184,7 @@ const ProductDetail = () => {
                   </>
                 )}
                 {isNetRate && (
-                  <span className="px-3 py-1 rounded-full bg-[#F7EFE3] text-[#641626] border border-[#D8BD91] text-xs font-bold uppercase tracking-wider">
+                  <span className="px-3 py-1 rounded-full bg-[#FFFFFF] text-[#641626] border border-[#D8BD91] text-xs font-bold uppercase tracking-wider">
                     Net Rate
                   </span>
                 )}
@@ -198,7 +198,7 @@ const ProductDetail = () => {
               <div className="flex items-center gap-2 text-sm">
                 <span className="font-semibold text-[#35251F]">Availability:</span>
                 {!isOutOfStock ? (
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F7EFE3] text-[#641626] border border-[#D8BD91] text-xs font-bold">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFFFFF] text-[#641626] border border-[#D8BD91] text-xs font-bold">
                     In Stock ({stockVal} available)
                   </span>
                 ) : (
@@ -210,7 +210,7 @@ const ProductDetail = () => {
 
               {/* Purchase Controls */}
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
-                <div className="flex items-center justify-between sm:justify-start border border-[#D8BD91] rounded-xl bg-[#F7EFE3] h-12 px-1">
+                <div className="flex items-center justify-between sm:justify-start border border-[#D8BD91] rounded-xl bg-[#FFFFFF] h-12 px-1">
                   <button
                     type="button"
                     onClick={() => setQty(Math.max(1, qty - 1))}
@@ -237,8 +237,8 @@ const ProductDetail = () => {
                   disabled={isOutOfStock}
                   className={`flex-1 h-12 rounded-xl text-sm font-bold uppercase tracking-wider ${
                     isOutOfStock
-                      ? "bg-[#F7EFE3] text-[#35251F]/45 cursor-not-allowed border border-[#D8BD91]/50"
-                      : "bg-[#641626] hover:bg-[#450D19] text-[#F7EFE3] shadow-md"
+                      ? "bg-[#FFFFFF] text-[#35251F]/45 cursor-not-allowed border border-[#D8BD91]/50"
+                      : "bg-[#641626] hover:bg-[#450D19] text-[#FFFFFF] shadow-md"
                   }`}
                 >
                   <ShoppingCart className="h-4 w-4 mr-2" />
@@ -301,7 +301,7 @@ const ProductDetail = () => {
               <button
                 type="button"
                 onClick={() => setShowImageModal(false)}
-                className="absolute top-4 right-4 bg-[#F7EFE3] hover:bg-[#D8BD91]/30 rounded-full p-2 transition-colors cursor-pointer border border-[#D8BD91]"
+                className="absolute top-4 right-4 bg-[#FFFFFF] hover:bg-[#D8BD91]/30 rounded-full p-2 transition-colors cursor-pointer border border-[#D8BD91]"
                 aria-label="Close zoom view"
               >
                 <X className="h-5 w-5 text-[#641626]" />

@@ -6,22 +6,22 @@
 
 @layer base {
   :root {
-    --background: 36 52% 93%;
+    --background: 0 0% 100%;
     --foreground: 16 26% 17%;
 
-    --card: 36 52% 97%;
+    --card: 0 0% 100%;
     --card-foreground: 16 26% 17%;
 
-    --popover: 36 52% 97%;
+    --popover: 0 0% 100%;
     --popover-foreground: 16 26% 17%;
 
     --primary: 348 64% 24%;
-    --primary-foreground: 36 52% 93%;
+    --primary-foreground: 0 0% 100%;
 
     --secondary: 347 68% 16%;
-    --secondary-foreground: 36 52% 93%;
+    --secondary-foreground: 0 0% 100%;
 
-    --muted: 36 38% 88%;
+    --muted: 0 0% 96%;
     --muted-foreground: 16 22% 34%;
 
     --accent: 37 47% 71%;
@@ -40,16 +40,16 @@
     --navy: #450D19;
     --indigo-royal: #641626;
     --sky-electric: #D8BD91;
-    --ivory: #F7EFE3;
+    --ivory: #FFFFFF;
     --champagne: #D8BD91;
     --festive-orange: #641626;
 
     --sidebar-background: 347 68% 16%;
-    --sidebar-foreground: 36 52% 93%;
+    --sidebar-foreground: 0 0% 100%;
     --sidebar-primary: 37 47% 71%;
     --sidebar-primary-foreground: 16 26% 17%;
     --sidebar-accent: 348 64% 24%;
-    --sidebar-accent-foreground: 36 52% 93%;
+    --sidebar-accent-foreground: 0 0% 100%;
     --sidebar-border: 347 68% 12%;
     --sidebar-ring: 37 47% 71%;
   }
@@ -66,7 +66,7 @@
 
   body {
     font-family: 'Outfit', 'Jost', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    background-color: #FFF8ED;
+    background-color: #FFFFFF;
     color: #4A2922;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
@@ -137,7 +137,7 @@
 }
 
 .text-double-shade-light {
-  color: #FFF8ED;
+  color: #FFFFFF;
 }
 
 .bg-blue-gradient {
@@ -207,8 +207,17 @@ html {
   animation: marquee 28s linear infinite;
 }
 
+.animate-video-marquee-slow {
+  display: flex;
+  width: max-content;
+  animation: marquee 55s linear infinite;
+  will-change: transform;
+}
+
 .animate-marquee:hover,
 .animate-marquee.paused,
+.animate-video-marquee-slow:hover,
+.animate-video-marquee-slow:focus-within,
 .paused {
   animation-play-state: paused !important;
 }
@@ -344,6 +353,7 @@ html {
   .animate-fireworks-layer,
   .animate-top-marquee,
   .animate-marquee,
+  .animate-video-marquee-slow,
   .animate-continuous-rtl,
   .animate-continuous-ltr {
     animation: none !important;

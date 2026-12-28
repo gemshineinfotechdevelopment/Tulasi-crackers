@@ -175,10 +175,10 @@ export const UserLoginModal: React.FC<UserLoginModalProps> = ({ isOpen, onClose,
     <Sheet open={isOpen} onOpenChange={(open) => !open && onClose()}>
       <SheetContent 
         side="bottom" 
-        className="p-0 border-t-0 rounded-t-[28px] sm:rounded-t-[36px] bg-[#F7EFE3] max-w-xl sm:max-w-2xl mx-auto overflow-hidden shadow-2xl [&>button]:hidden flex flex-col max-h-[90vh]"
+        className="p-0 border-t-0 rounded-t-[28px] sm:rounded-t-[36px] bg-[#FFFFFF] max-w-xl sm:max-w-2xl mx-auto overflow-hidden shadow-2xl [&>button]:hidden flex flex-col max-h-[90vh]"
       >
         {/* Top Header Bar */}
-        <div className="relative flex items-center justify-between px-6 pt-5 pb-3 border-b border-[#D8BD91]/50 shrink-0 bg-[#F7EFE3]">
+        <div className="relative flex items-center justify-between px-6 pt-5 pb-3 border-b border-[#D8BD91]/50 shrink-0 bg-[#FFFFFF]">
           <div className="w-8" />
           
           <SheetTitle className="text-base sm:text-lg font-black tracking-widest text-[#641626] uppercase text-center flex-1">
@@ -196,13 +196,13 @@ export const UserLoginModal: React.FC<UserLoginModalProps> = ({ isOpen, onClose,
         </div>
 
         {/* Content Body */}
-        <div className="p-6 sm:p-8 overflow-y-auto custom-scrollbar flex-1 bg-[#F7EFE3]">
+        <div className="p-6 sm:p-8 overflow-y-auto custom-scrollbar flex-1 bg-[#FFFFFF]">
           {isUserLoggedIn ? (
             /* LOGGED IN USER PROFILE VIEW */
             <div className="space-y-4 font-sans max-w-md mx-auto">
               <div className="bg-white rounded-2xl p-4 border border-[#D8BD91]/60 text-center relative overflow-hidden">
                 <div className="relative inline-block mx-auto mb-2">
-                  <div className="w-14 h-14 rounded-full bg-[#F7EFE3] border-2 border-[#D8BD91] flex items-center justify-center shadow-xs">
+                  <div className="w-14 h-14 rounded-full bg-[#FFFFFF] border-2 border-[#D8BD91] flex items-center justify-center shadow-xs">
                     <User className="w-7 h-7 text-[#641626]" />
                   </div>
                 </div>
@@ -215,9 +215,9 @@ export const UserLoginModal: React.FC<UserLoginModalProps> = ({ isOpen, onClose,
                   Registered Mobile Number
                 </p>
 
-                <div className="bg-[#F7EFE3]/70 border border-[#D8BD91]/60 rounded-xl p-3 flex items-center justify-between shadow-2xs">
+                <div className="bg-[#FFFFFF]/70 border border-[#D8BD91]/60 rounded-xl p-3 flex items-center justify-between shadow-2xs">
                   <div className="flex items-center gap-2">
-                    <div className="w-7 h-7 rounded-full bg-gradient-to-br from-[#450D19] to-[#641626] text-[#F7EFE3] flex items-center justify-center shadow-xs shrink-0">
+                    <div className="w-7 h-7 rounded-full bg-gradient-to-br from-[#450D19] to-[#641626] text-[#FFFFFF] flex items-center justify-center shadow-xs shrink-0">
                       <Phone className="w-3.5 h-3.5" />
                     </div>
                     <span className="text-sm font-black text-[#35251F] tracking-wider">
@@ -241,7 +241,7 @@ export const UserLoginModal: React.FC<UserLoginModalProps> = ({ isOpen, onClose,
                   className="bg-white hover:bg-[#D8BD91]/15 border border-[#D8BD91]/60 hover:border-[#641626]/40 rounded-xl p-3 flex items-center justify-between text-left transition-all group cursor-pointer shadow-2xs"
                 >
                   <div className="flex items-center gap-2 min-w-0">
-                    <div className="w-8 h-8 rounded-lg bg-[#F7EFE3] text-[#641626] border border-[#D8BD91]/60 flex items-center justify-center shrink-0">
+                    <div className="w-8 h-8 rounded-lg bg-[#FFFFFF] text-[#641626] border border-[#D8BD91]/60 flex items-center justify-center shrink-0">
                       <User className="w-4 h-4 text-[#641626]" />
                     </div>
                     <div className="min-w-0 flex-1">
@@ -260,7 +260,7 @@ export const UserLoginModal: React.FC<UserLoginModalProps> = ({ isOpen, onClose,
                   className="bg-white hover:bg-[#D8BD91]/15 border border-[#D8BD91]/60 hover:border-[#641626]/40 rounded-xl p-3 flex items-center justify-between text-left transition-all group cursor-pointer shadow-2xs"
                 >
                   <div className="flex items-center gap-2 min-w-0">
-                    <div className="w-8 h-8 rounded-lg bg-[#F7EFE3] text-[#641626] border border-[#D8BD91]/60 flex items-center justify-center shrink-0">
+                    <div className="w-8 h-8 rounded-lg bg-[#FFFFFF] text-[#641626] border border-[#D8BD91]/60 flex items-center justify-center shrink-0">
                       <ShoppingBag className="w-4 h-4 text-[#641626]" />
                     </div>
                     <div className="min-w-0 flex-1">
@@ -275,7 +275,7 @@ export const UserLoginModal: React.FC<UserLoginModalProps> = ({ isOpen, onClose,
               {/* Logout Button */}
               <button
                 onClick={handleLogout}
-                className="w-full py-3 bg-white hover:bg-[#641626] text-[#641626] hover:text-[#F7EFE3] border border-[#D8BD91] rounded-xl font-black text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer shadow-2xs"
+                className="w-full py-3 bg-white hover:bg-[#641626] text-[#641626] hover:text-[#FFFFFF] border border-[#D8BD91] rounded-xl font-black text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer shadow-2xs"
               >
                 <LogOut className="w-4 h-4" />
                 <span>Logout Account</span>
@@ -292,7 +292,7 @@ export const UserLoginModal: React.FC<UserLoginModalProps> = ({ isOpen, onClose,
                 {/* Pill Shaped Input Box */}
                 <div className="flex items-center bg-white border border-[#D8BD91] focus-within:border-[#641626] focus-within:ring-2 focus-within:ring-[#641626]/20 rounded-xl sm:rounded-2xl overflow-hidden transition-all shadow-2xs max-w-lg mx-auto">
                   {/* +91 Badge */}
-                  <div className="bg-[#F7EFE3] text-[#641626] font-bold text-xs sm:text-sm px-3.5 sm:px-4 py-3 border-r border-[#D8BD91] flex items-center gap-1.5 shrink-0 select-none">
+                  <div className="bg-[#FFFFFF] text-[#641626] font-bold text-xs sm:text-sm px-3.5 sm:px-4 py-3 border-r border-[#D8BD91] flex items-center gap-1.5 shrink-0 select-none">
                     <span>+91</span>
                     <ChevronDown className="w-3.5 h-3.5 text-[#641626]" />
                   </div>
@@ -317,7 +317,7 @@ export const UserLoginModal: React.FC<UserLoginModalProps> = ({ isOpen, onClose,
                 <button
                   type="submit"
                   disabled={isSubmitting || phone.length !== 10}
-                  className="w-full sm:w-auto bg-[#641626] hover:bg-[#450D19] text-[#F7EFE3] font-extrabold tracking-wider py-3.5 px-8 sm:px-12 rounded-xl sm:rounded-2xl uppercase text-xs sm:text-sm shadow-md disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer transition-all min-w-[200px]"
+                  className="w-full sm:w-auto bg-[#641626] hover:bg-[#450D19] text-[#FFFFFF] font-extrabold tracking-wider py-3.5 px-8 sm:px-12 rounded-xl sm:rounded-2xl uppercase text-xs sm:text-sm shadow-md disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer transition-all min-w-[200px]"
                 >
                   {isSubmitting ? (
                     <RefreshCw className="w-4 h-4 animate-spin" />
@@ -417,7 +417,7 @@ export const UserLoginModal: React.FC<UserLoginModalProps> = ({ isOpen, onClose,
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full sm:w-auto bg-[#641626] hover:bg-[#450D19] text-[#F7EFE3] font-extrabold tracking-wider py-3.5 px-8 sm:px-12 rounded-xl sm:rounded-2xl uppercase text-xs sm:text-sm shadow-md disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer transition-all min-w-[200px]"
+                  className="w-full sm:w-auto bg-[#641626] hover:bg-[#450D19] text-[#FFFFFF] font-extrabold tracking-wider py-3.5 px-8 sm:px-12 rounded-xl sm:rounded-2xl uppercase text-xs sm:text-sm shadow-md disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer transition-all min-w-[200px]"
                 >
                   {isSubmitting ? (
                     <RefreshCw className="w-4 h-4 animate-spin" />

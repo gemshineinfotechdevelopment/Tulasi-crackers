@@ -437,7 +437,7 @@ const AdminProducts = () => {
                           URL.revokeObjectURL(url);
                         };
                         img.src = url;
-                      }} className="mt-1 block w-full text-xs text-gray-600 file:mr-2 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-[#FCEBD0] file:text-[#5C0411] hover:file:bg-[#F8DCBA] cursor-pointer" />
+                      }} className="mt-1 block w-full text-xs text-gray-600 file:mr-2 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-[#FFFFFF] file:text-[#5C0411] hover:file:bg-[#FFFFFF] cursor-pointer" />
                       {editing?.image && !imageFile && (
                         <div className="mt-3 flex items-center gap-3">
                           <img src={getProductImageSrc(editing)} onError={handleProductImageError} alt={editing.name} className="w-16 h-16 rounded-lg object-contain border border-gray-200 bg-white p-1" />
@@ -597,7 +597,7 @@ const AdminProducts = () => {
                     </tr>
                   ) : (
                     paginatedData.map((p) => (
-                      <tr key={p.id || p._id} className="hover:bg-[#FCEBD0]/40 transition-colors">
+                      <tr key={p.id || p._id} className="hover:bg-[#FFFFFF]/40 transition-colors">
                         <td className="p-4 font-mono text-xs text-gray-500 whitespace-nowrap">{p.sku || p.code || 'N/A'}</td>
                         <td className="p-4 whitespace-nowrap">
                           <div className="flex items-center gap-4 pr-6">
@@ -606,7 +606,7 @@ const AdminProducts = () => {
                               <p className="font-bold text-gray-900 text-base tracking-tight">{p.name}</p>
                               {p.quantity && (
                                 <div className="flex items-center gap-2 mt-0.5">
-                                  <span className="bg-[#FCEBD0] text-[#5C0411] border border-[#EABF83] text-[10px] font-black px-2 py-0.5 rounded-md">
+                                  <span className="bg-[#FFFFFF] text-[#5C0411] border border-[#EABF83] text-[10px] font-black px-2 py-0.5 rounded-md">
                                     {p.quantity}
                                   </span>
                                 </div>

@@ -95,7 +95,7 @@ const AdminPriceList = () => {
             </CardHeader>
             <CardContent className="space-y-6">
               {currentPdfUrl ? (
-                <div className="p-4 border rounded-lg bg-[#FFF8ED] dark:bg-[#5C0411]/10 border-[#EABF83] dark:border-[#EABF83] flex flex-wrap items-center justify-between gap-3">
+                <div className="p-4 border rounded-lg bg-[#FFFFFF] dark:bg-[#5C0411]/10 border-[#EABF83] dark:border-[#EABF83] flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
                     <FileText className="h-8 w-8 text-[#97171C]" />
                     <div>

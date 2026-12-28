@@ -58,11 +58,11 @@ const ComboPacks = () => {
   }, [comboPacks, priceRange, searchTerm, settings.discountPercent]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7EFE3] text-[#35251F]">
+    <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#35251F]">
       <UserHeader />
 
       {/* Editorial Combo Hero */}
-      <section className="relative overflow-hidden bg-[#450D19] text-[#F7EFE3] py-14 sm:py-20">
+      <section className="relative overflow-hidden bg-[#450D19] text-[#FFFFFF] py-14 sm:py-20">
         <img
           src="/celebration_hero.png"
           alt="Celebration Combos"
@@ -83,7 +83,7 @@ const ComboPacks = () => {
             Celebration Combo Packs
           </h1>
 
-          <p className="text-sm sm:text-base text-[#F7EFE3]/90 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-sm sm:text-base text-[#FFFFFF]/90 max-w-2xl mx-auto leading-relaxed">
             Balanced family packs combining sparklers, flower pots, chakkars, and sky aerials—packed
             safely in Sivakasi for effortless festive shopping.
           </p>
@@ -103,7 +103,7 @@ const ComboPacks = () => {
               const Icon = feat.icon;
               return (
                 <div key={feat.title} className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-[#F7EFE3] text-[#641626] border border-[#D8BD91]/60 flex items-center justify-center shrink-0">
+                  <div className="w-9 h-9 rounded-xl bg-[#FFFFFF] text-[#641626] border border-[#D8BD91]/60 flex items-center justify-center shrink-0">
                     <Icon className="w-4 h-4" />
                   </div>
                   <div>
@@ -134,8 +134,8 @@ const ComboPacks = () => {
                 onClick={() => setPriceRange(pill.id)}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer border ${
                   priceRange === pill.id
-                    ? "bg-[#641626] text-[#F7EFE3] border-[#641626]"
-                    : "bg-[#F7EFE3] text-[#35251F] border-[#D8BD91]/70 hover:border-[#641626]/50"
+                    ? "bg-[#641626] text-[#FFFFFF] border-[#641626]"
+                    : "bg-[#FFFFFF] text-[#35251F] border-[#D8BD91]/70 hover:border-[#641626]/50"
                 }`}
               >
                 {pill.label}
@@ -151,14 +151,14 @@ const ComboPacks = () => {
                 placeholder="Search combos..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full h-9 pl-9 pr-3 rounded-xl border border-[#D8BD91] bg-[#F7EFE3]/70 text-xs text-[#35251F] outline-none focus:border-[#641626]"
+                className="w-full h-9 pl-9 pr-3 rounded-xl border border-[#D8BD91] bg-[#FFFFFF]/70 text-xs text-[#35251F] outline-none focus:border-[#641626]"
               />
             </div>
 
             <button
               type="button"
               onClick={() => setIsCartOpen(true)}
-              className="h-9 px-4 rounded-xl bg-[#641626] hover:bg-[#450D19] text-[#F7EFE3] flex items-center gap-2 text-xs font-bold cursor-pointer shrink-0 transition-colors"
+              className="h-9 px-4 rounded-xl bg-[#641626] hover:bg-[#450D19] text-[#FFFFFF] flex items-center gap-2 text-xs font-bold cursor-pointer shrink-0 transition-colors"
             >
               <ShoppingBag className="w-3.5 h-3.5 text-[#D8BD91]" />
               <span>
@@ -196,13 +196,13 @@ const ComboPacks = () => {
                   setPriceRange("all");
                   setSearchTerm("");
                 }}
-                className="px-5 py-2.5 rounded-full bg-[#F7EFE3] border border-[#D8BD91] hover:bg-[#D8BD91]/30 text-xs font-bold text-[#641626] cursor-pointer"
+                className="px-5 py-2.5 rounded-full bg-[#FFFFFF] border border-[#D8BD91] hover:bg-[#D8BD91]/30 text-xs font-bold text-[#641626] cursor-pointer"
               >
                 Show All Combos
               </button>
               <Link
                 to="/catalog"
-                className="px-5 py-2.5 rounded-full bg-[#641626] text-[#F7EFE3] text-xs font-bold hover:bg-[#450D19]"
+                className="px-5 py-2.5 rounded-full bg-[#641626] text-[#FFFFFF] text-xs font-bold hover:bg-[#450D19]"
               >
                 Browse All Products
               </Link>
@@ -211,7 +211,7 @@ const ComboPacks = () => {
         )}
 
         {/* Custom Bulk / Event Enquiry Strip */}
-        <GsapReveal className="rounded-3xl bg-gradient-to-r from-[#450D19] to-[#641626] text-[#F7EFE3] p-7 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6 border border-[#D8BD91]/30">
+        <GsapReveal className="rounded-3xl bg-gradient-to-r from-[#450D19] to-[#641626] text-[#FFFFFF] p-7 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6 border border-[#D8BD91]/30">
           <div className="space-y-2 text-center md:text-left">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#D8BD91]">
               Weddings • Corporate Gifting • Bulk Orders
@@ -219,14 +219,14 @@ const ComboPacks = () => {
             <h2 className="font-editorial text-2xl sm:text-3xl font-bold">
               Planning a Custom Event Pack?
             </h2>
-            <p className="text-sm text-[#F7EFE3]/85 max-w-xl">
+            <p className="text-sm text-[#FFFFFF]/85 max-w-xl">
               Speak directly with our Sivakasi team to curate tailored fireworks gift boxes for
               events and family gatherings.
             </p>
           </div>
           <Link
             to="/contact"
-            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#D8BD91] hover:bg-[#F7EFE3] text-[#450D19] font-bold text-xs uppercase tracking-wider shrink-0 transition-colors"
+            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#D8BD91] hover:bg-[#FFFFFF] text-[#450D19] font-bold text-xs uppercase tracking-wider shrink-0 transition-colors"
           >
             <span>Request Custom Quote</span>
             <ArrowRight className="w-4 h-4" />

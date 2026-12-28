@@ -598,7 +598,7 @@ export const apiRequest = async (path: string, options: any = {}) => {
   });
 
   if (!response.ok) {
-    if (response.status === 401) {
+    if (response.status === 401 && typeof window !== 'undefined' && window.location.pathname.startsWith('/admin')) {
       localStorage.removeItem('admin_token');
       window.location.href = '/admin/login';
     }

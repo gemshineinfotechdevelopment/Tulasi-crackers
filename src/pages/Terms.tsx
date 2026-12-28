@@ -79,11 +79,11 @@ const Terms: React.FC<TermsProps> = ({ defaultTab = "transport" }) => {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7EFE3] font-sans text-[#35251F]">
+    <div className="min-h-screen flex flex-col bg-[#FFFFFF] font-sans text-[#35251F]">
       <UserHeader />
 
       {/* Breadcrumb Header Bar */}
-      <div className="bg-[#F7EFE3] border-b border-[#D8BD91]/50 py-3.5 px-4 sm:px-12">
+      <div className="bg-[#FFFFFF] border-b border-[#D8BD91]/50 py-3.5 px-4 sm:px-12">
         <div className="max-w-6xl mx-auto flex items-center gap-2 text-xs text-[#35251F]/70 font-medium">
           <Link to="/" className="hover:text-[#641626] transition-colors">
             Home
@@ -98,7 +98,7 @@ const Terms: React.FC<TermsProps> = ({ defaultTab = "transport" }) => {
       <main className="container mx-auto px-4 py-10 max-w-6xl flex-1">
 
         {/* Banner */}
-        <div className="bg-gradient-to-br from-[#450D19] via-[#641626] to-[#450D19] text-center py-12 px-6 rounded-3xl mb-10 relative overflow-hidden border border-[#D8BD91]/30 shadow-xl text-[#F7EFE3]">
+        <div className="bg-gradient-to-br from-[#450D19] via-[#641626] to-[#450D19] text-center py-12 px-6 rounded-3xl mb-10 relative overflow-hidden border border-[#D8BD91]/30 shadow-xl text-[#FFFFFF]">
           <div className="absolute -top-10 -left-10 w-40 h-40 bg-[#D8BD91]/15 rounded-full blur-2xl"></div>
           <div className="absolute -bottom-10 -right-10 w-48 h-48 bg-[#D8BD91]/10 rounded-full blur-2xl"></div>
 
@@ -108,7 +108,7 @@ const Terms: React.FC<TermsProps> = ({ defaultTab = "transport" }) => {
           <h1 className="text-2xl sm:text-4xl md:text-5xl font-black uppercase tracking-wider mb-3 font-display">
             {activeTab === "privacy" ? "Privacy Policy" : "Terms & Conditions"}
           </h1>
-          <p className="text-[#F7EFE3]/90 text-xs sm:text-sm max-w-2xl mx-auto leading-relaxed">
+          <p className="text-[#FFFFFF]/90 text-xs sm:text-sm max-w-2xl mx-auto leading-relaxed">
             Please read these official terms, conditions, and transport policies carefully before placing your order with Thulasi Crackers.
           </p>
         </div>
@@ -118,8 +118,8 @@ const Terms: React.FC<TermsProps> = ({ defaultTab = "transport" }) => {
           <button
             onClick={() => setActiveTab('transport')}
             className={`flex-1 min-w-[160px] flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-xs font-black uppercase tracking-wider transition-all duration-300 ${activeTab === 'transport'
-                ? "bg-[#641626] text-[#F7EFE3] shadow-md scale-[1.02]"
-                : "text-[#35251F]/75 hover:text-[#641626] hover:bg-[#F7EFE3]"
+                ? "bg-[#641626] text-[#FFFFFF] shadow-md scale-[1.02]"
+                : "text-[#35251F]/75 hover:text-[#641626] hover:bg-[#FFFFFF]"
               }`}
           >
             <Truck className="h-4 w-4" /> Transport Charges
@@ -128,8 +128,8 @@ const Terms: React.FC<TermsProps> = ({ defaultTab = "transport" }) => {
           <button
             onClick={() => setActiveTab('general')}
             className={`flex-1 min-w-[160px] flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-xs font-black uppercase tracking-wider transition-all duration-300 ${activeTab === 'general'
-                ? "bg-[#450D19] text-[#F7EFE3] shadow-md scale-[1.02]"
-                : "text-[#35251F]/75 hover:text-[#450D19] hover:bg-[#F7EFE3]"
+                ? "bg-[#450D19] text-[#FFFFFF] shadow-md scale-[1.02]"
+                : "text-[#35251F]/75 hover:text-[#450D19] hover:bg-[#FFFFFF]"
               }`}
           >
             <FileText className="h-4 w-4" /> General Terms
@@ -139,7 +139,7 @@ const Terms: React.FC<TermsProps> = ({ defaultTab = "transport" }) => {
             onClick={() => setActiveTab('privacy')}
             className={`flex-1 min-w-[160px] flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-xs font-black uppercase tracking-wider transition-all duration-300 ${activeTab === 'privacy'
                 ? "bg-[#D8BD91] text-[#450D19] shadow-md scale-[1.02]"
-                : "text-[#35251F]/75 hover:text-[#641626] hover:bg-[#F7EFE3]"
+                : "text-[#35251F]/75 hover:text-[#641626] hover:bg-[#FFFFFF]"
               }`}
           >
             <Lock className="h-4 w-4" /> Privacy Policy
@@ -175,7 +175,7 @@ const Terms: React.FC<TermsProps> = ({ defaultTab = "transport" }) => {
                 {transportTerms.map((item, index) => (
                   <div
                     key={index}
-                    className="bg-[#F7EFE3]/70 border border-[#D8BD91]/70 rounded-2xl p-5 shadow-2xs hover:shadow-md hover:border-[#641626] transition-all duration-200 flex items-start gap-4"
+                    className="bg-[#FFFFFF]/70 border border-[#D8BD91]/70 rounded-2xl p-5 shadow-2xs hover:shadow-md hover:border-[#641626] transition-all duration-200 flex items-start gap-4"
                   >
                     <div className="w-9 h-9 rounded-xl bg-white text-[#641626] font-black text-sm flex items-center justify-center border border-[#D8BD91] shrink-0 mt-0.5">
                       {String(index + 1).padStart(2, '0')}
@@ -194,14 +194,14 @@ const Terms: React.FC<TermsProps> = ({ defaultTab = "transport" }) => {
             </div>
 
             {/* Supreme Court Statutory Note */}
-            <div className="bg-[#450D19] text-[#F7EFE3] rounded-2xl p-6 sm:p-7 border border-[#D8BD91]/40 shadow-md">
+            <div className="bg-[#450D19] text-[#FFFFFF] rounded-2xl p-6 sm:p-7 border border-[#D8BD91]/40 shadow-md">
               <div className="flex items-start gap-4">
                 <ShieldCheck className="h-6 w-6 text-[#D8BD91] shrink-0 mt-1" />
                 <div className="space-y-2 text-xs sm:text-sm">
                   <h4 className="font-extrabold text-[#D8BD91] text-sm sm:text-base uppercase tracking-wider">
                     Statutory Supreme Court Order Compliance
                   </h4>
-                  <p className="text-[#F7EFE3]/90 leading-relaxed font-normal">
+                  <p className="text-[#FFFFFF]/90 leading-relaxed font-normal">
                     As per the Supreme Court order, online selling of firecrackers is strictly prohibited. This website serves purely as an estimation portal and catalog display for offline ordering. All goods ordered through our catalog are packed at our Sivakasi warehouse and handed over exclusively to independent, licensed offline transport services.
                   </p>
                 </div>
@@ -223,7 +223,7 @@ const Terms: React.FC<TermsProps> = ({ defaultTab = "transport" }) => {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs sm:text-sm text-[#35251F]">
-              <div className="bg-[#F7EFE3]/70 border border-[#D8BD91]/70 rounded-2xl p-5 space-y-2">
+              <div className="bg-[#FFFFFF]/70 border border-[#D8BD91]/70 rounded-2xl p-5 space-y-2">
                 <div className="flex items-center gap-2 font-bold text-[#641626] text-base">
                   <CreditCard className="h-5 w-5" /> 100% Advance Payment
                 </div>
@@ -232,7 +232,7 @@ const Terms: React.FC<TermsProps> = ({ defaultTab = "transport" }) => {
                 </p>
               </div>
 
-              <div className="bg-[#F7EFE3]/70 border border-[#D8BD91]/70 rounded-2xl p-5 space-y-2">
+              <div className="bg-[#FFFFFF]/70 border border-[#D8BD91]/70 rounded-2xl p-5 space-y-2">
                 <div className="flex items-center gap-2 font-bold text-[#641626] text-base">
                   <Package className="h-5 w-5" /> Stock & Substitutions
                 </div>
@@ -241,7 +241,7 @@ const Terms: React.FC<TermsProps> = ({ defaultTab = "transport" }) => {
                 </p>
               </div>
 
-              <div className="bg-[#F7EFE3]/70 border border-[#D8BD91]/70 rounded-2xl p-5 space-y-2">
+              <div className="bg-[#FFFFFF]/70 border border-[#D8BD91]/70 rounded-2xl p-5 space-y-2">
                 <div className="flex items-center gap-2 font-bold text-[#641626] text-base">
                   <Scale className="h-5 w-5" /> Price Revision & GST
                 </div>
@@ -250,7 +250,7 @@ const Terms: React.FC<TermsProps> = ({ defaultTab = "transport" }) => {
                 </p>
               </div>
 
-              <div className="bg-[#F7EFE3]/70 border border-[#D8BD91]/70 rounded-2xl p-5 space-y-2">
+              <div className="bg-[#FFFFFF]/70 border border-[#D8BD91]/70 rounded-2xl p-5 space-y-2">
                 <div className="flex items-center gap-2 font-bold text-[#641626] text-base">
                   <AlertCircle className="h-5 w-5" /> No Return / Cancellation
                 </div>
@@ -296,7 +296,7 @@ const Terms: React.FC<TermsProps> = ({ defaultTab = "transport" }) => {
         {/* Contact Support Help Banner */}
         <div className="mt-10 bg-white border border-[#D8BD91] rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-[#F7EFE3] border border-[#D8BD91] text-[#641626] flex items-center justify-center shrink-0">
+            <div className="w-12 h-12 rounded-2xl bg-[#FFFFFF] border border-[#D8BD91] text-[#641626] flex items-center justify-center shrink-0">
               <HelpCircle className="h-6 w-6" />
             </div>
             <div>
@@ -310,7 +310,7 @@ const Terms: React.FC<TermsProps> = ({ defaultTab = "transport" }) => {
           </div>
           <Link
             to="/contact"
-            className="bg-[#641626] hover:bg-[#450D19] text-[#F7EFE3] text-xs font-extrabold uppercase px-6 py-3 rounded-xl transition-all shrink-0 shadow-xs"
+            className="bg-[#641626] hover:bg-[#450D19] text-[#FFFFFF] text-xs font-extrabold uppercase px-6 py-3 rounded-xl transition-all shrink-0 shadow-xs"
           >
             Contact Customer Support
           </Link>

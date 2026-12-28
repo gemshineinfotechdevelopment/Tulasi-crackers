@@ -448,11 +448,11 @@ const AdminCustomers = () => {
 
                   {/* Summary Stats Row */}
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 text-sm">
-                    <div className="bg-[#FFF8ED] p-4 rounded-2xl border border-[#EABF83]">
+                    <div className="bg-[#FFFFFF] p-4 rounded-2xl border border-[#EABF83]">
                       <p className="text-xs font-medium text-muted-foreground">Total Orders</p>
                       <p className="font-bold text-xl text-foreground mt-1">{selectedCustomer.purchases.length}</p>
                     </div>
-                    <div className="bg-[#FFF8ED] p-4 rounded-2xl border border-[#EABF83]">
+                    <div className="bg-[#FFFFFF] p-4 rounded-2xl border border-[#EABF83]">
                       <p className="text-xs font-medium text-muted-foreground">Total Spent</p>
                       <p className="font-semibold mt-1 text-lg">
                         ₹{(
@@ -461,7 +461,7 @@ const AdminCustomers = () => {
                         ).toLocaleString()}
                       </p>
                     </div>
-                    <div className="bg-[#FFF8ED] p-4 rounded-2xl border border-[#EABF83]">
+                    <div className="bg-[#FFFFFF] p-4 rounded-2xl border border-[#EABF83]">
                       <p className="text-xs font-medium text-muted-foreground">Location</p>
                       <p className="font-bold text-base text-foreground mt-1 truncate" title={selectedCustomer.district && selectedCustomer.state ? `${selectedCustomer.district}, ${selectedCustomer.state}` : (selectedCustomer.state || selectedCustomer.district || "—")}>
                         {selectedCustomer.district && selectedCustomer.state ? `${selectedCustomer.district}, ${selectedCustomer.state}` : (selectedCustomer.state || selectedCustomer.district || "—")}
@@ -527,7 +527,7 @@ const AdminCustomers = () => {
                                     toast({ title: "Downloading Invoice" });
                                   }}
                                   title="Download PDF Invoice"
-                                  className="h-8 w-8 p-0 cursor-pointer text-[#5C0411] hover:text-[#5C0411] hover:bg-[#FCEBD0]"
+                                  className="h-8 w-8 p-0 cursor-pointer text-[#5C0411] hover:text-[#5C0411] hover:bg-[#FFFFFF]"
                                 >
                                   <FileText className="h-4 w-4" />
                                 </Button>

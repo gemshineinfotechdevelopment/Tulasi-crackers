@@ -48,7 +48,7 @@ const AdminLogin = () => {
 
   return (
     <div className="admin-scope min-h-screen flex items-center justify-center bg-gradient-to-br from-[#450D19] to-[#641626] p-4">
-      <Card className="w-full max-w-md shadow-lg bg-[#F7EFE3] border-[#D8BD91]/70">
+      <Card className="w-full max-w-md shadow-lg bg-[#FFFFFF] border-[#D8BD91]/70">
         <div className="p-8">
           <div className="text-center mb-8">
             <span className="text-5xl mb-4 block">🎆</span>
@@ -101,7 +101,7 @@ const AdminLogin = () => {
             </Button>
           </form>
 
-          <div className="mt-6 p-4 bg-[#F7EFE3] border border-[#D8BD91] rounded-lg">
+          <div className="mt-6 p-4 bg-[#FFFFFF] border border-[#D8BD91] rounded-lg">
             <p className="text-xs text-gray-600">
               <span className="font-semibold">Demo Credentials:</span><br />
               Email: cracker@thulasi.com<br />

@@ -402,7 +402,7 @@ const AdminOrders = () => {
                     </thead>
                     <tbody className="divide-y divide-gray-100">
                       {selectedOrder.items?.map((item: any, idx: number) => (
-                        <tr key={idx} className="hover:bg-[#FCEBD0]/30">
+                        <tr key={idx} className="hover:bg-[#FFFFFF]/30">
                           <td className="p-3.5 text-gray-500">{idx + 1}</td>
                           <td className="p-3.5 font-semibold text-gray-900">
                             {item.product?.name || item.productName || 'Product'}
@@ -499,7 +499,7 @@ const AdminOrders = () => {
                       className={
                         isNewOrder
                           ? "bg-amber-50/85 hover:bg-amber-100/75 border-l-4 border-l-amber-500 transition-colors"
-                          : "hover:bg-[#FCEBD0]/40 transition-colors"
+                          : "hover:bg-[#FFFFFF]/40 transition-colors"
                       }
                     >
                       <td className="p-4 font-semibold text-gray-900">

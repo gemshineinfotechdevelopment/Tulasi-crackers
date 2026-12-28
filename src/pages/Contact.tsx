@@ -80,11 +80,11 @@ const Contact: React.FC = () => {
     "3/1255/1B, Sri Ram Nagar, Paraipatti, Viswanatham, Sivakasi - 626189, Tamil Nadu";
 
   return (
-    <div ref={pageRef} className="min-h-screen flex flex-col bg-[#F7EFE3] text-[#35251F] antialiased">
+    <div ref={pageRef} className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#35251F] antialiased">
       <UserHeader />
 
-      {/* Gradient Blue Hero Section (matches Burn First-Aid gradient) */}
-      <section ref={heroRef} className="relative overflow-hidden bg-gradient-to-br from-[#450D19] via-[#641626] to-[#450D19] text-[#F7EFE3] py-12 sm:py-16 px-4 border-b border-[#D8BD91]/25">
+      {/* Hero Section */}
+      <section ref={heroRef} className="relative overflow-hidden bg-gradient-to-br from-[#450D19] via-[#641626] to-[#450D19] text-[#FFFFFF] py-10 sm:py-14 px-4 border-b border-[#D8BD91]/25">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-24 left-1/4 w-96 h-96 rounded-full bg-[#D8BD91]/15 blur-3xl"
@@ -100,11 +100,11 @@ const Contact: React.FC = () => {
             <span>Sivakasi Direct Support &amp; Wholesale Desk</span>
           </div>
 
-          <h1 data-hero-title className="font-editorial text-3xl sm:text-5xl font-bold tracking-tight leading-tight text-[#F7EFE3]">
+          <h1 data-hero-title className="font-editorial text-3xl sm:text-5xl font-bold tracking-tight leading-tight text-[#FFFFFF]">
             Get in Touch With <span className="text-[#D8BD91] italic">{brandName}</span>
           </h1>
 
-          <p data-hero-desc className="font-subtitle text-[#F7EFE3]/90 text-xs sm:text-base max-w-2xl mx-auto font-medium">
+          <p data-hero-desc className="font-subtitle text-[#FFFFFF]/90 text-xs sm:text-base max-w-2xl mx-auto font-medium">
             Have questions about bulk pricing, transport dispatch, or custom Diwali gift packs?
             Reach our Sivakasi headquarters directly by phone, WhatsApp, or message below.
           </p>
@@ -113,7 +113,7 @@ const Contact: React.FC = () => {
             <a
               data-hero-action
               href={`tel:${cleanPhone}`}
-              className="cta-light-sweep inline-flex items-center gap-2 bg-[#D8BD91] md:hover:bg-[#F7EFE3] text-[#450D19] font-black text-xs sm:text-sm uppercase tracking-wider px-6 py-3 rounded-xl shadow-lg transition-transform md:hover:-translate-y-0.5"
+              className="cta-light-sweep inline-flex items-center gap-2 bg-[#D8BD91] md:hover:bg-[#FFFFFF] text-[#450D19] font-black text-xs sm:text-sm uppercase tracking-wider px-6 py-3 rounded-xl shadow-lg transition-transform md:hover:-translate-y-0.5"
             >
               <Phone className="w-4 h-4" />
               <span>Call {phoneNum}</span>
@@ -123,7 +123,7 @@ const Contact: React.FC = () => {
               href={`https://wa.me/${whatsappDigits}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-[#641626] md:hover:bg-[#450D19] text-[#F7EFE3] border border-[#D8BD91]/60 font-black text-xs sm:text-sm uppercase tracking-wider px-6 py-3 rounded-xl shadow-lg transition-transform md:hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2 bg-[#641626] md:hover:bg-[#450D19] text-[#FFFFFF] border border-[#D8BD91]/60 font-black text-xs sm:text-sm uppercase tracking-wider px-6 py-3 rounded-xl shadow-lg transition-transform md:hover:-translate-y-0.5"
             >
               <MessageSquare className="w-4 h-4" />
               <span>WhatsApp Chat</span>
@@ -132,7 +132,7 @@ const Contact: React.FC = () => {
         </div>
       </section>
 
-      <main className="container mx-auto px-4 py-10 sm:py-14 max-w-6xl flex-1 space-y-12">
+      <main className="container mx-auto px-4 py-8 sm:py-12 max-w-6xl flex-1 space-y-10">
         {/* Quick Contact Channel Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           <a
@@ -140,7 +140,7 @@ const Contact: React.FC = () => {
             href={`tel:${cleanPhone}`}
             className="bg-white border border-[#D8BD91]/65 md:hover:border-[#641626] rounded-2xl p-5 shadow-2xs md:hover:shadow-lg md:hover:-translate-y-1 transition-all duration-300 group flex flex-col justify-between"
           >
-            <div data-anim-icon className="w-11 h-11 rounded-xl bg-[#F7EFE3] text-[#641626] border border-[#D8BD91] flex items-center justify-center mb-4 md:group-hover:bg-[#641626] md:group-hover:text-[#F7EFE3] transition-all duration-300">
+            <div data-anim-icon className="w-11 h-11 rounded-xl bg-[#FFFFFF] text-[#641626] border border-[#D8BD91] flex items-center justify-center mb-4 md:group-hover:bg-[#641626] md:group-hover:text-[#FFFFFF] transition-all duration-300">
               <Phone className="w-5 h-5" />
             </div>
             <div>
@@ -163,7 +163,7 @@ const Contact: React.FC = () => {
             rel="noopener noreferrer"
             className="bg-white border border-[#D8BD91]/65 md:hover:border-[#641626] rounded-2xl p-5 shadow-2xs md:hover:shadow-lg md:hover:-translate-y-1 transition-all duration-300 group flex flex-col justify-between"
           >
-            <div data-anim-icon className="w-11 h-11 rounded-xl bg-[#F7EFE3] text-[#641626] border border-[#D8BD91] flex items-center justify-center mb-4 md:group-hover:bg-[#641626] md:group-hover:text-[#F7EFE3] transition-colors duration-300">
+            <div data-anim-icon className="w-11 h-11 rounded-xl bg-[#FFFFFF] text-[#641626] border border-[#D8BD91] flex items-center justify-center mb-4 md:group-hover:bg-[#641626] md:group-hover:text-[#FFFFFF] transition-colors duration-300">
               <MessageSquare className="w-5 h-5" />
             </div>
             <div>
@@ -184,7 +184,7 @@ const Contact: React.FC = () => {
             href={`mailto:${emailAddr}`}
             className="bg-white border border-[#D8BD91]/65 md:hover:border-[#641626] rounded-2xl p-5 shadow-2xs md:hover:shadow-lg md:hover:-translate-y-1 transition-all duration-300 group flex flex-col justify-between"
           >
-            <div data-anim-icon className="w-11 h-11 rounded-xl bg-[#F7EFE3] text-[#641626] border border-[#D8BD91] flex items-center justify-center mb-4 md:group-hover:bg-[#641626] md:group-hover:text-[#F7EFE3] transition-all duration-300">
+            <div data-anim-icon className="w-11 h-11 rounded-xl bg-[#FFFFFF] text-[#641626] border border-[#D8BD91] flex items-center justify-center mb-4 md:group-hover:bg-[#641626] md:group-hover:text-[#FFFFFF] transition-all duration-300">
               <Mail className="w-5 h-5" />
             </div>
             <div>
@@ -201,7 +201,7 @@ const Contact: React.FC = () => {
           </a>
 
           <div data-anim-card className="bg-white border border-[#D8BD91]/65 rounded-2xl p-5 shadow-2xs md:hover:shadow-md transition-shadow duration-300 flex flex-col justify-between">
-            <div data-anim-icon className="w-11 h-11 rounded-xl bg-[#F7EFE3] text-[#641626] border border-[#D8BD91] flex items-center justify-center mb-4">
+            <div data-anim-icon className="w-11 h-11 rounded-xl bg-[#FFFFFF] text-[#641626] border border-[#D8BD91] flex items-center justify-center mb-4">
               <Clock className="w-5 h-5" />
             </div>
             <div>
@@ -237,7 +237,7 @@ const Contact: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="bg-[#F7EFE3]/70 border border-[#D8BD91]/60 rounded-2xl p-5 space-y-2">
+                <div className="bg-[#FFFFFF]/70 border border-[#D8BD91]/60 rounded-2xl p-5 space-y-2">
                   <p className="text-xs font-black text-[#641626] uppercase tracking-wider">
                     {brandName}
                   </p>
@@ -254,27 +254,25 @@ const Contact: React.FC = () => {
               </div>
 
               <a
-                href="https://maps.google.com/?q=Sivakasi,Tamil+Nadu+626123"
+                href="https://maps.google.com/?q=9.4900027,77.8192943"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group cta-light-sweep inline-flex items-center justify-center gap-2 bg-[#641626] hover:bg-[#450D19] text-[#F7EFE3] text-xs sm:text-sm font-black uppercase tracking-wider px-5 py-3.5 rounded-xl transition-all shadow-sm w-full sm:w-fit"
+                className="group cta-light-sweep inline-flex items-center justify-center gap-2 bg-[#641626] hover:bg-[#450D19] text-[#FFFFFF] text-xs sm:text-sm font-black uppercase tracking-wider px-5 py-3.5 rounded-xl transition-all shadow-sm w-full sm:w-fit"
               >
                 <Navigation className="w-4 h-4 md:group-hover:translate-x-0.5 transition-transform" />
                 <span>Get Directions on Google Maps</span>
               </a>
             </div>
 
-            <div data-anim-media className="lg:col-span-7 w-full min-h-[280px] sm:min-h-[340px] rounded-2xl overflow-hidden border border-[#D8BD91]/70 shadow-inner relative bg-[#F7EFE3]">
+            <div className="lg:col-span-7 w-full h-[280px] sm:h-[340px] lg:h-[380px] rounded-2xl overflow-hidden border border-[#D8BD91]/70 shadow-inner relative bg-[#FFFFFF]">
               <iframe
                 title={`${brandName} Map Location`}
-                src="https://www.google.com/maps?q=Sivakasi,Tamil+Nadu+626123&output=embed"
-                width="100%"
-                height="100%"
-                style={{ border: 0 }}
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3561.164799444146!2d77.8192943!3d9.4900027!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b06cfaf2705cf01%3A0xb50f0541298dbd7d!2sThulasi%20Pyro%20Park!5e1!3m2!1sen!2sin!4v1798437068561!5m2!1sen!2sin"
+                style={{ border: 0, width: "100%", height: "100%" }}
                 allowFullScreen
                 loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                className="w-full h-full absolute inset-0"
+                referrerPolicy="strict-origin-when-cross-origin"
+                className="w-full h-full block"
               />
             </div>
           </div>
@@ -283,7 +281,7 @@ const Contact: React.FC = () => {
         {/* How Your Enquiry Works (4-Step Process) */}
         <section className="bg-white border border-[#D8BD91]/70 rounded-3xl p-6 sm:p-10 shadow-xs">
           <div data-anim-heading className="text-center max-w-2xl mx-auto mb-8">
-            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#641626] bg-[#F7EFE3] border border-[#D8BD91] px-3.5 py-1 rounded-full">
+            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#641626] bg-[#FFFFFF] border border-[#D8BD91] px-3.5 py-1 rounded-full">
               Transparent Offline Process
             </span>
             <h2 className="font-editorial text-2xl sm:text-3xl font-bold text-[#450D19] mt-3">
@@ -301,7 +299,7 @@ const Contact: React.FC = () => {
                 <div
                   key={item.step}
                   data-anim-step
-                  className="group bg-[#F7EFE3]/70 border border-[#D8BD91]/60 rounded-2xl p-5 md:hover:border-[#641626] md:hover:bg-white md:hover:-translate-y-1 md:hover:shadow-md transition-all duration-300 flex flex-col"
+                  className="group bg-[#FFFFFF]/70 border border-[#D8BD91]/60 rounded-2xl p-5 md:hover:border-[#641626] md:hover:bg-white md:hover:-translate-y-1 md:hover:shadow-md transition-all duration-300 flex flex-col"
                 >
                   <div className="flex items-center justify-between mb-4">
                     <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#450D19] to-[#641626] text-[#D8BD91] flex items-center justify-center shadow-sm transition-transform duration-300 md:group-hover:scale-105">
@@ -322,25 +320,25 @@ const Contact: React.FC = () => {
             })}
           </div>
 
-          <div data-anim-panel className="mt-8 pt-6 border-t border-[#D8BD91]/40 flex flex-col sm:flex-row items-center justify-between gap-4 bg-[#450D19] text-[#F7EFE3] rounded-2xl p-5 sm:p-6">
+          <div data-anim-panel className="mt-8 pt-6 border-t border-[#D8BD91]/40 flex flex-col sm:flex-row items-center justify-between gap-4 bg-[#450D19] text-[#FFFFFF] rounded-2xl p-5 sm:p-6">
             <div>
               <h4 className="font-editorial text-lg sm:text-xl font-bold">
                 Ready to build your custom crackers estimate?
               </h4>
-              <p className="text-xs text-[#F7EFE3]/85 mt-0.5 font-medium">
+              <p className="text-xs text-[#FFFFFF]/85 mt-0.5 font-medium">
                 Explore all crackers in our catalog or check our Transport Terms before ordering.
               </p>
             </div>
             <div className="flex items-center gap-3 shrink-0 w-full sm:w-auto">
               <Link
                 to="/terms"
-                className="flex-1 sm:flex-none text-center px-4 py-2.5 rounded-xl border border-[#D8BD91]/50 hover:bg-[#641626] text-[#F7EFE3] text-xs font-extrabold uppercase tracking-wider transition-colors"
+                className="flex-1 sm:flex-none text-center px-4 py-2.5 rounded-xl border border-[#D8BD91]/50 hover:bg-[#641626] text-[#FFFFFF] text-xs font-extrabold uppercase tracking-wider transition-colors"
               >
                 Transport Terms
               </Link>
               <Link
                 to="/catalog"
-                className="group cta-light-sweep flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#D8BD91] hover:bg-[#F7EFE3] text-[#450D19] text-xs font-black uppercase tracking-wider transition-colors shadow-sm"
+                className="group cta-light-sweep flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#D8BD91] hover:bg-[#FFFFFF] text-[#450D19] text-xs font-black uppercase tracking-wider transition-colors shadow-sm"
               >
                 <span>Browse Products</span>
                 <ArrowRight className="w-3.5 h-3.5 md:group-hover:translate-x-0.5 transition-transform" />

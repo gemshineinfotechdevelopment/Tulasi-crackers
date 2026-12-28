@@ -161,7 +161,7 @@ const MyEnquiry: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7EFE3] font-sans text-[#35251F]">
+    <div className="min-h-screen flex flex-col bg-[#FFFFFF] font-sans text-[#35251F]">
       <UserHeader />
 
       <main className="flex-1 container mx-auto px-4 py-8 max-w-5xl">
@@ -182,7 +182,7 @@ const MyEnquiry: React.FC = () => {
             </div>
             <button
               onClick={openLoginModal}
-              className="bg-[#641626] hover:bg-[#450D19] text-[#F7EFE3] text-xs font-bold px-4 py-2 rounded-xl transition-all shadow-md shrink-0 cursor-pointer uppercase tracking-wider"
+              className="bg-[#641626] hover:bg-[#450D19] text-[#FFFFFF] text-xs font-bold px-4 py-2 rounded-xl transition-all shadow-md shrink-0 cursor-pointer uppercase tracking-wider"
             >
               Login with Mobile
             </button>
@@ -209,7 +209,7 @@ const MyEnquiry: React.FC = () => {
                 </tr>
               ) : (
                 enquiries.map((item, index) => (
-                  <tr key={item.id || index} className="hover:bg-[#F7EFE3]/50 transition-colors">
+                  <tr key={item.id || index} className="hover:bg-[#FFFFFF]/50 transition-colors">
                     <td className="py-4 px-2 text-center text-[#35251F]/65 font-medium">
                       {index + 1}
                     </td>
@@ -225,10 +225,10 @@ const MyEnquiry: React.FC = () => {
                     <td className="py-4 px-6">
                       <span className={
                         item.status === 'Shipped'
-                          ? 'bg-[#641626] text-[#F7EFE3] border border-[#641626] text-xs font-black px-2.5 py-1 rounded-full inline-flex items-center gap-1 shadow-2xs'
+                          ? 'bg-[#641626] text-[#FFFFFF] border border-[#641626] text-xs font-black px-2.5 py-1 rounded-full inline-flex items-center gap-1 shadow-2xs'
                           : item.status === 'Approved'
                           ? 'bg-[#D8BD91]/30 text-[#450D19] border border-[#D8BD91] text-xs font-black px-2.5 py-1 rounded-full inline-flex items-center gap-1 shadow-2xs'
-                          : 'bg-[#F7EFE3] text-[#35251F] border border-[#D8BD91]/70 text-xs font-bold px-2.5 py-1 rounded-full inline-flex items-center gap-1 shadow-2xs'
+                          : 'bg-[#FFFFFF] text-[#35251F] border border-[#D8BD91]/70 text-xs font-bold px-2.5 py-1 rounded-full inline-flex items-center gap-1 shadow-2xs'
                       }>
                         {item.status === 'Shipped' ? '🚚 Shipped' : item.status === 'Approved' ? '✓ Approved' : item.status || 'Pending'}
                       </span>
@@ -260,13 +260,13 @@ const MyEnquiry: React.FC = () => {
 
       {selectedEnquiry && (
         <Dialog open={!!selectedEnquiry} onOpenChange={() => setSelectedEnquiry(null)}>
-          <DialogContent className="sm:max-w-lg p-6 bg-[#F7EFE3] border border-[#D8BD91] rounded-2xl">
+          <DialogContent className="sm:max-w-lg p-6 bg-[#FFFFFF] border border-[#D8BD91] rounded-2xl">
             <DialogHeader className="border-b border-[#D8BD91]/60 pb-3">
               <DialogTitle className="text-lg font-bold text-[#450D19] flex items-center justify-between">
                 <span>Enquiry #{selectedEnquiry.enquiryNumber}</span>
                 <span className={
                   selectedEnquiry.status === 'Shipped'
-                    ? 'text-xs bg-[#641626] text-[#F7EFE3] font-black px-2.5 py-1 rounded-full border border-[#641626] inline-flex items-center gap-1'
+                    ? 'text-xs bg-[#641626] text-[#FFFFFF] font-black px-2.5 py-1 rounded-full border border-[#641626] inline-flex items-center gap-1'
                     : selectedEnquiry.status === 'Approved'
                     ? 'text-xs bg-[#D8BD91]/30 text-[#450D19] font-black px-2.5 py-1 rounded-full border border-[#D8BD91] inline-flex items-center gap-1'
                     : 'text-xs bg-white text-[#35251F] font-bold px-2.5 py-1 rounded-full border border-[#D8BD91] inline-flex items-center gap-1'
@@ -320,7 +320,7 @@ const MyEnquiry: React.FC = () => {
               </button>
               <button
                 onClick={() => handleDownloadEstimate(selectedEnquiry)}
-                className="px-4 py-2 bg-[#641626] hover:bg-[#450D19] text-[#F7EFE3] rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 shadow-sm cursor-pointer"
+                className="px-4 py-2 bg-[#641626] hover:bg-[#450D19] text-[#FFFFFF] rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 shadow-sm cursor-pointer"
               >
                 <FileText className="w-4 h-4" />
                 <span>Download Estimate</span>

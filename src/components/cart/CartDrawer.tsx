@@ -345,10 +345,10 @@ const CartDrawer = () => {
       setIsCartOpen(open);
       if (!open) setViewMode("cart");
     }}>
-      <SheetContent className="w-[92vw] sm:w-full sm:max-w-md overflow-y-auto p-0 bg-[#F7EFE3] border-l-0 sm:border-l border-[#D8BD91]/60 flex flex-col font-sans text-[#35251F]">
+      <SheetContent className="w-[92vw] sm:w-full sm:max-w-md overflow-y-auto p-0 bg-[#FFFFFF] border-l-0 sm:border-l border-[#D8BD91]/60 flex flex-col font-sans text-[#35251F]">
         
         {/* Drawer Header */}
-        <SheetHeader className="p-4 border-b border-[#D8BD91]/50 sticky top-0 bg-[#F7EFE3] z-10 flex flex-row items-center justify-between shadow-sm">
+        <SheetHeader className="p-4 border-b border-[#D8BD91]/50 sticky top-0 bg-[#FFFFFF] z-10 flex flex-row items-center justify-between shadow-sm">
           {viewMode === "checkout" ? (
             <div className="flex items-center gap-2">
               <button 
@@ -434,7 +434,7 @@ const CartDrawer = () => {
                           <span className="font-bold text-[#641626] text-sm shrink-0">₹{dp.toLocaleString('en-IN')}</span>
                           
                           {/* Quantity Controls */}
-                          <div className="flex items-center border border-[#D8BD91] rounded divide-x divide-[#D8BD91] bg-[#F7EFE3]">
+                          <div className="flex items-center border border-[#D8BD91] rounded divide-x divide-[#D8BD91] bg-[#FFFFFF]">
                             <button onClick={() => updateQuantity(productId, quantity - 1)} className="px-2 py-0.5 hover:bg-[#D8BD91]/25 disabled:opacity-30 text-[#641626] transition-colors" disabled={quantity <= 1}>
                               <Minus className="h-3 w-3" />
                             </button>
@@ -464,7 +464,7 @@ const CartDrawer = () => {
 
             {/* Cart Footer */}
             {items.length > 0 && (
-              <div className="p-4 bg-[#F7EFE3] border-t border-[#D8BD91]/60 space-y-3">
+              <div className="p-4 bg-[#FFFFFF] border-t border-[#D8BD91]/60 space-y-3">
                 <div className="flex justify-between text-xs text-[#35251F]/75 font-medium">
                   <span>Items Total ({totalItems} Items)</span>
                   <span className="text-[#450D19] font-bold">₹{totalPrice.toLocaleString('en-IN')}</span>
@@ -505,14 +505,14 @@ const CartDrawer = () => {
                       setIsCartOpen(false);
                       navigate("/cart?step=cart");
                     }}
-                    className="w-full border-2 border-[#641626] bg-none bg-transparent text-[#641626] hover:bg-[#641626] hover:text-[#F7EFE3] font-extrabold tracking-wider py-5 rounded-md uppercase text-xs sm:text-sm shadow-xs transition-all cursor-pointer"
+                    className="w-full border-2 border-[#641626] bg-none bg-transparent text-[#641626] hover:bg-[#641626] hover:text-[#FFFFFF] font-extrabold tracking-wider py-5 rounded-md uppercase text-xs sm:text-sm shadow-xs transition-all cursor-pointer"
                   >
                     VIEW CART
                   </Button>
 
                   <Button 
                     onClick={handleStartEnquiry}
-                    className="w-full bg-[#641626] hover:bg-[#450D19] text-[#F7EFE3] font-extrabold tracking-wider py-5 rounded-md uppercase text-xs sm:text-sm shadow-sm transition-all cursor-pointer"
+                    className="w-full bg-[#641626] hover:bg-[#450D19] text-[#FFFFFF] font-extrabold tracking-wider py-5 rounded-md uppercase text-xs sm:text-sm shadow-sm transition-all cursor-pointer"
                   >
                     PROCEED TO CHECKOUT
                   </Button>
@@ -533,7 +533,7 @@ const CartDrawer = () => {
               <div className="p-4 space-y-5 flex-1 flex flex-col justify-between overflow-y-auto">
                 <div className="space-y-4">
                   <div className="bg-white border border-[#D8BD91] rounded-2xl p-4 flex flex-col items-center text-center space-y-2">
-                    <div className="w-12 h-12 rounded-full bg-[#F7EFE3] border border-[#D8BD91] flex items-center justify-center text-[#641626] shadow-sm">
+                    <div className="w-12 h-12 rounded-full bg-[#FFFFFF] border border-[#D8BD91] flex items-center justify-center text-[#641626] shadow-sm">
                       <Smartphone className="w-6 h-6" />
                     </div>
                     <h3 className="font-extrabold text-[#450D19] text-sm uppercase tracking-wide">
@@ -549,7 +549,7 @@ const CartDrawer = () => {
                       WhatsApp Mobile Number *
                     </Label>
                     <div className="flex gap-2">
-                      <div className="flex items-center px-3 bg-[#F7EFE3] border border-[#D8BD91] rounded-md text-xs font-black text-[#450D19]">
+                      <div className="flex items-center px-3 bg-[#FFFFFF] border border-[#D8BD91] rounded-md text-xs font-black text-[#450D19]">
                         +91
                       </div>
                       <Input 
@@ -569,7 +569,7 @@ const CartDrawer = () => {
                   <Button 
                     onClick={handleSendWhatsAppCode}
                     disabled={verifyPhone.length !== 10 || isSendingOtp}
-                    className="w-full bg-[#641626] hover:bg-[#450D19] text-[#F7EFE3] font-bold tracking-wider py-5 rounded-md uppercase text-xs shadow-md disabled:opacity-50"
+                    className="w-full bg-[#641626] hover:bg-[#450D19] text-[#FFFFFF] font-bold tracking-wider py-5 rounded-md uppercase text-xs shadow-md disabled:opacity-50"
                   >
                     {isSendingOtp ? "Generating Code..." : "SEND VERIFICATION CODE"}
                   </Button>
@@ -582,7 +582,7 @@ const CartDrawer = () => {
               <div className="p-4 space-y-5 flex-1 flex flex-col justify-between overflow-y-auto">
                 <div className="space-y-4">
                   <div className="bg-white border border-[#D8BD91] rounded-2xl p-4 flex flex-col items-center text-center space-y-2">
-                    <div className="w-12 h-12 rounded-full bg-[#F7EFE3] border border-[#D8BD91] flex items-center justify-center text-[#641626] shadow-sm">
+                    <div className="w-12 h-12 rounded-full bg-[#FFFFFF] border border-[#D8BD91] flex items-center justify-center text-[#641626] shadow-sm">
                       <ShieldCheck className="w-6 h-6" />
                     </div>
                     <h3 className="font-extrabold text-[#450D19] text-sm uppercase tracking-wide">
@@ -649,7 +649,7 @@ const CartDrawer = () => {
                   <Button 
                     onClick={handleVerifyOtp}
                     disabled={!userOtp}
-                    className="w-full bg-[#641626] hover:bg-[#450D19] text-[#F7EFE3] font-bold tracking-wider py-5 rounded-md uppercase text-xs shadow-md disabled:opacity-50"
+                    className="w-full bg-[#641626] hover:bg-[#450D19] text-[#FFFFFF] font-bold tracking-wider py-5 rounded-md uppercase text-xs shadow-md disabled:opacity-50"
                   >
                     VERIFY CODE & CONTINUE
                   </Button>
@@ -755,7 +755,7 @@ const CartDrawer = () => {
             </div>
             
             {/* Checkout Footer Actions */}
-            <div className="p-4 bg-[#F7EFE3] border-t border-[#D8BD91]/60 space-y-3 sticky bottom-0 z-10 shadow-md">
+            <div className="p-4 bg-[#FFFFFF] border-t border-[#D8BD91]/60 space-y-3 sticky bottom-0 z-10 shadow-md">
               <div className="flex justify-between text-xs text-gray-600 font-medium">
                 <span>Items Total ({totalItems} Items)</span>
                 <span className="text-gray-900 font-bold">₹{totalPrice.toLocaleString('en-IN')}</span>
@@ -807,7 +807,7 @@ const CartDrawer = () => {
                   <Button 
                     onClick={handlePlaceOrder} 
                     disabled={isPlacingOrder} 
-                    className="flex-1 bg-[#641626] hover:bg-[#450D19] text-[#F7EFE3] font-bold tracking-wider py-5 rounded-md uppercase text-xs shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="flex-1 bg-[#641626] hover:bg-[#450D19] text-[#FFFFFF] font-bold tracking-wider py-5 rounded-md uppercase text-xs shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {isPlacingOrder ? "Placing Order..." : "Place Order"}
                   </Button>
@@ -817,7 +817,7 @@ const CartDrawer = () => {
                       setIsCartOpen(false);
                       navigate("/catalog");
                     }} 
-                    className="flex-1 bg-[#641626] hover:bg-[#450D19] text-[#F7EFE3] font-bold tracking-wider py-5 rounded-md uppercase text-[11px] sm:text-xs shadow-sm flex items-center justify-center gap-1 cursor-pointer"
+                    className="flex-1 bg-[#641626] hover:bg-[#450D19] text-[#FFFFFF] font-bold tracking-wider py-5 rounded-md uppercase text-[11px] sm:text-xs shadow-sm flex items-center justify-center gap-1 cursor-pointer"
                   >
                     <span>Add ₹{(dialogMinPurchase - totalPrice).toLocaleString('en-IN')} More</span>
                   </Button>
@@ -835,7 +835,7 @@ const CartDrawer = () => {
 
       {/* Terms & Conditions Popup Modal */}
       <Dialog open={showTermsModal} onOpenChange={setShowTermsModal}>
-        <DialogContent className="max-w-lg w-[92vw] sm:w-full rounded-2xl p-0 overflow-hidden border border-[#D8BD91] shadow-2xl bg-[#F7EFE3] font-sans">
+        <DialogContent className="max-w-lg w-[92vw] sm:w-full rounded-2xl p-0 overflow-hidden border border-[#D8BD91] shadow-2xl bg-[#FFFFFF] font-sans">
           <DialogHeader className="p-4 sm:p-5 border-b border-[#D8BD91]/60 flex flex-row items-center justify-between space-y-0">
             <DialogTitle className="text-lg sm:text-xl font-bold text-[#450D19]">
               Confirmation
@@ -853,7 +853,7 @@ const CartDrawer = () => {
                 <strong className="font-extrabold text-[#450D19]">1. Shipping:</strong> Direct dispatch from Sivakasi warehouse within 5–7 working days.
               </p>
 
-              <div className="bg-[#F7EFE3] border border-[#D8BD91] rounded-xl p-3.5 space-y-1">
+              <div className="bg-[#FFFFFF] border border-[#D8BD91] rounded-xl p-3.5 space-y-1">
                 <strong className="font-extrabold text-[#641626] flex items-center gap-1.5 text-xs sm:text-sm">
                   🚚 2. Transport Charges:
                 </strong>
@@ -888,14 +888,14 @@ const CartDrawer = () => {
                 </Link>
               </div>
 
-              <div className="bg-[#F7EFE3] border border-[#D8BD91] text-[#450D19] rounded-xl p-3 text-xs font-extrabold flex items-center justify-center gap-2 mt-2">
+              <div className="bg-[#FFFFFF] border border-[#D8BD91] text-[#450D19] rounded-xl p-3 text-xs font-extrabold flex items-center justify-center gap-2 mt-2">
                 <AlertTriangle className="w-4 h-4 text-[#641626] shrink-0" />
                 <span>⚠️ Don't refresh the page while your order estimate PDF is generating!</span>
               </div>
             </div>
           </div>
 
-          <div className="p-4 sm:p-5 bg-[#F7EFE3] border-t border-[#D8BD91]/50 flex flex-col-reverse sm:flex-row gap-3 justify-end items-center">
+          <div className="p-4 sm:p-5 bg-[#FFFFFF] border-t border-[#D8BD91]/50 flex flex-col-reverse sm:flex-row gap-3 justify-end items-center">
             <Button
               variant="outline"
               onClick={() => setShowTermsModal(false)}
@@ -905,7 +905,7 @@ const CartDrawer = () => {
             </Button>
             <Button
               onClick={handleConfirmAndSubmitTerms}
-              className="w-full sm:w-auto bg-[#641626] hover:bg-[#450D19] text-[#F7EFE3] font-bold tracking-wider py-2.5 px-6 rounded-md uppercase text-xs shadow-md flex items-center justify-center gap-2"
+              className="w-full sm:w-auto bg-[#641626] hover:bg-[#450D19] text-[#FFFFFF] font-bold tracking-wider py-2.5 px-6 rounded-md uppercase text-xs shadow-md flex items-center justify-center gap-2"
             >
               <CheckCircle2 className="h-4 w-4" />
               Confirm & Submit
@@ -916,7 +916,7 @@ const CartDrawer = () => {
 
       {/* Success Popup Modal */}
       <Dialog open={showSuccessModal} onOpenChange={setShowSuccessModal}>
-        <DialogContent className="max-w-sm w-[90vw] sm:max-w-sm rounded-2xl p-6 text-center border border-[#D8BD91] shadow-2xl bg-[#F7EFE3] font-sans">
+        <DialogContent className="max-w-sm w-[90vw] sm:max-w-sm rounded-2xl p-6 text-center border border-[#D8BD91] shadow-2xl bg-[#FFFFFF] font-sans">
           <div className="flex flex-col items-center justify-center py-2">
             {/* Green Checkmark Circle */}
             <div className="w-20 h-20 rounded-full bg-white border-4 border-[#D8BD91] flex items-center justify-center mb-5 animate-in zoom-in-50 duration-300">
@@ -938,7 +938,7 @@ const CartDrawer = () => {
 
             <Button
               onClick={handleCloseSuccessModal}
-              className="w-full sm:w-36 bg-[#641626] hover:bg-[#450D19] text-[#F7EFE3] font-black tracking-wider py-3 rounded-xl uppercase text-xs shadow-md transition-all cursor-pointer"
+              className="w-full sm:w-36 bg-[#641626] hover:bg-[#450D19] text-[#FFFFFF] font-black tracking-wider py-3 rounded-xl uppercase text-xs shadow-md transition-all cursor-pointer"
             >
               OK
             </Button>
@@ -949,7 +949,7 @@ const CartDrawer = () => {
       {/* Full-screen Loading Overlay for Order Placement */}
       {isPlacingOrder && (
         <div className="fixed inset-0 bg-[#450D19]/65 backdrop-blur-xs z-[100] flex items-center justify-center p-4">
-          <div className="bg-[#F7EFE3] rounded-3xl p-6 sm:p-8 max-w-sm w-full text-center space-y-4 shadow-2xl border border-[#D8BD91] font-sans">
+          <div className="bg-[#FFFFFF] rounded-3xl p-6 sm:p-8 max-w-sm w-full text-center space-y-4 shadow-2xl border border-[#D8BD91] font-sans">
             <div className="w-16 h-16 bg-white text-[#641626] rounded-full flex items-center justify-center mx-auto border border-[#D8BD91] shadow-inner">
               <Loader2 className="w-9 h-9 animate-spin" />
             </div>

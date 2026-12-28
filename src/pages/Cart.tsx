@@ -365,11 +365,11 @@ const Cart: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F7EFE3] flex flex-col font-sans text-[#35251F]">
+    <div className="min-h-screen bg-[#FFFFFF] flex flex-col font-sans text-[#35251F]">
       <UserHeader />
 
       {/* Breadcrumb Navigation Bar */}
-      <div className="bg-[#F7EFE3] border-b border-[#D8BD91]/60 py-3.5 px-4 shadow-xs">
+      <div className="bg-[#FFFFFF] border-b border-[#D8BD91]/60 py-3.5 px-4 shadow-xs">
         <div className="container mx-auto max-w-5xl flex items-center justify-between">
           <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#35251F]/70">
             <Link to="/" className="flex items-center gap-1 hover:text-[#641626] transition-colors">
@@ -412,7 +412,7 @@ const Cart: React.FC = () => {
         {items.length === 0 ? (
           /* Empty Cart State */
           <div className="bg-white rounded-3xl border border-[#D8BD91]/70 shadow-md p-8 sm:p-12 text-center max-w-lg mx-auto my-8">
-            <div className="w-20 h-20 bg-[#F7EFE3] border border-[#D8BD91] rounded-full flex items-center justify-center mx-auto mb-5 text-[#641626] shadow-inner">
+            <div className="w-20 h-20 bg-[#FFFFFF] border border-[#D8BD91] rounded-full flex items-center justify-center mx-auto mb-5 text-[#641626] shadow-inner">
               <ShoppingCart className="w-10 h-10" />
             </div>
             <h1 className="text-2xl font-black text-[#450D19] mb-2 uppercase tracking-wide">
@@ -423,7 +423,7 @@ const Cart: React.FC = () => {
             </p>
             <Button
               onClick={() => navigate("/catalog")}
-              className="bg-[#641626] hover:bg-[#450D19] text-[#F7EFE3] font-extrabold px-8 py-6 rounded-xl uppercase text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2 mx-auto"
+              className="bg-[#641626] hover:bg-[#450D19] text-[#FFFFFF] font-extrabold px-8 py-6 rounded-xl uppercase text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2 mx-auto"
             >
               <span>Explore Products</span>
               <ArrowRight className="w-4 h-4" />
@@ -439,7 +439,7 @@ const Cart: React.FC = () => {
                   {/* Cart Table Header */}
                   <div className="flex items-center justify-between border-b border-[#D8BD91]/40 pb-4">
                     <div className="flex items-center gap-2.5">
-                      <div className="p-2 bg-[#F7EFE3] rounded-xl text-[#641626] border border-[#D8BD91]">
+                      <div className="p-2 bg-[#FFFFFF] rounded-xl text-[#641626] border border-[#D8BD91]">
                         <ShoppingBag className="w-5 h-5" />
                       </div>
                       <div>
@@ -454,7 +454,7 @@ const Cart: React.FC = () => {
 
                     <button
                       onClick={clearCart}
-                      className="text-xs font-bold text-[#641626] hover:text-[#450D19] hover:underline transition-colors flex items-center gap-1 bg-[#F7EFE3] px-3 py-1.5 rounded-lg border border-[#D8BD91]"
+                      className="text-xs font-bold text-[#641626] hover:text-[#450D19] hover:underline transition-colors flex items-center gap-1 bg-[#FFFFFF] px-3 py-1.5 rounded-lg border border-[#D8BD91]"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                       <span>Clear Cart</span>
@@ -509,7 +509,7 @@ const Cart: React.FC = () => {
 
                           {/* Quantity Controls & Line Total */}
                           <div className="flex items-center gap-3 sm:gap-6 shrink-0">
-                            <div className="flex items-center border border-[#D8BD91] rounded-lg overflow-hidden bg-[#F7EFE3] shadow-2xs">
+                            <div className="flex items-center border border-[#D8BD91] rounded-lg overflow-hidden bg-[#FFFFFF] shadow-2xs">
                               <button
                                 onClick={() => updateQuantity(productId, quantity - 1)}
                                 className="px-2.5 py-1.5 hover:bg-[#D8BD91]/25 disabled:opacity-30 text-[#641626] transition-colors"
@@ -535,7 +535,7 @@ const Cart: React.FC = () => {
 
                             <button
                               onClick={() => removeFromCart(productId)}
-                              className="text-[#35251F]/40 hover:text-[#641626] transition-colors p-1.5 rounded-lg hover:bg-[#F7EFE3]"
+                              className="text-[#35251F]/40 hover:text-[#641626] transition-colors p-1.5 rounded-lg hover:bg-[#FFFFFF]"
                               title="Remove item"
                             >
                               <Trash2 className="h-4 w-4" />
@@ -547,7 +547,7 @@ const Cart: React.FC = () => {
                   </div>
 
                   {/* Price Breakdown */}
-                  <div className="space-y-3 border-t border-[#D8BD91]/40 pt-4 text-xs sm:text-sm bg-[#F7EFE3]/70 p-4 sm:p-5 rounded-2xl border border-[#D8BD91]/50">
+                  <div className="space-y-3 border-t border-[#D8BD91]/40 pt-4 text-xs sm:text-sm bg-[#FFFFFF]/70 p-4 sm:p-5 rounded-2xl border border-[#D8BD91]/50">
                     <div className="flex justify-between items-center font-semibold text-[#35251F]/80">
                       <span>Subtotal ({totalItems} Items)</span>
                       <span className="font-extrabold text-[#450D19]">
@@ -573,7 +573,7 @@ const Cart: React.FC = () => {
                   </div>
 
                   {/* Minimum Purchase Requirement Banner */}
-                  <div className="bg-[#F7EFE3] border border-[#D8BD91] rounded-2xl p-4 text-xs space-y-1.5">
+                  <div className="bg-[#FFFFFF] border border-[#D8BD91] rounded-2xl p-4 text-xs space-y-1.5">
                     <div className="flex items-center gap-1.5 font-black uppercase text-[#641626] text-xs tracking-wider">
                       <AlertTriangle className="w-4 h-4 text-[#641626] shrink-0" />
                       <span>MINIMUM SUBTOTAL REQUIREMENT</span>
@@ -595,7 +595,7 @@ const Cart: React.FC = () => {
                   <div className="flex items-center justify-between bg-white p-4 rounded-2xl border border-[#D8BD91]/70 shadow-xs">
                     <button
                       onClick={handleBackToCart}
-                      className="flex items-center gap-2 text-xs sm:text-sm font-extrabold text-[#641626] hover:text-[#450D19] transition-colors cursor-pointer bg-[#F7EFE3] hover:bg-[#D8BD91]/30 px-4 py-2 rounded-xl border border-[#D8BD91]"
+                      className="flex items-center gap-2 text-xs sm:text-sm font-extrabold text-[#641626] hover:text-[#450D19] transition-colors cursor-pointer bg-[#FFFFFF] hover:bg-[#D8BD91]/30 px-4 py-2 rounded-xl border border-[#D8BD91]"
                     >
                       <ArrowLeft className="w-4 h-4" />
                       <span>View Cart ({totalItems} items)</span>
@@ -614,7 +614,7 @@ const Cart: React.FC = () => {
                     {/* SECTION 1: CUSTOMER DETAILS & VERIFICATION */}
                     <div className="bg-white rounded-2xl border border-[#D8BD91]/70 shadow-sm p-5 sm:p-6 space-y-5">
                       <div className="flex items-center gap-3 border-b border-[#D8BD91]/40 pb-4">
-                        <div className="w-9 h-9 rounded-xl bg-[#F7EFE3] text-[#641626] border border-[#D8BD91] flex items-center justify-center font-bold">
+                        <div className="w-9 h-9 rounded-xl bg-[#FFFFFF] text-[#641626] border border-[#D8BD91] flex items-center justify-center font-bold">
                           <User className="w-5 h-5" />
                         </div>
                         <div>
@@ -629,7 +629,7 @@ const Cart: React.FC = () => {
 
                       {!isUserLoggedIn && !isPhoneVerified ? (
                         /* Verification Block for Unauthenticated Users */
-                        <div className="bg-[#F7EFE3]/80 border border-[#D8BD91] rounded-2xl p-4 sm:p-5 space-y-4">
+                        <div className="bg-[#FFFFFF]/80 border border-[#D8BD91] rounded-2xl p-4 sm:p-5 space-y-4">
                           {otpStep === "number" ? (
                             <div className="space-y-4">
                               <div className="flex items-center gap-3">
@@ -666,7 +666,7 @@ const Cart: React.FC = () => {
                                     WhatsApp Mobile Number *
                                   </Label>
                                   <div className="flex gap-2">
-                                    <div className="flex items-center px-3 bg-[#F7EFE3] border border-[#D8BD91] rounded-md text-xs font-black text-[#450D19]">
+                                    <div className="flex items-center px-3 bg-[#FFFFFF] border border-[#D8BD91] rounded-md text-xs font-black text-[#450D19]">
                                       +91
                                     </div>
                                     <Input 
@@ -685,7 +685,7 @@ const Cart: React.FC = () => {
                               <Button 
                                 onClick={handleSendWhatsAppCode}
                                 disabled={verifyPhone.length !== 10 || isSendingOtp}
-                                className="w-full bg-[#641626] hover:bg-[#450D19] text-[#F7EFE3] font-bold tracking-wider py-5 rounded-xl uppercase text-xs shadow-md disabled:opacity-50"
+                                className="w-full bg-[#641626] hover:bg-[#450D19] text-[#FFFFFF] font-bold tracking-wider py-5 rounded-xl uppercase text-xs shadow-md disabled:opacity-50"
                               >
                                 {isSendingOtp ? "Generating Code..." : "SEND VERIFICATION CODE"}
                               </Button>
@@ -761,7 +761,7 @@ const Cart: React.FC = () => {
                               <Button 
                                 onClick={handleVerifyOtp}
                                 disabled={!userOtp}
-                                className="w-full bg-[#641626] hover:bg-[#450D19] text-[#F7EFE3] font-bold tracking-wider py-5 rounded-xl uppercase text-xs shadow-md disabled:opacity-50"
+                                className="w-full bg-[#641626] hover:bg-[#450D19] text-[#FFFFFF] font-bold tracking-wider py-5 rounded-xl uppercase text-xs shadow-md disabled:opacity-50"
                               >
                                 VERIFY CODE &amp; CONTINUE
                               </Button>
@@ -797,7 +797,7 @@ const Cart: React.FC = () => {
                                 value={formData.phoneNumber} 
                                 onChange={handleInputChange} 
                                 placeholder="10-digit mobile number" 
-                                className="border-[#D8BD91] bg-[#F7EFE3]/70 h-10 text-xs font-bold text-[#35251F]" 
+                                className="border-[#D8BD91] bg-[#FFFFFF]/70 h-10 text-xs font-bold text-[#35251F]" 
                                 disabled 
                               />
                             </div>
@@ -822,7 +822,7 @@ const Cart: React.FC = () => {
                     {/* SECTION 2: DELIVERY ADDRESS DETAILS */}
                     <div className="bg-white rounded-2xl border border-[#D8BD91]/70 shadow-sm p-5 sm:p-6 space-y-5">
                       <div className="flex items-center gap-3 border-b border-[#D8BD91]/40 pb-4">
-                        <div className="w-9 h-9 rounded-xl bg-[#F7EFE3] text-[#641626] border border-[#D8BD91] flex items-center justify-center font-bold">
+                        <div className="w-9 h-9 rounded-xl bg-[#FFFFFF] text-[#641626] border border-[#D8BD91] flex items-center justify-center font-bold">
                           <MapPin className="w-5 h-5" />
                         </div>
                         <div>
@@ -928,7 +928,7 @@ const Cart: React.FC = () => {
                         {/* Place Order Button or Minimum Purchase Warning Banner */}
                         {!formData.state ? (
                           <div className="space-y-3 mt-2">
-                            <div className="bg-[#F7EFE3] border border-[#D8BD91] rounded-xl p-3 text-xs text-[#450D19] font-semibold flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div className="bg-[#FFFFFF] border border-[#D8BD91] rounded-xl p-3 text-xs text-[#450D19] font-semibold flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                               <span>Select your delivery State above to verify minimum order amount:</span>
                               <span className="font-black text-[#641626] whitespace-nowrap">
                                 TN: ₹{tnMinPurchase.toLocaleString('en-IN')} | Other States: ₹{otherMinPurchase.toLocaleString('en-IN')}
@@ -937,7 +937,7 @@ const Cart: React.FC = () => {
                             <Button
                               onClick={handlePlaceOrder}
                               disabled={isPlacingOrder}
-                              className="w-full bg-[#641626] hover:bg-[#450D19] text-[#F7EFE3] font-extrabold py-6 rounded-xl uppercase text-xs tracking-wider shadow-md transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                              className="w-full bg-[#641626] hover:bg-[#450D19] text-[#FFFFFF] font-extrabold py-6 rounded-xl uppercase text-xs tracking-wider shadow-md transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                             >
                               {isPlacingOrder ? "PLACING ENQUIRY..." : "PLACE ENQUIRY ORDER"}
                             </Button>
@@ -966,7 +966,7 @@ const Cart: React.FC = () => {
 
                               <Button
                                 onClick={() => navigate("/catalog")}
-                                className="w-full bg-[#641626] hover:bg-[#450D19] text-[#F7EFE3] font-extrabold py-5 rounded-xl uppercase text-xs tracking-wider shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer mt-1"
+                                className="w-full bg-[#641626] hover:bg-[#450D19] text-[#FFFFFF] font-extrabold py-5 rounded-xl uppercase text-xs tracking-wider shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer mt-1"
                               >
                                 <ShoppingCart className="w-4 h-4" />
                                 <span>Add More Products to Cart</span>
@@ -986,13 +986,13 @@ const Cart: React.FC = () => {
                           <Button
                             onClick={handlePlaceOrder}
                             disabled={isPlacingOrder}
-                            className="w-full bg-[#641626] hover:bg-[#450D19] text-[#F7EFE3] font-extrabold py-6 rounded-xl uppercase text-xs tracking-wider shadow-md transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed mt-2"
+                            className="w-full bg-[#641626] hover:bg-[#450D19] text-[#FFFFFF] font-extrabold py-6 rounded-xl uppercase text-xs tracking-wider shadow-md transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed mt-2"
                           >
                             {isPlacingOrder ? "PLACING ENQUIRY..." : "PLACE ENQUIRY ORDER"}
                           </Button>
                         )}
 
-                        <div className="bg-[#F7EFE3] border border-[#D8BD91] text-[#450D19] rounded-xl p-2.5 text-xs font-bold text-center mt-3 flex items-center justify-center gap-1.5 shadow-2xs">
+                        <div className="bg-[#FFFFFF] border border-[#D8BD91] text-[#450D19] rounded-xl p-2.5 text-xs font-bold text-center mt-3 flex items-center justify-center gap-1.5 shadow-2xs">
                           <span>⚠️</span>
                           <span>Please don't refresh the page after placing your order!</span>
                         </div>
@@ -1040,7 +1040,7 @@ const Cart: React.FC = () => {
                       </div>
                     </div>
 
-                    <div className="bg-[#F7EFE3] border border-[#D8BD91] rounded-xl p-3 text-[11px] text-[#35251F] space-y-1">
+                    <div className="bg-[#FFFFFF] border border-[#D8BD91] rounded-xl p-3 text-[11px] text-[#35251F] space-y-1">
                       <div className="font-black text-[#641626] uppercase tracking-wider">Minimum Subtotal Limits</div>
                       <div className="flex justify-between">
                         <span>Inside Tamil Nadu:</span>
@@ -1056,7 +1056,7 @@ const Cart: React.FC = () => {
                       <Button
                         variant="outline"
                         onClick={handleBackToCart}
-                        className="w-full border-[#D8BD91] bg-[#F7EFE3] text-[#641626] hover:bg-[#D8BD91]/25 font-bold text-xs py-3 rounded-xl uppercase tracking-wider mt-2"
+                        className="w-full border-[#D8BD91] bg-[#FFFFFF] text-[#641626] hover:bg-[#D8BD91]/25 font-bold text-xs py-3 rounded-xl uppercase tracking-wider mt-2"
                       >
                         ← View / Modify Cart Items
                       </Button>
@@ -1072,7 +1072,7 @@ const Cart: React.FC = () => {
       {/* Terms & Conditions Modal */}
       {showTermsModal && (
         <Dialog open={showTermsModal} onOpenChange={() => {}}>
-          <DialogContent className="sm:max-w-lg p-6 bg-[#F7EFE3] border border-[#D8BD91] rounded-2xl">
+          <DialogContent className="sm:max-w-lg p-6 bg-[#FFFFFF] border border-[#D8BD91] rounded-2xl">
             <DialogHeader className="border-b border-[#D8BD91]/60 pb-3">
               <DialogTitle className="text-lg font-bold text-[#450D19] flex items-center gap-2">
                 <FileText className="w-5 h-5 text-[#641626]" />
@@ -1098,7 +1098,7 @@ const Cart: React.FC = () => {
             <div className="flex justify-end gap-3 pt-4 border-t border-[#D8BD91]/60">
               <Button
                 onClick={handleConfirmAndSubmitTerms}
-                className="bg-[#641626] hover:bg-[#450D19] text-[#F7EFE3] font-extrabold px-6 py-2 rounded-xl text-xs uppercase"
+                className="bg-[#641626] hover:bg-[#450D19] text-[#FFFFFF] font-extrabold px-6 py-2 rounded-xl text-xs uppercase"
               >
                 Accept &amp; Download Estimate
               </Button>
@@ -1110,7 +1110,7 @@ const Cart: React.FC = () => {
       {/* Success Modal */}
       {showSuccessModal && (
         <Dialog open={showSuccessModal} onOpenChange={() => setShowSuccessModal(false)}>
-          <DialogContent className="sm:max-w-md p-6 bg-[#F7EFE3] border border-[#D8BD91] rounded-2xl text-center space-y-4">
+          <DialogContent className="sm:max-w-md p-6 bg-[#FFFFFF] border border-[#D8BD91] rounded-2xl text-center space-y-4">
             <div className="w-14 h-14 bg-white border border-[#D8BD91] text-[#641626] rounded-full flex items-center justify-center mx-auto shadow-inner">
               <CheckCircle2 className="w-8 h-8" />
             </div>
@@ -1140,7 +1140,7 @@ const Cart: React.FC = () => {
                   setShowSuccessModal(false);
                   navigate("/my-enquiry");
                 }}
-                className="bg-[#641626] hover:bg-[#450D19] text-[#F7EFE3] font-bold text-xs uppercase px-5 py-2.5 rounded-xl"
+                className="bg-[#641626] hover:bg-[#450D19] text-[#FFFFFF] font-bold text-xs uppercase px-5 py-2.5 rounded-xl"
               >
                 View My Enquiries
               </Button>
@@ -1161,7 +1161,7 @@ const Cart: React.FC = () => {
       {/* Full-screen Loading Overlay for Order Placement */}
       {isPlacingOrder && (
         <div className="fixed inset-0 bg-[#450D19]/65 backdrop-blur-xs z-[100] flex items-center justify-center p-4">
-          <div className="bg-[#F7EFE3] rounded-3xl p-6 sm:p-8 max-w-sm w-full text-center space-y-4 shadow-2xl border border-[#D8BD91] font-sans">
+          <div className="bg-[#FFFFFF] rounded-3xl p-6 sm:p-8 max-w-sm w-full text-center space-y-4 shadow-2xl border border-[#D8BD91] font-sans">
             <div className="w-16 h-16 bg-white text-[#641626] rounded-full flex items-center justify-center mx-auto border border-[#D8BD91] shadow-inner">
               <Loader2 className="w-9 h-9 animate-spin" />
             </div>

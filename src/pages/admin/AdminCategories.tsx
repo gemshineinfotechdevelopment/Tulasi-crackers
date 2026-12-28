@@ -313,7 +313,7 @@ const AdminCategories = () => {
                       URL.revokeObjectURL(url);
                     };
                     img.src = url;
-                  }} className="block w-full text-xs text-gray-600 file:mr-2 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-[#FCEBD0] file:text-[#5C0411] hover:file:bg-[#F8DCBA] cursor-pointer" />
+                  }} className="block w-full text-xs text-gray-600 file:mr-2 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-[#FFFFFF] file:text-[#5C0411] hover:file:bg-[#FFFFFF] cursor-pointer" />
                   {editing?.image && !imageFile && (
                     <div className="mt-3 flex items-center gap-3">
                       <img src={editing.image} alt={editing.name} className="w-16 h-16 rounded-lg object-cover border border-gray-200" />
@@ -349,7 +349,7 @@ const AdminCategories = () => {
                   <div>
                     <div className="flex items-center gap-2">
                       <h1 className="font-display text-2xl font-bold text-gray-900">{viewingCategory.name}</h1>
-                      <Badge variant="outline" className="font-mono text-xs font-bold text-[#5C0411] bg-[#FCEBD0] border-[#EABF83]">
+                      <Badge variant="outline" className="font-mono text-xs font-bold text-[#5C0411] bg-[#FFFFFF] border-[#EABF83]">
                         Code: {viewingCategory.categoryCode}
                       </Badge>
                     </div>
@@ -469,10 +469,10 @@ const AdminCategories = () => {
                   <TableRow 
                     key={cat.id} 
                     onClick={() => setViewingCategory(cat)}
-                    className="hover:bg-[#FCEBD0]/40 cursor-pointer transition-colors"
+                    className="hover:bg-[#FFFFFF]/40 cursor-pointer transition-colors"
                   >
                     <TableCell className="py-2.5">
-                      <Badge variant="outline" className="font-mono font-bold text-[#5C0411] bg-[#FCEBD0] border-[#EABF83]">
+                      <Badge variant="outline" className="font-mono font-bold text-[#5C0411] bg-[#FFFFFF] border-[#EABF83]">
                         {cat.categoryCode}
                       </Badge>
                     </TableCell>
@@ -504,7 +504,7 @@ const AdminCategories = () => {
                           variant="outline" 
                           size="sm" 
                           onClick={() => openEdit(cat)}
-                          className="h-8 w-8 p-0 text-[#5C0411] border-[#EABF83] hover:bg-[#FCEBD0]"
+                          className="h-8 w-8 p-0 text-[#5C0411] border-[#EABF83] hover:bg-[#FFFFFF]"
                           title="Edit Category"
                         >
                           <Pencil className="h-3.5 w-3.5" />

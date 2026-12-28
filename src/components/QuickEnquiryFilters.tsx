@@ -78,7 +78,7 @@ export const QuickEnquiryFilters: React.FC<QuickEnquiryFiltersProps> = ({
           <button
             type="button"
             onClick={() => setIsCartOpen(true)}
-            className="w-full md:w-auto bg-gradient-to-r from-[#450D19] to-[#641626] hover:brightness-110 text-[#F7EFE3] rounded-lg sm:rounded-2xl px-3.5 sm:px-5 py-2 sm:py-2.5 flex items-center justify-center gap-3 shadow-md sm:shadow-lg border border-[#D8BD91]/40 cursor-pointer hover:scale-[1.02] active:scale-95 transition-all shrink-0"
+            className="w-full md:w-auto bg-gradient-to-r from-[#450D19] to-[#641626] hover:brightness-110 text-[#FFFFFF] rounded-lg sm:rounded-2xl px-3.5 sm:px-5 py-2 sm:py-2.5 flex items-center justify-center gap-3 shadow-md sm:shadow-lg border border-[#D8BD91]/40 cursor-pointer hover:scale-[1.02] active:scale-95 transition-all shrink-0"
             title="Click to view Cart"
             aria-label={`Open cart, ${totalItems} items, ₹${totalPrice.toLocaleString('en-IN')}`}
           >

@@ -23,6 +23,7 @@ export const FloatingCartTotal: React.FC = () => {
     isCartOpen ||
     (isHomePage && !pastHero) ||
     location.pathname.startsWith("/admin") ||
+    location.pathname.startsWith("/cart") ||
     location.pathname.includes("quick-enquir") ||
     location.pathname.includes("quick-enquer")
   ) {
@@ -50,7 +51,7 @@ export const FloatingCartTotal: React.FC = () => {
     <button
       type="button"
       onClick={() => setIsCartOpen(true)}
-      className="fixed bottom-5 left-4 sm:bottom-6 sm:left-6 z-50 bg-[#641626]/95 hover:bg-[#450D19] text-[#F7EFE3] px-4 py-2.5 rounded-full shadow-[0_10px_30px_rgba(69,13,25,0.35)] border border-[#D8BD91]/50 backdrop-blur-md cursor-pointer transition-all duration-200 hover:scale-105 active:scale-95 flex items-center gap-2.5 group"
+      className="fixed bottom-4 left-3 sm:bottom-6 sm:left-6 z-40 bg-[#641626]/95 hover:bg-[#450D19] text-[#FFFFFF] px-3 py-2 sm:px-4 sm:py-2.5 rounded-full shadow-[0_10px_30px_rgba(69,13,25,0.35)] border border-[#D8BD91]/50 backdrop-blur-md cursor-pointer transition-all duration-200 hover:scale-105 active:scale-95 flex items-center gap-2 group"
       title="View Cart & Estimate"
     >
       <ShoppingBag className="w-4 h-4 text-[#D8BD91]" />

@@ -24,8 +24,13 @@ export const getSettings = async (req, res, next) => {
 
 export const updateSettings = async (req, res, next) => {
   try {
-    const updateData = req.body;
-    
+    const updateData = { ...req.body };
+    if (Array.isArray(updateData.heroBanners)) {
+      updateData.heroBanners = updateData.heroBanners
+        .filter((url) => typeof url === 'string' && url.trim().length > 0)
+        .slice(0, 4);
+    }
+
     let settings = await Settings.findOne();
     if (!settings) {
       settings = new Settings(updateData);

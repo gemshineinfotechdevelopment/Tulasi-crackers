@@ -205,7 +205,7 @@ export const BackToTopButton: React.FC = () => {
       exit={{ opacity: 0, y: 16 }}
       transition={{ duration: 0.25 }}
       aria-label="Scroll back to top"
-      className="fixed bottom-24 right-4 sm:bottom-24 sm:right-6 z-40 w-10 h-10 rounded-full bg-[#641626] hover:bg-[#450D19] text-[#F7EFE3] border border-[#D8BD91]/50 shadow-lg backdrop-blur-md flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer"
+      className="fixed bottom-24 right-4 sm:bottom-24 sm:right-6 z-40 w-10 h-10 rounded-full bg-[#641626] hover:bg-[#450D19] text-[#FFFFFF] border border-[#D8BD91]/50 shadow-lg backdrop-blur-md flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer"
     >
       <ArrowUp className="w-4 h-4 text-[#D8BD91]" />
     </motion.button>

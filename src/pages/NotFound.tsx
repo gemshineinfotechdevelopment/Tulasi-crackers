@@ -9,7 +9,7 @@ const NotFound = () => {
   }, [location.pathname]);
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-[#F7EFE3] p-4 font-sans">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-[#FFFFFF] p-4 font-sans">
       <div className="text-center flex flex-col items-center max-w-md">
         <span className="font-display font-black text-3xl md:text-4xl tracking-tight bg-gradient-to-r from-[#450D19] via-[#641626] to-[#D8BD91] bg-clip-text text-transparent mb-3">
           Thulasi
@@ -19,7 +19,7 @@ const NotFound = () => {
         <p className="mb-8 text-base md:text-lg text-[#35251F]/80 font-medium">Oops! The page you are looking for was not found.</p>
         <Link 
           to="/" 
-          className="bg-[#641626] hover:bg-[#450D19] text-[#F7EFE3] px-8 py-3 rounded font-bold uppercase tracking-wide transition-all shadow-sm inline-flex items-center gap-2 border border-[#D8BD91]/40"
+          className="bg-[#641626] hover:bg-[#450D19] text-[#FFFFFF] px-8 py-3 rounded font-bold uppercase tracking-wide transition-all shadow-sm inline-flex items-center gap-2 border border-[#D8BD91]/40"
         >
           Return to Home
         </Link>
